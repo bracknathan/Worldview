@@ -16,10 +16,11 @@ Open ideas and next steps.
 ## Educational layer
 - [ ] Teach philosophical terms along the way (e.g. relativism, moral realism)
 - [ ] Connect game mechanics to theories of truth:
-  - Checking scientific literature = correspondence theory of truth
-  - Checking the consistency of a worldview = coherence theory of truth
-  - Interacting with others = pragmatist theory of truth
+  - Correspondence theory: science literature reviews that back claim cards
+  - Coherence theory: checking the consistency of a worldview (mismatches)
+  - Consensus / discourse theory (Habermas, deliberative discourse ethics), maybe also pragmatism: interacting with others
     - Show surveys: how many people agree with a card
+    - Comment function on cards (see Comments)
     - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
 
 ## Competitive and cooperative mode (future)
