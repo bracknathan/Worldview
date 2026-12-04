@@ -546,7 +546,7 @@ window.WV_DATA = {
   },
   {
    "id": "cosmetic_surgery_is_right",
-   "text": "Go ahead and have cosmetic surgery if you want it.",
+   "text": "It's okay to have cosmetic surgery if you want it.",
    "type": "should",
    "topic": "health",
    "form": "Right(cosmetic_surgery)",
@@ -707,7 +707,7 @@ window.WV_DATA = {
   },
   {
    "id": "downloading_illegally_is_right",
-   "text": "Go ahead and download films illegally.",
+   "text": "It's okay to download films illegally.",
    "type": "should",
    "topic": "everyday",
    "form": "Right(downloading_illegally)",
@@ -1428,7 +1428,7 @@ window.WV_DATA = {
   },
   {
    "id": "eating_meat_is_right",
-   "text": "Go ahead and eat meat.",
+   "text": "It's okay to eat meat.",
    "type": "should",
    "topic": "animals",
    "form": "Right(eating_meat)",
@@ -1587,7 +1587,7 @@ window.WV_DATA = {
   },
   {
    "id": "flying_is_right",
-   "text": "Go ahead and fly.",
+   "text": "It's okay to fly.",
    "type": "should",
    "topic": "climate",
    "form": "Right(flying)",
@@ -1672,7 +1672,7 @@ window.WV_DATA = {
   },
   {
    "id": "ghosting_is_right",
-   "text": "Go ahead and ghost people.",
+   "text": "It's okay to ghost people.",
    "type": "should",
    "topic": "everyday",
    "form": "Right(ghosting)",
@@ -1793,7 +1793,7 @@ window.WV_DATA = {
   },
   {
    "id": "having_casual_sex_is_right",
-   "text": "Go ahead and have casual sex.",
+   "text": "It's okay to have casual sex.",
    "type": "should",
    "topic": "sex",
    "form": "Right(having_casual_sex)",
@@ -1804,7 +1804,7 @@ window.WV_DATA = {
   },
   {
    "id": "having_children_is_right",
-   "text": "Go ahead and have children.",
+   "text": "It's okay to have children.",
    "type": "should",
    "topic": "life",
    "form": "Right(having_children)",
@@ -1815,7 +1815,7 @@ window.WV_DATA = {
   },
   {
    "id": "having_sex_is_right",
-   "text": "Go ahead and have sex.",
+   "text": "It's okay to have sex.",
    "type": "should",
    "topic": "sex",
    "form": "Right(having_sex)",
@@ -2027,7 +2027,7 @@ window.WV_DATA = {
   },
   {
    "id": "keeping_pets_is_right",
-   "text": "Go ahead and keep pets.",
+   "text": "It's okay to keep pets.",
    "type": "should",
    "topic": "animals",
    "form": "Right(keeping_pets)",
@@ -2271,7 +2271,7 @@ window.WV_DATA = {
   },
   {
    "id": "lying_about_a_gift_is_right",
-   "text": "Go ahead and say you love the gift.",
+   "text": "It's okay to say you love the gift.",
    "type": "should",
    "topic": "everyday",
    "form": "Right(lying_about_a_gift)",
@@ -2520,7 +2520,7 @@ window.WV_DATA = {
   },
   {
    "id": "open_relationship_is_right",
-   "text": "Go ahead and have an open relationship.",
+   "text": "It's okay to have an open relationship.",
    "type": "should",
    "topic": "sex",
    "form": "Right(open_relationship)",
@@ -3168,7 +3168,7 @@ window.WV_DATA = {
   },
   {
    "id": "training_for_looks_is_right",
-   "text": "Go ahead and train your body to look good.",
+   "text": "It's okay to train your body to look good.",
    "type": "should",
    "topic": "health",
    "form": "Right(training_for_looks)",
