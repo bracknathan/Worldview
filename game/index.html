@@ -131,13 +131,16 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .mmfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(245,244,241,.55)}
 .mmfoot button{min-height:34px;color:rgba(245,244,241,.75);font-size:13px;padding:2px 10px}
 @keyframes mmpop{from{transform:scale(.6);opacity:0}}
-.card.gc{background:#ff6b5a;color:#1a0f0d;border-color:#ff6b5a;padding:24px 22px;gap:12px}
-.card.gc h2{font:400 clamp(44px,11vw,60px)/1 'Instrument Serif',serif;margin:4px 0 0;text-align:center;animation:mmpop .5s cubic-bezier(.3,1.6,.5,1)}
-.card.gc .quip{text-align:center;font-style:italic;font-size:14px;margin:0;opacity:.75}
+.card.gc{background:var(--card);color:var(--ink);border:2px solid #f08a7c;padding:24px 22px;gap:12px;overflow:auto}
+.card.gc h2{font:400 clamp(36px,9vw,48px)/1 'Instrument Serif',serif;margin:4px 0 0;text-align:center;color:#c9503f}
+.card.gc.pop h2{animation:mmpop .5s cubic-bezier(.3,1.6,.5,1)}
 .card.gc .gtext{font:400 clamp(19px,4.6vw,23px)/1.25 'Instrument Serif',serif;margin:6px 0 0;text-align:center}
+.card.gc .gsub{font-size:13px;color:var(--mut);margin:0}
 .gacts{display:flex;flex-direction:column;gap:8px;margin-top:auto}
-.gacts button{background:rgba(255,255,255,.35);border-color:rgba(26,15,13,.15);color:#1a0f0d;min-height:44px;font-size:14px;text-align:left;border-radius:14px;padding:8px 14px}
-.gacts button.main{background:#1a0f0d;color:#fff;text-align:center;border-radius:99px}
+.gacts button{background:transparent;border-color:var(--line);color:var(--ink);min-height:44px;font-size:14px;font-weight:400;text-align:left;border-radius:14px;padding:8px 14px}
+.gacts button small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.gacts button.main{background:var(--ink);color:var(--bg);text-align:center;border-radius:99px;font-weight:500}
+.gacts button.ghost{border-color:transparent;text-align:center;color:var(--mut)}
 .view{font:400 clamp(28px,6vw,38px)/1.1 'Instrument Serif',serif;margin:2px 0 14px}
 .view .noview{color:rgba(22,22,26,.45)}
 .reasons{display:flex;flex-direction:column;gap:8px}
@@ -209,7 +212,7 @@ if(complete)for(const c of Cn)for(const p of P)if(ow(c.f,p.f)===undefined){const
 return{pros,cons,verdict,winners,said,missing:[...new Set(missing)],mismatch:!!(said&&verdict!=="open"&&said!==verdict)}}
 function tensions(){
 const out=[];
-for(const act of Object.keys(ACTS)){const s=actState(act);if(s.mismatch)out.push({act,topic:ACTS[act].topic,ids:[act+"_is_right"],text:"Your reasons say "+(s.verdict==="wrong"?"no":"yes")+" to "+words(act)+", your gut says "+(s.said==="wrong"?"no":"yes")+"."})}
+for(const act of Object.keys(ACTS)){const s=actState(act);if(s.mismatch)out.push({act,topic:ACTS[act].topic,ids:[act+"_is_right"],text:"You said “"+(s.said==="wrong"?CARDS[act+"_is_right"].no_text:CARDS[act+"_is_right"].text)+"” But the reasons you accepted point the other way."})}
 for(const c of DATA.cards)if(c.p.k==="val"&&ans(c.id)==="no")for(const g of ancestors(c.p.f)){const gc=DATA.cards.find(x=>x.p.k==="val"&&x.p.f===g&&x.p.pol===c.p.pol);
 if(gc&&ans(gc.id)==="yes")out.push({topic:c.topic,ids:[c.id,gc.id],text:"“"+gc.text+"” but not “"+c.text+"”?"})}
 return out}
@@ -251,15 +254,31 @@ bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- gotcha ---------- */
 const tkey=t=>t.ids.slice().sort().join("|");
 const seenT=new Set();
-const QUIPS=["Caught red-handed.","Your premises called. They want their conclusion back.","Logic: 1, You: 0.","Socrates would like a word.","That’s not a bug, that’s a worldview.","Aristotle is spinning in his grave."];
 function afterAnswer(){const nt=tensions().filter(t=>!seenT.has(tkey(t)));if(nt.length){nt.forEach(t=>seenT.add(tkey(t)));showGotcha(nt[0])}else renderDeck()}
-function showGotcha(t){
+/* premise vs conclusion: offer to change your mind, or to look for a reason that supports your view */
+function gotchaOptions(t){
+const change=[],explore=[];
+if(!t.act){t.ids.forEach(id=>change.push({id,v:A[id]==="yes"?"no":"yes"}));return{change,explore}}
+const s=actState(t.act),gut=t.act+"_is_right";
+{const v=A[gut]==="yes"?"no":"yes";change.push({id:gut,v,text:v==="no"?CARDS[gut].no_text:CARDS[gut].text,label:"Change my answer to"})}
+for(const x of s.winners){change.push({id:x.has.id,v:"no"});if(x.vo.via)change.push({id:x.vo.via,v:"no"})}
+const mine=s.said==="right"?s.pros:s.cons,theirs=s.said==="right"?s.cons:s.pros;
+for(const x of mine)if(!x.active){if(x.hasAns!=="yes")explore.push({id:x.has.id,v:"yes"});else if(x.vo.v!==true)explore.push({id:x.vo.via||x.val.id,v:"yes"})}
+for(const x of mine)if(x.active)for(const y of theirs)if(y.active){const c=DATA.cards.find(c=>c.p.k==="ow"&&c.p.act===t.act&&((c.p.a===x.f&&c.p.b===y.f)||(c.p.a===y.f&&c.p.b===x.f)));
+if(c&&(A[c.id]==="yes"||A[c.id]==="no")){const want=c.p.a===x.f?"yes":"no";if(A[c.id]!==want)explore.push({id:c.id,v:want,text:"“"+featText(t.act,x.f)+"” weighs more than “"+featText(t.act,y.f)+"”"})}}
+const uniq=l=>l.filter((o,i)=>l.findIndex(p=>p.id===o.id)===i);return{change:uniq(change),explore:uniq(explore)}}
+function showGotcha(t,view){
 $("#btns").style.visibility="hidden";
-const flip=t.ids.map(id=>'<button data-flip="'+id+'">Change my answer: “'+esc(CARDS[id].text)+'” → '+(A[id]==="yes"?"No":"Yes")+'</button>').join("");
-stage.innerHTML='<div class="card top gc" role="alertdialog" aria-label="Mismatch"><h2>It\u2019s a mismatch!</h2><p class="quip">'+QUIPS[Math.floor(Math.random()*QUIPS.length)]+'</p><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+flip+(t.act?'<button data-why="1">Show me why</button>':'')+'<button class="main" data-keep="1">I can live with that</button></div></div>';
-stage.querySelectorAll("[data-flip]").forEach(b=>b.onclick=()=>{const id=b.dataset.flip;A[id]=A[id]==="yes"?"no":"yes";save();seenT.clear();tensions().forEach(x=>seenT.add(tkey(x)));refresh();renderDeck()});
-const w=stage.querySelector("[data-why]");if(w)w.onclick=()=>{setMode("sky");setTimeout(()=>{select(t.topic);setTimeout(()=>go({t:"act",k:t.act}),700)},500)};
-stage.querySelector("[data-keep]").onclick=()=>renderDeck()}
+const o=gotchaOptions(t),txt=x=>x.text||CARDS[x.id].text;
+let body;
+if(view==="change")body='<p class="gsub">Tap the answer you want to change.</p>'+o.change.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(x.label||(x.v==="yes"?"Now I agree":"I no longer agree"))+'</small>'+esc(txt(x))+'</button>').join("")+'<button class="ghost" data-back="1">Back</button>';
+else if(view==="explore")body=(o.explore.length?'<p class="gsub">Reasons for your view you haven’t accepted yet. Tap one if you agree.</p>'+o.explore.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(CARDS[x.id].type==="tradeoff"?"Weigh again":KIND[CARDS[x.id].type])+'</small>'+esc(txt(x))+'</button>').join(""):'<p class="gsub">We don’t have another reason for this view yet. New cards are on their way.</p>')+'<button class="ghost" data-back="1">Back</button>';
+else body='<button data-view="change">Change your mind</button>'+(t.act?'<button data-view="explore">Find a reason that supports your view</button>':'')+'<button class="main" data-keep="1">I can live with that</button>';
+stage.innerHTML='<div class="card top gc'+(view?"":" pop")+'" role="alertdialog" aria-label="Mismatch"><h2>It’s a mismatch!</h2><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+body+'</div></div>';
+stage.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showGotcha(t,b.dataset.view));
+stage.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>showGotcha(t));
+stage.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();seenT.clear();tensions().forEach(x=>seenT.add(tkey(x)));refresh();layout(true);renderDeck()});
+const k=stage.querySelector("[data-keep]");if(k)k.onclick=()=>renderDeck()}
 function featText(act,f){const c=DATA.cards.find(c=>c.p.k==="has"&&c.p.act===act&&c.p.f===f);return c?c.text:words(f)}
 function renderMismatch(c){
 const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
