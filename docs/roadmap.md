@@ -41,6 +41,13 @@ Open ideas and next steps.
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
 - [ ] Start with things everyone has an opinion on, not with abstract philosophy
 - [ ] Later, once we have player data: use it to improve the card selection process
+- [ ] Don't ask trivial premises: ask the contested premise (e.g. P1, C1) and accept the trivial one (e.g. P2) implicitly, as people do in everyday arguments
+  - Each card gets a field with an LLM estimate of how trivial it is (near-universal agreement or not)
+  - Later, from player data: prefer cards where answers are close to 50/50 (most disagreement)
+
+## Strength slider (later)
+- [ ] When a player opens a card in the worldview view (not while swiping), show a slider for how strongly they agree or how much it matters to them
+  - Open question: one slider from -10 (strong No) to 10 (strong Yes), since Yes and No are encoded in the same card, or two sliders (agreement and importance)?
 
 ## Ontology
 - [ ] Are trade-off and should (verdict) cards really cards? Or are they a different kind of object in the worldview, e.g. the weights and the tilt of a scale per act? Clarify what is a card (something you swipe) and what is structure (what the worldview is made of)
@@ -55,6 +62,7 @@ Open ideas and next steps.
 
 ## Deeper layers per card (later)
 - [ ] Tap a reason to "explore" or "challenge" it: claims show a summary of the literature review, values show background from philosophy or political science (e.g. typical left or right core values)
+- [ ] Opening a card also shows its philosophical context and quotes from philosophers who held or rejected it, from the Greeks to Kant to Chomsky
 
 ## Info button
 - [ ] Add an info button to the game that explains the basics, e.g. the difference between claim and value: descriptive vs. normative (how something is vs. how something should be; also known from business analytics and economics)
@@ -82,6 +90,7 @@ Open ideas and next steps.
   - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
 
 ## Sharing and feedback
+- [ ] Add friends: compare worldviews and see where you agree or clash
 - [ ] Find a place to share the game and get community feedback, e.g. itch.io or Reddit
 - [ ] Use GitHub as a community for developing the game together (issues, pull requests, card contributions)
 
