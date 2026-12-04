@@ -67,6 +67,8 @@ Open ideas and next steps.
 
 ## Content
 - [ ] MASSIVELY expand the current argument tree and cards to cover all kinds of topics
+- [ ] Use [smartvote](https://www.smartvote.ch) and the [2020s Political Compass](https://britmonkey.com/2020s-political-compass/) as inspiration for further questions
+- [ ] Go through psychology and philosophy topics more thoroughly
 
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
