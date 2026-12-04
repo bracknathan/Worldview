@@ -109,6 +109,7 @@ Open ideas and next steps.
 - [ ] Philosopher points: exploring value cards
 - [ ] Curiosity points: swiping or exploring a lot (to be determined)
 - [ ] Humility points: pressing "Skip" (I don't know)
+- [ ] Rankings / leaderboards
 
 ## More ideas (from Ideensammlung)
 - [ ] Action "Challenge" a card: criticise it or show its weaknesses
