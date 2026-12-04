@@ -23,6 +23,16 @@ Open ideas and next steps.
     - Comment function on cards (see Comments)
     - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
 
+## Mismatches
+- [ ] Only one kind of mismatch: every reason the player has accepted points against the verdict they gave (Yes or No). Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
+- [ ] Mismatch screen, light and funny (no red), options in this order: explore reasons you haven't seen yet; "I have a reason you don't have" (free text, also shows gaps in the argument tree); change your mind
+- [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
+- [ ] Drop trade-off cards as swipe cards; `Outweighs` stays in the logic and is set implicitly from the verdict
+
+## Mini-games
+- [ ] Guess the crowd: guess what percentage agrees with a card before seeing it. Points for the tag "People reader" (Menschenkenner)
+- [ ] Steelman: pick the strongest reason for the side you rejected. Points for the tag "Bridge builder"
+
 ## Game goals (tied to theories of truth)
 - [ ] Coherence: make a cloud tension-free (no mismatches left in a topic)
 - [ ] Correspondence: challenge yourself, read up on a card (literature review), be scientist-minded
@@ -46,6 +56,7 @@ Open ideas and next steps.
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
 - [ ] Start with things everyone has an opinion on, not with abstract philosophy
+- [ ] Cluster topics: in the first 20 to 30 swipes, explore only 3 to 4 topics, so reasons for an act get explored before a mismatch is shown
 - [ ] Later, once we have player data: use it to improve the card selection process
 - [ ] Don't ask trivial premises: ask the contested premise (e.g. P1, C1) and accept the trivial one (e.g. P2) implicitly, as people do in everyday arguments
   - Each card gets a field with an LLM estimate of how trivial it is (near-universal agreement or not)
