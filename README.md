@@ -7,7 +7,7 @@ Open `game/index.html` in any browser. No install, no server.
 
 ## Develop
 ```
-pip install z3-solver
+pip install -r requirements.txt
 python3 worldview_logic.py check      # every argument must be valid: ALL OK
 python3 game/build_data.py            # after every change in data/
 ```
