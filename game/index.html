@@ -220,7 +220,21 @@ let deckTopic=null;
 const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
 const inDeck=c=>{if(!deckTopic)return true;if(deckTopic.startsWith("act:"))return actCards(deckTopic.slice(4)).has(c.id);return c.topic===deckTopic};
 const deckName=()=>deckTopic.startsWith("act:")?ACTS[deckTopic.slice(4)].title:TOPICS[deckTopic];
-const queue=()=>DATA.cards.filter(c=>askable(c)&&inDeck(c)).sort((x,y)=>tier(x)-tier(y)||order[x.id]-order[y.id]);
+/* card selection: gut question first, then the reasons behind it; topics you engage with come more often */
+const EASY=new Set(["everyday","sex","animals","health","life"]);
+function interest(t){let y=0,s=0;for(const k in A){const c=CARDS[k];if(!c||c.topic!==t)continue;if(A[k]==="skip")s++;else y++}return Math.max(.2,(1+.3*y)/(1+s))}
+function focusAct(){if(deckTopic&&deckTopic.startsWith("act:"))return deckTopic.slice(4);
+const k=Object.keys(A).filter(k=>CARDS[k]&&CARDS[k].type==="should").pop();return k&&A[k]!=="skip"?CARDS[k].p.act:null}
+function flow(act){const out=[];if(!act)return out;
+ARGS.filter(a=>a.act===act).sort((x,y)=>order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
+if(askable(has))out.push(has);else if(ans(has.id)==="yes"){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.push(CARDS[vo.via])}});
+return [...new Set(out)]}
+function queue(){
+const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
+const score=c=>order[c.id]*interest(c.topic)*(early&&EASY.has(c.topic)?3:1);
+const trade=pool.filter(c=>c.type==="tradeoff"),fl=flow(focusAct()).filter(c=>pool.includes(c)),seen=new Set([...trade,...fl]);
+const rest=pool.filter(c=>!seen.has(c)).sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
+return [...trade,...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
 const q=queue();
