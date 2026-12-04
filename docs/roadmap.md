@@ -24,10 +24,25 @@ Open ideas and next steps.
     - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
 
 ## Mismatches
-- [ ] Only one kind of mismatch: every reason the player has accepted points against the verdict they gave (Yes or No). Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
+- [ ] Only one kind of mismatch. It is triggered when all of these hold: (1) the player answered the verdict card of an act; (2) the player has judged every reason (claim and value) of that act; (3) at least one accepted reason points against the verdict and no accepted reason points for it. Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
 - [ ] Mismatch screen, light and funny (no red), options in this order: explore reasons you haven't seen yet; "I have a reason you don't have" (free text, also shows gaps in the argument tree); change your mind
 - [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
 - [ ] Drop trade-off cards as swipe cards; `Outweighs` stays in the logic and is set implicitly from the verdict
+
+## Daily spotlight
+- [ ] Each day has a spotlight topic, the same for everyone
+  - Start screen: "What do you think about the death penalty?" and "Press any button to start, or swipe left or right"
+  - Main question first (e.g. "Allow the death penalty"), the player swipes
+  - Next screen: "80% think like you" or "Only 13% think like you"
+  - Next screen: "Which reasons for it are the best?", then the topic is explored from different angles (its reasons)
+  - Button "Skip daily spotlight"
+  - Open question: how to design these in-between screens (e.g. as a layer over the card stack)
+
+## Card detail view
+- [ ] Opening a card shows, without overloading the view:
+  - Directly visible: % of players who agree
+  - Behind small icons: what the player believes about it and which reasons support it; what others believe; which cards it links to; what science or philosophy says; comments
+  - The comment icon opens a comment window for community engagement
 
 ## Mini-games
 - [ ] Guess the crowd: guess what percentage agrees with a card before seeing it. Points for the tag "People reader" (Menschenkenner)
