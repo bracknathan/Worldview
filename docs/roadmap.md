@@ -34,6 +34,7 @@ Open ideas and next steps.
   - Start screen: "What do you think about the death penalty?" and "Press any button to start, or swipe left or right"
   - Main question first (e.g. "Allow the death penalty"), the player swipes
   - Next screen: "80% think like you" or "Only 13% think like you"
+  - Next card: "Your friend X believes otherwise. Talk to them, and be nice about it 😉". Without friends: "Add a friend to see what they said"
   - Next screen: "Which reasons for it are the best?", then the topic is explored from different angles (its reasons)
   - Button "Skip daily spotlight"
   - Open question: how to design these in-between screens (e.g. as a layer over the card stack)
@@ -109,7 +110,6 @@ Open ideas and next steps.
 - [ ] Philosopher points: exploring value cards
 - [ ] Curiosity points: swiping or exploring a lot (to be determined)
 - [ ] Humility points: pressing "Skip" (I don't know)
-- [ ] Rankings / leaderboards
 
 ## More ideas (from Ideensammlung)
 - [ ] Action "Challenge" a card: criticise it or show its weaknesses
@@ -123,6 +123,9 @@ Open ideas and next steps.
 ## Comments (later)
 - [ ] Comment function: logged-in players can comment on single cards, and others see the comments
   - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
+
+## Worldview Wrapped (later)
+- [ ] Something shareable like Spotify Wrapped: highlights of your unpopular opinions, friends with other opinions, your most dear topics, etc.
 
 ## Sharing and feedback
 - [ ] Add friends: compare worldviews and see where you agree or clash
