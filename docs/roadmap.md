@@ -78,6 +78,9 @@ Open ideas and next steps.
 - [ ] Use [smartvote](https://www.smartvote.ch) and the [2020s Political Compass](https://britmonkey.com/2020s-political-compass/) as inspiration for further questions
 - [ ] Go through psychology and philosophy topics more thoroughly
 - [ ] Every conclusion needs at least one pro and one contra argument, ideally several
+- [ ] Work out a few topics really deeply
+- [ ] Quality review of all cards: they should be truly legitimate positions and not seem very trivial
+  - Trivial cards stay in the game, since they play an important role in the background logic, but they should not bother players (see "Don't ask trivial premises" below)
 
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
