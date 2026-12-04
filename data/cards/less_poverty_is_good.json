@@ -5,5 +5,6 @@
   "topic": "politics",
   "form": "Good(less_poverty)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

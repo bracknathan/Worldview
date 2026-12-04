@@ -81,7 +81,8 @@ window.WV_DATA = {
    "topic": "animals",
    "form": "Bad(animal_suffering)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "animal_testing_causes_suffering",
@@ -119,7 +120,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Bad(artists_losing_income)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "assisted_dying_ends_suffering",
@@ -166,7 +168,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Good(attention_to_urgent_problems)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "avoiding_awkwardness_is_good",
@@ -175,7 +178,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Good(avoiding_awkwardness)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "banning_hate_speech_is_right",
@@ -244,7 +248,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(beauty)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "being_natural_is_good",
@@ -262,7 +267,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(betrayal)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "better_health_is_good",
@@ -271,7 +277,8 @@ window.WV_DATA = {
    "topic": "health",
    "form": "Good(better_health)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "better_public_health_is_good",
@@ -280,7 +287,8 @@ window.WV_DATA = {
    "topic": "health",
    "form": "Good(better_public_health)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "blame_requires_free_choice",
@@ -455,7 +463,8 @@ window.WV_DATA = {
    "topic": "climate",
    "form": "Bad(climate_damage)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "colonising_mars_is_right",
@@ -475,7 +484,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(companionship)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "compulsory_service_builds_cohesion",
@@ -609,7 +619,8 @@ window.WV_DATA = {
    "topic": "health",
    "form": "Bad(deciding_over_others_bodies)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "designer_babies_is_bad",
@@ -647,7 +658,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(dishonesty)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "disrespect_is_bad",
@@ -656,7 +668,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(disrespect)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "disrupting_uninvolved_people_is_bad",
@@ -665,7 +678,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Bad(disrupting_uninvolved_people)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "diverted_resources_is_bad",
@@ -674,7 +688,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Bad(diverted_resources)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "donating_leaves_less_money",
@@ -1473,7 +1488,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(emotional_hurt)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "emotions_are_good_guides",
@@ -1491,7 +1507,8 @@ window.WV_DATA = {
    "topic": "life",
    "form": "Good(ending_unbearable_suffering)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "ending_unborn_life_is_bad",
@@ -1509,7 +1526,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Bad(executing_innocents)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "expanding_welfare_state_is_right",
@@ -1529,7 +1547,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(exploitation)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "exposing_new_person_to_suffering_is_bad",
@@ -1556,7 +1575,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Good(fairness_at_work)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "fish_suffering_is_bad",
@@ -1621,7 +1641,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Good(free_access_to_culture)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "funding_addiction_is_bad",
@@ -1630,7 +1651,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Bad(funding_addiction)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "gender_quotas_is_right",
@@ -1762,7 +1784,8 @@ window.WV_DATA = {
    "topic": "sex",
    "form": "Bad(harm_to_children)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "harming_a_colleague_is_bad",
@@ -1771,7 +1794,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Bad(harming_a_colleague)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "hate_speech_ban_protects_minorities",
@@ -1831,7 +1855,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(health_risks)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "healthy_wildlife_populations_is_good",
@@ -1840,7 +1865,8 @@ window.WV_DATA = {
    "topic": "animals",
    "form": "Good(healthy_wildlife_populations)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "helping_someone_in_need_is_good",
@@ -1849,7 +1875,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(helping_someone_in_need)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "high_inheritance_tax_is_right",
@@ -2003,7 +2030,8 @@ window.WV_DATA = {
    "topic": "sex",
    "form": "Bad(jealousy)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "just_retribution_is_good",
@@ -2043,7 +2071,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(knowing_the_truth)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "labour_shortage_is_bad",
@@ -2052,7 +2081,8 @@ window.WV_DATA = {
    "topic": "migration",
    "form": "Bad(labour_shortage)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "learning_about_animals_is_good",
@@ -2061,7 +2091,8 @@ window.WV_DATA = {
    "topic": "animals",
    "form": "Good(learning_about_animals)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "legal_abortion_is_right",
@@ -2130,7 +2161,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Good(less_bias)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "less_crime_is_good",
@@ -2139,7 +2171,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(less_crime)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "less_inequality_is_good",
@@ -2157,7 +2190,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Bad(less_informed_decisions)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "less_money_for_own_family_is_bad",
@@ -2166,7 +2200,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(less_money_for_own_family)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "less_personal_responsibility_is_bad",
@@ -2184,7 +2219,8 @@ window.WV_DATA = {
    "topic": "politics",
    "form": "Good(less_poverty)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "less_pressure_on_housing_is_good",
@@ -2193,7 +2229,8 @@ window.WV_DATA = {
    "topic": "migration",
    "form": "Good(less_pressure_on_housing)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "limiting_immigration_eases_housing",
@@ -2249,7 +2286,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Bad(loss_of_privacy)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "loyalty_is_good",
@@ -2336,7 +2374,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(meaningful_life)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "meat_causes_animal_suffering",
@@ -2381,7 +2420,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(medical_progress)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "mobility_is_good",
@@ -2390,7 +2430,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(mobility)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "modesty_is_good",
@@ -2453,7 +2494,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Bad(no_accountability)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "not_hiring_on_merit_is_bad",
@@ -2471,7 +2513,8 @@ window.WV_DATA = {
    "topic": "health",
    "form": "Bad(obsession_with_appearance)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "only_consequences_count",
@@ -2618,7 +2661,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(pleasure)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "pressure_on_vulnerable_people_is_bad",
@@ -2627,7 +2671,8 @@ window.WV_DATA = {
    "topic": "life",
    "form": "Bad(pressure_on_vulnerable_people)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "preventing_disease_is_good",
@@ -2636,7 +2681,8 @@ window.WV_DATA = {
    "topic": "health",
    "form": "Good(preventing_disease)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "prioritising_own_citizens_is_right",
@@ -2656,7 +2702,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Good(protecting_minorities)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "protecting_the_vulnerable_is_good",
@@ -2665,7 +2712,8 @@ window.WV_DATA = {
    "topic": "politics",
    "form": "Good(protecting_the_vulnerable)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "quotas_ignore_merit",
@@ -2770,7 +2818,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Good(representative_results)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "restricted_animal_freedom_is_bad",
@@ -2788,7 +2837,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Bad(restricted_free_speech)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "restricted_freedom_is_bad",
@@ -2797,7 +2847,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Bad(restricted_freedom)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "risk_to_humanity_is_bad",
@@ -2806,7 +2857,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Bad(risk_to_humanity)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "road_blocks_break_law",
@@ -2842,7 +2894,8 @@ window.WV_DATA = {
    "topic": "sex",
    "form": "Good(safer_working_conditions)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "saving_lives_is_good",
@@ -2851,7 +2904,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(saving_lives)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "science_best_path_to_truth",
@@ -2896,7 +2950,8 @@ window.WV_DATA = {
    "topic": "econ",
    "form": "Bad(slower_growth)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "social_cohesion_is_good",
@@ -2905,7 +2960,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(social_cohesion)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "social_media_ban_helps_mental_health",
@@ -2970,7 +3026,8 @@ window.WV_DATA = {
    "topic": "everyday",
    "form": "Good(sparing_feelings)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "species_conservation_is_good",
@@ -2979,7 +3036,8 @@ window.WV_DATA = {
    "topic": "animals",
    "form": "Good(species_conservation)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "state_paternalism_is_bad",
@@ -2997,7 +3055,8 @@ window.WV_DATA = {
    "topic": "migration",
    "form": "Bad(strain_on_public_services)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "success_depends_on_effort",
@@ -3061,7 +3120,8 @@ window.WV_DATA = {
    "topic": "core",
    "form": "Good(survival_of_humanity)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "taking_family_wealth_is_bad",
@@ -3108,7 +3168,8 @@ window.WV_DATA = {
    "topic": "sex",
    "form": "Good(teaching_discipline)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "telling_a_friend_about_cheating_is_right",
@@ -3211,7 +3272,8 @@ window.WV_DATA = {
    "topic": "migration",
    "form": "Bad(refugees_turned_away)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "undeserved_leniency_is_bad",
@@ -3348,7 +3410,8 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Good(young_peoples_voice)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "youth_mental_health_is_good",
@@ -3357,7 +3420,8 @@ window.WV_DATA = {
    "topic": "tech",
    "form": "Good(youth_mental_health)",
    "evidence": [],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "zoos_cause_animal_suffering",
@@ -5071,16 +5135,6 @@ window.WV_DATA = {
    "kind": "vote",
    "source": "SRF, vote of 27 September 2020",
    "url": "https://www.srf.ch/news/begrenzungsinitiative/begrenzungsinitiative-stimmvolk-lehnt-svp-initiative-klar-ab"
-  },
-  "expanding_welfare_state": {
-   "yes": 58.2,
-   "no": 41.8,
-   "question": "Popular vote on a 13th monthly state pension payment",
-   "country": "Switzerland",
-   "year": 2024,
-   "kind": "vote",
-   "source": "Swissinfo, vote of 3 March 2024",
-   "url": "https://www.swissinfo.ch/ger/eidgenoessische-volksabstimmungen-vom-3--maerz-2024/49138584"
   },
   "legal_abortion": {
    "yes": 72.2,

@@ -24,7 +24,7 @@ Open ideas and next steps.
     - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
 
 ## Mismatches
-- [ ] Only one kind of mismatch. It is triggered when all of these hold: (1) the player answered the verdict card of an act; (2) the player has judged every reason (claim and value) of that act; (3) at least one accepted reason points against the verdict and no accepted reason points for it. Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
+- [x] Only one kind of mismatch. It is triggered when all of these hold: (1) the player answered the verdict card of an act; (2) the player has judged every reason (claim and value) of that act; (3) at least one accepted reason points against the verdict and no accepted reason points for it. Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
 - [ ] Mismatch screen, light and funny (no red), options in this order: explore reasons you haven't seen yet; "I have a reason you don't have" (free text, also shows gaps in the argument tree); change your mind
 - [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
 - [ ] Drop trade-off cards as swipe cards; `Outweighs` stays in the logic and is set implicitly from the verdict
@@ -88,11 +88,13 @@ Open ideas and next steps.
 - [ ] Start with things everyone has an opinion on, not with abstract philosophy
 - [ ] Cluster topics: in the first 20 to 30 swipes, explore only 3 to 4 topics, so reasons for an act get explored before a mismatch is shown
 - [ ] Later, once we have player data: use it to improve the card selection process
-- [ ] Don't ask trivial premises: ask the contested premise (e.g. P1, C1) and accept the trivial one (e.g. P2) implicitly, as people do in everyday arguments
-  - Each card gets a field with an LLM estimate of how trivial it is (near-universal agreement or not)
+- [x] Don't ask trivial premises: ask the contested premise (e.g. P1, C1) and accept the trivial one (e.g. P2) implicitly, as people do in everyday arguments
+  - Done with a manual `trivial` field on 64 value cards (2026-12-04)
+  - Later: an LLM estimate of how trivial a card is (near-universal agreement or not)
   - Later, from player data: prefer cards where answers are close to 50/50 (most disagreement)
 
 ## Strength slider (later)
+- [ ] Yes/No may be too strong: label the buttons "Yes / leaning yes" and "No / leaning no" so players with only a slight tendency can answer too
 - [ ] When a player opens a card in the worldview view (not while swiping), show a slider for how strongly they agree or how much it matters to them
   - Open question: one slider from -10 (strong No) to 10 (strong Yes), since Yes and No are encoded in the same card, or two sliders (agreement and importance)?
 

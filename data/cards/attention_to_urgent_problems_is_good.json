@@ -5,5 +5,6 @@
   "topic": "justice",
   "form": "Good(attention_to_urgent_problems)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

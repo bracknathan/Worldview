@@ -5,5 +5,6 @@
   "topic": "core",
   "form": "Bad(restricted_freedom)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

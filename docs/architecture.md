@@ -3,9 +3,10 @@
 How the data, the logic checker and the game fit together.
 
 ## Data (`data/`)
-- `cards/*.json`: one card per file. Fields: `id`, `text`, `type`, `topic`, `form`, `no_form`, `no_text`, `evidence`, `bears_on`, `human_reviewed`.
+- `cards/*.json`: one card per file. Fields: `id`, `text`, `type`, `topic`, `form`, `no_form`, `no_text`, `evidence`, `bears_on`, `human_reviewed`, `trivial` (optional).
   - `form` is the card's formula when the player says Yes; `no_form` (optional) is the formula for No, otherwise No means the negation of `form`.
   - `human_reviewed` is false until Nathan has approved the card.
+  - `trivial: true` marks a premise almost everyone accepts. The game does not ask it and treats it as accepted.
 - `arguments/*.json`: premises (a claim AND a value) lead to a conclusion of the form `<act>_is_right`.
 - `axioms.json`: game rules that hold for every player and are not cards (e.g. nothing is both right and wrong).
 - `taxonomy.json`: kind-of hierarchy (`Includes`). A value of a general kind carries over to every special kind.

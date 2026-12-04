@@ -168,9 +168,10 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .card.sl .slinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 .card.sl .slinks button{min-height:30px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .spbar{display:flex;align-items:center;gap:10px;width:100%}
-.spdots{display:flex;gap:5px;flex:1;min-width:130px}
-.spdots i{flex:1;height:3px;border-radius:2px;background:rgba(22,22,26,.15)}
-.spdots i.on{background:#3b3180}
+.spdots{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center;justify-content:center}
+.spdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut);opacity:.6}
+.spdots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
+.spdots i.cur{transform:scale(1.3)}
 #spskip{min-height:30px;padding:2px 8px;font-size:13px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
@@ -213,7 +214,7 @@ const ancestors=f=>{const r=[];while(PARENT[f]){f=PARENT[f];r.push(f)}return r};
 /* ---------- state ---------- */
 let A={};try{A=JSON.parse(localStorage.getItem("wv_answers")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("wv_answers",JSON.stringify(A))}catch(e){}};
-const ans=id=>A[id];
+const ans=id=>id in A?A[id]:(CARDS[id]&&CARDS[id].trivial?"yes":undefined); /* trivial premises count as accepted unless answered */
 /* ---------- logic (mirrors worldview_logic.py) ---------- */
 function valueOf(f,pol){
 const direct=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===f&&c.p.pol===pol);
@@ -236,20 +237,18 @@ if(wc.length&&!wp.length){verdict="wrong";winners=wc}else if(wp.length&&!wc.leng
 const gut=ans(act+"_is_right"),said=gut==="yes"?"right":gut==="no"?"wrong":undefined,missing=[];
 for(const x of [...pros,...cons]){if(x.hasAns!=="yes"&&x.hasAns!=="no")missing.push(x.has.id);else if(x.hasAns==="yes"&&x.vo.v===undefined&&x.vo.via)missing.push(x.vo.via)}
 if(complete)for(const c of Cn)for(const p of P)if(ow(c.f,p.f)===undefined){const d=DATA.cards.find(d=>d.p.k==="ow"&&d.p.act===act&&((d.p.a===c.f&&d.p.b===p.f)||(d.p.a===p.f&&d.p.b===c.f)));if(d)missing.push(d.id)}
-return{pros,cons,verdict,winners,said,missing:[...new Set(missing)],mismatch:!!(said&&verdict!=="open"&&said!==verdict)}}
+return{pros,cons,verdict,winners,said,missing:[...new Set(missing)],mismatch:!!(said&&complete&&(said==="right"?!P.length&&Cn.length:!Cn.length&&P.length))}}
 function tensions(){
 const out=[];
 for(const act of Object.keys(ACTS)){const s=actState(act);if(s.mismatch)out.push({act,topic:ACTS[act].topic,ids:[act+"_is_right"],text:"You said “"+(s.said==="wrong"?CARDS[act+"_is_right"].no_text:CARDS[act+"_is_right"].text)+"” But the reasons you accepted point the other way."})}
-for(const c of DATA.cards)if(c.p.k==="val"&&ans(c.id)==="no")for(const g of ancestors(c.p.f)){const gc=DATA.cards.find(x=>x.p.k==="val"&&x.p.f===g&&x.p.pol===c.p.pol);
-if(gc&&ans(gc.id)==="yes")out.push({topic:c.topic,ids:[c.id,gc.id],text:"“"+gc.text+"” but not “"+c.text+"”?"})}
 return out}
 /* ---------- deck ---------- */
 const order={};DATA.cards.forEach(c=>order[c.id]=Math.random());
 const tier=c=>c.type==="tradeoff"?0:(c.type==="claim"||c.type==="should")?1:2;
-function askable(c){if(c.id in A)return false;if(c.type!=="tradeoff")return true;
+function askable(c){if(c.id in A||c.trivial)return false;if(c.type!=="tradeoff")return true;
 const s=actState(c.p.act),f=x=>[...s.pros,...s.cons].find(y=>y.f===x);const a=f(c.p.a),b=f(c.p.b);return !!(a&&b&&a.active&&b.active)}
 let deckTopic=null;
-const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
+const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);if(!v.trivial)ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
 const inDeck=c=>{if(!deckTopic)return true;if(deckTopic.startsWith("act:"))return actCards(deckTopic.slice(4)).has(c.id);return c.topic===deckTopic};
 const deckName=()=>deckTopic.startsWith("act:")?ACTS[deckTopic.slice(4)].title:TOPICS[deckTopic];
 /* card selection: gut question first, then the reasons behind it; topics you engage with come more often */
@@ -272,7 +271,9 @@ function renderDeck(){
 if(spotOn()){renderSpot();return}
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
-$("#dprog").innerHTML=deckTopic?'<span class="chipf">'+esc(deckName())+'<button aria-label="All topics" id="clearTopic">×</button></span>':"";
+{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
+const chip=deckTopic?'<span class="chipf">'+esc(deckName())+'<button aria-label="All topics" id="clearTopic">×</button></span>':"";
+if(act){const rd=reasonsDone(act),n=1+rd+flow(act).length;$("#dprog").style.flex="1";$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(n,c.type==="should"?0:1+rd)+chip+'</div>'}else $("#dprog").innerHTML=chip}
 if(deckTopic)$("#clearTopic").onclick=()=>{deckTopic=null;renderDeck()};
 $("#btns").style.visibility=q.length?"visible":"hidden";
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
@@ -292,7 +293,10 @@ return pool.length?{date:today(),act:pool[Math.floor(Math.random()*pool.length)]
 let SP=newSpot();
 const saveSpot=()=>{try{localStorage.setItem("wv_spot",JSON.stringify(SP))}catch(e){}};
 const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
-function spotReasons(){const old=deckTopic;deckTopic="act:"+SP.act;const q=queue().filter(c=>c.id!==SP.act+"_is_right");deckTopic=old;return q}
+function spotReasons(){return [...DATA.cards.filter(c=>c.type==="tradeoff"&&c.p.act===SP.act&&askable(c)),...flow(SP.act)]}
+/* progress dots: one per card of an act (verdict + asked reasons) */
+function reasonsDone(act){const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>a.premises.forEach(id=>{if(!CARDS[id].trivial&&id in A)ids.add(id)}));return ids.size}
+const dotsHTML=(n,pos)=>'<div class="spdots">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
 /* steps: 0 intro, 1 verdict, 2 percentage, 3 reasons intro, 4 reasons, 5 done */
 function spotCard(){const v=SP.act+"_is_right";
 if(SP.step===1&&v in A)SP.step=A[v]==="pass"?6:2;
@@ -302,9 +306,9 @@ saveSpot();
 if(SP.step===1)return CARDS[v];
 if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
-function spotNext(){if(busy)return;SP.step++;const el=stage.querySelector(".card.top");if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX(440px) rotate(18deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
+function spotNext(dir){if(busy)return;SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){SP.end=true;saveSpot();renderDeck()}
-function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>Swipe or tap to continue</span><span>→</span></div>';
+function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
 if(c.s==="intro")return '<span class="kind">Today’s spotlight · '+esc(TOPICS[ACTS[act].topic])+'</span><div class="stmt">Share your worldview.</div><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
@@ -313,9 +317,9 @@ if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class=
 return '<span class="kind">Spotlight done</span><div class="stmt">Thanks for sharing your worldview.</div><div class="sacts"><button class="main" data-a="share">Share your thoughts with the community</button><button data-a="explore">Explore other topics</button></div><div class="slinks"><button data-a="soon">Read up: science</button><button data-a="soon">Read up: philosophy</button></div>'}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
-const steps=6,col=(PAL[ACTS[SP.act].topic]||PAL.core)[1];
+const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
 $("#dprog").style.flex="1";
-$("#dprog").innerHTML='<div class="spbar"><div class="spdots">'+Array.from({length:steps},(_,i)=>'<i class="'+(i<=SP.step?"on":"")+'"></i>').join("")+'</div><button class="ghost" id="spskip">Skip daily spotlight</button></div>';
+$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip daily spotlight</button></div>';
 $("#spskip").onclick=spotEnd;
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
@@ -332,7 +336,7 @@ if(c.s==="done")return;
 let x0=null,dx=0,moved=false;
 el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;moved=false;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
-const up=()=>{if(x0===null)return;x0=null;if(moved&&Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";return}spotNext()};
+const up=()=>{if(x0===null)return;x0=null;if(moved&&Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";return}spotNext(moved?dx:1)};
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 /* ---------- gotcha ---------- */
 const tkey=t=>t.ids.slice().sort().join("|");
@@ -367,7 +371,7 @@ function renderMismatch(c){
 const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
 const pick=f=>c.p.a===f?"yes":"no";
 $("#btns").style.visibility="hidden";
-stage.innerHTML='<div class="card top mm" role="group" aria-label="Mismatch"><h2>It\u2019s a mismatch!</h2><p class="mmsub">Two of your reasons pull in opposite directions on '+esc(ACTS[act].title.toLowerCase())+'. Tap or swipe towards the one that weighs more for you.</p><div class="mmopts"><button class="opt" data-f="'+L+'"><small>\u2190 '+esc(cap(words(L)))+'</small><p>'+esc(featText(act,L))+'</p></button><button class="opt" data-f="'+R+'"><small>'+esc(cap(words(R)))+' \u2192</small><p>'+esc(featText(act,R))+'</p></button></div><div class="mmfoot"><span>Which matters more to you?</span><button class="ghost" id="mmskip">Can\u2019t decide</button></div></div>';
+stage.innerHTML='<div class="card top mm" role="group" aria-label="Weighing"><h2>Which weighs more?</h2><p class="mmsub">Two of your reasons pull in opposite directions on '+esc(ACTS[act].title.toLowerCase())+'. Tap or swipe towards the one that weighs more for you.</p><div class="mmopts"><button class="opt" data-f="'+L+'"><small>\u2190 '+esc(cap(words(L)))+'</small><p>'+esc(featText(act,L))+'</p></button><button class="opt" data-f="'+R+'"><small>'+esc(cap(words(R)))+' \u2192</small><p>'+esc(featText(act,R))+'</p></button></div><div class="mmfoot"><span>Which matters more to you?</span><button class="ghost" id="mmskip">Can\u2019t decide</button></div></div>';
 const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
 opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
 $("#mmskip").onclick=e=>{e.stopPropagation();answer(c.id,"skip")};
@@ -459,7 +463,7 @@ h+='<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+col+'" stroke-width="1.5" 
 if(c){const [x3,y3]=pt(d,"r"),[x4,y4]=pt(c,"l");h+='<path d="M'+x3+' '+y3+' C'+(x3+18)+' '+y3+' '+(x4-18)+' '+y4+' '+x4+' '+y4+'" stroke="'+col+'" stroke-width="1.5" fill="none"/>'}});
 sv.innerHTML=h})}
 /* ---------- levels inside a cloud ---------- */
-const ansTag=id=>{if(A[id]!=="yes"&&A[id]!=="no")return"";const a=A[id];return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
+const ansTag=id=>{const a=ans(id);if(a!=="yes"&&a!=="no")return"";return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
 const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="values"?"Values":KIND[CARDS[s.k].type];
 function renderInner(swap){
 const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
@@ -515,7 +519,7 @@ if(sorted.length)h+='<div class="rows">'+sorted.map(c=>{const d=Math.min(2,depth
 else h+='<p class="sub">You haven’t weighed in on any values here yet.</p>';
 return h+'<button class="ink" data-deck="'+k+'" style="margin-top:18px">Explore values</button>'}
 function lvCard(id){
-const c=CARDS[id],a=A[id],used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
+const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
 let h='<span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div>';
 if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
 const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
@@ -528,7 +532,7 @@ if(links.length)h+='<div class="label">Evidence links (not a proof)</div><div cl
 if(used.length)h+='<div class="label">Used in</div><div class="rows">'+used.map(x=>'<button class="row" data-go="act:'+x.act+'"><span>'+(x.stance==="pro"?"For":"Against")+": "+esc(ACTS[x.act].title)+'</span><span class="kind">open ›</span></button>').join("")+'</div>';
 return h}
 document.addEventListener("keydown",e=>{
-if(mode==="swipe"){if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext()}return}
+if(mode==="swipe"){if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
 const q=queue();if(!q.length)return;
 if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}

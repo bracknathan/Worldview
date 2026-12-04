@@ -5,5 +5,6 @@
   "topic": "tech",
   "form": "Good(less_bias)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

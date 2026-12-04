@@ -5,5 +5,6 @@
   "topic": "core",
   "form": "Good(helping_someone_in_need)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

@@ -5,5 +5,6 @@
   "topic": "health",
   "form": "Good(preventing_disease)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }
