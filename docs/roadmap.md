@@ -39,6 +39,7 @@ Open ideas and next steps.
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
 - [ ] Start with things everyone has an opinion on, not with abstract philosophy
+- [ ] Later, once we have player data: use it to improve the card selection process
 
 ## Ontology
 - [ ] Are trade-off and should (verdict) cards really cards? Or are they a different kind of object in the worldview, e.g. the weights and the tilt of a scale per act? Clarify what is a card (something you swipe) and what is structure (what the worldview is made of)
@@ -74,6 +75,10 @@ Open ideas and next steps.
 - [ ] Later: a physical card game as a spin-off (parties, workshops)
 - [ ] Open source, forum and community
 
+
+## Comments (later)
+- [ ] Comment function: logged-in players can comment on single cards, and others see the comments
+  - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
 
 ## Sharing and feedback
 - [ ] Find a place to share the game and get community feedback, e.g. itch.io or Reddit
