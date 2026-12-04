@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_service_builds_cohesion",
+  "stance": "pro",
+  "act": "compulsory_service",
+  "premises": [
+    "compulsory_service_builds_cohesion",
+    "social_cohesion_is_good"
+  ],
+  "link": "and",
+  "supports": "compulsory_service_is_right",
+  "supports_answer": "yes"
+}

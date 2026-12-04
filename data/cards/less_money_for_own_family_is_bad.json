@@ -1,0 +1,9 @@
+{
+  "id": "less_money_for_own_family_is_bad",
+  "text": "Having less money for yourself and your family is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(less_money_for_own_family)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "banning_hate_speech_is_right",
+  "text": "Ban hate speech.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(banning_hate_speech)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(banning_hate_speech)",
+  "no_text": "Don't ban hate speech."
+}

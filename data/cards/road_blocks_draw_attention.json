@@ -1,0 +1,9 @@
+{
+  "id": "road_blocks_draw_attention",
+  "text": "Blocking roads for climate protest draws public attention to an urgent problem.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(civil_disobedience_for_climate, attention_to_urgent_problems)",
+  "evidence": [],
+  "human_reviewed": false
+}

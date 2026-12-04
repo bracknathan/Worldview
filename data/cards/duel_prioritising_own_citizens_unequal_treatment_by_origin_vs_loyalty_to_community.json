@@ -1,0 +1,10 @@
+{
+  "id": "duel_prioritising_own_citizens_unequal_treatment_by_origin_vs_loyalty_to_community",
+  "text": "The unequal treatment by birthplace in putting citizens first weighs more than the loyalty to one's community in putting citizens first.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(prioritising_own_citizens, unequal_treatment_by_origin, loyalty_to_community)",
+  "no_form": "Outweighs(prioritising_own_citizens, loyalty_to_community, unequal_treatment_by_origin)",
+  "evidence": [],
+  "human_reviewed": false
+}

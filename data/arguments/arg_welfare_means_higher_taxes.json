@@ -1,0 +1,12 @@
+{
+  "id": "arg_welfare_means_higher_taxes",
+  "stance": "con",
+  "act": "expanding_welfare_state",
+  "premises": [
+    "welfare_means_higher_taxes",
+    "higher_taxes_are_bad"
+  ],
+  "link": "and",
+  "supports": "expanding_welfare_state_is_right",
+  "supports_answer": "no"
+}

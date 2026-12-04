@@ -1,0 +1,9 @@
+{
+  "id": "restricted_free_speech_is_bad",
+  "text": "Restricting free speech is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(restricted_free_speech)",
+  "evidence": [],
+  "human_reviewed": false
+}

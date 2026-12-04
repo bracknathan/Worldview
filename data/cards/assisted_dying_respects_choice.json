@@ -1,0 +1,9 @@
+{
+  "id": "assisted_dying_respects_choice",
+  "text": "Legal assisted dying respects people's self-determination over their own death.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, self_determination)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_road_blocks_disrupt_people",
+  "stance": "con",
+  "act": "civil_disobedience_for_climate",
+  "premises": [
+    "road_blocks_disrupt_people",
+    "disrupting_uninvolved_people_is_bad"
+  ],
+  "link": "and",
+  "supports": "civil_disobedience_for_climate_is_right",
+  "supports_answer": "no"
+}

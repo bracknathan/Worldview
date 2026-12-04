@@ -1,0 +1,12 @@
+{
+  "id": "arg_flying_causes_climate_damage",
+  "stance": "con",
+  "act": "flying",
+  "premises": [
+    "flying_causes_climate_damage",
+    "climate_damage_is_bad"
+  ],
+  "link": "and",
+  "supports": "flying_is_right",
+  "supports_answer": "no"
+}

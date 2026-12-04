@@ -1,0 +1,10 @@
+{
+  "id": "duel_telling_a_friend_about_cheating_emotional_hurt_vs_knowing_the_truth",
+  "text": "The emotional hurt of learning that their partner cheats weighs more than your friend knowing the truth about their partner's cheating.",
+  "type": "tradeoff",
+  "topic": "everyday",
+  "form": "Outweighs(telling_a_friend_about_cheating, emotional_hurt, knowing_the_truth)",
+  "no_form": "Outweighs(telling_a_friend_about_cheating, knowing_the_truth, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

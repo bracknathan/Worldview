@@ -1,0 +1,9 @@
+{
+  "id": "death_penalty_executes_innocents",
+  "text": "With the death penalty, some innocent people get executed.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, executing_innocents)",
+  "evidence": [],
+  "human_reviewed": false
+}

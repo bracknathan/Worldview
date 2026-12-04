@@ -1,0 +1,11 @@
+{
+  "id": "reporting_a_colleague_is_right",
+  "text": "Report a colleague who cheats a little on expenses.",
+  "type": "should",
+  "topic": "everyday",
+  "form": "Right(reporting_a_colleague)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(reporting_a_colleague)",
+  "no_text": "Don't report a colleague who cheats a little on expenses."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "embryo_editing_prevents_disease",
+  "text": "Editing the genes of embryos can prevent serious diseases.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(editing_embryos, preventing_disease)",
+  "evidence": [],
+  "human_reviewed": false
+}

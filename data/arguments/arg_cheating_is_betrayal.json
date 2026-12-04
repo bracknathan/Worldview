@@ -1,0 +1,12 @@
+{
+  "id": "arg_cheating_is_betrayal",
+  "stance": "con",
+  "act": "cheating_on_a_partner",
+  "premises": [
+    "cheating_is_betrayal",
+    "betrayal_is_bad"
+  ],
+  "link": "and",
+  "supports": "cheating_on_a_partner_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_lying_about_a_gift_dishonesty_vs_sparing_feelings",
+  "text": "The dishonesty of a white lie about a gift weighs more than sparing the giver's feelings with a white lie about a gift.",
+  "type": "tradeoff",
+  "topic": "everyday",
+  "form": "Outweighs(lying_about_a_gift, dishonesty, sparing_feelings)",
+  "no_form": "Outweighs(lying_about_a_gift, sparing_feelings, dishonesty)",
+  "evidence": [],
+  "human_reviewed": false
+}

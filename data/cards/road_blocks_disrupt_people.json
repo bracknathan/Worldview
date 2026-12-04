@@ -1,0 +1,9 @@
+{
+  "id": "road_blocks_disrupt_people",
+  "text": "Blocking roads for climate protest disrupts the lives of uninvolved people.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(civil_disobedience_for_climate, disrupting_uninvolved_people)",
+  "evidence": [],
+  "human_reviewed": false
+}

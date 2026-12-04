@@ -1,0 +1,11 @@
+{
+  "id": "donating_ten_percent_is_right",
+  "text": "Donate 10% of your income to the global poor.",
+  "type": "should",
+  "topic": "core",
+  "form": "Right(donating_ten_percent)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(donating_ten_percent)",
+  "no_text": "You don't have to donate 10% of your income."
+}

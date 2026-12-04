@@ -1,0 +1,12 @@
+{
+  "id": "arg_legal_sex_work_respects_self_determination",
+  "stance": "pro",
+  "act": "legalising_sex_work",
+  "premises": [
+    "legal_sex_work_respects_self_determination",
+    "self_determination_is_good"
+  ],
+  "link": "and",
+  "supports": "legalising_sex_work_is_right",
+  "supports_answer": "yes"
+}

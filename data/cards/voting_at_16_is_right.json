@@ -1,0 +1,11 @@
+{
+  "id": "voting_at_16_is_right",
+  "text": "Let 16-year-olds vote.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(voting_at_16)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(voting_at_16)",
+  "no_text": "Don't let 16-year-olds vote."
+}

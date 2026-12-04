@@ -1,0 +1,9 @@
+{
+  "id": "inheritance_tax_takes_family_wealth",
+  "text": "A high inheritance tax takes away what families have built up.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(high_inheritance_tax, taking_family_wealth)",
+  "evidence": [],
+  "human_reviewed": false
+}

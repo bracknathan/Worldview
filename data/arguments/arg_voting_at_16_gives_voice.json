@@ -1,0 +1,12 @@
+{
+  "id": "arg_voting_at_16_gives_voice",
+  "stance": "pro",
+  "act": "voting_at_16",
+  "premises": [
+    "voting_at_16_gives_voice",
+    "young_peoples_voice_is_good"
+  ],
+  "link": "and",
+  "supports": "voting_at_16_is_right",
+  "supports_answer": "yes"
+}

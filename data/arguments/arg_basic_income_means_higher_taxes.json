@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_means_higher_taxes",
+  "stance": "con",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_means_higher_taxes",
+    "higher_taxes_are_bad"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "no"
+}

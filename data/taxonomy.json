@@ -1,0 +1,26 @@
+{
+  "note": "What is a kind of what. Background knowledge, not a card. Transitive: fish suffering is also a kind of suffering.",
+  "includes": {
+    "suffering": [
+      "human_suffering",
+      "animal_suffering"
+    ],
+    "animal_suffering": [
+      "mammal_suffering",
+      "bird_suffering",
+      "fish_suffering",
+      "insect_suffering"
+    ],
+    "human_suffering": [
+      "emotional_hurt",
+      "harm_to_children"
+    ],
+    "emotional_hurt": [
+      "jealousy"
+    ],
+    "restricted_freedom": [
+      "restricted_animal_freedom",
+      "restricted_free_speech"
+    ]
+  }
+}

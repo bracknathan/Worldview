@@ -1,0 +1,217 @@
+{
+  "note": "Clouds (topics) and the acts inside them.",
+  "topics": {
+    "core": "Core values",
+    "animals": "Animal ethics",
+    "nature": "Nature & norms",
+    "climate": "Climate",
+    "econ": "Economic justice",
+    "sex": "Sex, love & family",
+    "politics": "Welfare & responsibility",
+    "migration": "Migration",
+    "everyday": "Everyday dilemmas",
+    "tech": "Technology",
+    "justice": "Justice & state",
+    "health": "Body & health",
+    "life": "Life & death",
+    "mind": "Mind & meaning"
+  },
+  "acts": {
+    "eating_meat": {
+      "title": "Eating meat",
+      "topic": "animals"
+    },
+    "flying": {
+      "title": "Flying",
+      "topic": "climate"
+    },
+    "raising_taxes_on_rich": {
+      "title": "Raising taxes on the rich",
+      "topic": "econ"
+    },
+    "having_sex": {
+      "title": "Having sex",
+      "topic": "sex"
+    },
+    "having_casual_sex": {
+      "title": "Casual sex",
+      "topic": "sex"
+    },
+    "open_relationship": {
+      "title": "Open relationships",
+      "topic": "sex"
+    },
+    "legalising_sex_work": {
+      "title": "Legalising sex work",
+      "topic": "sex"
+    },
+    "expanding_welfare_state": {
+      "title": "Expanding the welfare state",
+      "topic": "politics"
+    },
+    "limiting_immigration": {
+      "title": "Limiting immigration",
+      "topic": "migration"
+    },
+    "lying_about_a_gift": {
+      "title": "Lying about liking a gift",
+      "topic": "everyday"
+    },
+    "telling_a_friend_about_cheating": {
+      "title": "Telling a friend their partner cheats",
+      "topic": "everyday"
+    },
+    "ghosting": {
+      "title": "Ghosting",
+      "topic": "everyday"
+    },
+    "giving_to_beggars": {
+      "title": "Giving money to beggars",
+      "topic": "everyday"
+    },
+    "downloading_illegally": {
+      "title": "Downloading films illegally",
+      "topic": "everyday"
+    },
+    "reporting_a_colleague": {
+      "title": "Reporting a colleague's expense cheating",
+      "topic": "everyday"
+    },
+    "donating_ten_percent": {
+      "title": "Donating 10% of your income",
+      "topic": "core"
+    },
+    "keeping_animals_in_zoos": {
+      "title": "Zoos",
+      "topic": "animals"
+    },
+    "animal_testing_for_medicine": {
+      "title": "Animal testing for medicine",
+      "topic": "animals"
+    },
+    "hunting": {
+      "title": "Hunting",
+      "topic": "animals"
+    },
+    "keeping_pets": {
+      "title": "Keeping pets",
+      "topic": "animals"
+    },
+    "banning_social_media_under_16": {
+      "title": "Banning social media for under-16s",
+      "topic": "tech"
+    },
+    "ai_deciding_about_people": {
+      "title": "AI deciding about people",
+      "topic": "tech"
+    },
+    "mass_surveillance": {
+      "title": "Surveillance for security",
+      "topic": "tech"
+    },
+    "colonising_mars": {
+      "title": "Colonising Mars",
+      "topic": "tech"
+    },
+    "developing_advanced_ai": {
+      "title": "Developing advanced AI",
+      "topic": "tech"
+    },
+    "editing_embryos": {
+      "title": "Editing embryos' genes",
+      "topic": "tech"
+    },
+    "rehabilitation_over_punishment": {
+      "title": "Prisons focused on rehabilitation",
+      "topic": "justice"
+    },
+    "opening_borders": {
+      "title": "Opening borders more",
+      "topic": "migration"
+    },
+    "prioritising_own_citizens": {
+      "title": "Putting your own citizens first",
+      "topic": "migration"
+    },
+    "high_inheritance_tax": {
+      "title": "High inheritance tax",
+      "topic": "econ"
+    },
+    "civil_disobedience_for_climate": {
+      "title": "Blocking roads for the climate",
+      "topic": "justice"
+    },
+    "compulsory_voting": {
+      "title": "Compulsory voting",
+      "topic": "justice"
+    },
+    "voting_at_16": {
+      "title": "Voting at 16",
+      "topic": "justice"
+    },
+    "death_penalty": {
+      "title": "Death penalty",
+      "topic": "justice"
+    },
+    "banning_hate_speech": {
+      "title": "Banning hate speech",
+      "topic": "justice"
+    },
+    "legalising_cannabis": {
+      "title": "Legalising cannabis",
+      "topic": "health"
+    },
+    "compulsory_service": {
+      "title": "Compulsory military or civil service",
+      "topic": "justice"
+    },
+    "gender_quotas": {
+      "title": "Gender quotas",
+      "topic": "justice"
+    },
+    "basic_income": {
+      "title": "Unconditional basic income",
+      "topic": "econ"
+    },
+    "assisted_dying": {
+      "title": "Assisted dying",
+      "topic": "life"
+    },
+    "legal_abortion": {
+      "title": "Legal abortion",
+      "topic": "life"
+    },
+    "having_children": {
+      "title": "Having children",
+      "topic": "life"
+    },
+    "training_for_looks": {
+      "title": "Training your body for looks",
+      "topic": "health"
+    },
+    "cosmetic_surgery": {
+      "title": "Cosmetic surgery",
+      "topic": "health"
+    },
+    "taxing_unhealthy_food": {
+      "title": "Taxing unhealthy food",
+      "topic": "health"
+    },
+    "mandatory_vaccination": {
+      "title": "Mandatory vaccination",
+      "topic": "health"
+    },
+    "opt_out_organ_donation": {
+      "title": "Opt-out organ donation",
+      "topic": "health"
+    },
+    "cheating_on_a_partner": {
+      "title": "Cheating on a partner",
+      "topic": "sex"
+    },
+    "spanking_children": {
+      "title": "Spanking children",
+      "topic": "sex"
+    }
+  }
+}

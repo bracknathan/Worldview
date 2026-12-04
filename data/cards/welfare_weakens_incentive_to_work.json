@@ -1,0 +1,9 @@
+{
+  "id": "welfare_weakens_incentive_to_work",
+  "text": "A bigger welfare state weakens the incentive to work.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(expanding_welfare_state, weaker_incentive_to_work)",
+  "evidence": [],
+  "human_reviewed": false
+}

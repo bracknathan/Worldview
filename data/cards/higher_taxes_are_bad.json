@@ -1,0 +1,9 @@
+{
+  "id": "higher_taxes_are_bad",
+  "text": "Higher taxes are bad.",
+  "type": "value",
+  "topic": "politics",
+  "form": "Bad(higher_taxes)",
+  "evidence": [],
+  "human_reviewed": false
+}

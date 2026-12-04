@@ -1,0 +1,9 @@
+{
+  "id": "cosmetic_surgery_health_risks",
+  "text": "Cosmetic surgery carries health risks.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(cosmetic_surgery, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

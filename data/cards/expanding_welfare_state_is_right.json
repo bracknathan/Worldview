@@ -1,0 +1,11 @@
+{
+  "id": "expanding_welfare_state_is_right",
+  "text": "Expand the welfare state.",
+  "type": "should",
+  "topic": "politics",
+  "form": "Right(expanding_welfare_state)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(expanding_welfare_state)",
+  "no_text": "Don't expand the welfare state."
+}

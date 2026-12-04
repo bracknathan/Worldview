@@ -1,0 +1,11 @@
+{
+  "id": "having_sex_is_right",
+  "text": "Go ahead and have sex.",
+  "type": "should",
+  "topic": "sex",
+  "form": "Right(having_sex)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(having_sex)",
+  "no_text": "You shouldn't have sex."
+}

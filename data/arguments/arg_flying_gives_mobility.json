@@ -1,0 +1,12 @@
+{
+  "id": "arg_flying_gives_mobility",
+  "stance": "pro",
+  "act": "flying",
+  "premises": [
+    "flying_gives_mobility",
+    "mobility_is_good"
+  ],
+  "link": "and",
+  "supports": "flying_is_right",
+  "supports_answer": "yes"
+}

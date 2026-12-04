@@ -1,0 +1,9 @@
+{
+  "id": "ghosting_causes_hurt",
+  "text": "Ghosting someone causes them emotional hurt.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(ghosting, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

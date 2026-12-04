@@ -1,0 +1,11 @@
+{
+  "id": "opening_borders_is_right",
+  "text": "Rich countries should open their borders more.",
+  "type": "should",
+  "topic": "migration",
+  "form": "Right(opening_borders)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(opening_borders)",
+  "no_text": "Rich countries shouldn't open their borders more."
+}

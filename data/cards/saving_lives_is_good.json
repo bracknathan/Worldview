@@ -1,0 +1,9 @@
+{
+  "id": "saving_lives_is_good",
+  "text": "Saving lives is good.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(saving_lives)",
+  "evidence": [],
+  "human_reviewed": false
+}

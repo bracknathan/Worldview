@@ -1,0 +1,11 @@
+{
+  "id": "colonising_mars_is_right",
+  "text": "Colonise Mars.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(colonising_mars)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(colonising_mars)",
+  "no_text": "Don't colonise Mars."
+}

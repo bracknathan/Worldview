@@ -1,0 +1,11 @@
+{
+  "id": "having_children_is_right",
+  "text": "Go ahead and have children.",
+  "type": "should",
+  "topic": "life",
+  "form": "Right(having_children)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(having_children)",
+  "no_text": "Don't have children."
+}

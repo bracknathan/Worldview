@@ -1,0 +1,10 @@
+{
+  "id": "duel_having_children_exposing_new_person_to_suffering_vs_meaningful_life",
+  "text": "Exposing a new person to suffering by having a child weighs more than the meaning that having children gives parents.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(having_children, exposing_new_person_to_suffering, meaningful_life)",
+  "no_form": "Outweighs(having_children, meaningful_life, exposing_new_person_to_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

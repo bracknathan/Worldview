@@ -1,0 +1,9 @@
+{
+  "id": "animal_testing_causes_suffering",
+  "text": "Animal testing causes animal suffering.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(animal_testing_for_medicine, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

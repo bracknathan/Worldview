@@ -1,0 +1,9 @@
+{
+  "id": "advanced_ai_speeds_medicine",
+  "text": "Developing advanced AI speeds up medical progress.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(developing_advanced_ai, medical_progress)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_illegal_downloads_give_free_access",
+  "stance": "pro",
+  "act": "downloading_illegally",
+  "premises": [
+    "illegal_downloads_give_free_access",
+    "free_access_to_culture_is_good"
+  ],
+  "link": "and",
+  "supports": "downloading_illegally_is_right",
+  "supports_answer": "yes"
+}

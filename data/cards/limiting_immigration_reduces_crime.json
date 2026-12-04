@@ -1,0 +1,9 @@
+{
+  "id": "limiting_immigration_reduces_crime",
+  "text": "Limiting immigration would reduce crime.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, less_crime)",
+  "evidence": [],
+  "human_reviewed": false
+}

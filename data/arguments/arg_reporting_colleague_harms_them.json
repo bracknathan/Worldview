@@ -1,0 +1,12 @@
+{
+  "id": "arg_reporting_colleague_harms_them",
+  "stance": "con",
+  "act": "reporting_a_colleague",
+  "premises": [
+    "reporting_colleague_harms_them",
+    "harming_a_colleague_is_bad"
+  ],
+  "link": "and",
+  "supports": "reporting_a_colleague_is_right",
+  "supports_answer": "no"
+}

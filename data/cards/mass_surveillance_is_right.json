@@ -1,0 +1,11 @@
+{
+  "id": "mass_surveillance_is_right",
+  "text": "Allow more surveillance for security.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(mass_surveillance)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(mass_surveillance)",
+  "no_text": "Don't allow more surveillance for security."
+}

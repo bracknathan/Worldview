@@ -1,0 +1,9 @@
+{
+  "id": "mars_secures_humanity",
+  "text": "Colonising Mars helps secure the long-term survival of humanity.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(colonising_mars, survival_of_humanity)",
+  "evidence": [],
+  "human_reviewed": false
+}

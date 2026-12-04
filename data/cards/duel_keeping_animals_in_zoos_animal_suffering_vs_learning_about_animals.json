@@ -1,0 +1,10 @@
+{
+  "id": "duel_keeping_animals_in_zoos_animal_suffering_vs_learning_about_animals",
+  "text": "The animal suffering caused by keeping animals in zoos weighs more than what people learn about animals in zoos.",
+  "type": "tradeoff",
+  "topic": "animals",
+  "form": "Outweighs(keeping_animals_in_zoos, animal_suffering, learning_about_animals)",
+  "no_form": "Outweighs(keeping_animals_in_zoos, learning_about_animals, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

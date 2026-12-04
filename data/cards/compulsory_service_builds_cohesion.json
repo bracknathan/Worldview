@@ -1,0 +1,9 @@
+{
+  "id": "compulsory_service_builds_cohesion",
+  "text": "Compulsory military or civil service strengthens social cohesion.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_service, social_cohesion)",
+  "evidence": [],
+  "human_reviewed": false
+}

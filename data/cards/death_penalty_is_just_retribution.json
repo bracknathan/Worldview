@@ -1,0 +1,9 @@
+{
+  "id": "death_penalty_is_just_retribution",
+  "text": "The death penalty gives the worst criminals the punishment they deserve.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, just_retribution)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_hunting_animal_suffering_vs_healthy_wildlife_populations",
+  "text": "The animal suffering caused by hunting weighs more than the healthy wildlife populations that hunting maintains.",
+  "type": "tradeoff",
+  "topic": "animals",
+  "form": "Outweighs(hunting, animal_suffering, healthy_wildlife_populations)",
+  "no_form": "Outweighs(hunting, healthy_wildlife_populations, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

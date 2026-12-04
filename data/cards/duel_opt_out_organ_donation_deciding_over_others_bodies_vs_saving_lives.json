@@ -1,0 +1,10 @@
+{
+  "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_saving_lives",
+  "text": "Deciding over people's bodies without explicit consent through opt-out organ donation weighs more than the lives saved by opt-out organ donation.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, saving_lives)",
+  "no_form": "Outweighs(opt_out_organ_donation, saving_lives, deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

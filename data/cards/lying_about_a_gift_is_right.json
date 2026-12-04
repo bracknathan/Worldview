@@ -1,0 +1,11 @@
+{
+  "id": "lying_about_a_gift_is_right",
+  "text": "Go ahead and say you love the gift.",
+  "type": "should",
+  "topic": "everyday",
+  "form": "Right(lying_about_a_gift)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(lying_about_a_gift)",
+  "no_text": "Don't pretend to like a gift."
+}

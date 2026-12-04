@@ -1,0 +1,9 @@
+{
+  "id": "welfare_means_higher_taxes",
+  "text": "A bigger welfare state means higher taxes.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(expanding_welfare_state, higher_taxes)",
+  "evidence": [],
+  "human_reviewed": false
+}

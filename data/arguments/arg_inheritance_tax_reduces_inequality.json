@@ -1,0 +1,12 @@
+{
+  "id": "arg_inheritance_tax_reduces_inequality",
+  "stance": "pro",
+  "act": "high_inheritance_tax",
+  "premises": [
+    "inheritance_tax_reduces_inequality",
+    "less_inequality_is_good"
+  ],
+  "link": "and",
+  "supports": "high_inheritance_tax_is_right",
+  "supports_answer": "yes"
+}

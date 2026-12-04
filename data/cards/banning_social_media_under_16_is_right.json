@@ -1,0 +1,11 @@
+{
+  "id": "banning_social_media_under_16_is_right",
+  "text": "Ban social media for under-16s.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(banning_social_media_under_16)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(banning_social_media_under_16)",
+  "no_text": "Don't ban social media for under-16s."
+}

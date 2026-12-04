@@ -1,0 +1,12 @@
+{
+  "id": "arg_vaccination_improves_health",
+  "stance": "pro",
+  "act": "mandatory_vaccination",
+  "premises": [
+    "vaccination_improves_health",
+    "better_public_health_is_good"
+  ],
+  "link": "and",
+  "supports": "mandatory_vaccination_is_right",
+  "supports_answer": "yes"
+}

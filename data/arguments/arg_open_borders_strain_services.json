@@ -1,0 +1,12 @@
+{
+  "id": "arg_open_borders_strain_services",
+  "stance": "con",
+  "act": "opening_borders",
+  "premises": [
+    "open_borders_strain_services",
+    "strain_on_public_services_is_bad"
+  ],
+  "link": "and",
+  "supports": "opening_borders_is_right",
+  "supports_answer": "no"
+}

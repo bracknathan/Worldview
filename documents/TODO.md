@@ -1,0 +1,82 @@
+# TODO
+
+## Evidence for empirical cards
+- [ ] Back empirical cards with scientific literature
+- [ ] Allow papers that support or contradict a card
+  - Open question: are papers their own cards, or attachments to an existing card?
+- [ ] Future: an LLM or research assistant writes a short literature review with references for each card
+
+## Scope of applicability
+- [ ] Make explicit what a card applies to (scope, generalizability, representativeness)
+  - Example: "Suffering is bad". For humans? Animals? Non-human animals?
+  - Open question: split into separate sub-cards per scope, or give a card a scope field?
+
+## Educational layer
+- [ ] Teach philosophical terms along the way (e.g. relativism, moral realism)
+- [ ] Connect game mechanics to theories of truth:
+  - Checking scientific literature = correspondence theory of truth
+  - Checking the consistency of a worldview = coherence theory of truth
+  - Interacting with others = pragmatist theory of truth
+    - Show surveys: how many people agree with a card
+    - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
+
+## Competitive and cooperative mode (future)
+- [ ] Build a worldview as a team: players play cards, compete or find consensus
+
+## Philosophical tools (future)
+- [ ] Thought experiments to bring out logical differences
+- [ ] Analogies
+
+## Tone
+- [ ] The game should carry some humour and irony. It should provoke thinking more than lecture.
+- [ ] Fun mechanics: unexpected titles that describe *what* you think (e.g. "Logic nerd with a messiah complex"), ironic gotchas at contradictions, and badges that reward *how* you think (changed your mind after a study, resolved three contradictions, read five literature reviews)
+
+## Content
+- [ ] MASSIVELY expand the current argument tree and cards to cover all kinds of topics
+
+## Card selection while swiping
+- [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
+- [ ] Start with things everyone has an opinion on, not with abstract philosophy
+
+## Ontology
+- [ ] Are trade-off and should (verdict) cards really cards? Or are they a different kind of object in the worldview, e.g. the weights and the tilt of a scale per act? Clarify what is a card (something you swipe) and what is structure (what the worldview is made of)
+
+## Review
+- [ ] Every card has a field `human_reviewed` (currently false everywhere). Go through all cards and set it to true once approved
+
+## Platform
+- [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
+- [ ] Create a git repository
+- [ ] Set up web hosting
+
+## Deeper layers per card (later)
+- [ ] Tap a reason to "explore" or "challenge" it: claims show a summary of the literature review, values show background from philosophy or political science (e.g. typical left or right core values)
+
+## Info button
+- [ ] Add an info button to the game that explains the basics, e.g. the difference between claim and value: descriptive vs. normative (how something is vs. how something should be; also known from business analytics and economics)
+  - Claims are not necessarily easier to answer. Some can be settled by science, many are extremely hard even for science, and some cannot be answered by science at all. Example: "A state putting its own citizens first is an expression of loyalty" is descriptive, but its factuality is hard to assess
+  - "Value" does not mean purely subjective. Moral realism (common, though heavily disputed) holds that normative statements can be true or false. Whether or not it is right, values should not be dismissed as merely subjective: there is a spectrum between pure subjectivism and moral realism. Example: "You should not torture children for no reason" is so universally shared that it deserves to count as true, or at least as more than subjective
+
+## Points (from Ideensammlung)
+- [ ] Logic points: resolving mismatches, pressing "Explore reasons", swiping reasons and premises
+- [ ] Science points: reading literature reviews on claim cards
+- [ ] Philosopher points: exploring value cards
+- [ ] Curiosity points: swiping or exploring a lot (to be determined)
+- [ ] Humility points: pressing "Skip" (I don't know)
+
+## More ideas (from Ideensammlung)
+- [ ] Action "Challenge" a card: criticise it or show its weaknesses
+- [ ] "What do others think?": show survey data or this game's data on every card ("62% believe this")
+- [ ] New spotlights for people who swim against the stream: "You are one of only 15% who believe spanking children is okay"
+- [ ] Ironic titles in the profile, e.g. "modest utilitarian" or "empirically strong, but incoherent"
+- [ ] Later: a physical card game as a spin-off (parties, workshops)
+- [ ] Open source, forum and community
+
+
+## Sharing and feedback
+- [ ] Find a place to share the game and get community feedback, e.g. itch.io or Reddit
+- [ ] Use GitHub as a community for developing the game together (issues, pull requests, card contributions)
+
+## Tech stack
+- [ ] Decide when to switch the game UI from plain HTML/JS to React. Data (JSON cards) and logic (actState, mismatch detection, Python checker) stay; only the UI (~400 lines) is rewritten, roughly 1 to 3 days. Switch at the latest when login, multiplayer or several developers come in; the later, the more expensive
+- [ ] App: first as a Progressive Web App (install from the browser onto the home screen, no store); later wrap it with Capacitor for the App Store and Google Play. React Native only if a truly native app is wanted

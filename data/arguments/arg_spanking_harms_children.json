@@ -1,0 +1,12 @@
+{
+  "id": "arg_spanking_harms_children",
+  "stance": "con",
+  "act": "spanking_children",
+  "premises": [
+    "spanking_harms_children",
+    "harm_to_children_is_bad"
+  ],
+  "link": "and",
+  "supports": "spanking_children_is_right",
+  "supports_answer": "no"
+}

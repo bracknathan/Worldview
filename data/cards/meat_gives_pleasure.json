@@ -1,0 +1,9 @@
+{
+  "id": "meat_gives_pleasure",
+  "text": "Eating meat gives people pleasure.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, pleasure)",
+  "evidence": [],
+  "human_reviewed": false
+}

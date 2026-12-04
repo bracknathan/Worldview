@@ -1,0 +1,9 @@
+{
+  "id": "taking_family_wealth_is_bad",
+  "text": "Taking away what a family has built up is bad.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Bad(taking_family_wealth)",
+  "evidence": [],
+  "human_reviewed": false
+}

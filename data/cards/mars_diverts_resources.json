@@ -1,0 +1,9 @@
+{
+  "id": "mars_diverts_resources",
+  "text": "Colonising Mars diverts resources away from urgent problems on Earth.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(colonising_mars, diverted_resources)",
+  "evidence": [],
+  "human_reviewed": false
+}

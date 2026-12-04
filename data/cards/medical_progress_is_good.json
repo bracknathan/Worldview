@@ -1,0 +1,9 @@
+{
+  "id": "medical_progress_is_good",
+  "text": "Medical progress is good.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(medical_progress)",
+  "evidence": [],
+  "human_reviewed": false
+}

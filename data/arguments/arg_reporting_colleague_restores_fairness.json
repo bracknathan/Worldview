@@ -1,0 +1,12 @@
+{
+  "id": "arg_reporting_colleague_restores_fairness",
+  "stance": "pro",
+  "act": "reporting_a_colleague",
+  "premises": [
+    "reporting_colleague_restores_fairness",
+    "fairness_at_work_is_good"
+  ],
+  "link": "and",
+  "supports": "reporting_a_colleague_is_right",
+  "supports_answer": "yes"
+}

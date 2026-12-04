@@ -1,0 +1,12 @@
+{
+  "id": "arg_gift_lie_is_dishonest",
+  "stance": "con",
+  "act": "lying_about_a_gift",
+  "premises": [
+    "gift_lie_is_dishonest",
+    "dishonesty_is_bad"
+  ],
+  "link": "and",
+  "supports": "lying_about_a_gift_is_right",
+  "supports_answer": "no"
+}

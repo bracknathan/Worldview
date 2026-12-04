@@ -1,0 +1,11 @@
+{
+  "id": "mandatory_vaccination_is_right",
+  "text": "Make vaccination mandatory.",
+  "type": "should",
+  "topic": "health",
+  "form": "Right(mandatory_vaccination)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(mandatory_vaccination)",
+  "no_text": "Don't make vaccination mandatory."
+}

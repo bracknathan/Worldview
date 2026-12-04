@@ -1,0 +1,12 @@
+{
+  "id": "arg_cheating_causes_hurt",
+  "stance": "con",
+  "act": "cheating_on_a_partner",
+  "premises": [
+    "cheating_causes_hurt",
+    "emotional_hurt_is_bad"
+  ],
+  "link": "and",
+  "supports": "cheating_on_a_partner_is_right",
+  "supports_answer": "no"
+}

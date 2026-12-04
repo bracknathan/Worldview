@@ -1,0 +1,9 @@
+{
+  "id": "telling_friend_causes_hurt",
+  "text": "Telling a friend that their partner cheats causes them emotional hurt.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(telling_a_friend_about_cheating, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

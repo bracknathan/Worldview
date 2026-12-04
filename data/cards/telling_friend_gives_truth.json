@@ -1,0 +1,9 @@
+{
+  "id": "telling_friend_gives_truth",
+  "text": "Telling a friend that their partner cheats lets them know the truth about their relationship.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(telling_a_friend_about_cheating, knowing_the_truth)",
+  "evidence": [],
+  "human_reviewed": false
+}

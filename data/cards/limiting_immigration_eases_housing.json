@@ -1,0 +1,9 @@
+{
+  "id": "limiting_immigration_eases_housing",
+  "text": "Limiting immigration would ease the pressure on housing.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, less_pressure_on_housing)",
+  "evidence": [],
+  "human_reviewed": false
+}

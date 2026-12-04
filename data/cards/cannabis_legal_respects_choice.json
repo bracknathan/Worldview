@@ -1,0 +1,9 @@
+{
+  "id": "cannabis_legal_respects_choice",
+  "text": "Legalising cannabis respects adults' self-determination.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, self_determination)",
+  "evidence": [],
+  "human_reviewed": false
+}

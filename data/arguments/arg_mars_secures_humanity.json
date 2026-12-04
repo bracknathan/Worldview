@@ -1,0 +1,12 @@
+{
+  "id": "arg_mars_secures_humanity",
+  "stance": "pro",
+  "act": "colonising_mars",
+  "premises": [
+    "mars_secures_humanity",
+    "survival_of_humanity_is_good"
+  ],
+  "link": "and",
+  "supports": "colonising_mars_is_right",
+  "supports_answer": "yes"
+}

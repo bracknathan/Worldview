@@ -1,0 +1,12 @@
+{
+  "id": "arg_vaccination_overrides_consent",
+  "stance": "con",
+  "act": "mandatory_vaccination",
+  "premises": [
+    "vaccination_overrides_consent",
+    "deciding_over_others_bodies_is_bad"
+  ],
+  "link": "and",
+  "supports": "mandatory_vaccination_is_right",
+  "supports_answer": "no"
+}

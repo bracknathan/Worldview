@@ -1,0 +1,11 @@
+{
+  "id": "high_inheritance_tax_is_right",
+  "text": "Tax inheritances heavily.",
+  "type": "should",
+  "topic": "econ",
+  "form": "Right(high_inheritance_tax)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(high_inheritance_tax)",
+  "no_text": "Don't tax inheritances heavily."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_road_blocks_draw_attention",
+  "stance": "pro",
+  "act": "civil_disobedience_for_climate",
+  "premises": [
+    "road_blocks_draw_attention",
+    "attention_to_urgent_problems_is_good"
+  ],
+  "link": "and",
+  "supports": "civil_disobedience_for_climate_is_right",
+  "supports_answer": "yes"
+}

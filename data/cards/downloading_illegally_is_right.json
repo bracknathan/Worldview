@@ -1,0 +1,11 @@
+{
+  "id": "downloading_illegally_is_right",
+  "text": "Go ahead and download films illegally.",
+  "type": "should",
+  "topic": "everyday",
+  "form": "Right(downloading_illegally)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(downloading_illegally)",
+  "no_text": "Don't download films illegally."
+}

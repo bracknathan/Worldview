@@ -1,0 +1,12 @@
+{
+  "id": "arg_gift_lie_spares_feelings",
+  "stance": "pro",
+  "act": "lying_about_a_gift",
+  "premises": [
+    "gift_lie_spares_feelings",
+    "sparing_feelings_is_good"
+  ],
+  "link": "and",
+  "supports": "lying_about_a_gift_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "donating_reduces_poverty",
+  "text": "Donating 10% of your income to effective charities reduces poverty.",
+  "type": "claim",
+  "topic": "core",
+  "form": "Has(donating_ten_percent, less_poverty)",
+  "evidence": [],
+  "human_reviewed": false
+}

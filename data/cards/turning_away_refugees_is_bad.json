@@ -1,0 +1,9 @@
+{
+  "id": "turning_away_refugees_is_bad",
+  "text": "Turning away people who flee danger is bad.",
+  "type": "value",
+  "topic": "migration",
+  "form": "Bad(refugees_turned_away)",
+  "evidence": [],
+  "human_reviewed": false
+}

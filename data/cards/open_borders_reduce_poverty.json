@@ -1,0 +1,9 @@
+{
+  "id": "open_borders_reduce_poverty",
+  "text": "Rich countries opening their borders more reduces global poverty.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(opening_borders, less_poverty)",
+  "evidence": [],
+  "human_reviewed": false
+}

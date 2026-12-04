@@ -1,0 +1,12 @@
+{
+  "id": "arg_quotas_ignore_merit",
+  "stance": "con",
+  "act": "gender_quotas",
+  "premises": [
+    "quotas_ignore_merit",
+    "not_hiring_on_merit_is_bad"
+  ],
+  "link": "and",
+  "supports": "gender_quotas_is_right",
+  "supports_answer": "no"
+}

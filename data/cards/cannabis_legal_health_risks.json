@@ -1,0 +1,9 @@
+{
+  "id": "cannabis_legal_health_risks",
+  "text": "Legalising cannabis increases health risks from its use.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

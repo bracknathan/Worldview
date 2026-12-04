@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_reduces_crime",
+  "stance": "pro",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_reduces_crime",
+    "less_crime_is_good"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "yes"
+}

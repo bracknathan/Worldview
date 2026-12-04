@@ -1,0 +1,10 @@
+{
+  "id": "duel_developing_advanced_ai_risk_to_humanity_vs_medical_progress",
+  "text": "The risks to humanity's survival from advanced AI weigh more than the medical progress sped up by advanced AI.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(developing_advanced_ai, risk_to_humanity, medical_progress)",
+  "no_form": "Outweighs(developing_advanced_ai, medical_progress, risk_to_humanity)",
+  "evidence": [],
+  "human_reviewed": false
+}

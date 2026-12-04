@@ -1,0 +1,11 @@
+{
+  "id": "cheating_on_a_partner_is_right",
+  "text": "Cheating on a partner can be okay.",
+  "type": "should",
+  "topic": "sex",
+  "form": "Right(cheating_on_a_partner)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(cheating_on_a_partner)",
+  "no_text": "Never cheat on a partner."
+}

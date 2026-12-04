@@ -1,0 +1,12 @@
+{
+  "id": "arg_children_will_suffer",
+  "stance": "con",
+  "act": "having_children",
+  "premises": [
+    "children_will_suffer",
+    "exposing_new_person_to_suffering_is_bad"
+  ],
+  "link": "and",
+  "supports": "having_children_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "betrayal_is_bad",
+  "text": "Betraying someone who trusts you is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(betrayal)",
+  "evidence": [],
+  "human_reviewed": false
+}

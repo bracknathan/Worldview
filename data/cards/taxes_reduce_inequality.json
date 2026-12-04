@@ -1,0 +1,9 @@
+{
+  "id": "taxes_reduce_inequality",
+  "text": "Raising taxes on the rich from today's level reduces inequality.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, less_inequality)",
+  "evidence": [],
+  "human_reviewed": false
+}

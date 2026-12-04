@@ -1,0 +1,9 @@
+{
+  "id": "inheritance_tax_reduces_inequality",
+  "text": "A high inheritance tax reduces inequality.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(high_inheritance_tax, less_inequality)",
+  "evidence": [],
+  "human_reviewed": false
+}

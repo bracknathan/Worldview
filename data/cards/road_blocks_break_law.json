@@ -1,0 +1,9 @@
+{
+  "id": "road_blocks_break_law",
+  "text": "Blocking roads for climate protest breaks the law.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(civil_disobedience_for_climate, breaking_the_law)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_gender_quotas_not_hiring_on_merit_vs_fair_representation_of_women",
+  "text": "Choosing people for reasons other than merit under gender quotas weighs more than the fair representation of women achieved by gender quotas.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(gender_quotas, not_hiring_on_merit, fair_representation_of_women)",
+  "no_form": "Outweighs(gender_quotas, fair_representation_of_women, not_hiring_on_merit)",
+  "evidence": [],
+  "human_reviewed": false
+}

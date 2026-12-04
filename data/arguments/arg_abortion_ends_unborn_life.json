@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_ends_unborn_life",
+  "stance": "con",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_ends_unborn_life",
+    "ending_unborn_life_is_bad"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "no"
+}

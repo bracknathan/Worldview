@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_service_restricts_freedom",
+  "stance": "con",
+  "act": "compulsory_service",
+  "premises": [
+    "compulsory_service_restricts_freedom",
+    "restricted_freedom_is_bad"
+  ],
+  "link": "and",
+  "supports": "compulsory_service_is_right",
+  "supports_answer": "no"
+}

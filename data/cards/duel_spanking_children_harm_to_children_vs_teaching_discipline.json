@@ -1,0 +1,10 @@
+{
+  "id": "duel_spanking_children_harm_to_children_vs_teaching_discipline",
+  "text": "The physical harm that spanking does to children weighs more than the discipline that spanking teaches children.",
+  "type": "tradeoff",
+  "topic": "sex",
+  "form": "Outweighs(spanking_children, harm_to_children, teaching_discipline)",
+  "no_form": "Outweighs(spanking_children, teaching_discipline, harm_to_children)",
+  "evidence": [],
+  "human_reviewed": false
+}

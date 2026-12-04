@@ -1,0 +1,9 @@
+{
+  "id": "open_relationship_gives_sexual_freedom",
+  "text": "An open relationship gives both partners sexual freedom.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(open_relationship, sexual_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

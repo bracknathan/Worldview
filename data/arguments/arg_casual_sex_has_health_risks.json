@@ -1,0 +1,12 @@
+{
+  "id": "arg_casual_sex_has_health_risks",
+  "stance": "con",
+  "act": "having_casual_sex",
+  "premises": [
+    "casual_sex_has_health_risks",
+    "health_risks_are_bad"
+  ],
+  "link": "and",
+  "supports": "having_casual_sex_is_right",
+  "supports_answer": "no"
+}

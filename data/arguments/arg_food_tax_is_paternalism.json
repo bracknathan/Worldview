@@ -1,0 +1,12 @@
+{
+  "id": "arg_food_tax_is_paternalism",
+  "stance": "con",
+  "act": "taxing_unhealthy_food",
+  "premises": [
+    "food_tax_is_paternalism",
+    "state_paternalism_is_bad"
+  ],
+  "link": "and",
+  "supports": "taxing_unhealthy_food_is_right",
+  "supports_answer": "no"
+}

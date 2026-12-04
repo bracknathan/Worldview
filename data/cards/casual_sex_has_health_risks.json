@@ -1,0 +1,9 @@
+{
+  "id": "casual_sex_has_health_risks",
+  "text": "Casual sex carries health risks, such as sexually transmitted infections.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(having_casual_sex, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

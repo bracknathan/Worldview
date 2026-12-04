@@ -1,0 +1,9 @@
+{
+  "id": "climate_damage_is_bad",
+  "text": "Climate damage is bad.",
+  "type": "value",
+  "topic": "climate",
+  "form": "Bad(climate_damage)",
+  "evidence": [],
+  "human_reviewed": false
+}

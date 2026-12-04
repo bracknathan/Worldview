@@ -1,0 +1,9 @@
+{
+  "id": "opt_out_overrides_consent",
+  "text": "Making everyone an organ donor unless they opt out means deciding over their bodies without explicit consent.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

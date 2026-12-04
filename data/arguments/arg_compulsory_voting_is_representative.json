@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_voting_is_representative",
+  "stance": "pro",
+  "act": "compulsory_voting",
+  "premises": [
+    "compulsory_voting_is_representative",
+    "representative_results_is_good"
+  ],
+  "link": "and",
+  "supports": "compulsory_voting_is_right",
+  "supports_answer": "yes"
+}

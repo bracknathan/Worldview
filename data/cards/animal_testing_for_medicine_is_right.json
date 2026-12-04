@@ -1,0 +1,11 @@
+{
+  "id": "animal_testing_for_medicine_is_right",
+  "text": "Allow animal testing for medicine.",
+  "type": "should",
+  "topic": "animals",
+  "form": "Right(animal_testing_for_medicine)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(animal_testing_for_medicine)",
+  "no_text": "Don't allow animal testing for medicine."
+}

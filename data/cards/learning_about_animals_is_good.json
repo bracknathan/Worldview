@@ -1,0 +1,9 @@
+{
+  "id": "learning_about_animals_is_good",
+  "text": "People learning about animals is good.",
+  "type": "value",
+  "topic": "animals",
+  "form": "Good(learning_about_animals)",
+  "evidence": [],
+  "human_reviewed": false
+}

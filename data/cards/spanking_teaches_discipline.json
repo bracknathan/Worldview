@@ -1,0 +1,9 @@
+{
+  "id": "spanking_teaches_discipline",
+  "text": "Spanking children teaches them discipline.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(spanking_children, teaching_discipline)",
+  "evidence": [],
+  "human_reviewed": false
+}

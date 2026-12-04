@@ -1,0 +1,9 @@
+{
+  "id": "basic_income_means_higher_taxes",
+  "text": "An unconditional basic income means higher taxes.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(basic_income, higher_taxes)",
+  "evidence": [],
+  "human_reviewed": false
+}

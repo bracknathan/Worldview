@@ -1,0 +1,9 @@
+{
+  "id": "food_tax_is_paternalism",
+  "text": "Taxing unhealthy food means the state telling adults how to live.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(taxing_unhealthy_food, state_paternalism)",
+  "evidence": [],
+  "human_reviewed": false
+}

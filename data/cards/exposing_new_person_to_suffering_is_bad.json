@@ -1,0 +1,9 @@
+{
+  "id": "exposing_new_person_to_suffering_is_bad",
+  "text": "Exposing a new person to suffering is bad.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(exposing_new_person_to_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

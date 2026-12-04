@@ -1,0 +1,9 @@
+{
+  "id": "deciding_over_others_bodies_is_bad",
+  "text": "Deciding over someone's body without their explicit consent is bad.",
+  "type": "value",
+  "topic": "health",
+  "form": "Bad(deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

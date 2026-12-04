@@ -1,0 +1,12 @@
+{
+  "id": "arg_welfare_reduces_poverty",
+  "stance": "pro",
+  "act": "expanding_welfare_state",
+  "premises": [
+    "welfare_reduces_poverty",
+    "less_poverty_is_good"
+  ],
+  "link": "and",
+  "supports": "expanding_welfare_state_is_right",
+  "supports_answer": "yes"
+}

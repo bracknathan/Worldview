@@ -1,0 +1,9 @@
+{
+  "id": "zoos_save_species",
+  "text": "Zoos help save endangered species.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(keeping_animals_in_zoos, species_conservation)",
+  "evidence": [],
+  "human_reviewed": false
+}

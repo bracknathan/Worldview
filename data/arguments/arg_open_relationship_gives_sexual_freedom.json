@@ -1,0 +1,12 @@
+{
+  "id": "arg_open_relationship_gives_sexual_freedom",
+  "stance": "pro",
+  "act": "open_relationship",
+  "premises": [
+    "open_relationship_gives_sexual_freedom",
+    "sexual_freedom_is_good"
+  ],
+  "link": "and",
+  "supports": "open_relationship_is_right",
+  "supports_answer": "yes"
+}

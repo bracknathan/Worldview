@@ -1,0 +1,9 @@
+{
+  "id": "compulsory_voting_is_representative",
+  "text": "Compulsory voting makes election results represent the whole population.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_voting, representative_results)",
+  "evidence": [],
+  "human_reviewed": false
+}

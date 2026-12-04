@@ -1,0 +1,10 @@
+{
+  "id": "duel_banning_social_media_under_16_restricted_freedom_vs_youth_mental_health",
+  "text": "The restricted freedom of young people under a social media ban weighs more than the better mental health of young people from banning social media for under-16s.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(banning_social_media_under_16, restricted_freedom, youth_mental_health)",
+  "no_form": "Outweighs(banning_social_media_under_16, youth_mental_health, restricted_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

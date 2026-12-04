@@ -1,0 +1,9 @@
+{
+  "id": "vaccination_improves_health",
+  "text": "Mandatory vaccination improves public health.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(mandatory_vaccination, better_public_health)",
+  "evidence": [],
+  "human_reviewed": false
+}

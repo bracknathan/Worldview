@@ -1,0 +1,9 @@
+{
+  "id": "ghosting_avoids_awkwardness",
+  "text": "Ghosting someone avoids an awkward conversation.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(ghosting, avoiding_awkwardness)",
+  "evidence": [],
+  "human_reviewed": false
+}

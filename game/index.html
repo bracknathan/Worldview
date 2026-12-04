@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worldview Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, modern, quiet confidence; nothing explains, everything invites
+   IDEA: you swipe cards, and every answer feeds a small cloud of thoughts above the deck; tap it and it unfolds into your worldview
+   PICTURE: the swipe card is home; above it a little cluster of idea clouds that grows; unfolded, the clouds fill the screen
+   COLOUR/TYPE: warm paper white or graphite, pastel clouds per topic, ink accents; Instrument Serif + Inter
+   LAYOUT: fixed full-screen stage; mini cloud strip on top in swipe mode, full cloud field in worldview mode */
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:500 15px Inter,sans-serif;min-height:46px;border-radius:99px;border:1px solid var(--line);cursor:pointer;background:var(--card);color:var(--ink);padding:6px 20px;transition:transform .15s}
+button:active{transform:scale(.97)}button:focus-visible,.cloud:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:transparent;border-color:transparent;color:var(--mut)}
+#top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px max(5vw,18px) 0;pointer-events:none}
+#top h1{font:400 26px/1 'Instrument Serif',serif;margin:0;pointer-events:auto;cursor:pointer}
+#stats{font-size:13px;color:#b2382c;transition:opacity .4s;cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:auto}
+#hint{position:fixed;top:calc(var(--strip) - 8px);left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
+body.sky #hint{opacity:0}
+#sky{position:fixed;inset:0;z-index:3;overflow:hidden}
+body.swipe #sky{pointer-events:none}
+body.swipe #sky .cloud{pointer-events:auto}
+.cloud{position:absolute;transform:translate(-50%,-50%);cursor:pointer;outline:none;will-change:transform;transition:opacity .5s}
+.cloud.anim{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .5s}
+.drift{position:absolute;inset:0;animation:float var(--d) ease-in-out infinite;transition:scale .3s}
+.blob{position:absolute;inset:0;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;background:radial-gradient(120% 90% at 25% 20%,var(--c1),transparent 60%),radial-gradient(100% 100% at 80% 85%,var(--c2),transparent 65%),radial-gradient(80% 80% at 70% 25%,var(--c3),transparent 70%),var(--c1);opacity:.93;transition:border-radius .5s,opacity .5s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.cloud.fresh .blob{opacity:.45}
+.cloud.fresh .cin{font-size:13px;inset:-30%}
+body.sky .cloud:not(.sel):hover .drift{scale:1.05}
+.cin{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center;color:#16161a;font:400 clamp(17px,2.2vw,22px)/1.1 'Instrument Serif',serif;transition:opacity .3s;text-wrap:balance}
+body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
+.cloud.sel{cursor:default;z-index:2}.cloud.sel .drift{animation:none}
+.cloud.sel .blob{border-radius:56px 64px 52px 60px/60px 52px 64px 56px;opacity:.97}
+.cloud.pulse .blob{animation:pulse .6s ease-out}
+@keyframes pulse{40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.inner{position:absolute;inset:0;padding:clamp(26px,4%,44px) clamp(18px,5%,48px);color:#16161a;opacity:0;pointer-events:none;transition:opacity .3s;overflow:auto;scrollbar-width:none}
+.cloud.sel .inner{opacity:1;pointer-events:auto;transition-delay:.5s}
+.inner.swap{animation:fade .35s}
+@keyframes fade{from{opacity:0;translate:0 8px}}
+.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.crumbs nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;color:rgba(22,22,26,.6)}
+.crumbs nav button{min-height:32px;padding:2px 10px;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}
+.x{min-height:40px;width:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.1);color:#16161a;font-size:18px;flex:none}
+.lvl h3{font:400 clamp(30px,5vw,44px)/1.02 'Instrument Serif',serif;margin:0 0 6px}
+.lvl .sub{margin:0 0 18px;font-size:14px;color:rgba(22,22,26,.65)}
+.bubbles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.bub{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);color:#16161a;border-radius:24px;padding:14px 18px;min-height:auto;text-align:left;font-weight:400;box-shadow:0 10px 30px -16px rgba(20,20,40,.35)}
+.bub b{display:block;font:400 22px/1.1 'Instrument Serif',serif}
+.bub span{font-size:13px;color:rgba(22,22,26,.6)}
+.label{font-size:12px;font-weight:600;color:rgba(22,22,26,.55);margin:18px 0 8px}
+.hl{background:rgba(255,255,255,.88);border-radius:18px;padding:16px 18px;border:1px solid #fff;cursor:pointer;text-align:left;width:100%;min-height:auto;color:#16161a;font-weight:400}
+.hl p{font:400 22px/1.15 'Instrument Serif',serif;margin:4px 0 0}
+.kind{font-size:12px;color:rgba(22,22,26,.55);font-weight:500}
+.tension{color:#b2382c}
+.scale{position:relative;margin:18px auto 10px;max-width:640px;height:96px}
+.beam{position:absolute;left:6%;right:6%;top:48px;height:3px;border-radius:3px;background:#16161a;transform:rotate(var(--t));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
+.pivot{position:absolute;left:50%;top:48px;width:0;height:0;border:9px solid transparent;border-bottom:16px solid #16161a;transform:translate(-50%,-6px)}
+.pans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:640px;margin:0 auto}
+.pan{display:flex;flex-direction:column;gap:8px;transform:translateY(var(--dy));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
+.pan h4{margin:0;font-size:12px;font-weight:600;color:rgba(22,22,26,.6);text-align:center}
+.chip{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:14px;padding:10px 12px;text-align:left;min-height:auto;color:#16161a;font-weight:400;transition:opacity .4s}
+.chip p{margin:0;font:400 17px/1.2 'Instrument Serif',serif}
+.chip small{display:block;color:rgba(22,22,26,.55);font-size:12px;margin-top:3px}
+.chip.lose{opacity:.42}.chip.off{opacity:.42;border-style:dashed;background:transparent}
+.verdict{text-align:center;font:400 24px/1.15 'Instrument Serif',serif;margin:18px 0 2px}
+.vsub{text-align:center;font-size:13px;color:rgba(22,22,26,.6);margin:0 0 6px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.7);border-radius:14px;padding:10px 14px;cursor:pointer;border:1px solid transparent;color:#16161a;min-height:auto;font-weight:400;text-align:left}
+.row.ind{margin-left:22px}.row.ind2{margin-left:44px}
+.row.tense{border-color:rgba(178,56,44,.5)}
+.why{margin:6px auto 0;max-width:520px}
+.ans{flex:none;font-size:12px;font-weight:600;border:1px solid #16161a;border-radius:99px;padding:2px 10px}
+.ans.y{background:#16161a;color:#fff}.ans.n{background:transparent}.ans.u{opacity:.4;border-style:dashed}
+.lvl .stmt{font:400 clamp(30px,5vw,42px)/1.08 'Instrument Serif',serif;margin:8px 0 16px;text-wrap:balance}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
+.yn button.on{background:#16161a;color:#fff;border-color:#16161a}
+.empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
+.ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
+#deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
+body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
+.dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:space-between;align-items:center}
+.chipf{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px}
+.chipf button{min-height:24px;width:24px;padding:0;border:0;background:transparent}
+.stage{position:relative;width:100%;max-width:520px;flex:1;max-height:460px;min-height:260px;margin:8px 0 22px}
+.card{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 26px;display:flex;flex-direction:column;box-shadow:0 24px 60px -20px rgba(20,20,40,.18);touch-action:none;user-select:none;-webkit-user-select:none}
+.card .kind{color:var(--mut);font-size:13px}
+.card.back{transform:translateY(12px) scale(.955);opacity:.6}
+.card.top{cursor:grab}
+.card .stmt{font:400 clamp(30px,7vw,42px)/1.08 'Instrument Serif',serif;margin:auto 0;text-wrap:balance}
+.meter{position:absolute;top:24px;right:26px;font-weight:600;font-size:15px;opacity:0}
+.btns{width:100%;max-width:520px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.done{margin:auto 0;text-align:center;max-width:380px}
+.done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
+.fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
+#pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
+#pull i{width:30px;height:4px;border-radius:4px;background:currentColor;opacity:.5}
+body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
+.ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
+.agn{display:block;width:100%;text-align:left;min-height:auto;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.9);border:1px solid #fff;color:#16161a;font:400 13px/1.3 Inter,sans-serif;position:relative;z-index:1}
+.agn small{display:block;font-size:10.5px;color:rgba(22,22,26,.5);font-weight:600;margin-bottom:1px}
+.agn.no{opacity:.45;text-decoration:line-through}.agn.open{background:transparent;border:1px dashed rgba(22,22,26,.3)}
+.agn.focus{box-shadow:0 0 0 2px #16161a}
+.agd{grid-column:2;justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid #16161a;background:transparent;position:relative;z-index:1}
+.agd.on{background:#16161a}
+.agc{grid-column:3;font:400 16px/1.2 'Instrument Serif',serif;padding:10px 12px}
+.agc.win{box-shadow:0 0 0 2px #16161a;background:#fff}
+.agc.lose{opacity:.5}
+.aglegend{font-size:12px;color:rgba(22,22,26,.55);margin-top:8px}
+.card.mm{background:#16161a;color:#f5f4f1;border-color:#16161a;padding:24px 20px;gap:14px;justify-content:space-between}
+.card.mm h2{font:400 clamp(34px,8vw,46px)/1 'Instrument Serif',serif;margin:6px 0 0;text-align:center;animation:mmpop .5s cubic-bezier(.3,1.6,.5,1)}
+.card.mm .mmsub{text-align:center;font-size:14px;color:rgba(245,244,241,.7);margin:0}
+.mmopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{min-height:auto;border-radius:18px;padding:14px 12px;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f5f4f1;font-weight:400;transition:transform .2s,background .2s,opacity .2s}
+.opt small{display:block;font-size:11px;font-weight:600;color:rgba(245,244,241,.55);margin-bottom:6px}
+.opt p{margin:0;font:400 clamp(17px,4vw,21px)/1.2 'Instrument Serif',serif}
+.opt.lean{background:rgba(255,255,255,.22);transform:scale(1.03)}.opt.fade{opacity:.4}
+.mmfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(245,244,241,.55)}
+.mmfoot button{min-height:34px;color:rgba(245,244,241,.75);font-size:13px;padding:2px 10px}
+@keyframes mmpop{from{transform:scale(.6);opacity:0}}
+.card.gc{background:#ff6b5a;color:#1a0f0d;border-color:#ff6b5a;padding:24px 22px;gap:12px}
+.card.gc h2{font:400 clamp(44px,11vw,60px)/1 'Instrument Serif',serif;margin:4px 0 0;text-align:center;animation:mmpop .5s cubic-bezier(.3,1.6,.5,1)}
+.card.gc .quip{text-align:center;font-style:italic;font-size:14px;margin:0;opacity:.75}
+.card.gc .gtext{font:400 clamp(19px,4.6vw,23px)/1.25 'Instrument Serif',serif;margin:6px 0 0;text-align:center}
+.gacts{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.gacts button{background:rgba(255,255,255,.35);border-color:rgba(26,15,13,.15);color:#1a0f0d;min-height:44px;font-size:14px;text-align:left;border-radius:14px;padding:8px 14px}
+.gacts button.main{background:#1a0f0d;color:#fff;text-align:center;border-radius:99px}
+.view{font:400 clamp(28px,6vw,38px)/1.1 'Instrument Serif',serif;margin:2px 0 14px}
+.view .noview{color:rgba(22,22,26,.45)}
+.reasons{display:flex;flex-direction:column;gap:8px}
+.reason,.issue{display:block;width:100%;text-align:left;min-height:auto;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;color:#16161a;font:400 15px/1.4 Inter,sans-serif}
+.reason b{font-weight:600}.issue b{font-weight:600;color:#b2382c}
+@keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
+@media(max-width:600px){.pans{gap:10px}.chip p{font-size:15px}.lvl h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.drift{animation:none}.cloud.anim,.beam,.pan,#deck{transition:none}}
+</style>
+</head>
+<body class="swipe">
+<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
+<div id="sky"></div>
+<p id="hint">Your worldview grows with every card. Tap it to explore.</p>
+<div id="deck" role="region" aria-label="Card deck">
+<div class="dtop"><button class="ghost" id="deckBack" style="min-height:30px;padding:2px 10px;font-size:14px;visibility:hidden">← Back</button><span id="dprog"></span><span style="width:70px"></span></div>
+<div class="stage" id="stage"></div>
+<div class="btns" id="btns"><button data-v="no">No</button><button class="ghost" data-v="skip">Skip</button><button class="ink" data-v="yes">Yes</button></div>
+</div>
+<button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
+<script src="data.js"></script>
+<script>
+{
+const DATA=window.WV_DATA,CARDS={},ARGS=DATA.arguments,TAX=DATA.taxonomy,TOPICS=DATA.topics.topics,ACTS=DATA.topics.acts;
+DATA.cards.forEach(c=>CARDS[c.id]=c);
+const KIND={claim:"Claim",value:"Value",tradeoff:"Value",should:"Value"};
+const PAL={core:["#f6d5e5","#c9c6ff","#ffe9d1"],animals:["#ffe0cc","#ffb8b0","#fff1c9"],nature:["#dff3e8","#bfe3ff","#f4f0c8"],climate:["#d6ecff","#b9c7ff","#d9fbf1"],econ:["#efe2ff","#ffc6e3","#dcd8ff"],sex:["#ffd6e0","#ffb3c7","#ffe8d6"],everyday:["#fde7c8","#f9c9b6","#fff3da"],tech:["#d9e2ff","#c2d0ff","#e6f5ff"],justice:["#e6e1f7","#cfc6f2","#f2ecff"],health:["#d7f3ec","#b5e8dc","#ecfbf6"],life:["#f2dfe6","#e6c3d2","#fbeef2"],mind:["#ece9e2","#d8d3c8","#f7f4ee"],politics:["#fff0cf","#ffcfa8","#ffe4f0"],migration:["#e3f7d9","#cdeffa","#fbe6d5"]};
+const SLOT={core:[14,10],mind:[42,6],everyday:[72,10],sex:[90,30],animals:[30,30],climate:[60,32],nature:[12,48],tech:[44,52],health:[78,54],life:[20,72],justice:[52,76],politics:[86,78],econ:[18,94],migration:[60,96]};
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const words=n=>n.replace(/_/g," "),cap=s=>s[0].toUpperCase()+s.slice(1);
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- parse forms ---------- */
+for(const c of DATA.cards){let m;const f=c.form||"";
+if(m=f.match(/^Has\((\w+), (\w+)\)$/))c.p={k:"has",act:m[1],f:m[2]};
+else if(m=f.match(/^(Good|Bad)\((\w+)\)$/))c.p={k:"val",pol:m[1],f:m[2]};
+else if(m=f.match(/^Outweighs\((\w+), (\w+), (\w+)\)$/))c.p={k:"ow",act:m[1],a:m[2],b:m[3]};
+else if(m=f.match(/^(Right|Wrong)\((\w+)\)$/))c.p={k:"verdict",v:m[1],act:m[2]};
+else c.p={k:"other"}}
+const cnl=c=>{const p=c.p;return p.k==="has"?cap(words(p.act))+" has the feature "+words(p.f)+".":p.k==="val"?cap(words(p.f))+" is "+p.pol.toLowerCase()+".":p.k==="ow"?"For "+words(p.act)+", "+words(p.a)+" outweighs "+words(p.b)+".":p.k==="verdict"?cap(words(p.act))+" is "+p.v.toLowerCase()+".":c.form};
+const topicOf=c=>c.topic;
+const PARENT={};for(const [g,subs] of Object.entries(TAX))subs.forEach(s=>PARENT[s]=g);
+const ancestors=f=>{const r=[];while(PARENT[f]){f=PARENT[f];r.push(f)}return r};
+/* ---------- state ---------- */
+let A={};try{A=JSON.parse(localStorage.getItem("wv_answers")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("wv_answers",JSON.stringify(A))}catch(e){}};
+const ans=id=>A[id];
+/* ---------- logic (mirrors worldview_logic.py) ---------- */
+function valueOf(f,pol){
+const direct=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===f&&c.p.pol===pol);
+if(direct&&ans(direct.id)==="yes")return{v:true,via:direct.id};
+for(const g of ancestors(f)){const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===pol);if(c&&ans(c.id)==="yes")return{v:true,via:c.id,inherited:true}}
+if(direct&&ans(direct.id)==="no")return{v:false,via:direct.id};
+return{v:undefined,via:direct&&direct.id}}
+function actState(act){
+const side=st=>ARGS.filter(a=>a.act===act&&a.stance===st).map(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]],vo=valueOf(has.p.f,val.p.pol);
+return{arg:a,f:has.p.f,has,val,hasAns:ans(has.id),vo,active:ans(has.id)==="yes"&&vo.v===true}});
+const pros=side("pro"),cons=side("con");
+const ow=(x,y)=>{for(const c of DATA.cards)if(c.p.k==="ow"&&c.p.act===act){const a=ans(c.id);if(a!=="yes"&&a!=="no")continue;
+if(c.p.a===x&&c.p.b===y)return a==="yes";if(c.p.a===y&&c.p.b===x)return a==="no"}return undefined};
+const P=pros.filter(x=>x.active),Cn=cons.filter(x=>x.active);
+const complete=[...pros,...cons].every(x=>x.hasAns==="no"||(x.hasAns==="yes"&&x.vo.v!==undefined));
+let verdict="open",winners=[];
+if(complete&&(P.length||Cn.length)){
+const wc=Cn.filter(c=>P.every(p=>ow(c.f,p.f)===true)),wp=P.filter(p=>Cn.every(c=>ow(p.f,c.f)===true));
+if(wc.length&&!wp.length){verdict="wrong";winners=wc}else if(wp.length&&!wc.length){verdict="right";winners=wp}}
+const gut=ans(act+"_is_right"),said=gut==="yes"?"right":gut==="no"?"wrong":undefined,missing=[];
+for(const x of [...pros,...cons]){if(x.hasAns!=="yes"&&x.hasAns!=="no")missing.push(x.has.id);else if(x.hasAns==="yes"&&x.vo.v===undefined&&x.vo.via)missing.push(x.vo.via)}
+if(complete)for(const c of Cn)for(const p of P)if(ow(c.f,p.f)===undefined){const d=DATA.cards.find(d=>d.p.k==="ow"&&d.p.act===act&&((d.p.a===c.f&&d.p.b===p.f)||(d.p.a===p.f&&d.p.b===c.f)));if(d)missing.push(d.id)}
+return{pros,cons,verdict,winners,said,missing:[...new Set(missing)],mismatch:!!(said&&verdict!=="open"&&said!==verdict)}}
+function tensions(){
+const out=[];
+for(const act of Object.keys(ACTS)){const s=actState(act);if(s.mismatch)out.push({act,topic:ACTS[act].topic,ids:[act+"_is_right"],text:"Your reasons say "+(s.verdict==="wrong"?"no":"yes")+" to "+words(act)+", your gut says "+(s.said==="wrong"?"no":"yes")+"."})}
+for(const c of DATA.cards)if(c.p.k==="val"&&ans(c.id)==="no")for(const g of ancestors(c.p.f)){const gc=DATA.cards.find(x=>x.p.k==="val"&&x.p.f===g&&x.p.pol===c.p.pol);
+if(gc&&ans(gc.id)==="yes")out.push({topic:c.topic,ids:[c.id,gc.id],text:"“"+gc.text+"” but not “"+c.text+"”?"})}
+return out}
+/* ---------- deck ---------- */
+const order={};DATA.cards.forEach(c=>order[c.id]=Math.random());
+const tier=c=>c.type==="tradeoff"?0:(c.type==="claim"||c.type==="should")?1:2;
+function askable(c){if(c.id in A)return false;if(c.type!=="tradeoff")return true;
+const s=actState(c.p.act),f=x=>[...s.pros,...s.cons].find(y=>y.f===x);const a=f(c.p.a),b=f(c.p.b);return !!(a&&b&&a.active&&b.active)}
+let deckTopic=null;
+const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
+const inDeck=c=>{if(!deckTopic)return true;if(deckTopic.startsWith("act:"))return actCards(deckTopic.slice(4)).has(c.id);return c.topic===deckTopic};
+const deckName=()=>deckTopic.startsWith("act:")?ACTS[deckTopic.slice(4)].title:TOPICS[deckTopic];
+const queue=()=>DATA.cards.filter(c=>askable(c)&&inDeck(c)).sort((x,y)=>tier(x)-tier(y)||order[x.id]-order[y.id]);
+const stage=$("#stage");let busy=false;
+function renderDeck(){
+const q=queue();
+$("#dprog").innerHTML=deckTopic?'<span class="chipf">'+esc(deckName())+'<button aria-label="All topics" id="clearTopic">×</button></span>':"";
+if(deckTopic)$("#clearTopic").onclick=()=>{deckTopic=null;renderDeck()};
+$("#btns").style.visibility=q.length?"visible":"hidden";
+if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
+if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
+const show=q.slice(0,2).reverse();
+stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>').join("");
+bindDrag(stage.querySelector(".card.top"),q[0].id)}
+/* ---------- gotcha ---------- */
+const tkey=t=>t.ids.slice().sort().join("|");
+const seenT=new Set();
+const QUIPS=["Caught red-handed.","Your premises called. They want their conclusion back.","Logic: 1, You: 0.","Socrates would like a word.","That’s not a bug, that’s a worldview.","Aristotle is spinning in his grave."];
+function afterAnswer(){const nt=tensions().filter(t=>!seenT.has(tkey(t)));if(nt.length){nt.forEach(t=>seenT.add(tkey(t)));showGotcha(nt[0])}else renderDeck()}
+function showGotcha(t){
+$("#btns").style.visibility="hidden";
+const flip=t.ids.map(id=>'<button data-flip="'+id+'">Change my answer: “'+esc(CARDS[id].text)+'” → '+(A[id]==="yes"?"No":"Yes")+'</button>').join("");
+stage.innerHTML='<div class="card top gc" role="alertdialog" aria-label="Mismatch"><h2>It\u2019s a mismatch!</h2><p class="quip">'+QUIPS[Math.floor(Math.random()*QUIPS.length)]+'</p><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+flip+(t.act?'<button data-why="1">Show me why</button>':'')+'<button class="main" data-keep="1">I can live with that</button></div></div>';
+stage.querySelectorAll("[data-flip]").forEach(b=>b.onclick=()=>{const id=b.dataset.flip;A[id]=A[id]==="yes"?"no":"yes";save();seenT.clear();tensions().forEach(x=>seenT.add(tkey(x)));refresh();renderDeck()});
+const w=stage.querySelector("[data-why]");if(w)w.onclick=()=>{setMode("sky");setTimeout(()=>{select(t.topic);setTimeout(()=>go({t:"act",k:t.act}),700)},500)};
+stage.querySelector("[data-keep]").onclick=()=>renderDeck()}
+function featText(act,f){const c=DATA.cards.find(c=>c.p.k==="has"&&c.p.act===act&&c.p.f===f);return c?c.text:words(f)}
+function renderMismatch(c){
+const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
+const pick=f=>c.p.a===f?"yes":"no";
+$("#btns").style.visibility="hidden";
+stage.innerHTML='<div class="card top mm" role="group" aria-label="Mismatch"><h2>It\u2019s a mismatch!</h2><p class="mmsub">Two of your reasons pull in opposite directions on '+esc(ACTS[act].title.toLowerCase())+'. Tap or swipe towards the one that weighs more for you.</p><div class="mmopts"><button class="opt" data-f="'+L+'"><small>\u2190 '+esc(cap(words(L)))+'</small><p>'+esc(featText(act,L))+'</p></button><button class="opt" data-f="'+R+'"><small>'+esc(cap(words(R)))+' \u2192</small><p>'+esc(featText(act,R))+'</p></button></div><div class="mmfoot"><span>Which matters more to you?</span><button class="ghost" id="mmskip">Can\u2019t decide</button></div></div>';
+const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
+opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
+$("#mmskip").onclick=e=>{e.stopPropagation();answer(c.id,"skip")};
+bindDrag(el,c.id,right=>pick(right?R:L),dx=>{opts[0].classList.toggle("lean",dx<-30);opts[1].classList.toggle("lean",dx>30);opts[0].classList.toggle("fade",dx>30);opts[1].classList.toggle("fade",dx<-30)})}
+function bindDrag(el,id,choose,onMove){
+let x0=null,y0=0,dx=0;const m=el.querySelector(".meter");
+let grabbed=false;
+el.addEventListener("pointerdown",e=>{if(busy||e.target.closest("#mmskip"))return;x0=e.clientX;y0=e.clientY;dx=0;grabbed=false;el.style.transition="none"});
+el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!grabbed){if(Math.abs(dx)<8)return;grabbed=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";if(m){m.textContent=dx>0?"Yes":"No";m.style.opacity=Math.min(1,Math.abs(dx)/60)}if(onMove)onMove(dx)});
+const up=e=>{if(x0===null)return;x0=null;if(!grabbed){dx=0;return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";if(m)m.style.opacity=0;if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
+el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+function answer(id,v,forceDir){
+if(busy)return;busy=true;const el=stage.querySelector(".card.top"),dir=v==="skip"?0:(forceDir||(v==="yes"?1:-1));
+const cloud=sky.querySelector('.cloud[data-k="'+CARDS[id].topic+'"]');
+if(el&&dir&&cloud&&!reduced()){const r=el.getBoundingClientRect(),t=cloud.getBoundingClientRect(),f=el.cloneNode(true);
+f.classList.add("fly");Object.assign(f.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto",transform:"rotate("+dir*6+"deg)"});
+document.body.appendChild(f);el.style.visibility="hidden";f.offsetWidth;
+f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.05)";f.style.opacity=".15";
+setTimeout(()=>{f.remove();A[id]=v;save();layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
+else{if(el){el.style.transition="transform .28s ease-in,opacity .28s";el.style.transform="translateY(-30px) scale(.94)";el.style.opacity=0}
+setTimeout(()=>{A[id]=v;save();busy=false;afterAnswer();refresh();layout(true)},260)}}
+document.querySelectorAll("#btns button").forEach(b=>b.onclick=()=>{const q=queue();if(q.length)answer(q[0].id,b.dataset.v)});
+/* ---------- modes ---------- */
+let mode="swipe";
+let returnTo=null;
+function setMode(m,topic){
+if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null;renderDeck()}
+mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh()}
+const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.visibility=returnTo?"visible":"hidden"};
+$("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.visibility="hidden";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
+{let armed=0;const r=$("#reset");r.onclick=()=>{if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
+A={};save();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
+$("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
+if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(sel)select(null);setTimeout(go2,sel?500:0)}else{nav=[{t:"topic",k:t.topic}];go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]})}};
+$("#home").onclick=()=>setMode(mode==="swipe"?"sky":"swipe");
+{let y0=null;const d=$("#deck");d.addEventListener("pointerdown",e=>{if(e.target.closest(".card,button"))return;y0=e.clientY});
+d.addEventListener("pointerup",e=>{if(y0!==null&&e.clientY-y0>70)setMode("sky");y0=null});
+let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;setMode("swipe")}});
+pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;setMode("swipe")}})}
+/* ---------- sky ---------- */
+const sky=$("#sky");let sel=null,nav=[];
+const answered=k=>DATA.cards.filter(c=>c.topic===k&&(A[c.id]==="yes"||A[c.id]==="no")).length;
+function refresh(){
+const T=tensions(),all=Object.values(A).filter(v=>v==="yes"||v==="no").length;
+$("#stats").textContent=all?(T.length?T.length+" mismatch"+(T.length>1?"es":"")+" to look at":""):"";
+if(!sky.children.length){
+sky.innerHTML=Object.keys(TOPICS).map((k,i)=>{const [a,b,c]=PAL[k]||PAL.core;return '<div class="cloud" tabindex="0" role="button" data-k="'+k+'" aria-label="'+esc(TOPICS[k])+'" style="--c1:'+a+';--c2:'+b+';--c3:'+c+'"><div class="drift" style="--d:'+(6+i*.9)+'s;--fx:'+((i%2?1:-1)*7)+'px;--fy:'+(-6-i%3*4)+'px"><div class="blob"></div><div class="cin">'+esc(TOPICS[k])+'</div></div><div class="inner"></div></div>'}).join("");
+sky.querySelectorAll(".cloud").forEach(c=>{const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest(".inner"))return;if(mode==="swipe"){setMode("sky");return}if(sel!==c.dataset.k)select(c.dataset.k)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}})});
+sky.onclick=e=>{if(e.target===sky&&sel)select(null)};layout(false)}
+sky.querySelectorAll(".cloud").forEach(cl=>{const k=cl.dataset.k;cl.classList.toggle("tense",T.some(t=>t.topic===k));cl.classList.toggle("fresh",!answered(k))});
+if(sel)renderInner(false)}
+function layout(animate){
+const W=innerWidth,H=innerHeight,cl=[...sky.querySelectorAll(".cloud")],before=cl.map(c=>c.getBoundingClientRect()),keys=cl.map(c=>c.dataset.k);
+const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip"))||150;
+sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
+cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
+if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n?12+14*Math.sqrt(n):7)}
+else if(sel&&k===sel){const m=Math.min(28,W*.035);x=W/2;y=(H+60)/2;w=W-2*m;h=H-60-m}
+else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
+else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
+c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
+c.classList.toggle("sel",k===sel);c.tabIndex=k===sel?-1:0});
+if(!animate||reduced())return;
+cl.forEach((c,i)=>{const a=before[i],b=c.getBoundingClientRect();if(!a.width||!b.width)return;
+c.style.transform="translate(calc(-50% + "+((a.left+a.width/2)-(b.left+b.width/2))+"px),calc(-50% + "+((a.top+a.height/2)-(b.top+b.height/2))+"px)) scale("+(a.width/b.width)+","+(a.height/b.height)+")"});
+sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
+function select(k,quiet){const prev=sel;sel=k;nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
+if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
+const go=step=>{nav.push(step);renderInner(true)},back=()=>{if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
+/* ---------- argument graph ---------- */
+function graphHTML(act,focus){
+const s=actState(act),rows=[...s.pros.map(x=>({x,st:"pro"})),...s.cons.map(x=>({x,st:"con"}))],np=s.pros.length,nc=s.cons.length;
+const st=a=>a==="yes"?"":a==="no"?"no":"open";
+const node=(id,label,cls,extra)=>'<button class="agn '+cls+(id===focus?" focus":"")+'" data-go="card:'+id+'"><small>'+label+(extra||"")+'</small>'+esc(CARDS[id].text)+'</button>';
+let h='<div class="ag" data-act="'+act+'"><svg></svg>';
+rows.forEach(({x,st:side},i)=>{const vid=x.vo.inherited?x.val.id:(x.vo.via||x.val.id),vst=x.vo.v===true?"":x.vo.v===false?"no":"open";
+h+='<div class="agp" style="grid-row:'+(i+1)+'" data-row="'+i+'">'+node(x.has.id,KIND.claim,st(x.hasAns))+'<span style="font-size:11px;color:rgba(22,22,26,.5);padding-left:10px">and</span>'+node(vid,KIND.value,vst,x.vo.inherited?" · follows from “"+esc(CARDS[x.vo.via].text)+"”":"")+'</div>';
+h+='<span class="agd'+(x.active?" on":"")+'" style="grid-row:'+(i+1)+'" data-row="'+i+'" data-side="'+side+'" title="'+(x.active?"This argument holds for you":"Not all premises accepted")+'"></span>'});
+const concl=(v,from,span)=>{const id=act+"_is_"+v;if(!CARDS[id]||!span)return"";const cls=s.verdict===v?"win":s.verdict!=="open"?"lose":"";
+return '<button class="agn agc '+cls+(id===focus?" focus":"")+'" style="grid-row:'+from+' / span '+span+'" data-go="card:'+id+'" data-c="'+(v==="right"?"pro":"con")+'"><small>'+(s.verdict===v?"Follows for you":KIND.should)+'</small>'+esc(CARDS[id].text)+'</button>'};
+h+=concl("right",1,np)+concl("wrong",np+1,nc)+'</div><p class="aglegend">Each dot is one argument: its two premises together support the conclusion. Filled means you accept both. Which side wins is decided by your trade-offs.</p>';
+return h}
+function drawAG(root){(root||document).querySelectorAll(".ag").forEach(ag=>{
+const b=ag.getBoundingClientRect(),sv=ag.querySelector("svg");let h="";
+const pt=(el,side)=>{const r=el.getBoundingClientRect();return[(side==="l"?r.left:side==="r"?r.right:r.left+r.width/2)-b.left,r.top+r.height/2-b.top]};
+ag.querySelectorAll(".agd").forEach(d=>{const p=ag.querySelector('.agp[data-row="'+d.dataset.row+'"]'),c=ag.querySelector('.agc[data-c="'+d.dataset.side+'"]');if(!p)return;
+const on=d.classList.contains("on"),col=on?"rgba(22,22,26,.75)":"rgba(22,22,26,.25)",[x1,y1]=pt(p,"r"),[x2,y2]=pt(d,"l");
+h+='<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+col+'" stroke-width="1.5" fill="none"/>';
+if(c){const [x3,y3]=pt(d,"r"),[x4,y4]=pt(c,"l");h+='<path d="M'+x3+' '+y3+' C'+(x3+18)+' '+y3+' '+(x4-18)+' '+y4+' '+x4+' '+y4+'" stroke="'+col+'" stroke-width="1.5" fill="none"/>'}});
+sv.innerHTML=h})}
+/* ---------- levels inside a cloud ---------- */
+const ansTag=id=>{if(A[id]!=="yes"&&A[id]!=="no")return"";const a=A[id];return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
+const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="values"?"Values":KIND[CARDS[s.k].type];
+function renderInner(swap){
+const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
+let h='<div class="crumbs"><nav>'+'<button data-back="1" aria-label="Back">←</button>'+nav.map((s,i)=>i<nav.length-1?'<button data-jump="'+i+'">'+esc(crumbName(s))+'</button><span>›</span>':'<span>'+esc(crumbName(s))+'</span>').join("")+'</nav><button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
+if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else if(cur.t==="values")h+=lvValues(cur.k);else h+=lvCard(cur.k);
+inner.innerHTML=h+'</div>';
+if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
+setTimeout(()=>drawAG(inner),swap?60:620);
+inner.querySelector(".x").onclick=e=>{e.stopPropagation();select(null)};
+inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
+inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
+inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
+inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
+inner.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();refresh();layout(false)})}
+function lvTopic(k){
+const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"),T=tensions().filter(t=>t.topic===k);
+let h='<h3>'+esc(TOPICS[k])+'</h3><p class="sub">'+(acts.length?acts.length+' question'+(acts.length===1?'':'s')+' to weigh':'Basic values')+'</p><div class="bubbles">';
+for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
+h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(sub||s.mismatch?'<span>'+esc(sub)+(s.mismatch?' · <span class="tension">mismatch</span>':'')+'</span>':'')+'</button>'}
+if(vals.length)h+='<button class="bub" data-go="values:'+k+'"><b>Values</b><span>What you find good or bad</span></button>';
+h+='</div><button class="ink" data-deck="'+k+'" style="margin-bottom:6px">Swipe cards about '+esc(TOPICS[k].toLowerCase())+'</button>';
+const pick=T[0]?{id:T[0].ids[0],note:T[0].text,tense:true}:(()=>{const c=DATA.cards.find(c=>c.topic===k&&A[c.id]==="yes");return c?{id:c.id,note:"You said yes to this."}:null})();
+h+='<div class="label">'+(pick&&pick.tense?"Worth a second look":"Spotlight")+'</div>';
+h+=pick?'<button class="hl" data-go="card:'+pick.id+'"><span class="kind'+(pick.tense?" tension":"")+'">'+esc(pick.note)+'</span><p>'+esc(CARDS[pick.id].text)+'</p></button>':'<div class="empty">Nothing answered here yet. Swipe a few cards and this cloud fills up.</div>';
+return h}
+function lvAct(act){
+const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
+const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
+const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
+const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
+let h='<h3>'+esc(ACTS[act].title)+'</h3>';
+h+='<div class="view">'+(view==="open"?'<span class="noview">No view yet</span>':esc(view==="right"?vc.text:vc.no_text))+'</div>';
+if(view==="open"&&!P.length&&!C.length){h+='<p class="sub">You haven’t found any reasons here yet.</p>'}
+else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
+h+='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
+if(view!=="open"&&!because.length)h+='<p class="sub">You haven’t given a reason for this view yet.</p>'}
+const issues=[];
+if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
+
+if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
+h+='<button class="ink" data-deck="act:'+act+'" style="margin-top:18px">Explore reasons</button>';
+return h}
+function lvValues(k){
+const vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"&&(A[c.id]==="yes"||A[c.id]==="no")),T=tensions();
+const depth=c=>ancestors(c.p.f).length;
+const sorted=[...vals].sort((a,b)=>(ancestors(a.p.f).concat(a.p.f).join("/")).localeCompare(ancestors(b.p.f).concat(b.p.f).join("/")));
+let h='<h3>Values</h3>';
+if(sorted.length)h+='<div class="rows">'+sorted.map(c=>{const d=Math.min(2,depth(c)),t=T.some(x=>x.ids.includes(c.id));return '<button class="row'+(d===1?" ind":d===2?" ind2":"")+(t?" tense":"")+'" data-go="card:'+c.id+'"><span>'+esc(c.text)+'</span>'+ansTag(c.id)+'</button>'}).join("")+'</div>';
+else h+='<p class="sub">You haven’t weighed in on any values here yet.</p>';
+return h+'<button class="ink" data-deck="'+k+'" style="margin-top:18px">Explore values</button>'}
+function lvCard(id){
+const c=CARDS[id],a=A[id],used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
+let h='<span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div>';
+if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
+const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
+const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
+const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
+h+='<div class="yn">'+["yes","no","skip"].map(v=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+cap(v)+'</button>').join("")+'</div>';
+if(c.type==="claim"){h+='<div class="label">Evidence</div>'+(c.evidence&&c.evidence.length?c.evidence.map(e=>'<div class="ev">'+esc(e.summary||"")+' <span class="kind">'+esc(e.stance||"")+'</span><br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""):'<div class="empty">No literature review yet.</div>')}
+const links=(c.bears_on||[]).map(b=>({id:b.card,rel:b.relation==='supports'?'speaks for':'speaks against'})).concat(DATA.cards.flatMap(o=>(o.bears_on||[]).filter(b=>b.card===id).map(b=>({id:o.id,rel:b.relation==='supports'?'speaks for this':'speaks against this'}))));
+if(links.length)h+='<div class="label">Evidence links (not a proof)</div><div class="rows">'+links.map(l=>'<button class="row" data-go="card:'+l.id+'"><span>'+esc(CARDS[l.id].text)+'</span><span class="kind">'+esc(l.rel)+'</span></button>').join('')+'</div>';
+if(used.length)h+='<div class="label">Used in</div><div class="rows">'+used.map(x=>'<button class="row" data-go="act:'+x.act+'"><span>'+(x.stance==="pro"?"For":"Against")+": "+esc(ACTS[x.act].title)+'</span><span class="kind">open ›</span></button>').join("")+'</div>';
+return h}
+document.addEventListener("keydown",e=>{
+if(mode==="swipe"){const q=queue();if(!q.length)return;
+if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}
+const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip"};if(e.key in m)answer(q[0].id,m[e.key]);return}
+if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
+addEventListener("resize",()=>{layout(false);drawAG()});
+tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();
+}
+</script>
+</body>
+</html>

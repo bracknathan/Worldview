@@ -1,0 +1,9 @@
+{
+  "id": "voting_at_16_gives_voice",
+  "text": "Letting 16-year-olds vote gives young people a voice in politics.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(voting_at_16, young_peoples_voice)",
+  "evidence": [],
+  "human_reviewed": false
+}

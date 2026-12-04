@@ -1,0 +1,9 @@
+{
+  "id": "loss_of_privacy_is_bad",
+  "text": "Loss of privacy is bad.",
+  "type": "value",
+  "topic": "tech",
+  "form": "Bad(loss_of_privacy)",
+  "evidence": [],
+  "human_reviewed": false
+}

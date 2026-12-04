@@ -1,0 +1,10 @@
+{
+  "id": "duel_training_for_looks_obsession_with_appearance_vs_better_health",
+  "text": "The obsession with appearance fed by training for looks weighs more than the better health gained by training your body.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(training_for_looks, obsession_with_appearance, better_health)",
+  "no_form": "Outweighs(training_for_looks, better_health, obsession_with_appearance)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_hunting_causes_suffering",
+  "stance": "con",
+  "act": "hunting",
+  "premises": [
+    "hunting_causes_suffering",
+    "animal_suffering_is_bad"
+  ],
+  "link": "and",
+  "supports": "hunting_is_right",
+  "supports_answer": "no"
+}

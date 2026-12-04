@@ -1,0 +1,12 @@
+{
+  "id": "arg_hate_speech_ban_restricts_speech",
+  "stance": "con",
+  "act": "banning_hate_speech",
+  "premises": [
+    "hate_speech_ban_restricts_speech",
+    "restricted_free_speech_is_bad"
+  ],
+  "link": "and",
+  "supports": "banning_hate_speech_is_right",
+  "supports_answer": "no"
+}

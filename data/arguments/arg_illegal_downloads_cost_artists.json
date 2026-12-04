@@ -1,0 +1,12 @@
+{
+  "id": "arg_illegal_downloads_cost_artists",
+  "stance": "con",
+  "act": "downloading_illegally",
+  "premises": [
+    "illegal_downloads_cost_artists",
+    "artists_losing_income_is_bad"
+  ],
+  "link": "and",
+  "supports": "downloading_illegally_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_sex_is_pleasurable",
+  "stance": "pro",
+  "act": "having_sex",
+  "premises": [
+    "sex_is_pleasurable",
+    "pleasure_is_good"
+  ],
+  "link": "and",
+  "supports": "having_sex_is_right",
+  "supports_answer": "yes"
+}

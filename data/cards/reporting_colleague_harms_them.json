@@ -1,0 +1,9 @@
+{
+  "id": "reporting_colleague_harms_them",
+  "text": "Reporting a colleague who cheats on expenses harms that colleague.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(reporting_a_colleague, harming_a_colleague)",
+  "evidence": [],
+  "human_reviewed": false
+}

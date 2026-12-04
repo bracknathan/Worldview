@@ -1,0 +1,12 @@
+{
+  "id": "arg_training_feeds_obsession",
+  "stance": "con",
+  "act": "training_for_looks",
+  "premises": [
+    "training_feeds_obsession",
+    "obsession_with_appearance_is_bad"
+  ],
+  "link": "and",
+  "supports": "training_for_looks_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "cheating_causes_hurt",
+  "text": "Cheating on a partner causes them emotional hurt.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(cheating_on_a_partner, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

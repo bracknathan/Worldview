@@ -1,0 +1,9 @@
+{
+  "id": "casual_sex_expresses_sexual_freedom",
+  "text": "Casual sex is an expression of sexual freedom.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(having_casual_sex, sexual_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

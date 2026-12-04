@@ -1,0 +1,12 @@
+{
+  "id": "arg_opt_out_overrides_consent",
+  "stance": "con",
+  "act": "opt_out_organ_donation",
+  "premises": [
+    "opt_out_overrides_consent",
+    "deciding_over_others_bodies_is_bad"
+  ],
+  "link": "and",
+  "supports": "opt_out_organ_donation_is_right",
+  "supports_answer": "no"
+}

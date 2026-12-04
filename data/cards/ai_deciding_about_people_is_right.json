@@ -1,0 +1,11 @@
+{
+  "id": "ai_deciding_about_people_is_right",
+  "text": "Let AI make decisions about people, such as hiring.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(ai_deciding_about_people)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(ai_deciding_about_people)",
+  "no_text": "Don't let AI make decisions about people, such as hiring."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "basic_income_reduces_poverty",
+  "text": "An unconditional basic income reduces poverty.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(basic_income, less_poverty)",
+  "evidence": [],
+  "human_reviewed": false
+}

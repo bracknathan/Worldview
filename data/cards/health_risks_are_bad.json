@@ -1,0 +1,9 @@
+{
+  "id": "health_risks_are_bad",
+  "text": "Health risks are bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

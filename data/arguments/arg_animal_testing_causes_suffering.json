@@ -1,0 +1,12 @@
+{
+  "id": "arg_animal_testing_causes_suffering",
+  "stance": "con",
+  "act": "animal_testing_for_medicine",
+  "premises": [
+    "animal_testing_causes_suffering",
+    "animal_suffering_is_bad"
+  ],
+  "link": "and",
+  "supports": "animal_testing_for_medicine_is_right",
+  "supports_answer": "no"
+}

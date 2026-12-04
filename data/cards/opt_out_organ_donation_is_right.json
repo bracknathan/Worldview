@@ -1,0 +1,11 @@
+{
+  "id": "opt_out_organ_donation_is_right",
+  "text": "Make everyone an organ donor unless they opt out.",
+  "type": "should",
+  "topic": "health",
+  "form": "Right(opt_out_organ_donation)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(opt_out_organ_donation)",
+  "no_text": "Don't make everyone an organ donor by default."
+}

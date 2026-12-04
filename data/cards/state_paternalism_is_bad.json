@@ -1,0 +1,9 @@
+{
+  "id": "state_paternalism_is_bad",
+  "text": "The state telling adults how to live is bad.",
+  "type": "value",
+  "topic": "health",
+  "form": "Bad(state_paternalism)",
+  "evidence": [],
+  "human_reviewed": false
+}

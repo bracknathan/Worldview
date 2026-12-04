@@ -1,0 +1,19 @@
+{
+  "id": "success_depends_on_effort",
+  "text": "Whether you succeed in life depends mostly on your own effort.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(success_in_life, depends_mostly_on_effort)",
+  "evidence": [],
+  "bears_on": [
+    {
+      "card": "welfare_weakens_incentive_to_work",
+      "relation": "supports"
+    },
+    {
+      "card": "welfare_protects_the_vulnerable",
+      "relation": "undermines"
+    }
+  ],
+  "human_reviewed": false
+}

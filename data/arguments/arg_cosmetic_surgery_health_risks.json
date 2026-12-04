@@ -1,0 +1,12 @@
+{
+  "id": "arg_cosmetic_surgery_health_risks",
+  "stance": "con",
+  "act": "cosmetic_surgery",
+  "premises": [
+    "cosmetic_surgery_health_risks",
+    "health_risks_are_bad"
+  ],
+  "link": "and",
+  "supports": "cosmetic_surgery_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_animal_testing_enables_medical_progress",
+  "stance": "pro",
+  "act": "animal_testing_for_medicine",
+  "premises": [
+    "animal_testing_enables_medical_progress",
+    "medical_progress_is_good"
+  ],
+  "link": "and",
+  "supports": "animal_testing_for_medicine_is_right",
+  "supports_answer": "yes"
+}

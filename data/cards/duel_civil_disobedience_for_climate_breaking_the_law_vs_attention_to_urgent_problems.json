@@ -1,0 +1,10 @@
+{
+  "id": "duel_civil_disobedience_for_climate_breaking_the_law_vs_attention_to_urgent_problems",
+  "text": "Breaking the law by blocking roads for climate protest weighs more than the public attention that climate road blocks draw.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(civil_disobedience_for_climate, breaking_the_law, attention_to_urgent_problems)",
+  "no_form": "Outweighs(civil_disobedience_for_climate, attention_to_urgent_problems, breaking_the_law)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_voting_restricts_freedom",
+  "stance": "con",
+  "act": "compulsory_voting",
+  "premises": [
+    "compulsory_voting_restricts_freedom",
+    "restricted_freedom_is_bad"
+  ],
+  "link": "and",
+  "supports": "compulsory_voting_is_right",
+  "supports_answer": "no"
+}

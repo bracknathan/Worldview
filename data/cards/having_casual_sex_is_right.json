@@ -1,0 +1,11 @@
+{
+  "id": "having_casual_sex_is_right",
+  "text": "Go ahead and have casual sex.",
+  "type": "should",
+  "topic": "sex",
+  "form": "Right(having_casual_sex)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(having_casual_sex)",
+  "no_text": "You shouldn't have casual sex."
+}

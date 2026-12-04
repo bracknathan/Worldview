@@ -1,0 +1,9 @@
+{
+  "id": "abortion_respects_choice",
+  "text": "Legal abortion respects women's self-determination over their bodies.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, self_determination)",
+  "evidence": [],
+  "human_reviewed": false
+}

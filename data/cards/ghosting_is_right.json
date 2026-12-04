@@ -1,0 +1,11 @@
+{
+  "id": "ghosting_is_right",
+  "text": "Go ahead and ghost people.",
+  "type": "should",
+  "topic": "everyday",
+  "form": "Right(ghosting)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(ghosting)",
+  "no_text": "Don't ghost people."
+}

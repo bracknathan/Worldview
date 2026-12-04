@@ -1,0 +1,9 @@
+{
+  "id": "citizens_first_is_loyal",
+  "text": "A state putting its own citizens first is an expression of loyalty to its community.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(prioritising_own_citizens, loyalty_to_community)",
+  "evidence": [],
+  "human_reviewed": false
+}

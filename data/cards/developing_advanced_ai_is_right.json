@@ -1,0 +1,11 @@
+{
+  "id": "developing_advanced_ai_is_right",
+  "text": "Keep developing advanced AI.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(developing_advanced_ai)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(developing_advanced_ai)",
+  "no_text": "Stop developing advanced AI."
+}

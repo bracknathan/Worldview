@@ -1,0 +1,9 @@
+{
+  "id": "donating_leaves_less_money",
+  "text": "Donating 10% of your income leaves less money for yourself and your family.",
+  "type": "claim",
+  "topic": "core",
+  "form": "Has(donating_ten_percent, less_money_for_own_family)",
+  "evidence": [],
+  "human_reviewed": false
+}

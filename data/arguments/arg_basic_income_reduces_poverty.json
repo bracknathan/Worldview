@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_reduces_poverty",
+  "stance": "pro",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_reduces_poverty",
+    "less_poverty_is_good"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "yes"
+}

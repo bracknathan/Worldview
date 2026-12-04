@@ -1,0 +1,9 @@
+{
+  "id": "harming_a_colleague_is_bad",
+  "text": "Harming a colleague is bad.",
+  "type": "value",
+  "topic": "everyday",
+  "form": "Bad(harming_a_colleague)",
+  "evidence": [],
+  "human_reviewed": false
+}

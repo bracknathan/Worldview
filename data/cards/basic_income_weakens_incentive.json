@@ -1,0 +1,9 @@
+{
+  "id": "basic_income_weakens_incentive",
+  "text": "An unconditional basic income weakens the incentive to work.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(basic_income, weaker_incentive_to_work)",
+  "evidence": [],
+  "human_reviewed": false
+}

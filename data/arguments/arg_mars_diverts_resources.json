@@ -1,0 +1,12 @@
+{
+  "id": "arg_mars_diverts_resources",
+  "stance": "con",
+  "act": "colonising_mars",
+  "premises": [
+    "mars_diverts_resources",
+    "diverted_resources_is_bad"
+  ],
+  "link": "and",
+  "supports": "colonising_mars_is_right",
+  "supports_answer": "no"
+}

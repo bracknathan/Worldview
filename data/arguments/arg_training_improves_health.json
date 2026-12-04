@@ -1,0 +1,12 @@
+{
+  "id": "arg_training_improves_health",
+  "stance": "pro",
+  "act": "training_for_looks",
+  "premises": [
+    "training_improves_health",
+    "better_health_is_good"
+  ],
+  "link": "and",
+  "supports": "training_for_looks_is_right",
+  "supports_answer": "yes"
+}

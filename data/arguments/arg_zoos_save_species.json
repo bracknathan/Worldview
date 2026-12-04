@@ -1,0 +1,12 @@
+{
+  "id": "arg_zoos_save_species",
+  "stance": "pro",
+  "act": "keeping_animals_in_zoos",
+  "premises": [
+    "zoos_save_species",
+    "species_conservation_is_good"
+  ],
+  "link": "and",
+  "supports": "keeping_animals_in_zoos_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "training_feeds_obsession",
+  "text": "Training your body for looks feeds an obsession with appearance.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(training_for_looks, obsession_with_appearance)",
+  "evidence": [],
+  "human_reviewed": false
+}

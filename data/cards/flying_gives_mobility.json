@@ -1,0 +1,9 @@
+{
+  "id": "flying_gives_mobility",
+  "text": "Flying gives people mobility.",
+  "type": "claim",
+  "topic": "climate",
+  "form": "Has(flying, mobility)",
+  "evidence": [],
+  "human_reviewed": false
+}

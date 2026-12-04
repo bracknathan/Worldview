@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_worsens_labour_shortage",
+  "stance": "con",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_worsens_labour_shortage",
+    "labour_shortage_is_bad"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "no"
+}

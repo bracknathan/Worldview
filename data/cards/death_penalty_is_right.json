@@ -1,0 +1,11 @@
+{
+  "id": "death_penalty_is_right",
+  "text": "Allow the death penalty.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(death_penalty)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(death_penalty)",
+  "no_text": "Don't allow the death penalty."
+}

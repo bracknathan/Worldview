@@ -1,0 +1,12 @@
+{
+  "id": "arg_hunting_keeps_populations_healthy",
+  "stance": "pro",
+  "act": "hunting",
+  "premises": [
+    "hunting_keeps_populations_healthy",
+    "healthy_wildlife_populations_is_good"
+  ],
+  "link": "and",
+  "supports": "hunting_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "suffering_is_bad",
+  "text": "Suffering is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

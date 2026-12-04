@@ -1,0 +1,9 @@
+{
+  "id": "zoos_teach_people",
+  "text": "Zoos help people learn about animals.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(keeping_animals_in_zoos, learning_about_animals)",
+  "evidence": [],
+  "human_reviewed": false
+}

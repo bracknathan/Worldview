@@ -1,0 +1,9 @@
+{
+  "id": "dishonesty_is_bad",
+  "text": "Dishonesty is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(dishonesty)",
+  "evidence": [],
+  "human_reviewed": false
+}

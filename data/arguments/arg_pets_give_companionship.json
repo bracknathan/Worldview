@@ -1,0 +1,12 @@
+{
+  "id": "arg_pets_give_companionship",
+  "stance": "pro",
+  "act": "keeping_pets",
+  "premises": [
+    "pets_give_companionship",
+    "companionship_is_good"
+  ],
+  "link": "and",
+  "supports": "keeping_pets_is_right",
+  "supports_answer": "yes"
+}

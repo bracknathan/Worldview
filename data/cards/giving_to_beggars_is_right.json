@@ -1,0 +1,11 @@
+{
+  "id": "giving_to_beggars_is_right",
+  "text": "Give money to people who beg.",
+  "type": "should",
+  "topic": "everyday",
+  "form": "Right(giving_to_beggars)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(giving_to_beggars)",
+  "no_text": "Don't give money to people who beg."
+}

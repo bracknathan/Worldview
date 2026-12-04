@@ -1,0 +1,9 @@
+{
+  "id": "better_health_is_good",
+  "text": "Better health is good.",
+  "type": "value",
+  "topic": "health",
+  "form": "Good(better_health)",
+  "evidence": [],
+  "human_reviewed": false
+}

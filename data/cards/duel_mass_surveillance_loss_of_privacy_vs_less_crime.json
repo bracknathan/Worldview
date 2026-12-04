@@ -1,0 +1,10 @@
+{
+  "id": "duel_mass_surveillance_loss_of_privacy_vs_less_crime",
+  "text": "The loss of privacy from more surveillance weighs more than the reduction in crime from more surveillance.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(mass_surveillance, loss_of_privacy, less_crime)",
+  "no_form": "Outweighs(mass_surveillance, less_crime, loss_of_privacy)",
+  "evidence": [],
+  "human_reviewed": false
+}

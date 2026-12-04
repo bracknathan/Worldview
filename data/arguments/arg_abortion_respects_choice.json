@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_respects_choice",
+  "stance": "pro",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_respects_choice",
+    "self_determination_is_good"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "yes"
+}

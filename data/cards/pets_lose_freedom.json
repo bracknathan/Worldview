@@ -1,0 +1,9 @@
+{
+  "id": "pets_lose_freedom",
+  "text": "Keeping pets restricts the freedom of animals.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(keeping_pets, restricted_animal_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

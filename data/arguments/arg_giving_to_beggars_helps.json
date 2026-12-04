@@ -1,0 +1,12 @@
+{
+  "id": "arg_giving_to_beggars_helps",
+  "stance": "pro",
+  "act": "giving_to_beggars",
+  "premises": [
+    "giving_to_beggars_helps",
+    "helping_someone_in_need_is_good"
+  ],
+  "link": "and",
+  "supports": "giving_to_beggars_is_right",
+  "supports_answer": "yes"
+}

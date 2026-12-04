@@ -1,0 +1,9 @@
+{
+  "id": "harm_to_children_is_bad",
+  "text": "Physical harm to children is bad.",
+  "type": "value",
+  "topic": "sex",
+  "form": "Bad(harm_to_children)",
+  "evidence": [],
+  "human_reviewed": false
+}

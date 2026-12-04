@@ -1,0 +1,11 @@
+{
+  "id": "eating_meat_is_right",
+  "text": "Go ahead and eat meat.",
+  "type": "should",
+  "topic": "animals",
+  "form": "Right(eating_meat)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(eating_meat)",
+  "no_text": "You shouldn't eat meat."
+}

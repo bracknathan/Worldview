@@ -1,0 +1,12 @@
+{
+  "id": "arg_spanking_teaches_discipline",
+  "stance": "pro",
+  "act": "spanking_children",
+  "premises": [
+    "spanking_teaches_discipline",
+    "teaching_discipline_is_good"
+  ],
+  "link": "and",
+  "supports": "spanking_children_is_right",
+  "supports_answer": "yes"
+}

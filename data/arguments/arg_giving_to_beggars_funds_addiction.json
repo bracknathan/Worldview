@@ -1,0 +1,12 @@
+{
+  "id": "arg_giving_to_beggars_funds_addiction",
+  "stance": "con",
+  "act": "giving_to_beggars",
+  "premises": [
+    "giving_to_beggars_funds_addiction",
+    "funding_addiction_is_bad"
+  ],
+  "link": "and",
+  "supports": "giving_to_beggars_is_right",
+  "supports_answer": "no"
+}

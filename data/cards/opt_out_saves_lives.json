@@ -1,0 +1,9 @@
+{
+  "id": "opt_out_saves_lives",
+  "text": "Making everyone an organ donor unless they opt out saves lives.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, saving_lives)",
+  "evidence": [],
+  "human_reviewed": false
+}

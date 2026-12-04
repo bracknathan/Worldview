@@ -1,0 +1,9 @@
+{
+  "id": "gift_lie_spares_feelings",
+  "text": "Saying you like a gift you don't like spares the giver's feelings.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(lying_about_a_gift, sparing_feelings)",
+  "evidence": [],
+  "human_reviewed": false
+}

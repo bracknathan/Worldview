@@ -1,0 +1,10 @@
+{
+  "id": "duel_expanding_welfare_state_higher_taxes_vs_less_poverty",
+  "text": "The higher taxes of a bigger welfare state weigh more than the lower poverty achieved by a bigger welfare state.",
+  "type": "tradeoff",
+  "topic": "politics",
+  "form": "Outweighs(expanding_welfare_state, higher_taxes, less_poverty)",
+  "evidence": [],
+  "no_form": "Outweighs(expanding_welfare_state, less_poverty, higher_taxes)",
+  "human_reviewed": false
+}

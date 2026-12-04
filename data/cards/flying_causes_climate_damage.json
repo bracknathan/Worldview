@@ -1,0 +1,9 @@
+{
+  "id": "flying_causes_climate_damage",
+  "text": "Flying contributes to climate damage.",
+  "type": "claim",
+  "topic": "climate",
+  "form": "Has(flying, climate_damage)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "training_improves_health",
+  "text": "Training your body for looks also improves your health.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(training_for_looks, better_health)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "legalising_cannabis_is_right",
+  "text": "Legalise cannabis.",
+  "type": "should",
+  "topic": "health",
+  "form": "Right(legalising_cannabis)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(legalising_cannabis)",
+  "no_text": "Don't legalise cannabis."
+}

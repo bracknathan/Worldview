@@ -1,0 +1,12 @@
+{
+  "id": "arg_ai_decisions_lack_accountability",
+  "stance": "con",
+  "act": "ai_deciding_about_people",
+  "premises": [
+    "ai_decisions_lack_accountability",
+    "no_accountability_is_bad"
+  ],
+  "link": "and",
+  "supports": "ai_deciding_about_people_is_right",
+  "supports_answer": "no"
+}

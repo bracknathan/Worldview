@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_weakens_incentive",
+  "stance": "con",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_weakens_incentive",
+    "weaker_incentive_to_work_is_bad"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "no"
+}

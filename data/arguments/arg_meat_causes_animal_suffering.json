@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_causes_animal_suffering",
+  "stance": "con",
+  "act": "eating_meat",
+  "premises": [
+    "meat_causes_animal_suffering",
+    "animal_suffering_is_bad"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "no"
+}

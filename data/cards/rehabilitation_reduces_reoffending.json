@@ -1,0 +1,9 @@
+{
+  "id": "rehabilitation_reduces_reoffending",
+  "text": "Prisons focused on rehabilitation reduce crime by lowering reoffending.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(rehabilitation_over_punishment, less_crime)",
+  "evidence": [],
+  "human_reviewed": false
+}

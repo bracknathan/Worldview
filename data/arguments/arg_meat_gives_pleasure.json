@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_gives_pleasure",
+  "stance": "pro",
+  "act": "eating_meat",
+  "premises": [
+    "meat_gives_pleasure",
+    "pleasure_is_good"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "yes"
+}

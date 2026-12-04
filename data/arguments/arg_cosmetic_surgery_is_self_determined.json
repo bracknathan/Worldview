@@ -1,0 +1,12 @@
+{
+  "id": "arg_cosmetic_surgery_is_self_determined",
+  "stance": "pro",
+  "act": "cosmetic_surgery",
+  "premises": [
+    "cosmetic_surgery_is_self_determined",
+    "self_determination_is_good"
+  ],
+  "link": "and",
+  "supports": "cosmetic_surgery_is_right",
+  "supports_answer": "yes"
+}

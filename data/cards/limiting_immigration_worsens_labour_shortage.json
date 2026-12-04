@@ -1,0 +1,9 @@
+{
+  "id": "limiting_immigration_worsens_labour_shortage",
+  "text": "Limiting immigration would worsen labour shortages.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, labour_shortage)",
+  "evidence": [],
+  "human_reviewed": false
+}

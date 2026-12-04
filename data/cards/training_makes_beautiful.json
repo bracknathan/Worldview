@@ -1,0 +1,9 @@
+{
+  "id": "training_makes_beautiful",
+  "text": "Training your body for looks makes it more beautiful.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(training_for_looks, beauty)",
+  "evidence": [],
+  "human_reviewed": false
+}

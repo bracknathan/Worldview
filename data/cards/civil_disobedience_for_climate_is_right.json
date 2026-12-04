@@ -1,0 +1,11 @@
+{
+  "id": "civil_disobedience_for_climate_is_right",
+  "text": "Blocking roads for climate protest is justified.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(civil_disobedience_for_climate)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(civil_disobedience_for_climate)",
+  "no_text": "Blocking roads for climate protest is not justified."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "beauty_is_good",
+  "text": "Beauty is good.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(beauty)",
+  "evidence": [],
+  "human_reviewed": false
+}

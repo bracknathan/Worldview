@@ -1,0 +1,9 @@
+{
+  "id": "cosmetic_surgery_is_self_determined",
+  "text": "Cosmetic surgery is an expression of self-determination over your own body.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(cosmetic_surgery, self_determination)",
+  "evidence": [],
+  "human_reviewed": false
+}

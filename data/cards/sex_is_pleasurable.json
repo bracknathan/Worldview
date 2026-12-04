@@ -1,0 +1,9 @@
+{
+  "id": "sex_is_pleasurable",
+  "text": "Sex is pleasurable.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(having_sex, pleasure)",
+  "evidence": [],
+  "human_reviewed": false
+}

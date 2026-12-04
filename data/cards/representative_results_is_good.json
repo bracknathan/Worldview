@@ -1,0 +1,9 @@
+{
+  "id": "representative_results_is_good",
+  "text": "Election results that represent the whole population are good.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Good(representative_results)",
+  "evidence": [],
+  "human_reviewed": false
+}

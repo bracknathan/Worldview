@@ -1,0 +1,9 @@
+{
+  "id": "cheating_is_betrayal",
+  "text": "Cheating on a partner betrays someone who trusts you.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(cheating_on_a_partner, betrayal)",
+  "evidence": [],
+  "human_reviewed": false
+}

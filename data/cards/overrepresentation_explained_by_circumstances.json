@@ -1,0 +1,15 @@
+{
+  "id": "overrepresentation_explained_by_circumstances",
+  "text": "Among people of the same age, sex and income, those with a migration background are hardly more often recorded in crime statistics than others.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(overrepresentation_in_crime_statistics, explained_by_age_sex_income)",
+  "evidence": [],
+  "bears_on": [
+    {
+      "card": "limiting_immigration_reduces_crime",
+      "relation": "undermines"
+    }
+  ],
+  "human_reviewed": false
+}

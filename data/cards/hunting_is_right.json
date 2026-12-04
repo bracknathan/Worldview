@@ -1,0 +1,11 @@
+{
+  "id": "hunting_is_right",
+  "text": "Allow hunting.",
+  "type": "should",
+  "topic": "animals",
+  "form": "Right(hunting)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(hunting)",
+  "no_text": "Don't allow hunting."
+}

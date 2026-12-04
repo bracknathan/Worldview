@@ -1,0 +1,10 @@
+{
+  "id": "duel_ghosting_emotional_hurt_vs_avoiding_awkwardness",
+  "text": "The emotional hurt that ghosting causes weighs more than the awkward conversation that ghosting avoids.",
+  "type": "tradeoff",
+  "topic": "everyday",
+  "form": "Outweighs(ghosting, emotional_hurt, avoiding_awkwardness)",
+  "no_form": "Outweighs(ghosting, avoiding_awkwardness, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

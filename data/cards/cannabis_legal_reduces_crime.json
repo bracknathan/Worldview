@@ -1,0 +1,9 @@
+{
+  "id": "cannabis_legal_reduces_crime",
+  "text": "Legalising cannabis reduces crime by shrinking the black market.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, less_crime)",
+  "evidence": [],
+  "human_reviewed": false
+}

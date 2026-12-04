@@ -1,0 +1,9 @@
+{
+  "id": "not_hiring_on_merit_is_bad",
+  "text": "Choosing people for reasons other than merit is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(not_hiring_on_merit)",
+  "evidence": [],
+  "human_reviewed": false
+}

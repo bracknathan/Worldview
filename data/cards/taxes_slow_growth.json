@@ -1,0 +1,9 @@
+{
+  "id": "taxes_slow_growth",
+  "text": "Raising taxes on the rich from today's level slows economic growth.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, slower_growth)",
+  "evidence": [],
+  "human_reviewed": false
+}

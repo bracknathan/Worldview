@@ -1,0 +1,9 @@
+{
+  "id": "ai_decisions_reduce_bias",
+  "text": "Letting AI make decisions about people, such as hiring, reduces human bias.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(ai_deciding_about_people, less_bias)",
+  "evidence": [],
+  "human_reviewed": false
+}

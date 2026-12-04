@@ -1,0 +1,12 @@
+{
+  "id": "arg_telling_friend_gives_truth",
+  "stance": "pro",
+  "act": "telling_a_friend_about_cheating",
+  "premises": [
+    "telling_friend_gives_truth",
+    "knowing_the_truth_is_good"
+  ],
+  "link": "and",
+  "supports": "telling_a_friend_about_cheating_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "hate_speech_ban_restricts_speech",
+  "text": "Banning hate speech restricts free speech.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(banning_hate_speech, restricted_free_speech)",
+  "evidence": [],
+  "human_reviewed": false
+}

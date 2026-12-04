@@ -1,0 +1,11 @@
+{
+  "id": "training_for_looks_is_right",
+  "text": "Go ahead and train your body to look good.",
+  "type": "should",
+  "topic": "health",
+  "form": "Right(training_for_looks)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(training_for_looks)",
+  "no_text": "Don't train your body just for looks."
+}

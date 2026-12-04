@@ -1,0 +1,12 @@
+{
+  "id": "arg_zoos_cause_animal_suffering",
+  "stance": "con",
+  "act": "keeping_animals_in_zoos",
+  "premises": [
+    "zoos_cause_animal_suffering",
+    "animal_suffering_is_bad"
+  ],
+  "link": "and",
+  "supports": "keeping_animals_in_zoos_is_right",
+  "supports_answer": "no"
+}

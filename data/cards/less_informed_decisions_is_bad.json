@@ -1,0 +1,9 @@
+{
+  "id": "less_informed_decisions_is_bad",
+  "text": "Less informed voting decisions are bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(less_informed_decisions)",
+  "evidence": [],
+  "human_reviewed": false
+}

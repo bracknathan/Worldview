@@ -1,0 +1,9 @@
+{
+  "id": "pets_give_companionship",
+  "text": "Keeping pets gives people companionship.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(keeping_pets, companionship)",
+  "evidence": [],
+  "human_reviewed": false
+}

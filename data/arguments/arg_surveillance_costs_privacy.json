@@ -1,0 +1,12 @@
+{
+  "id": "arg_surveillance_costs_privacy",
+  "stance": "con",
+  "act": "mass_surveillance",
+  "premises": [
+    "surveillance_costs_privacy",
+    "loss_of_privacy_is_bad"
+  ],
+  "link": "and",
+  "supports": "mass_surveillance_is_right",
+  "supports_answer": "no"
+}

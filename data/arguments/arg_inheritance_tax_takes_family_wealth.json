@@ -1,0 +1,12 @@
+{
+  "id": "arg_inheritance_tax_takes_family_wealth",
+  "stance": "con",
+  "act": "high_inheritance_tax",
+  "premises": [
+    "inheritance_tax_takes_family_wealth",
+    "taking_family_wealth_is_bad"
+  ],
+  "link": "and",
+  "supports": "high_inheritance_tax_is_right",
+  "supports_answer": "no"
+}

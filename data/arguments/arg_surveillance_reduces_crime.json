@@ -1,0 +1,12 @@
+{
+  "id": "arg_surveillance_reduces_crime",
+  "stance": "pro",
+  "act": "mass_surveillance",
+  "premises": [
+    "surveillance_reduces_crime",
+    "less_crime_is_good"
+  ],
+  "link": "and",
+  "supports": "mass_surveillance_is_right",
+  "supports_answer": "yes"
+}

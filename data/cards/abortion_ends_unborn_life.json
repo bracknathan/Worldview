@@ -1,0 +1,9 @@
+{
+  "id": "abortion_ends_unborn_life",
+  "text": "Abortion ends an unborn human life.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, ending_unborn_life)",
+  "evidence": [],
+  "human_reviewed": false
+}

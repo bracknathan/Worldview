@@ -1,0 +1,11 @@
+{
+  "id": "rehabilitation_over_punishment_is_right",
+  "text": "Focus prisons on rehabilitation rather than punishment.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(rehabilitation_over_punishment)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(rehabilitation_over_punishment)",
+  "no_text": "Don't focus prisons on rehabilitation rather than punishment."
+}

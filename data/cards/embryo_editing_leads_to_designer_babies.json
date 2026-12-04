@@ -1,0 +1,9 @@
+{
+  "id": "embryo_editing_leads_to_designer_babies",
+  "text": "Editing the genes of embryos leads to designer babies.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(editing_embryos, designer_babies)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "children_give_meaning",
+  "text": "Having children gives parents a meaningful life.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, meaningful_life)",
+  "evidence": [],
+  "human_reviewed": false
+}

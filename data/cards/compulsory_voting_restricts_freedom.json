@@ -1,0 +1,9 @@
+{
+  "id": "compulsory_voting_restricts_freedom",
+  "text": "Compulsory voting restricts people's freedom.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_voting, restricted_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_open_relationship_causes_jealousy",
+  "stance": "con",
+  "act": "open_relationship",
+  "premises": [
+    "open_relationship_causes_jealousy",
+    "jealousy_is_bad"
+  ],
+  "link": "and",
+  "supports": "open_relationship_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "gift_lie_is_dishonest",
+  "text": "Saying you like a gift you don't like is dishonest.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(lying_about_a_gift, dishonesty)",
+  "evidence": [],
+  "human_reviewed": false
+}

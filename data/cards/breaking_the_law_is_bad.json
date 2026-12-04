@@ -1,0 +1,9 @@
+{
+  "id": "breaking_the_law_is_bad",
+  "text": "Breaking the law is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(breaking_the_law)",
+  "evidence": [],
+  "human_reviewed": false
+}

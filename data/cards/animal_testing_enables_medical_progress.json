@@ -1,0 +1,9 @@
+{
+  "id": "animal_testing_enables_medical_progress",
+  "text": "Animal testing enables medical progress.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(animal_testing_for_medicine, medical_progress)",
+  "evidence": [],
+  "human_reviewed": false
+}

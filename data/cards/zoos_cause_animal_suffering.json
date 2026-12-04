@@ -1,0 +1,9 @@
+{
+  "id": "zoos_cause_animal_suffering",
+  "text": "Keeping animals in zoos causes animal suffering.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(keeping_animals_in_zoos, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

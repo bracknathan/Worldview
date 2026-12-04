@@ -1,0 +1,12 @@
+{
+  "id": "arg_ghosting_avoids_awkwardness",
+  "stance": "pro",
+  "act": "ghosting",
+  "premises": [
+    "ghosting_avoids_awkwardness",
+    "avoiding_awkwardness_is_good"
+  ],
+  "link": "and",
+  "supports": "ghosting_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "social_media_ban_restricts_freedom",
+  "text": "Banning social media for under-16s restricts young people's freedom.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, restricted_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

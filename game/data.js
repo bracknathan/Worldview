@@ -1,0 +1,5024 @@
+window.WV_DATA = {
+ "cards": [
+  {
+   "id": "abortion_ends_unborn_life",
+   "text": "Abortion ends an unborn human life.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "abortion_respects_choice",
+   "text": "Legal abortion respects women's self-determination over their bodies.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "advanced_ai_risks_humanity",
+   "text": "Developing advanced AI creates risks to the survival of humanity.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(developing_advanced_ai, risk_to_humanity)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "advanced_ai_speeds_medicine",
+   "text": "Developing advanced AI speeds up medical progress.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(developing_advanced_ai, medical_progress)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ai_deciding_about_people_is_right",
+   "text": "Let AI make decisions about people, such as hiring.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(ai_deciding_about_people)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(ai_deciding_about_people)",
+   "no_text": "Don't let AI make decisions about people, such as hiring."
+  },
+  {
+   "id": "ai_decisions_lack_accountability",
+   "text": "When AI makes decisions about people, no one is clearly accountable.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(ai_deciding_about_people, no_accountability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ai_decisions_reduce_bias",
+   "text": "Letting AI make decisions about people, such as hiring, reduces human bias.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(ai_deciding_about_people, less_bias)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ambition_is_good",
+   "text": "Ambition is good.",
+   "type": "value",
+   "topic": "mind",
+   "form": "Good(ambition)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "animal_suffering_is_bad",
+   "text": "Animal suffering is bad.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Bad(animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "animal_testing_causes_suffering",
+   "text": "Animal testing causes animal suffering.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(animal_testing_for_medicine, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "animal_testing_enables_medical_progress",
+   "text": "Animal testing enables medical progress.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(animal_testing_for_medicine, medical_progress)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "animal_testing_for_medicine_is_right",
+   "text": "Allow animal testing for medicine.",
+   "type": "should",
+   "topic": "animals",
+   "form": "Right(animal_testing_for_medicine)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(animal_testing_for_medicine)",
+   "no_text": "Don't allow animal testing for medicine."
+  },
+  {
+   "id": "artists_losing_income_is_bad",
+   "text": "Artists losing income is bad.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Bad(artists_losing_income)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "assisted_dying_ends_suffering",
+   "text": "Legal assisted dying lets people end unbearable suffering.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, ending_unbearable_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "assisted_dying_is_right",
+   "text": "Legalise assisted dying.",
+   "type": "should",
+   "topic": "life",
+   "form": "Right(assisted_dying)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(assisted_dying)",
+   "no_text": "Don't legalise assisted dying."
+  },
+  {
+   "id": "assisted_dying_pressures_vulnerable",
+   "text": "Legal assisted dying makes vulnerable people feel pressured to die.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, pressure_on_vulnerable_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "assisted_dying_respects_choice",
+   "text": "Legal assisted dying respects people's self-determination over their own death.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "attention_to_urgent_problems_is_good",
+   "text": "Public attention to urgent problems is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(attention_to_urgent_problems)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "avoiding_awkwardness_is_good",
+   "text": "Avoiding an awkward conversation is good.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Good(avoiding_awkwardness)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "banning_hate_speech_is_right",
+   "text": "Ban hate speech.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(banning_hate_speech)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(banning_hate_speech)",
+   "no_text": "Don't ban hate speech."
+  },
+  {
+   "id": "banning_social_media_under_16_is_right",
+   "text": "Ban social media for under-16s.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(banning_social_media_under_16)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(banning_social_media_under_16)",
+   "no_text": "Don't ban social media for under-16s."
+  },
+  {
+   "id": "basic_income_is_right",
+   "text": "Introduce an unconditional basic income.",
+   "type": "should",
+   "topic": "econ",
+   "form": "Right(basic_income)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(basic_income)",
+   "no_text": "Don't introduce an unconditional basic income."
+  },
+  {
+   "id": "basic_income_means_higher_taxes",
+   "text": "An unconditional basic income means higher taxes.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "basic_income_reduces_poverty",
+   "text": "An unconditional basic income reduces poverty.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, less_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "basic_income_weakens_incentive",
+   "text": "An unconditional basic income weakens the incentive to work.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "beauty_is_good",
+   "text": "Beauty is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(beauty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "being_natural_is_good",
+   "text": "Being natural is good.",
+   "type": "value",
+   "topic": "nature",
+   "form": "Good(natural)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "betrayal_is_bad",
+   "text": "Betraying someone who trusts you is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(betrayal)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "better_health_is_good",
+   "text": "Better health is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(better_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "better_public_health_is_good",
+   "text": "Better public health is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(better_public_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "blame_requires_free_choice",
+   "text": "People can only be blamed for what they freely chose.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "breaking_the_law_is_bad",
+   "text": "Breaking the law is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(breaking_the_law)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_health_risks",
+   "text": "Legalising cannabis increases health risks from its use.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_reduces_crime",
+   "text": "Legalising cannabis reduces crime by shrinking the black market.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, less_crime)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_respects_choice",
+   "text": "Legalising cannabis respects adults' self-determination.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "casual_sex_causes_emotional_hurt",
+   "text": "Casual sex often causes emotional hurt.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(having_casual_sex, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "casual_sex_expresses_sexual_freedom",
+   "text": "Casual sex is an expression of sexual freedom.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(having_casual_sex, sexual_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "casual_sex_has_health_risks",
+   "text": "Casual sex carries health risks, such as sexually transmitted infections.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(having_casual_sex, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "casual_sex_is_pleasurable",
+   "text": "Casual sex is pleasurable.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(having_casual_sex, pleasure)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cheating_causes_hurt",
+   "text": "Cheating on a partner causes them emotional hurt.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(cheating_on_a_partner, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cheating_gives_pleasure",
+   "text": "Cheating on a partner gives pleasure.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(cheating_on_a_partner, pleasure)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cheating_is_betrayal",
+   "text": "Cheating on a partner betrays someone who trusts you.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(cheating_on_a_partner, betrayal)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cheating_on_a_partner_is_right",
+   "text": "Cheating on a partner can be okay.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(cheating_on_a_partner)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(cheating_on_a_partner)",
+   "no_text": "Never cheat on a partner."
+  },
+  {
+   "id": "children_give_meaning",
+   "text": "Having children gives parents a meaningful life.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, meaningful_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "children_will_suffer",
+   "text": "Having a child exposes a new person to the suffering of life.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "citizens_first_is_loyal",
+   "text": "A state putting its own citizens first is an expression of loyalty to its community.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(prioritising_own_citizens, loyalty_to_community)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "citizens_first_treats_unequally",
+   "text": "A state putting its own citizens first treats people unequally because of where they were born.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(prioritising_own_citizens, unequal_treatment_by_origin)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "civil_disobedience_for_climate_is_right",
+   "text": "Blocking roads for climate protest is justified.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(civil_disobedience_for_climate)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(civil_disobedience_for_climate)",
+   "no_text": "Blocking roads for climate protest is not justified."
+  },
+  {
+   "id": "climate_damage_is_bad",
+   "text": "Climate damage is bad.",
+   "type": "value",
+   "topic": "climate",
+   "form": "Bad(climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "colonising_mars_is_right",
+   "text": "Colonise Mars.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(colonising_mars)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(colonising_mars)",
+   "no_text": "Don't colonise Mars."
+  },
+  {
+   "id": "companionship_is_good",
+   "text": "Companionship is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(companionship)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_service_builds_cohesion",
+   "text": "Compulsory military or civil service strengthens social cohesion.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, social_cohesion)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_service_is_right",
+   "text": "Make military or civil service compulsory.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(compulsory_service)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(compulsory_service)",
+   "no_text": "Don't make military or civil service compulsory."
+  },
+  {
+   "id": "compulsory_service_restricts_freedom",
+   "text": "Compulsory military or civil service restricts people's freedom.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_voting_is_representative",
+   "text": "Compulsory voting makes election results represent the whole population.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_voting, representative_results)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_voting_is_right",
+   "text": "Make voting compulsory.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(compulsory_voting)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(compulsory_voting)",
+   "no_text": "Don't make voting compulsory."
+  },
+  {
+   "id": "compulsory_voting_restricts_freedom",
+   "text": "Compulsory voting restricts people's freedom.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_voting, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cosmetic_surgery_health_risks",
+   "text": "Cosmetic surgery carries health risks.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(cosmetic_surgery, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "cosmetic_surgery_is_right",
+   "text": "Go ahead and have cosmetic surgery if you want it.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(cosmetic_surgery)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(cosmetic_surgery)",
+   "no_text": "Don't have cosmetic surgery."
+  },
+  {
+   "id": "cosmetic_surgery_is_self_determined",
+   "text": "Cosmetic surgery is an expression of self-determination over your own body.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(cosmetic_surgery, self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "courage_is_good",
+   "text": "Courage is good.",
+   "type": "value",
+   "topic": "mind",
+   "form": "Good(courage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "death_penalty_executes_innocents",
+   "text": "With the death penalty, some innocent people get executed.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "death_penalty_is_just_retribution",
+   "text": "The death penalty gives the worst criminals the punishment they deserve.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, just_retribution)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "death_penalty_is_right",
+   "text": "Allow the death penalty.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(death_penalty)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(death_penalty)",
+   "no_text": "Don't allow the death penalty."
+  },
+  {
+   "id": "deciding_over_others_bodies_is_bad",
+   "text": "Deciding over someone's body without their explicit consent is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "designer_babies_is_bad",
+   "text": "Designer babies are bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(designer_babies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "developing_advanced_ai_is_right",
+   "text": "Keep developing advanced AI.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(developing_advanced_ai)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(developing_advanced_ai)",
+   "no_text": "Stop developing advanced AI."
+  },
+  {
+   "id": "direct_democracy_decides_better",
+   "text": "Direct democracy leads to better decisions than leaving them to experts.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "dishonesty_is_bad",
+   "text": "Dishonesty is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(dishonesty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "disrespect_is_bad",
+   "text": "Treating people with disrespect is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(disrespect)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "disrupting_uninvolved_people_is_bad",
+   "text": "Disrupting the lives of uninvolved people is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(disrupting_uninvolved_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "diverted_resources_is_bad",
+   "text": "Diverting resources away from urgent problems is bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(diverted_resources)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "donating_leaves_less_money",
+   "text": "Donating 10% of your income leaves less money for yourself and your family.",
+   "type": "claim",
+   "topic": "core",
+   "form": "Has(donating_ten_percent, less_money_for_own_family)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "donating_reduces_poverty",
+   "text": "Donating 10% of your income to effective charities reduces poverty.",
+   "type": "claim",
+   "topic": "core",
+   "form": "Has(donating_ten_percent, less_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "donating_ten_percent_is_right",
+   "text": "Donate 10% of your income to the global poor.",
+   "type": "should",
+   "topic": "core",
+   "form": "Right(donating_ten_percent)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(donating_ten_percent)",
+   "no_text": "You don't have to donate 10% of your income."
+  },
+  {
+   "id": "downloading_illegally_is_right",
+   "text": "Go ahead and download films illegally.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(downloading_illegally)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(downloading_illegally)",
+   "no_text": "Don't download films illegally."
+  },
+  {
+   "id": "duel_ai_deciding_about_people_no_accountability_vs_less_bias",
+   "text": "The lack of accountability when AI makes decisions about people weighs more than the reduced human bias when AI makes decisions about people.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(ai_deciding_about_people, no_accountability, less_bias)",
+   "no_form": "Outweighs(ai_deciding_about_people, less_bias, no_accountability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_animal_testing_for_medicine_animal_suffering_vs_medical_progress",
+   "text": "The animal suffering caused by animal testing weighs more than the medical progress that animal testing enables.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(animal_testing_for_medicine, animal_suffering, medical_progress)",
+   "no_form": "Outweighs(animal_testing_for_medicine, medical_progress, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_ending_unbearable_suffering",
+   "text": "The pressure on vulnerable people from legal assisted dying weighs more than the unbearable suffering that legal assisted dying ends.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, pressure_on_vulnerable_people, ending_unbearable_suffering)",
+   "no_form": "Outweighs(assisted_dying, ending_unbearable_suffering, pressure_on_vulnerable_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_self_determination",
+   "text": "The pressure on vulnerable people from legal assisted dying weighs more than the self-determination over one's death that legal assisted dying respects.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, pressure_on_vulnerable_people, self_determination)",
+   "no_form": "Outweighs(assisted_dying, self_determination, pressure_on_vulnerable_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_hate_speech_restricted_free_speech_vs_protecting_minorities",
+   "text": "The restriction of free speech by a ban on hate speech weighs more than the protection of minorities that a ban on hate speech gives.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(banning_hate_speech, restricted_free_speech, protecting_minorities)",
+   "no_form": "Outweighs(banning_hate_speech, protecting_minorities, restricted_free_speech)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_restricted_freedom_vs_youth_mental_health",
+   "text": "The restricted freedom of young people under a social media ban weighs more than the better mental health of young people from banning social media for under-16s.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, restricted_freedom, youth_mental_health)",
+   "no_form": "Outweighs(banning_social_media_under_16, youth_mental_health, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_higher_taxes_vs_less_poverty",
+   "text": "The higher taxes needed for a basic income weigh more than the lower poverty achieved by a basic income.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, higher_taxes, less_poverty)",
+   "no_form": "Outweighs(basic_income, less_poverty, higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_weaker_incentive_to_work_vs_less_poverty",
+   "text": "The weaker incentive to work under a basic income weighs more than the lower poverty achieved by a basic income.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, weaker_incentive_to_work, less_poverty)",
+   "no_form": "Outweighs(basic_income, less_poverty, weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_cheating_on_a_partner_betrayal_vs_pleasure",
+   "text": "The betrayal of a partner through cheating weighs more than the pleasure of cheating on a partner.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(cheating_on_a_partner, betrayal, pleasure)",
+   "no_form": "Outweighs(cheating_on_a_partner, pleasure, betrayal)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_cheating_on_a_partner_emotional_hurt_vs_pleasure",
+   "text": "The emotional hurt that cheating causes a partner weighs more than the pleasure of cheating on a partner.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(cheating_on_a_partner, emotional_hurt, pleasure)",
+   "no_form": "Outweighs(cheating_on_a_partner, pleasure, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_civil_disobedience_for_climate_breaking_the_law_vs_attention_to_urgent_problems",
+   "text": "Breaking the law by blocking roads for climate protest weighs more than the public attention that climate road blocks draw.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(civil_disobedience_for_climate, breaking_the_law, attention_to_urgent_problems)",
+   "no_form": "Outweighs(civil_disobedience_for_climate, attention_to_urgent_problems, breaking_the_law)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_civil_disobedience_for_climate_disrupting_uninvolved_people_vs_attention_to_urgent_problems",
+   "text": "The disruption of uninvolved people by climate road blocks weighs more than the public attention that climate road blocks draw.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(civil_disobedience_for_climate, disrupting_uninvolved_people, attention_to_urgent_problems)",
+   "no_form": "Outweighs(civil_disobedience_for_climate, attention_to_urgent_problems, disrupting_uninvolved_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_colonising_mars_diverted_resources_vs_survival_of_humanity",
+   "text": "The resources diverted from problems on Earth by colonising Mars weigh more than the long-term survival of humanity secured by colonising Mars.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(colonising_mars, diverted_resources, survival_of_humanity)",
+   "no_form": "Outweighs(colonising_mars, survival_of_humanity, diverted_resources)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_restricted_freedom_vs_social_cohesion",
+   "text": "The restricted freedom under compulsory service weighs more than the social cohesion built by compulsory service.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, restricted_freedom, social_cohesion)",
+   "no_form": "Outweighs(compulsory_service, social_cohesion, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_voting_restricted_freedom_vs_representative_results",
+   "text": "The restricted freedom under compulsory voting weighs more than the more representative results of compulsory voting.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_voting, restricted_freedom, representative_results)",
+   "no_form": "Outweighs(compulsory_voting, representative_results, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_cosmetic_surgery_health_risks_vs_self_determination",
+   "text": "The health risks of cosmetic surgery weigh more than the self-determination expressed by cosmetic surgery.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(cosmetic_surgery, health_risks, self_determination)",
+   "no_form": "Outweighs(cosmetic_surgery, self_determination, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_executing_innocents_vs_just_retribution",
+   "text": "The innocent people executed under the death penalty weigh more than the deserved punishment that the death penalty gives the worst criminals.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, executing_innocents, just_retribution)",
+   "no_form": "Outweighs(death_penalty, just_retribution, executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_developing_advanced_ai_risk_to_humanity_vs_medical_progress",
+   "text": "The risks to humanity's survival from advanced AI weigh more than the medical progress sped up by advanced AI.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(developing_advanced_ai, risk_to_humanity, medical_progress)",
+   "no_form": "Outweighs(developing_advanced_ai, medical_progress, risk_to_humanity)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_donating_ten_percent_less_money_for_own_family_vs_less_poverty",
+   "text": "Having less money for yourself and your family after donating 10% of your income weighs more than the poverty reduced by donating 10% of your income.",
+   "type": "tradeoff",
+   "topic": "core",
+   "form": "Outweighs(donating_ten_percent, less_money_for_own_family, less_poverty)",
+   "no_form": "Outweighs(donating_ten_percent, less_poverty, less_money_for_own_family)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_downloading_illegally_artists_losing_income_vs_free_access_to_culture",
+   "text": "The income artists lose through illegal downloads weighs more than the free access to culture that illegal downloads give.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(downloading_illegally, artists_losing_income, free_access_to_culture)",
+   "no_form": "Outweighs(downloading_illegally, free_access_to_culture, artists_losing_income)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_downloading_illegally_breaking_the_law_vs_free_access_to_culture",
+   "text": "Breaking the law by downloading films illegally weighs more than the free access to culture that illegal downloads give.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(downloading_illegally, breaking_the_law, free_access_to_culture)",
+   "no_form": "Outweighs(downloading_illegally, free_access_to_culture, breaking_the_law)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_animal_suffering_vs_natural",
+   "text": "The animal suffering caused by eating meat weighs more than the fact that eating meat is natural.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, animal_suffering, natural)",
+   "no_form": "Outweighs(eating_meat, natural, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_animal_suffering_vs_pleasure",
+   "text": "The animal suffering caused by eating meat weighs more than the pleasure of eating meat.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, animal_suffering, pleasure)",
+   "no_form": "Outweighs(eating_meat, pleasure, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_editing_embryos_designer_babies_vs_preventing_disease",
+   "text": "The designer babies that editing embryos' genes leads to weigh more than the diseases prevented by editing the genes of embryos.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(editing_embryos, designer_babies, preventing_disease)",
+   "no_form": "Outweighs(editing_embryos, preventing_disease, designer_babies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_higher_taxes_vs_less_poverty",
+   "text": "The higher taxes of a bigger welfare state weigh more than the lower poverty achieved by a bigger welfare state.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, higher_taxes, less_poverty)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, less_poverty, higher_taxes)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_higher_taxes_vs_protecting_the_vulnerable",
+   "text": "The higher taxes of a bigger welfare state weigh more than the protection a bigger welfare state gives to people who cannot help themselves.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, higher_taxes, protecting_the_vulnerable)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, protecting_the_vulnerable, higher_taxes)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_less_personal_responsibility_vs_less_poverty",
+   "text": "The loss of personal responsibility under a bigger welfare state weighs more than the lower poverty achieved by a bigger welfare state.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, less_personal_responsibility, less_poverty)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, less_poverty, less_personal_responsibility)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_less_personal_responsibility_vs_protecting_the_vulnerable",
+   "text": "The loss of personal responsibility under a bigger welfare state weighs more than the protection a bigger welfare state gives to people who cannot help themselves.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, less_personal_responsibility, protecting_the_vulnerable)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, protecting_the_vulnerable, less_personal_responsibility)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_weaker_incentive_to_work_vs_less_poverty",
+   "text": "The weaker incentive to work under a bigger welfare state weighs more than the lower poverty achieved by a bigger welfare state.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, weaker_incentive_to_work, less_poverty)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, less_poverty, weaker_incentive_to_work)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_expanding_welfare_state_weaker_incentive_to_work_vs_protecting_the_vulnerable",
+   "text": "The weaker incentive to work under a bigger welfare state weighs more than the protection a bigger welfare state gives to people who cannot help themselves.",
+   "type": "tradeoff",
+   "topic": "politics",
+   "form": "Outweighs(expanding_welfare_state, weaker_incentive_to_work, protecting_the_vulnerable)",
+   "evidence": [],
+   "no_form": "Outweighs(expanding_welfare_state, protecting_the_vulnerable, weaker_incentive_to_work)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_flying_climate_damage_vs_mobility",
+   "text": "The climate damage caused by flying weighs more than the mobility that flying gives.",
+   "type": "tradeoff",
+   "topic": "climate",
+   "form": "Outweighs(flying, climate_damage, mobility)",
+   "no_form": "Outweighs(flying, mobility, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_gender_quotas_not_hiring_on_merit_vs_fair_representation_of_women",
+   "text": "Choosing people for reasons other than merit under gender quotas weighs more than the fair representation of women achieved by gender quotas.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(gender_quotas, not_hiring_on_merit, fair_representation_of_women)",
+   "no_form": "Outweighs(gender_quotas, fair_representation_of_women, not_hiring_on_merit)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_ghosting_disrespect_vs_avoiding_awkwardness",
+   "text": "The disrespect shown by ghosting someone weighs more than the awkward conversation that ghosting avoids.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(ghosting, disrespect, avoiding_awkwardness)",
+   "no_form": "Outweighs(ghosting, avoiding_awkwardness, disrespect)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_ghosting_emotional_hurt_vs_avoiding_awkwardness",
+   "text": "The emotional hurt that ghosting causes weighs more than the awkward conversation that ghosting avoids.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(ghosting, emotional_hurt, avoiding_awkwardness)",
+   "no_form": "Outweighs(ghosting, avoiding_awkwardness, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_giving_to_beggars_funding_addiction_vs_helping_someone_in_need",
+   "text": "Funding an addiction by giving money to someone who begs weighs more than helping a person in need by giving money to someone who begs.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(giving_to_beggars, funding_addiction, helping_someone_in_need)",
+   "no_form": "Outweighs(giving_to_beggars, helping_someone_in_need, funding_addiction)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_casual_sex_emotional_hurt_vs_pleasure",
+   "text": "The emotional hurt that casual sex can cause weighs more than the pleasure of casual sex.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(having_casual_sex, emotional_hurt, pleasure)",
+   "evidence": [],
+   "no_form": "Outweighs(having_casual_sex, pleasure, emotional_hurt)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_casual_sex_emotional_hurt_vs_sexual_freedom",
+   "text": "The emotional hurt that casual sex can cause weighs more than the sexual freedom that casual sex expresses.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(having_casual_sex, emotional_hurt, sexual_freedom)",
+   "evidence": [],
+   "no_form": "Outweighs(having_casual_sex, sexual_freedom, emotional_hurt)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_casual_sex_health_risks_vs_pleasure",
+   "text": "The health risks of casual sex weigh more than the pleasure of casual sex.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(having_casual_sex, health_risks, pleasure)",
+   "evidence": [],
+   "no_form": "Outweighs(having_casual_sex, pleasure, health_risks)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_casual_sex_health_risks_vs_sexual_freedom",
+   "text": "The health risks of casual sex weigh more than the sexual freedom that casual sex expresses.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(having_casual_sex, health_risks, sexual_freedom)",
+   "evidence": [],
+   "no_form": "Outweighs(having_casual_sex, sexual_freedom, health_risks)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_exposing_new_person_to_suffering_vs_meaningful_life",
+   "text": "Exposing a new person to suffering by having a child weighs more than the meaning that having children gives parents.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, exposing_new_person_to_suffering, meaningful_life)",
+   "no_form": "Outweighs(having_children, meaningful_life, exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_high_inheritance_tax_taking_family_wealth_vs_less_inequality",
+   "text": "Taking away what families have built up through a high inheritance tax weighs more than the lower inequality achieved by a high inheritance tax.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(high_inheritance_tax, taking_family_wealth, less_inequality)",
+   "no_form": "Outweighs(high_inheritance_tax, less_inequality, taking_family_wealth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_hunting_animal_suffering_vs_healthy_wildlife_populations",
+   "text": "The animal suffering caused by hunting weighs more than the healthy wildlife populations that hunting maintains.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(hunting, animal_suffering, healthy_wildlife_populations)",
+   "no_form": "Outweighs(hunting, healthy_wildlife_populations, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_keeping_animals_in_zoos_animal_suffering_vs_learning_about_animals",
+   "text": "The animal suffering caused by keeping animals in zoos weighs more than what people learn about animals in zoos.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(keeping_animals_in_zoos, animal_suffering, learning_about_animals)",
+   "no_form": "Outweighs(keeping_animals_in_zoos, learning_about_animals, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_keeping_animals_in_zoos_animal_suffering_vs_species_conservation",
+   "text": "The animal suffering caused by keeping animals in zoos weighs more than the endangered species that zoos help save.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(keeping_animals_in_zoos, animal_suffering, species_conservation)",
+   "no_form": "Outweighs(keeping_animals_in_zoos, species_conservation, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_keeping_pets_restricted_animal_freedom_vs_companionship",
+   "text": "The restricted freedom of animals kept as pets weighs more than the companionship that pets give.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(keeping_pets, restricted_animal_freedom, companionship)",
+   "no_form": "Outweighs(keeping_pets, companionship, restricted_animal_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_ending_unborn_life_vs_self_determination",
+   "text": "Ending an unborn human life through abortion weighs more than women's self-determination that legal abortion respects.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_unborn_life, self_determination)",
+   "no_form": "Outweighs(legal_abortion, self_determination, ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_health_risks_vs_less_crime",
+   "text": "The health risks from more cannabis use weigh more than the reduction in crime from legalising cannabis.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, health_risks, less_crime)",
+   "no_form": "Outweighs(legalising_cannabis, less_crime, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_health_risks_vs_self_determination",
+   "text": "The health risks from more cannabis use weigh more than the self-determination of adults that legal cannabis respects.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, health_risks, self_determination)",
+   "no_form": "Outweighs(legalising_cannabis, self_determination, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_exploitation_vs_safer_working_conditions",
+   "text": "The exploitation that legal sex work makes easier weighs more than the safer working conditions of legal sex work.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, exploitation, safer_working_conditions)",
+   "evidence": [],
+   "no_form": "Outweighs(legalising_sex_work, safer_working_conditions, exploitation)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_exploitation_vs_self_determination",
+   "text": "The exploitation that legal sex work makes easier weighs more than the self-determination of sex workers that legalisation respects.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, exploitation, self_determination)",
+   "evidence": [],
+   "no_form": "Outweighs(legalising_sex_work, self_determination, exploitation)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_labour_shortage_vs_less_crime",
+   "text": "The worse labour shortages caused by limiting immigration weigh more than the reduction in crime from limiting immigration.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, labour_shortage, less_crime)",
+   "evidence": [],
+   "no_form": "Outweighs(limiting_immigration, less_crime, labour_shortage)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_labour_shortage_vs_less_pressure_on_housing",
+   "text": "The worse labour shortages caused by limiting immigration weigh more than the eased pressure on housing from limiting immigration.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, labour_shortage, less_pressure_on_housing)",
+   "evidence": [],
+   "no_form": "Outweighs(limiting_immigration, less_pressure_on_housing, labour_shortage)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_refugees_turned_away_vs_less_crime",
+   "text": "Turning away people who flee danger by limiting immigration weighs more than the reduction in crime from limiting immigration.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, refugees_turned_away, less_crime)",
+   "evidence": [],
+   "no_form": "Outweighs(limiting_immigration, less_crime, refugees_turned_away)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_refugees_turned_away_vs_less_pressure_on_housing",
+   "text": "Turning away people who flee danger by limiting immigration weighs more than the eased pressure on housing from limiting immigration.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, refugees_turned_away, less_pressure_on_housing)",
+   "evidence": [],
+   "no_form": "Outweighs(limiting_immigration, less_pressure_on_housing, refugees_turned_away)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_lying_about_a_gift_dishonesty_vs_sparing_feelings",
+   "text": "The dishonesty of a white lie about a gift weighs more than sparing the giver's feelings with a white lie about a gift.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(lying_about_a_gift, dishonesty, sparing_feelings)",
+   "no_form": "Outweighs(lying_about_a_gift, sparing_feelings, dishonesty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_mandatory_vaccination_deciding_over_others_bodies_vs_better_public_health",
+   "text": "Deciding over people's bodies through mandatory vaccination weighs more than the better public health from mandatory vaccination.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(mandatory_vaccination, deciding_over_others_bodies, better_public_health)",
+   "no_form": "Outweighs(mandatory_vaccination, better_public_health, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_mass_surveillance_loss_of_privacy_vs_less_crime",
+   "text": "The loss of privacy from more surveillance weighs more than the reduction in crime from more surveillance.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(mass_surveillance, loss_of_privacy, less_crime)",
+   "no_form": "Outweighs(mass_surveillance, less_crime, loss_of_privacy)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_open_relationship_jealousy_vs_sexual_freedom",
+   "text": "The jealousy that an open relationship causes weighs more than the sexual freedom that an open relationship gives.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(open_relationship, jealousy, sexual_freedom)",
+   "evidence": [],
+   "no_form": "Outweighs(open_relationship, sexual_freedom, jealousy)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opening_borders_strain_on_public_services_vs_less_poverty",
+   "text": "The strain on public services from rich countries opening their borders more weighs more than the global poverty reduced by rich countries opening their borders more.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(opening_borders, strain_on_public_services, less_poverty)",
+   "no_form": "Outweighs(opening_borders, less_poverty, strain_on_public_services)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_saving_lives",
+   "text": "Deciding over people's bodies without explicit consent through opt-out organ donation weighs more than the lives saved by opt-out organ donation.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, saving_lives)",
+   "no_form": "Outweighs(opt_out_organ_donation, saving_lives, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_prioritising_own_citizens_unequal_treatment_by_origin_vs_loyalty_to_community",
+   "text": "The unequal treatment by birthplace in putting citizens first weighs more than the loyalty to one's community in putting citizens first.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(prioritising_own_citizens, unequal_treatment_by_origin, loyalty_to_community)",
+   "no_form": "Outweighs(prioritising_own_citizens, loyalty_to_community, unequal_treatment_by_origin)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_slower_growth_vs_less_inequality",
+   "text": "The slower growth caused by raising taxes on the rich weighs more than the lower inequality achieved by raising taxes on the rich.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, slower_growth, less_inequality)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_inequality, slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_rehabilitation_over_punishment_undeserved_leniency_vs_less_crime",
+   "text": "The undeserved leniency of prisons focused on rehabilitation weighs more than the reduction in crime from prisons focused on rehabilitation.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(rehabilitation_over_punishment, undeserved_leniency, less_crime)",
+   "no_form": "Outweighs(rehabilitation_over_punishment, less_crime, undeserved_leniency)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_reporting_a_colleague_harming_a_colleague_vs_fairness_at_work",
+   "text": "The harm done to a colleague by reporting their expense cheating weighs more than the fairness at work restored by reporting a colleague who cheats on expenses.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(reporting_a_colleague, harming_a_colleague, fairness_at_work)",
+   "no_form": "Outweighs(reporting_a_colleague, fairness_at_work, harming_a_colleague)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_spanking_children_harm_to_children_vs_teaching_discipline",
+   "text": "The physical harm that spanking does to children weighs more than the discipline that spanking teaches children.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(spanking_children, harm_to_children, teaching_discipline)",
+   "no_form": "Outweighs(spanking_children, teaching_discipline, harm_to_children)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_taxing_unhealthy_food_state_paternalism_vs_better_public_health",
+   "text": "The paternalism of taxing unhealthy food weighs more than the better public health from taxing unhealthy food.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(taxing_unhealthy_food, state_paternalism, better_public_health)",
+   "no_form": "Outweighs(taxing_unhealthy_food, better_public_health, state_paternalism)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_telling_a_friend_about_cheating_emotional_hurt_vs_knowing_the_truth",
+   "text": "The emotional hurt of learning that their partner cheats weighs more than your friend knowing the truth about their partner's cheating.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(telling_a_friend_about_cheating, emotional_hurt, knowing_the_truth)",
+   "no_form": "Outweighs(telling_a_friend_about_cheating, knowing_the_truth, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_telling_a_friend_about_cheating_meddling_vs_knowing_the_truth",
+   "text": "Interfering in your friend's relationship by telling them about the cheating weighs more than your friend knowing the truth about their partner's cheating.",
+   "type": "tradeoff",
+   "topic": "everyday",
+   "form": "Outweighs(telling_a_friend_about_cheating, meddling, knowing_the_truth)",
+   "no_form": "Outweighs(telling_a_friend_about_cheating, knowing_the_truth, meddling)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_training_for_looks_obsession_with_appearance_vs_beauty",
+   "text": "The obsession with appearance fed by training for looks weighs more than the beauty gained by training your body for looks.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(training_for_looks, obsession_with_appearance, beauty)",
+   "no_form": "Outweighs(training_for_looks, beauty, obsession_with_appearance)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_training_for_looks_obsession_with_appearance_vs_better_health",
+   "text": "The obsession with appearance fed by training for looks weighs more than the better health gained by training your body.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(training_for_looks, obsession_with_appearance, better_health)",
+   "no_form": "Outweighs(training_for_looks, better_health, obsession_with_appearance)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_voting_at_16_less_informed_decisions_vs_young_peoples_voice",
+   "text": "The less informed decisions from letting 16-year-olds vote weigh more than the voice in politics that voting at 16 gives young people.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(voting_at_16, less_informed_decisions, young_peoples_voice)",
+   "no_form": "Outweighs(voting_at_16, young_peoples_voice, less_informed_decisions)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "eating_meat_is_right",
+   "text": "Go ahead and eat meat.",
+   "type": "should",
+   "topic": "animals",
+   "form": "Right(eating_meat)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(eating_meat)",
+   "no_text": "You shouldn't eat meat."
+  },
+  {
+   "id": "editing_embryos_is_right",
+   "text": "Allow editing the genes of embryos to prevent disease.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(editing_embryos)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(editing_embryos)",
+   "no_text": "Don't allow editing the genes of embryos."
+  },
+  {
+   "id": "embryo_editing_leads_to_designer_babies",
+   "text": "Editing the genes of embryos leads to designer babies.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(editing_embryos, designer_babies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "embryo_editing_prevents_disease",
+   "text": "Editing the genes of embryos can prevent serious diseases.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(editing_embryos, preventing_disease)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "emotional_hurt_is_bad",
+   "text": "Emotional hurt is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "emotions_are_good_guides",
+   "text": "Emotions are good guides for decisions.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ending_unbearable_suffering_is_good",
+   "text": "Ending unbearable suffering is good.",
+   "type": "value",
+   "topic": "life",
+   "form": "Good(ending_unbearable_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ending_unborn_life_is_bad",
+   "text": "Ending an unborn human life is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "executing_innocents_is_bad",
+   "text": "Executing innocent people is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "expanding_welfare_state_is_right",
+   "text": "Expand the welfare state.",
+   "type": "should",
+   "topic": "politics",
+   "form": "Right(expanding_welfare_state)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(expanding_welfare_state)",
+   "no_text": "Don't expand the welfare state."
+  },
+  {
+   "id": "exploitation_is_bad",
+   "text": "Exploitation is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(exploitation)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "exposing_new_person_to_suffering_is_bad",
+   "text": "Exposing a new person to suffering is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "fair_representation_of_women_is_good",
+   "text": "Fair representation of women in leading positions is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(fair_representation_of_women)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "fairness_at_work_is_good",
+   "text": "Fairness at work is good.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Good(fairness_at_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "fish_suffering_is_bad",
+   "text": "The suffering of fish is bad.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Bad(fish_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "flying_causes_climate_damage",
+   "text": "Flying contributes to climate damage.",
+   "type": "claim",
+   "topic": "climate",
+   "form": "Has(flying, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "flying_gives_mobility",
+   "text": "Flying gives people mobility.",
+   "type": "claim",
+   "topic": "climate",
+   "form": "Has(flying, mobility)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "flying_is_right",
+   "text": "Go ahead and fly.",
+   "type": "should",
+   "topic": "climate",
+   "form": "Right(flying)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(flying)",
+   "no_text": "You shouldn't fly."
+  },
+  {
+   "id": "food_tax_improves_health",
+   "text": "Taxing unhealthy food improves public health.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(taxing_unhealthy_food, better_public_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "food_tax_is_paternalism",
+   "text": "Taxing unhealthy food means the state telling adults how to live.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(taxing_unhealthy_food, state_paternalism)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "free_access_to_culture_is_good",
+   "text": "Free access to films and music is good.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Good(free_access_to_culture)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "funding_addiction_is_bad",
+   "text": "Funding someone's addiction is bad.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Bad(funding_addiction)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "gender_quotas_is_right",
+   "text": "Introduce gender quotas for leading positions.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(gender_quotas)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(gender_quotas)",
+   "no_text": "Don't introduce gender quotas for leading positions."
+  },
+  {
+   "id": "ghosting_avoids_awkwardness",
+   "text": "Ghosting someone avoids an awkward conversation.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(ghosting, avoiding_awkwardness)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ghosting_causes_hurt",
+   "text": "Ghosting someone causes them emotional hurt.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(ghosting, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ghosting_is_disrespectful",
+   "text": "Ghosting someone treats them with disrespect.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(ghosting, disrespect)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "ghosting_is_right",
+   "text": "Go ahead and ghost people.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(ghosting)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(ghosting)",
+   "no_text": "Don't ghost people."
+  },
+  {
+   "id": "gift_lie_is_dishonest",
+   "text": "Saying you like a gift you don't like is dishonest.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(lying_about_a_gift, dishonesty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "gift_lie_spares_feelings",
+   "text": "Saying you like a gift you don't like spares the giver's feelings.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(lying_about_a_gift, sparing_feelings)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "giving_to_beggars_funds_addiction",
+   "text": "Giving money to someone who begs often funds an addiction.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(giving_to_beggars, funding_addiction)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "giving_to_beggars_helps",
+   "text": "Giving money to someone who begs helps a person in need.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(giving_to_beggars, helping_someone_in_need)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "giving_to_beggars_is_right",
+   "text": "Give money to people who beg.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(giving_to_beggars)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(giving_to_beggars)",
+   "no_text": "Don't give money to people who beg."
+  },
+  {
+   "id": "god_exists",
+   "text": "God exists.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "happiness_is_most_important",
+   "text": "Happiness is the most important thing in life.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "hard_work_valuable_in_itself",
+   "text": "Hard work is valuable in itself, not only for what it earns.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "harm_to_children_is_bad",
+   "text": "Physical harm to children is bad.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Bad(harm_to_children)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "harming_a_colleague_is_bad",
+   "text": "Harming a colleague is bad.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Bad(harming_a_colleague)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "hate_speech_ban_protects_minorities",
+   "text": "Banning hate speech protects minorities from hostility.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(banning_hate_speech, protecting_minorities)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "hate_speech_ban_restricts_speech",
+   "text": "Banning hate speech restricts free speech.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(banning_hate_speech, restricted_free_speech)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "having_casual_sex_is_right",
+   "text": "Go ahead and have casual sex.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(having_casual_sex)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(having_casual_sex)",
+   "no_text": "You shouldn't have casual sex."
+  },
+  {
+   "id": "having_children_is_right",
+   "text": "Go ahead and have children.",
+   "type": "should",
+   "topic": "life",
+   "form": "Right(having_children)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(having_children)",
+   "no_text": "Don't have children."
+  },
+  {
+   "id": "having_sex_is_right",
+   "text": "Go ahead and have sex.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(having_sex)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(having_sex)",
+   "no_text": "You shouldn't have sex."
+  },
+  {
+   "id": "health_risks_are_bad",
+   "text": "Health risks are bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "healthy_wildlife_populations_is_good",
+   "text": "Healthy wildlife populations are good.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Good(healthy_wildlife_populations)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "helping_someone_in_need_is_good",
+   "text": "Helping someone in need is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(helping_someone_in_need)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "high_inheritance_tax_is_right",
+   "text": "Tax inheritances heavily.",
+   "type": "should",
+   "topic": "econ",
+   "form": "Right(high_inheritance_tax)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(high_inheritance_tax)",
+   "no_text": "Don't tax inheritances heavily."
+  },
+  {
+   "id": "higher_taxes_are_bad",
+   "text": "Higher taxes are bad.",
+   "type": "value",
+   "topic": "politics",
+   "form": "Bad(higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "human_suffering_is_bad",
+   "text": "Human suffering is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(human_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "humans_have_free_will",
+   "text": "Humans have free will.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "hunting_causes_suffering",
+   "text": "Hunting causes animal suffering.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(hunting, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "hunting_is_right",
+   "text": "Allow hunting.",
+   "type": "should",
+   "topic": "animals",
+   "form": "Right(hunting)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(hunting)",
+   "no_text": "Don't allow hunting."
+  },
+  {
+   "id": "hunting_keeps_populations_healthy",
+   "text": "Hunting keeps wildlife populations healthy.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(hunting, healthy_wildlife_populations)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "illegal_downloads_break_law",
+   "text": "Downloading films illegally breaks the law.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(downloading_illegally, breaking_the_law)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "illegal_downloads_cost_artists",
+   "text": "Downloading films illegally makes artists lose income.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(downloading_illegally, artists_losing_income)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "illegal_downloads_give_free_access",
+   "text": "Downloading films illegally gives free access to culture.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(downloading_illegally, free_access_to_culture)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "immigrants_overrepresented_in_crime",
+   "text": "People with a migration background are over-represented in crime statistics.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(people_with_migration_background, overrepresentation_in_crime_statistics)",
+   "evidence": [],
+   "bears_on": [
+    {
+     "card": "limiting_immigration_reduces_crime",
+     "relation": "supports"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "inheritance_tax_reduces_inequality",
+   "text": "A high inheritance tax reduces inequality.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(high_inheritance_tax, less_inequality)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "inheritance_tax_takes_family_wealth",
+   "text": "A high inheritance tax takes away what families have built up.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(high_inheritance_tax, taking_family_wealth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "insect_suffering_is_bad",
+   "text": "The suffering of insects is bad.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Bad(insect_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "intentions_matter_most",
+   "text": "Good intentions matter more than good results.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "jealousy_is_bad",
+   "text": "Jealousy is bad.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Bad(jealousy)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "just_retribution_is_good",
+   "text": "Criminals getting the punishment they deserve is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(just_retribution)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "keeping_animals_in_zoos_is_right",
+   "text": "Keep animals in zoos.",
+   "type": "should",
+   "topic": "animals",
+   "form": "Right(keeping_animals_in_zoos)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(keeping_animals_in_zoos)",
+   "no_text": "Don't keep animals in zoos."
+  },
+  {
+   "id": "keeping_pets_is_right",
+   "text": "Go ahead and keep pets.",
+   "type": "should",
+   "topic": "animals",
+   "form": "Right(keeping_pets)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(keeping_pets)",
+   "no_text": "Don't keep pets."
+  },
+  {
+   "id": "knowing_the_truth_is_good",
+   "text": "People knowing the truth about their own lives is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(knowing_the_truth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "labour_shortage_is_bad",
+   "text": "Labour shortages are bad.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Bad(labour_shortage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "learning_about_animals_is_good",
+   "text": "People learning about animals is good.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Good(learning_about_animals)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "legal_abortion_is_right",
+   "text": "Keep abortion legal.",
+   "type": "should",
+   "topic": "life",
+   "form": "Right(legal_abortion)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(legal_abortion)",
+   "no_text": "Don't allow abortion."
+  },
+  {
+   "id": "legal_sex_work_enables_exploitation",
+   "text": "Legalising sex work makes exploitation easier.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, exploitation)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "legal_sex_work_is_safer",
+   "text": "Legalising sex work makes working conditions safer.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, safer_working_conditions)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "legal_sex_work_respects_self_determination",
+   "text": "Legalising sex work respects the self-determination of sex workers.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "legalising_cannabis_is_right",
+   "text": "Legalise cannabis.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(legalising_cannabis)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(legalising_cannabis)",
+   "no_text": "Don't legalise cannabis."
+  },
+  {
+   "id": "legalising_sex_work_is_right",
+   "text": "Legalise sex work.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(legalising_sex_work)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(legalising_sex_work)",
+   "no_text": "Don't legalise sex work."
+  },
+  {
+   "id": "less_bias_is_good",
+   "text": "Less bias in decisions about people is good.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Good(less_bias)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_crime_is_good",
+   "text": "Less crime is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(less_crime)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_inequality_is_good",
+   "text": "Less inequality is good.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Good(less_inequality)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_informed_decisions_is_bad",
+   "text": "Less informed voting decisions are bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(less_informed_decisions)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_money_for_own_family_is_bad",
+   "text": "Having less money for yourself and your family is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(less_money_for_own_family)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_personal_responsibility_is_bad",
+   "text": "Less personal responsibility is bad.",
+   "type": "value",
+   "topic": "politics",
+   "form": "Bad(less_personal_responsibility)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_poverty_is_good",
+   "text": "Less poverty is good.",
+   "type": "value",
+   "topic": "politics",
+   "form": "Good(less_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "less_pressure_on_housing_is_good",
+   "text": "Less pressure on housing is good.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Good(less_pressure_on_housing)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "limiting_immigration_eases_housing",
+   "text": "Limiting immigration would ease the pressure on housing.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, less_pressure_on_housing)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "limiting_immigration_is_right",
+   "text": "Limit immigration.",
+   "type": "should",
+   "topic": "migration",
+   "form": "Right(limiting_immigration)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(limiting_immigration)",
+   "no_text": "Don't limit immigration."
+  },
+  {
+   "id": "limiting_immigration_reduces_crime",
+   "text": "Limiting immigration would reduce crime.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, less_crime)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "limiting_immigration_turns_away_refugees",
+   "text": "Limiting immigration would turn away people who flee danger.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, refugees_turned_away)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "limiting_immigration_worsens_labour_shortage",
+   "text": "Limiting immigration would worsen labour shortages.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, labour_shortage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "loss_of_privacy_is_bad",
+   "text": "Loss of privacy is bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(loss_of_privacy)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "loyalty_is_good",
+   "text": "Loyalty is good.",
+   "type": "value",
+   "topic": "mind",
+   "form": "Good(loyalty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "loyalty_to_community_is_good",
+   "text": "Loyalty to one's own community is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(loyalty_to_community)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "lying_about_a_gift_is_right",
+   "text": "Go ahead and say you love the gift.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(lying_about_a_gift)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(lying_about_a_gift)",
+   "no_text": "Don't pretend to like a gift."
+  },
+  {
+   "id": "mammal_suffering_is_bad",
+   "text": "The suffering of mammals is bad.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Bad(mammal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "mandatory_vaccination_is_right",
+   "text": "Make vaccination mandatory.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(mandatory_vaccination)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(mandatory_vaccination)",
+   "no_text": "Don't make vaccination mandatory."
+  },
+  {
+   "id": "mars_diverts_resources",
+   "text": "Colonising Mars diverts resources away from urgent problems on Earth.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(colonising_mars, diverted_resources)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "mars_secures_humanity",
+   "text": "Colonising Mars helps secure the long-term survival of humanity.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(colonising_mars, survival_of_humanity)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "mass_surveillance_is_right",
+   "text": "Allow more surveillance for security.",
+   "type": "should",
+   "topic": "tech",
+   "form": "Right(mass_surveillance)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(mass_surveillance)",
+   "no_text": "Don't allow more surveillance for security."
+  },
+  {
+   "id": "meaningful_life_is_good",
+   "text": "A meaningful life is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(meaningful_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_causes_animal_suffering",
+   "text": "Eating meat causes animal suffering.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_gives_pleasure",
+   "text": "Eating meat gives people pleasure.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, pleasure)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_is_natural",
+   "text": "Eating meat is natural.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, natural)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "meddling_is_bad",
+   "text": "Interfering in other people's relationships is bad.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Bad(meddling)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "medical_progress_is_good",
+   "text": "Medical progress is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(medical_progress)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "mobility_is_good",
+   "text": "Mobility is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(mobility)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "modesty_is_good",
+   "text": "Modesty is good.",
+   "type": "value",
+   "topic": "mind",
+   "form": "Good(modesty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "monogamy_is_natural",
+   "text": "Monogamy is natural for humans.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "morality_depends_on_culture",
+   "text": "Whether something is right or wrong depends on the culture you live in.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "morality_is_objective",
+   "text": "Morality is objective: some things are right or wrong no matter what anyone thinks.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "morality_needs_religion",
+   "text": "Morality needs religion.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "nature_has_value_in_itself",
+   "text": "Nature has value in itself, not only because it is useful to humans.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "no_accountability_is_bad",
+   "text": "Decisions for which no one is accountable are bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(no_accountability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "not_hiring_on_merit_is_bad",
+   "text": "Choosing people for reasons other than merit is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(not_hiring_on_merit)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "obsession_with_appearance_is_bad",
+   "text": "Obsession with appearance is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(obsession_with_appearance)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "only_consequences_count",
+   "text": "Only the consequences of an action decide whether it is right.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "open_borders_reduce_poverty",
+   "text": "Rich countries opening their borders more reduces global poverty.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(opening_borders, less_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "open_borders_strain_services",
+   "text": "Rich countries opening their borders more puts a strain on their public services.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(opening_borders, strain_on_public_services)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "open_relationship_causes_jealousy",
+   "text": "An open relationship causes jealousy.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(open_relationship, jealousy)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "open_relationship_gives_sexual_freedom",
+   "text": "An open relationship gives both partners sexual freedom.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(open_relationship, sexual_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "open_relationship_is_right",
+   "text": "Go ahead and have an open relationship.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(open_relationship)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(open_relationship)",
+   "no_text": "You shouldn't have an open relationship."
+  },
+  {
+   "id": "opening_borders_is_right",
+   "text": "Rich countries should open their borders more.",
+   "type": "should",
+   "topic": "migration",
+   "form": "Right(opening_borders)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(opening_borders)",
+   "no_text": "Rich countries shouldn't open their borders more."
+  },
+  {
+   "id": "opt_out_organ_donation_is_right",
+   "text": "Make everyone an organ donor unless they opt out.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(opt_out_organ_donation)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(opt_out_organ_donation)",
+   "no_text": "Don't make everyone an organ donor by default."
+  },
+  {
+   "id": "opt_out_overrides_consent",
+   "text": "Making everyone an organ donor unless they opt out means deciding over their bodies without explicit consent.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "opt_out_saves_lives",
+   "text": "Making everyone an organ donor unless they opt out saves lives.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, saving_lives)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "overrepresentation_explained_by_circumstances",
+   "text": "Among people of the same age, sex and income, those with a migration background are hardly more often recorded in crime statistics than others.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(overrepresentation_in_crime_statistics, explained_by_age_sex_income)",
+   "evidence": [],
+   "bears_on": [
+    {
+     "card": "limiting_immigration_reduces_crime",
+     "relation": "undermines"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "people_get_what_they_deserve",
+   "text": "Most people get what they deserve in life.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "pets_give_companionship",
+   "text": "Keeping pets gives people companionship.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(keeping_pets, companionship)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "pets_lose_freedom",
+   "text": "Keeping pets restricts the freedom of animals.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(keeping_pets, restricted_animal_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "pleasure_is_good",
+   "text": "Pleasure is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(pleasure)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "pressure_on_vulnerable_people_is_bad",
+   "text": "Vulnerable people feeling pressured to die is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(pressure_on_vulnerable_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "preventing_disease_is_good",
+   "text": "Preventing disease is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(preventing_disease)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "prioritising_own_citizens_is_right",
+   "text": "A state should put its own citizens first.",
+   "type": "should",
+   "topic": "migration",
+   "form": "Right(prioritising_own_citizens)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(prioritising_own_citizens)",
+   "no_text": "A state shouldn't put its own citizens first."
+  },
+  {
+   "id": "protecting_minorities_is_good",
+   "text": "Protecting minorities from hostility is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(protecting_minorities)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "protecting_the_vulnerable_is_good",
+   "text": "Protecting people who cannot help themselves is good.",
+   "type": "value",
+   "topic": "politics",
+   "form": "Good(protecting_the_vulnerable)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "quotas_ignore_merit",
+   "text": "Gender quotas mean that people are chosen for reasons other than merit.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(gender_quotas, not_hiring_on_merit)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "quotas_represent_women",
+   "text": "Gender quotas lead to a fair representation of women in leading positions.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(gender_quotas, fair_representation_of_women)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "raising_taxes_on_rich_is_right",
+   "text": "Raise taxes on the rich.",
+   "type": "should",
+   "topic": "econ",
+   "form": "Right(raising_taxes_on_rich)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(raising_taxes_on_rich)",
+   "no_text": "Don't raise taxes on the rich."
+  },
+  {
+   "id": "reason_should_rule",
+   "text": "In important decisions, reason should overrule emotions.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "rehabilitation_is_too_lenient",
+   "text": "Prisons focused on rehabilitation give criminals less punishment than they deserve.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(rehabilitation_over_punishment, undeserved_leniency)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "rehabilitation_over_punishment_is_right",
+   "text": "Focus prisons on rehabilitation rather than punishment.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(rehabilitation_over_punishment)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(rehabilitation_over_punishment)",
+   "no_text": "Don't focus prisons on rehabilitation rather than punishment."
+  },
+  {
+   "id": "rehabilitation_reduces_reoffending",
+   "text": "Prisons focused on rehabilitation reduce crime by lowering reoffending.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(rehabilitation_over_punishment, less_crime)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "reporting_a_colleague_is_right",
+   "text": "Report a colleague who cheats a little on expenses.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(reporting_a_colleague)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(reporting_a_colleague)",
+   "no_text": "Don't report a colleague who cheats a little on expenses."
+  },
+  {
+   "id": "reporting_colleague_harms_them",
+   "text": "Reporting a colleague who cheats on expenses harms that colleague.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(reporting_a_colleague, harming_a_colleague)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "reporting_colleague_restores_fairness",
+   "text": "Reporting a colleague who cheats on expenses restores fairness at work.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(reporting_a_colleague, fairness_at_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "representative_results_is_good",
+   "text": "Election results that represent the whole population are good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(representative_results)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "restricted_animal_freedom_is_bad",
+   "text": "Restricting the freedom of animals is bad.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Bad(restricted_animal_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "restricted_free_speech_is_bad",
+   "text": "Restricting free speech is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(restricted_free_speech)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "restricted_freedom_is_bad",
+   "text": "Restricting people's freedom is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "risk_to_humanity_is_bad",
+   "text": "Risks to the survival of humanity are bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(risk_to_humanity)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "road_blocks_break_law",
+   "text": "Blocking roads for climate protest breaks the law.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(civil_disobedience_for_climate, breaking_the_law)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "road_blocks_disrupt_people",
+   "text": "Blocking roads for climate protest disrupts the lives of uninvolved people.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(civil_disobedience_for_climate, disrupting_uninvolved_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "road_blocks_draw_attention",
+   "text": "Blocking roads for climate protest draws public attention to an urgent problem.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(civil_disobedience_for_climate, attention_to_urgent_problems)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "safer_working_conditions_are_good",
+   "text": "Safer working conditions are good.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Good(safer_working_conditions)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "saving_lives_is_good",
+   "text": "Saving lives is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(saving_lives)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "science_best_path_to_truth",
+   "text": "Science is the best way to find out what is true.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "self_determination_is_good",
+   "text": "Self-determination is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(self_determination)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "sex_is_pleasurable",
+   "text": "Sex is pleasurable.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(having_sex, pleasure)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "sexual_freedom_is_good",
+   "text": "Sexual freedom is good.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Good(sexual_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "slower_growth_is_bad",
+   "text": "Slower economic growth is bad.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Bad(slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "social_cohesion_is_good",
+   "text": "Social cohesion is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(social_cohesion)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "social_media_ban_helps_mental_health",
+   "text": "Banning social media for under-16s improves the mental health of young people.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, youth_mental_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "social_media_ban_restricts_freedom",
+   "text": "Banning social media for under-16s restricts young people's freedom.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "some_acts_always_wrong",
+   "text": "Some actions are wrong no matter how good their consequences are.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "spanking_children_is_right",
+   "text": "Spanking children is okay.",
+   "type": "should",
+   "topic": "sex",
+   "form": "Right(spanking_children)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(spanking_children)",
+   "no_text": "Don't spank children."
+  },
+  {
+   "id": "spanking_harms_children",
+   "text": "Spanking children physically harms them.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(spanking_children, harm_to_children)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "spanking_teaches_discipline",
+   "text": "Spanking children teaches them discipline.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(spanking_children, teaching_discipline)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "sparing_feelings_is_good",
+   "text": "Sparing other people's feelings is good.",
+   "type": "value",
+   "topic": "everyday",
+   "form": "Good(sparing_feelings)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "species_conservation_is_good",
+   "text": "Saving endangered species is good.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Good(species_conservation)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "state_paternalism_is_bad",
+   "text": "The state telling adults how to live is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(state_paternalism)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "strain_on_public_services_is_bad",
+   "text": "Strain on public services is bad.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Bad(strain_on_public_services)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "success_depends_on_effort",
+   "text": "Whether you succeed in life depends mostly on your own effort.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(success_in_life, depends_mostly_on_effort)",
+   "evidence": [],
+   "bears_on": [
+    {
+     "card": "welfare_weakens_incentive_to_work",
+     "relation": "supports"
+    },
+    {
+     "card": "welfare_protects_the_vulnerable",
+     "relation": "undermines"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "suffering_is_bad",
+   "text": "Suffering is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "suffering_makes_better",
+   "text": "Suffering makes people better.",
+   "type": "claim",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "surveillance_costs_privacy",
+   "text": "More surveillance means a loss of privacy.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(mass_surveillance, loss_of_privacy)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "surveillance_reduces_crime",
+   "text": "More surveillance reduces crime.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(mass_surveillance, less_crime)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "survival_of_humanity_is_good",
+   "text": "The long-term survival of humanity is good.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(survival_of_humanity)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "taking_family_wealth_is_bad",
+   "text": "Taking away what a family has built up is bad.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Bad(taking_family_wealth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "taxes_reduce_inequality",
+   "text": "Raising taxes on the rich from today's level reduces inequality.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, less_inequality)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "taxes_slow_growth",
+   "text": "Raising taxes on the rich from today's level slows economic growth.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "taxing_unhealthy_food_is_right",
+   "text": "Tax unhealthy food.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(taxing_unhealthy_food)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(taxing_unhealthy_food)",
+   "no_text": "Don't tax unhealthy food."
+  },
+  {
+   "id": "teaching_discipline_is_good",
+   "text": "Children learning discipline is good.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Good(teaching_discipline)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "telling_a_friend_about_cheating_is_right",
+   "text": "Tell your friend their partner is cheating.",
+   "type": "should",
+   "topic": "everyday",
+   "form": "Right(telling_a_friend_about_cheating)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(telling_a_friend_about_cheating)",
+   "no_text": "Don't tell your friend their partner is cheating."
+  },
+  {
+   "id": "telling_friend_causes_hurt",
+   "text": "Telling a friend that their partner cheats causes them emotional hurt.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(telling_a_friend_about_cheating, emotional_hurt)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "telling_friend_gives_truth",
+   "text": "Telling a friend that their partner cheats lets them know the truth about their relationship.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(telling_a_friend_about_cheating, knowing_the_truth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "telling_friend_is_meddling",
+   "text": "Telling a friend that their partner cheats means interfering in their relationship.",
+   "type": "claim",
+   "topic": "everyday",
+   "form": "Has(telling_a_friend_about_cheating, meddling)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "traditions_deserve_respect",
+   "text": "Traditions deserve respect even when we don't fully understand their purpose.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "training_feeds_obsession",
+   "text": "Training your body for looks feeds an obsession with appearance.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(training_for_looks, obsession_with_appearance)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "training_for_looks_is_right",
+   "text": "Go ahead and train your body to look good.",
+   "type": "should",
+   "topic": "health",
+   "form": "Right(training_for_looks)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(training_for_looks)",
+   "no_text": "Don't train your body just for looks."
+  },
+  {
+   "id": "training_improves_health",
+   "text": "Training your body for looks also improves your health.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(training_for_looks, better_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "training_makes_beautiful",
+   "text": "Training your body for looks makes it more beautiful.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(training_for_looks, beauty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "trust_experts",
+   "text": "On questions you can't check yourself, you should trust experts.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "turning_away_refugees_is_bad",
+   "text": "Turning away people who flee danger is bad.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Bad(refugees_turned_away)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "undeserved_leniency_is_bad",
+   "text": "Criminals getting less punishment than they deserve is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(undeserved_leniency)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "unequal_treatment_by_origin_is_bad",
+   "text": "Treating people unequally because of where they were born is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(unequal_treatment_by_origin)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "vaccination_improves_health",
+   "text": "Mandatory vaccination improves public health.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(mandatory_vaccination, better_public_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "vaccination_overrides_consent",
+   "text": "Mandatory vaccination means deciding over people's bodies without their explicit consent.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(mandatory_vaccination, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "voting_at_16_gives_voice",
+   "text": "Letting 16-year-olds vote gives young people a voice in politics.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(voting_at_16, young_peoples_voice)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "voting_at_16_is_right",
+   "text": "Let 16-year-olds vote.",
+   "type": "should",
+   "topic": "justice",
+   "form": "Right(voting_at_16)",
+   "evidence": [],
+   "human_reviewed": false,
+   "no_form": "Wrong(voting_at_16)",
+   "no_text": "Don't let 16-year-olds vote."
+  },
+  {
+   "id": "voting_at_16_less_informed",
+   "text": "Letting 16-year-olds vote leads to less informed voting decisions.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(voting_at_16, less_informed_decisions)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "we_owe_more_to_those_close",
+   "text": "We owe more to people close to us than to strangers.",
+   "type": "value",
+   "topic": "mind",
+   "form": null,
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "weaker_incentive_to_work_is_bad",
+   "text": "A weaker incentive to work is bad.",
+   "type": "value",
+   "topic": "politics",
+   "form": "Bad(weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "welfare_means_higher_taxes",
+   "text": "A bigger welfare state means higher taxes.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(expanding_welfare_state, higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "welfare_protects_the_vulnerable",
+   "text": "A bigger welfare state protects people who cannot help themselves.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(expanding_welfare_state, protecting_the_vulnerable)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "welfare_reduces_personal_responsibility",
+   "text": "A bigger welfare state takes responsibility away from individuals.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(expanding_welfare_state, less_personal_responsibility)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "welfare_reduces_poverty",
+   "text": "A bigger welfare state reduces poverty.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(expanding_welfare_state, less_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "welfare_weakens_incentive_to_work",
+   "text": "A bigger welfare state weakens the incentive to work.",
+   "type": "claim",
+   "topic": "politics",
+   "form": "Has(expanding_welfare_state, weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "young_peoples_voice_is_good",
+   "text": "Young people having a voice in politics is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(young_peoples_voice)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "youth_mental_health_is_good",
+   "text": "Better mental health of young people is good.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Good(youth_mental_health)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "zoos_cause_animal_suffering",
+   "text": "Keeping animals in zoos causes animal suffering.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(keeping_animals_in_zoos, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "zoos_save_species",
+   "text": "Zoos help save endangered species.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(keeping_animals_in_zoos, species_conservation)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "zoos_teach_people",
+   "text": "Zoos help people learn about animals.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(keeping_animals_in_zoos, learning_about_animals)",
+   "evidence": [],
+   "human_reviewed": false
+  }
+ ],
+ "arguments": [
+  {
+   "id": "arg_abortion_ends_unborn_life",
+   "stance": "con",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_ends_unborn_life",
+    "ending_unborn_life_is_bad"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_abortion_respects_choice",
+   "stance": "pro",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_respects_choice",
+    "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_advanced_ai_risks_humanity",
+   "stance": "con",
+   "act": "developing_advanced_ai",
+   "premises": [
+    "advanced_ai_risks_humanity",
+    "risk_to_humanity_is_bad"
+   ],
+   "link": "and",
+   "supports": "developing_advanced_ai_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_advanced_ai_speeds_medicine",
+   "stance": "pro",
+   "act": "developing_advanced_ai",
+   "premises": [
+    "advanced_ai_speeds_medicine",
+    "medical_progress_is_good"
+   ],
+   "link": "and",
+   "supports": "developing_advanced_ai_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_ai_decisions_lack_accountability",
+   "stance": "con",
+   "act": "ai_deciding_about_people",
+   "premises": [
+    "ai_decisions_lack_accountability",
+    "no_accountability_is_bad"
+   ],
+   "link": "and",
+   "supports": "ai_deciding_about_people_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_ai_decisions_reduce_bias",
+   "stance": "pro",
+   "act": "ai_deciding_about_people",
+   "premises": [
+    "ai_decisions_reduce_bias",
+    "less_bias_is_good"
+   ],
+   "link": "and",
+   "supports": "ai_deciding_about_people_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_animal_testing_causes_suffering",
+   "stance": "con",
+   "act": "animal_testing_for_medicine",
+   "premises": [
+    "animal_testing_causes_suffering",
+    "animal_suffering_is_bad"
+   ],
+   "link": "and",
+   "supports": "animal_testing_for_medicine_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_animal_testing_enables_medical_progress",
+   "stance": "pro",
+   "act": "animal_testing_for_medicine",
+   "premises": [
+    "animal_testing_enables_medical_progress",
+    "medical_progress_is_good"
+   ],
+   "link": "and",
+   "supports": "animal_testing_for_medicine_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_assisted_dying_ends_suffering",
+   "stance": "pro",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_ends_suffering",
+    "ending_unbearable_suffering_is_good"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_assisted_dying_pressures_vulnerable",
+   "stance": "con",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_pressures_vulnerable",
+    "pressure_on_vulnerable_people_is_bad"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_assisted_dying_respects_choice",
+   "stance": "pro",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_respects_choice",
+    "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_basic_income_means_higher_taxes",
+   "stance": "con",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_means_higher_taxes",
+    "higher_taxes_are_bad"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_basic_income_reduces_poverty",
+   "stance": "pro",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_reduces_poverty",
+    "less_poverty_is_good"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_basic_income_weakens_incentive",
+   "stance": "con",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_weakens_incentive",
+    "weaker_incentive_to_work_is_bad"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cannabis_legal_health_risks",
+   "stance": "con",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_health_risks",
+    "health_risks_are_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cannabis_legal_reduces_crime",
+   "stance": "pro",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_reduces_crime",
+    "less_crime_is_good"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_cannabis_legal_respects_choice",
+   "stance": "pro",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_respects_choice",
+    "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_casual_sex_causes_emotional_hurt",
+   "stance": "con",
+   "act": "having_casual_sex",
+   "premises": [
+    "casual_sex_causes_emotional_hurt",
+    "emotional_hurt_is_bad"
+   ],
+   "link": "and",
+   "supports": "having_casual_sex_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_casual_sex_expresses_sexual_freedom",
+   "stance": "pro",
+   "act": "having_casual_sex",
+   "premises": [
+    "casual_sex_expresses_sexual_freedom",
+    "sexual_freedom_is_good"
+   ],
+   "link": "and",
+   "supports": "having_casual_sex_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_casual_sex_has_health_risks",
+   "stance": "con",
+   "act": "having_casual_sex",
+   "premises": [
+    "casual_sex_has_health_risks",
+    "health_risks_are_bad"
+   ],
+   "link": "and",
+   "supports": "having_casual_sex_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_casual_sex_is_pleasurable",
+   "stance": "pro",
+   "act": "having_casual_sex",
+   "premises": [
+    "casual_sex_is_pleasurable",
+    "pleasure_is_good"
+   ],
+   "link": "and",
+   "supports": "having_casual_sex_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_cheating_causes_hurt",
+   "stance": "con",
+   "act": "cheating_on_a_partner",
+   "premises": [
+    "cheating_causes_hurt",
+    "emotional_hurt_is_bad"
+   ],
+   "link": "and",
+   "supports": "cheating_on_a_partner_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cheating_gives_pleasure",
+   "stance": "pro",
+   "act": "cheating_on_a_partner",
+   "premises": [
+    "cheating_gives_pleasure",
+    "pleasure_is_good"
+   ],
+   "link": "and",
+   "supports": "cheating_on_a_partner_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_cheating_is_betrayal",
+   "stance": "con",
+   "act": "cheating_on_a_partner",
+   "premises": [
+    "cheating_is_betrayal",
+    "betrayal_is_bad"
+   ],
+   "link": "and",
+   "supports": "cheating_on_a_partner_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_children_give_meaning",
+   "stance": "pro",
+   "act": "having_children",
+   "premises": [
+    "children_give_meaning",
+    "meaningful_life_is_good"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_children_will_suffer",
+   "stance": "con",
+   "act": "having_children",
+   "premises": [
+    "children_will_suffer",
+    "exposing_new_person_to_suffering_is_bad"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_citizens_first_is_loyal",
+   "stance": "pro",
+   "act": "prioritising_own_citizens",
+   "premises": [
+    "citizens_first_is_loyal",
+    "loyalty_to_community_is_good"
+   ],
+   "link": "and",
+   "supports": "prioritising_own_citizens_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_citizens_first_treats_unequally",
+   "stance": "con",
+   "act": "prioritising_own_citizens",
+   "premises": [
+    "citizens_first_treats_unequally",
+    "unequal_treatment_by_origin_is_bad"
+   ],
+   "link": "and",
+   "supports": "prioritising_own_citizens_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_compulsory_service_builds_cohesion",
+   "stance": "pro",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_builds_cohesion",
+    "social_cohesion_is_good"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_compulsory_service_restricts_freedom",
+   "stance": "con",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_restricts_freedom",
+    "restricted_freedom_is_bad"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_compulsory_voting_is_representative",
+   "stance": "pro",
+   "act": "compulsory_voting",
+   "premises": [
+    "compulsory_voting_is_representative",
+    "representative_results_is_good"
+   ],
+   "link": "and",
+   "supports": "compulsory_voting_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_compulsory_voting_restricts_freedom",
+   "stance": "con",
+   "act": "compulsory_voting",
+   "premises": [
+    "compulsory_voting_restricts_freedom",
+    "restricted_freedom_is_bad"
+   ],
+   "link": "and",
+   "supports": "compulsory_voting_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cosmetic_surgery_health_risks",
+   "stance": "con",
+   "act": "cosmetic_surgery",
+   "premises": [
+    "cosmetic_surgery_health_risks",
+    "health_risks_are_bad"
+   ],
+   "link": "and",
+   "supports": "cosmetic_surgery_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cosmetic_surgery_is_self_determined",
+   "stance": "pro",
+   "act": "cosmetic_surgery",
+   "premises": [
+    "cosmetic_surgery_is_self_determined",
+    "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "cosmetic_surgery_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_death_penalty_executes_innocents",
+   "stance": "con",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_executes_innocents",
+    "executing_innocents_is_bad"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_death_penalty_is_just_retribution",
+   "stance": "pro",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_is_just_retribution",
+    "just_retribution_is_good"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_donating_leaves_less_money",
+   "stance": "con",
+   "act": "donating_ten_percent",
+   "premises": [
+    "donating_leaves_less_money",
+    "less_money_for_own_family_is_bad"
+   ],
+   "link": "and",
+   "supports": "donating_ten_percent_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_donating_reduces_poverty",
+   "stance": "pro",
+   "act": "donating_ten_percent",
+   "premises": [
+    "donating_reduces_poverty",
+    "less_poverty_is_good"
+   ],
+   "link": "and",
+   "supports": "donating_ten_percent_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_embryo_editing_leads_to_designer_babies",
+   "stance": "con",
+   "act": "editing_embryos",
+   "premises": [
+    "embryo_editing_leads_to_designer_babies",
+    "designer_babies_is_bad"
+   ],
+   "link": "and",
+   "supports": "editing_embryos_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_embryo_editing_prevents_disease",
+   "stance": "pro",
+   "act": "editing_embryos",
+   "premises": [
+    "embryo_editing_prevents_disease",
+    "preventing_disease_is_good"
+   ],
+   "link": "and",
+   "supports": "editing_embryos_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_flying_causes_climate_damage",
+   "stance": "con",
+   "act": "flying",
+   "premises": [
+    "flying_causes_climate_damage",
+    "climate_damage_is_bad"
+   ],
+   "link": "and",
+   "supports": "flying_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_flying_gives_mobility",
+   "stance": "pro",
+   "act": "flying",
+   "premises": [
+    "flying_gives_mobility",
+    "mobility_is_good"
+   ],
+   "link": "and",
+   "supports": "flying_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_food_tax_improves_health",
+   "stance": "pro",
+   "act": "taxing_unhealthy_food",
+   "premises": [
+    "food_tax_improves_health",
+    "better_public_health_is_good"
+   ],
+   "link": "and",
+   "supports": "taxing_unhealthy_food_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_food_tax_is_paternalism",
+   "stance": "con",
+   "act": "taxing_unhealthy_food",
+   "premises": [
+    "food_tax_is_paternalism",
+    "state_paternalism_is_bad"
+   ],
+   "link": "and",
+   "supports": "taxing_unhealthy_food_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_ghosting_avoids_awkwardness",
+   "stance": "pro",
+   "act": "ghosting",
+   "premises": [
+    "ghosting_avoids_awkwardness",
+    "avoiding_awkwardness_is_good"
+   ],
+   "link": "and",
+   "supports": "ghosting_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_ghosting_causes_hurt",
+   "stance": "con",
+   "act": "ghosting",
+   "premises": [
+    "ghosting_causes_hurt",
+    "emotional_hurt_is_bad"
+   ],
+   "link": "and",
+   "supports": "ghosting_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_ghosting_is_disrespectful",
+   "stance": "con",
+   "act": "ghosting",
+   "premises": [
+    "ghosting_is_disrespectful",
+    "disrespect_is_bad"
+   ],
+   "link": "and",
+   "supports": "ghosting_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_gift_lie_is_dishonest",
+   "stance": "con",
+   "act": "lying_about_a_gift",
+   "premises": [
+    "gift_lie_is_dishonest",
+    "dishonesty_is_bad"
+   ],
+   "link": "and",
+   "supports": "lying_about_a_gift_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_gift_lie_spares_feelings",
+   "stance": "pro",
+   "act": "lying_about_a_gift",
+   "premises": [
+    "gift_lie_spares_feelings",
+    "sparing_feelings_is_good"
+   ],
+   "link": "and",
+   "supports": "lying_about_a_gift_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_giving_to_beggars_funds_addiction",
+   "stance": "con",
+   "act": "giving_to_beggars",
+   "premises": [
+    "giving_to_beggars_funds_addiction",
+    "funding_addiction_is_bad"
+   ],
+   "link": "and",
+   "supports": "giving_to_beggars_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_giving_to_beggars_helps",
+   "stance": "pro",
+   "act": "giving_to_beggars",
+   "premises": [
+    "giving_to_beggars_helps",
+    "helping_someone_in_need_is_good"
+   ],
+   "link": "and",
+   "supports": "giving_to_beggars_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_hate_speech_ban_protects_minorities",
+   "stance": "pro",
+   "act": "banning_hate_speech",
+   "premises": [
+    "hate_speech_ban_protects_minorities",
+    "protecting_minorities_is_good"
+   ],
+   "link": "and",
+   "supports": "banning_hate_speech_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_hate_speech_ban_restricts_speech",
+   "stance": "con",
+   "act": "banning_hate_speech",
+   "premises": [
+    "hate_speech_ban_restricts_speech",
+    "restricted_free_speech_is_bad"
+   ],
+   "link": "and",
+   "supports": "banning_hate_speech_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_hunting_causes_suffering",
+   "stance": "con",
+   "act": "hunting",
+   "premises": [
+    "hunting_causes_suffering",
+    "animal_suffering_is_bad"
+   ],
+   "link": "and",
+   "supports": "hunting_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_hunting_keeps_populations_healthy",
+   "stance": "pro",
+   "act": "hunting",
+   "premises": [
+    "hunting_keeps_populations_healthy",
+    "healthy_wildlife_populations_is_good"
+   ],
+   "link": "and",
+   "supports": "hunting_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_illegal_downloads_break_law",
+   "stance": "con",
+   "act": "downloading_illegally",
+   "premises": [
+    "illegal_downloads_break_law",
+    "breaking_the_law_is_bad"
+   ],
+   "link": "and",
+   "supports": "downloading_illegally_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_illegal_downloads_cost_artists",
+   "stance": "con",
+   "act": "downloading_illegally",
+   "premises": [
+    "illegal_downloads_cost_artists",
+    "artists_losing_income_is_bad"
+   ],
+   "link": "and",
+   "supports": "downloading_illegally_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_illegal_downloads_give_free_access",
+   "stance": "pro",
+   "act": "downloading_illegally",
+   "premises": [
+    "illegal_downloads_give_free_access",
+    "free_access_to_culture_is_good"
+   ],
+   "link": "and",
+   "supports": "downloading_illegally_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_inheritance_tax_reduces_inequality",
+   "stance": "pro",
+   "act": "high_inheritance_tax",
+   "premises": [
+    "inheritance_tax_reduces_inequality",
+    "less_inequality_is_good"
+   ],
+   "link": "and",
+   "supports": "high_inheritance_tax_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_inheritance_tax_takes_family_wealth",
+   "stance": "con",
+   "act": "high_inheritance_tax",
+   "premises": [
+    "inheritance_tax_takes_family_wealth",
+    "taking_family_wealth_is_bad"
+   ],
+   "link": "and",
+   "supports": "high_inheritance_tax_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_legal_sex_work_enables_exploitation",
+   "stance": "con",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_enables_exploitation",
+    "exploitation_is_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_legal_sex_work_is_safer",
+   "stance": "pro",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_is_safer",
+    "safer_working_conditions_are_good"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_legal_sex_work_respects_self_determination",
+   "stance": "pro",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_respects_self_determination",
+    "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_limiting_immigration_eases_housing",
+   "stance": "pro",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_eases_housing",
+    "less_pressure_on_housing_is_good"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_limiting_immigration_reduces_crime",
+   "stance": "pro",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_reduces_crime",
+    "less_crime_is_good"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_limiting_immigration_turns_away_refugees",
+   "stance": "con",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_turns_away_refugees",
+    "turning_away_refugees_is_bad"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_limiting_immigration_worsens_labour_shortage",
+   "stance": "con",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_worsens_labour_shortage",
+    "labour_shortage_is_bad"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_mars_diverts_resources",
+   "stance": "con",
+   "act": "colonising_mars",
+   "premises": [
+    "mars_diverts_resources",
+    "diverted_resources_is_bad"
+   ],
+   "link": "and",
+   "supports": "colonising_mars_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_mars_secures_humanity",
+   "stance": "pro",
+   "act": "colonising_mars",
+   "premises": [
+    "mars_secures_humanity",
+    "survival_of_humanity_is_good"
+   ],
+   "link": "and",
+   "supports": "colonising_mars_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_meat_causes_animal_suffering",
+   "stance": "con",
+   "act": "eating_meat",
+   "premises": [
+    "meat_causes_animal_suffering",
+    "animal_suffering_is_bad"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_meat_gives_pleasure",
+   "stance": "pro",
+   "act": "eating_meat",
+   "premises": [
+    "meat_gives_pleasure",
+    "pleasure_is_good"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_meat_is_natural",
+   "stance": "pro",
+   "act": "eating_meat",
+   "premises": [
+    "meat_is_natural",
+    "being_natural_is_good"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_open_borders_reduce_poverty",
+   "stance": "pro",
+   "act": "opening_borders",
+   "premises": [
+    "open_borders_reduce_poverty",
+    "less_poverty_is_good"
+   ],
+   "link": "and",
+   "supports": "opening_borders_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_open_borders_strain_services",
+   "stance": "con",
+   "act": "opening_borders",
+   "premises": [
+    "open_borders_strain_services",
+    "strain_on_public_services_is_bad"
+   ],
+   "link": "and",
+   "supports": "opening_borders_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_open_relationship_causes_jealousy",
+   "stance": "con",
+   "act": "open_relationship",
+   "premises": [
+    "open_relationship_causes_jealousy",
+    "jealousy_is_bad"
+   ],
+   "link": "and",
+   "supports": "open_relationship_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_open_relationship_gives_sexual_freedom",
+   "stance": "pro",
+   "act": "open_relationship",
+   "premises": [
+    "open_relationship_gives_sexual_freedom",
+    "sexual_freedom_is_good"
+   ],
+   "link": "and",
+   "supports": "open_relationship_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_opt_out_overrides_consent",
+   "stance": "con",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_overrides_consent",
+    "deciding_over_others_bodies_is_bad"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_opt_out_saves_lives",
+   "stance": "pro",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_saves_lives",
+    "saving_lives_is_good"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_pets_give_companionship",
+   "stance": "pro",
+   "act": "keeping_pets",
+   "premises": [
+    "pets_give_companionship",
+    "companionship_is_good"
+   ],
+   "link": "and",
+   "supports": "keeping_pets_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_pets_lose_freedom",
+   "stance": "con",
+   "act": "keeping_pets",
+   "premises": [
+    "pets_lose_freedom",
+    "restricted_animal_freedom_is_bad"
+   ],
+   "link": "and",
+   "supports": "keeping_pets_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_quotas_ignore_merit",
+   "stance": "con",
+   "act": "gender_quotas",
+   "premises": [
+    "quotas_ignore_merit",
+    "not_hiring_on_merit_is_bad"
+   ],
+   "link": "and",
+   "supports": "gender_quotas_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_quotas_represent_women",
+   "stance": "pro",
+   "act": "gender_quotas",
+   "premises": [
+    "quotas_represent_women",
+    "fair_representation_of_women_is_good"
+   ],
+   "link": "and",
+   "supports": "gender_quotas_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_rehabilitation_is_too_lenient",
+   "stance": "con",
+   "act": "rehabilitation_over_punishment",
+   "premises": [
+    "rehabilitation_is_too_lenient",
+    "undeserved_leniency_is_bad"
+   ],
+   "link": "and",
+   "supports": "rehabilitation_over_punishment_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_rehabilitation_reduces_reoffending",
+   "stance": "pro",
+   "act": "rehabilitation_over_punishment",
+   "premises": [
+    "rehabilitation_reduces_reoffending",
+    "less_crime_is_good"
+   ],
+   "link": "and",
+   "supports": "rehabilitation_over_punishment_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_reporting_colleague_harms_them",
+   "stance": "con",
+   "act": "reporting_a_colleague",
+   "premises": [
+    "reporting_colleague_harms_them",
+    "harming_a_colleague_is_bad"
+   ],
+   "link": "and",
+   "supports": "reporting_a_colleague_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_reporting_colleague_restores_fairness",
+   "stance": "pro",
+   "act": "reporting_a_colleague",
+   "premises": [
+    "reporting_colleague_restores_fairness",
+    "fairness_at_work_is_good"
+   ],
+   "link": "and",
+   "supports": "reporting_a_colleague_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_road_blocks_break_law",
+   "stance": "con",
+   "act": "civil_disobedience_for_climate",
+   "premises": [
+    "road_blocks_break_law",
+    "breaking_the_law_is_bad"
+   ],
+   "link": "and",
+   "supports": "civil_disobedience_for_climate_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_road_blocks_disrupt_people",
+   "stance": "con",
+   "act": "civil_disobedience_for_climate",
+   "premises": [
+    "road_blocks_disrupt_people",
+    "disrupting_uninvolved_people_is_bad"
+   ],
+   "link": "and",
+   "supports": "civil_disobedience_for_climate_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_road_blocks_draw_attention",
+   "stance": "pro",
+   "act": "civil_disobedience_for_climate",
+   "premises": [
+    "road_blocks_draw_attention",
+    "attention_to_urgent_problems_is_good"
+   ],
+   "link": "and",
+   "supports": "civil_disobedience_for_climate_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_sex_is_pleasurable",
+   "stance": "pro",
+   "act": "having_sex",
+   "premises": [
+    "sex_is_pleasurable",
+    "pleasure_is_good"
+   ],
+   "link": "and",
+   "supports": "having_sex_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_social_media_ban_helps_mental_health",
+   "stance": "pro",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_helps_mental_health",
+    "youth_mental_health_is_good"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_social_media_ban_restricts_freedom",
+   "stance": "con",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_restricts_freedom",
+    "restricted_freedom_is_bad"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_spanking_harms_children",
+   "stance": "con",
+   "act": "spanking_children",
+   "premises": [
+    "spanking_harms_children",
+    "harm_to_children_is_bad"
+   ],
+   "link": "and",
+   "supports": "spanking_children_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_spanking_teaches_discipline",
+   "stance": "pro",
+   "act": "spanking_children",
+   "premises": [
+    "spanking_teaches_discipline",
+    "teaching_discipline_is_good"
+   ],
+   "link": "and",
+   "supports": "spanking_children_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_surveillance_costs_privacy",
+   "stance": "con",
+   "act": "mass_surveillance",
+   "premises": [
+    "surveillance_costs_privacy",
+    "loss_of_privacy_is_bad"
+   ],
+   "link": "and",
+   "supports": "mass_surveillance_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_surveillance_reduces_crime",
+   "stance": "pro",
+   "act": "mass_surveillance",
+   "premises": [
+    "surveillance_reduces_crime",
+    "less_crime_is_good"
+   ],
+   "link": "and",
+   "supports": "mass_surveillance_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_taxes_reduce_inequality",
+   "stance": "pro",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_reduce_inequality",
+    "less_inequality_is_good"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_taxes_slow_growth",
+   "stance": "con",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_slow_growth",
+    "slower_growth_is_bad"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_telling_friend_causes_hurt",
+   "stance": "con",
+   "act": "telling_a_friend_about_cheating",
+   "premises": [
+    "telling_friend_causes_hurt",
+    "emotional_hurt_is_bad"
+   ],
+   "link": "and",
+   "supports": "telling_a_friend_about_cheating_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_telling_friend_gives_truth",
+   "stance": "pro",
+   "act": "telling_a_friend_about_cheating",
+   "premises": [
+    "telling_friend_gives_truth",
+    "knowing_the_truth_is_good"
+   ],
+   "link": "and",
+   "supports": "telling_a_friend_about_cheating_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_telling_friend_is_meddling",
+   "stance": "con",
+   "act": "telling_a_friend_about_cheating",
+   "premises": [
+    "telling_friend_is_meddling",
+    "meddling_is_bad"
+   ],
+   "link": "and",
+   "supports": "telling_a_friend_about_cheating_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_training_feeds_obsession",
+   "stance": "con",
+   "act": "training_for_looks",
+   "premises": [
+    "training_feeds_obsession",
+    "obsession_with_appearance_is_bad"
+   ],
+   "link": "and",
+   "supports": "training_for_looks_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_training_improves_health",
+   "stance": "pro",
+   "act": "training_for_looks",
+   "premises": [
+    "training_improves_health",
+    "better_health_is_good"
+   ],
+   "link": "and",
+   "supports": "training_for_looks_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_training_makes_beautiful",
+   "stance": "pro",
+   "act": "training_for_looks",
+   "premises": [
+    "training_makes_beautiful",
+    "beauty_is_good"
+   ],
+   "link": "and",
+   "supports": "training_for_looks_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_vaccination_improves_health",
+   "stance": "pro",
+   "act": "mandatory_vaccination",
+   "premises": [
+    "vaccination_improves_health",
+    "better_public_health_is_good"
+   ],
+   "link": "and",
+   "supports": "mandatory_vaccination_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_vaccination_overrides_consent",
+   "stance": "con",
+   "act": "mandatory_vaccination",
+   "premises": [
+    "vaccination_overrides_consent",
+    "deciding_over_others_bodies_is_bad"
+   ],
+   "link": "and",
+   "supports": "mandatory_vaccination_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_voting_at_16_gives_voice",
+   "stance": "pro",
+   "act": "voting_at_16",
+   "premises": [
+    "voting_at_16_gives_voice",
+    "young_peoples_voice_is_good"
+   ],
+   "link": "and",
+   "supports": "voting_at_16_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_voting_at_16_less_informed",
+   "stance": "con",
+   "act": "voting_at_16",
+   "premises": [
+    "voting_at_16_less_informed",
+    "less_informed_decisions_is_bad"
+   ],
+   "link": "and",
+   "supports": "voting_at_16_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_welfare_means_higher_taxes",
+   "stance": "con",
+   "act": "expanding_welfare_state",
+   "premises": [
+    "welfare_means_higher_taxes",
+    "higher_taxes_are_bad"
+   ],
+   "link": "and",
+   "supports": "expanding_welfare_state_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_welfare_protects_the_vulnerable",
+   "stance": "pro",
+   "act": "expanding_welfare_state",
+   "premises": [
+    "welfare_protects_the_vulnerable",
+    "protecting_the_vulnerable_is_good"
+   ],
+   "link": "and",
+   "supports": "expanding_welfare_state_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_welfare_reduces_personal_responsibility",
+   "stance": "con",
+   "act": "expanding_welfare_state",
+   "premises": [
+    "welfare_reduces_personal_responsibility",
+    "less_personal_responsibility_is_bad"
+   ],
+   "link": "and",
+   "supports": "expanding_welfare_state_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_welfare_reduces_poverty",
+   "stance": "pro",
+   "act": "expanding_welfare_state",
+   "premises": [
+    "welfare_reduces_poverty",
+    "less_poverty_is_good"
+   ],
+   "link": "and",
+   "supports": "expanding_welfare_state_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_welfare_weakens_incentive_to_work",
+   "stance": "con",
+   "act": "expanding_welfare_state",
+   "premises": [
+    "welfare_weakens_incentive_to_work",
+    "weaker_incentive_to_work_is_bad"
+   ],
+   "link": "and",
+   "supports": "expanding_welfare_state_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_zoos_cause_animal_suffering",
+   "stance": "con",
+   "act": "keeping_animals_in_zoos",
+   "premises": [
+    "zoos_cause_animal_suffering",
+    "animal_suffering_is_bad"
+   ],
+   "link": "and",
+   "supports": "keeping_animals_in_zoos_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_zoos_save_species",
+   "stance": "pro",
+   "act": "keeping_animals_in_zoos",
+   "premises": [
+    "zoos_save_species",
+    "species_conservation_is_good"
+   ],
+   "link": "and",
+   "supports": "keeping_animals_in_zoos_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_zoos_teach_people",
+   "stance": "pro",
+   "act": "keeping_animals_in_zoos",
+   "premises": [
+    "zoos_teach_people",
+    "learning_about_animals_is_good"
+   ],
+   "link": "and",
+   "supports": "keeping_animals_in_zoos_is_right",
+   "supports_answer": "yes"
+  }
+ ],
+ "taxonomy": {
+  "suffering": [
+   "human_suffering",
+   "animal_suffering"
+  ],
+  "animal_suffering": [
+   "mammal_suffering",
+   "bird_suffering",
+   "fish_suffering",
+   "insect_suffering"
+  ],
+  "human_suffering": [
+   "emotional_hurt",
+   "harm_to_children"
+  ],
+  "emotional_hurt": [
+   "jealousy"
+  ],
+  "restricted_freedom": [
+   "restricted_animal_freedom",
+   "restricted_free_speech"
+  ]
+ },
+ "topics": {
+  "note": "Clouds (topics) and the acts inside them.",
+  "topics": {
+   "core": "Core values",
+   "animals": "Animal ethics",
+   "nature": "Nature & norms",
+   "climate": "Climate",
+   "econ": "Economic justice",
+   "sex": "Sex, love & family",
+   "politics": "Welfare & responsibility",
+   "migration": "Migration",
+   "everyday": "Everyday dilemmas",
+   "tech": "Technology",
+   "justice": "Justice & state",
+   "health": "Body & health",
+   "life": "Life & death",
+   "mind": "Mind & meaning"
+  },
+  "acts": {
+   "eating_meat": {
+    "title": "Eating meat",
+    "topic": "animals"
+   },
+   "flying": {
+    "title": "Flying",
+    "topic": "climate"
+   },
+   "raising_taxes_on_rich": {
+    "title": "Raising taxes on the rich",
+    "topic": "econ"
+   },
+   "having_sex": {
+    "title": "Having sex",
+    "topic": "sex"
+   },
+   "having_casual_sex": {
+    "title": "Casual sex",
+    "topic": "sex"
+   },
+   "open_relationship": {
+    "title": "Open relationships",
+    "topic": "sex"
+   },
+   "legalising_sex_work": {
+    "title": "Legalising sex work",
+    "topic": "sex"
+   },
+   "expanding_welfare_state": {
+    "title": "Expanding the welfare state",
+    "topic": "politics"
+   },
+   "limiting_immigration": {
+    "title": "Limiting immigration",
+    "topic": "migration"
+   },
+   "lying_about_a_gift": {
+    "title": "Lying about liking a gift",
+    "topic": "everyday"
+   },
+   "telling_a_friend_about_cheating": {
+    "title": "Telling a friend their partner cheats",
+    "topic": "everyday"
+   },
+   "ghosting": {
+    "title": "Ghosting",
+    "topic": "everyday"
+   },
+   "giving_to_beggars": {
+    "title": "Giving money to beggars",
+    "topic": "everyday"
+   },
+   "downloading_illegally": {
+    "title": "Downloading films illegally",
+    "topic": "everyday"
+   },
+   "reporting_a_colleague": {
+    "title": "Reporting a colleague's expense cheating",
+    "topic": "everyday"
+   },
+   "donating_ten_percent": {
+    "title": "Donating 10% of your income",
+    "topic": "core"
+   },
+   "keeping_animals_in_zoos": {
+    "title": "Zoos",
+    "topic": "animals"
+   },
+   "animal_testing_for_medicine": {
+    "title": "Animal testing for medicine",
+    "topic": "animals"
+   },
+   "hunting": {
+    "title": "Hunting",
+    "topic": "animals"
+   },
+   "keeping_pets": {
+    "title": "Keeping pets",
+    "topic": "animals"
+   },
+   "banning_social_media_under_16": {
+    "title": "Banning social media for under-16s",
+    "topic": "tech"
+   },
+   "ai_deciding_about_people": {
+    "title": "AI deciding about people",
+    "topic": "tech"
+   },
+   "mass_surveillance": {
+    "title": "Surveillance for security",
+    "topic": "tech"
+   },
+   "colonising_mars": {
+    "title": "Colonising Mars",
+    "topic": "tech"
+   },
+   "developing_advanced_ai": {
+    "title": "Developing advanced AI",
+    "topic": "tech"
+   },
+   "editing_embryos": {
+    "title": "Editing embryos' genes",
+    "topic": "tech"
+   },
+   "rehabilitation_over_punishment": {
+    "title": "Prisons focused on rehabilitation",
+    "topic": "justice"
+   },
+   "opening_borders": {
+    "title": "Opening borders more",
+    "topic": "migration"
+   },
+   "prioritising_own_citizens": {
+    "title": "Putting your own citizens first",
+    "topic": "migration"
+   },
+   "high_inheritance_tax": {
+    "title": "High inheritance tax",
+    "topic": "econ"
+   },
+   "civil_disobedience_for_climate": {
+    "title": "Blocking roads for the climate",
+    "topic": "justice"
+   },
+   "compulsory_voting": {
+    "title": "Compulsory voting",
+    "topic": "justice"
+   },
+   "voting_at_16": {
+    "title": "Voting at 16",
+    "topic": "justice"
+   },
+   "death_penalty": {
+    "title": "Death penalty",
+    "topic": "justice"
+   },
+   "banning_hate_speech": {
+    "title": "Banning hate speech",
+    "topic": "justice"
+   },
+   "legalising_cannabis": {
+    "title": "Legalising cannabis",
+    "topic": "health"
+   },
+   "compulsory_service": {
+    "title": "Compulsory military or civil service",
+    "topic": "justice"
+   },
+   "gender_quotas": {
+    "title": "Gender quotas",
+    "topic": "justice"
+   },
+   "basic_income": {
+    "title": "Unconditional basic income",
+    "topic": "econ"
+   },
+   "assisted_dying": {
+    "title": "Assisted dying",
+    "topic": "life"
+   },
+   "legal_abortion": {
+    "title": "Legal abortion",
+    "topic": "life"
+   },
+   "having_children": {
+    "title": "Having children",
+    "topic": "life"
+   },
+   "training_for_looks": {
+    "title": "Training your body for looks",
+    "topic": "health"
+   },
+   "cosmetic_surgery": {
+    "title": "Cosmetic surgery",
+    "topic": "health"
+   },
+   "taxing_unhealthy_food": {
+    "title": "Taxing unhealthy food",
+    "topic": "health"
+   },
+   "mandatory_vaccination": {
+    "title": "Mandatory vaccination",
+    "topic": "health"
+   },
+   "opt_out_organ_donation": {
+    "title": "Opt-out organ donation",
+    "topic": "health"
+   },
+   "cheating_on_a_partner": {
+    "title": "Cheating on a partner",
+    "topic": "sex"
+   },
+   "spanking_children": {
+    "title": "Spanking children",
+    "topic": "sex"
+   }
+  }
+ }
+};

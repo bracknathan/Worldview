@@ -1,0 +1,9 @@
+{
+  "id": "assisted_dying_ends_suffering",
+  "text": "Legal assisted dying lets people end unbearable suffering.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, ending_unbearable_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_donating_reduces_poverty",
+  "stance": "pro",
+  "act": "donating_ten_percent",
+  "premises": [
+    "donating_reduces_poverty",
+    "less_poverty_is_good"
+  ],
+  "link": "and",
+  "supports": "donating_ten_percent_is_right",
+  "supports_answer": "yes"
+}

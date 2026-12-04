@@ -1,0 +1,10 @@
+{
+  "id": "duel_civil_disobedience_for_climate_disrupting_uninvolved_people_vs_attention_to_urgent_problems",
+  "text": "The disruption of uninvolved people by climate road blocks weighs more than the public attention that climate road blocks draw.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(civil_disobedience_for_climate, disrupting_uninvolved_people, attention_to_urgent_problems)",
+  "no_form": "Outweighs(civil_disobedience_for_climate, attention_to_urgent_problems, disrupting_uninvolved_people)",
+  "evidence": [],
+  "human_reviewed": false
+}

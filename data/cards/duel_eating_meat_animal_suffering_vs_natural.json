@@ -1,0 +1,10 @@
+{
+  "id": "duel_eating_meat_animal_suffering_vs_natural",
+  "text": "The animal suffering caused by eating meat weighs more than the fact that eating meat is natural.",
+  "type": "tradeoff",
+  "topic": "animals",
+  "form": "Outweighs(eating_meat, animal_suffering, natural)",
+  "no_form": "Outweighs(eating_meat, natural, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

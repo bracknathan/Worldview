@@ -1,0 +1,9 @@
+{
+  "id": "illegal_downloads_give_free_access",
+  "text": "Downloading films illegally gives free access to culture.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(downloading_illegally, free_access_to_culture)",
+  "evidence": [],
+  "human_reviewed": false
+}

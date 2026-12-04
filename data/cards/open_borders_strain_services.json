@@ -1,0 +1,9 @@
+{
+  "id": "open_borders_strain_services",
+  "text": "Rich countries opening their borders more puts a strain on their public services.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(opening_borders, strain_on_public_services)",
+  "evidence": [],
+  "human_reviewed": false
+}

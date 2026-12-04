@@ -1,0 +1,9 @@
+{
+  "id": "less_crime_is_good",
+  "text": "Less crime is good.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(less_crime)",
+  "evidence": [],
+  "human_reviewed": false
+}

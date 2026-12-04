@@ -1,0 +1,9 @@
+{
+  "id": "food_tax_improves_health",
+  "text": "Taxing unhealthy food improves public health.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(taxing_unhealthy_food, better_public_health)",
+  "evidence": [],
+  "human_reviewed": false
+}

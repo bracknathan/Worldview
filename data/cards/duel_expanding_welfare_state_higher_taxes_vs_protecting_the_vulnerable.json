@@ -1,0 +1,10 @@
+{
+  "id": "duel_expanding_welfare_state_higher_taxes_vs_protecting_the_vulnerable",
+  "text": "The higher taxes of a bigger welfare state weigh more than the protection a bigger welfare state gives to people who cannot help themselves.",
+  "type": "tradeoff",
+  "topic": "politics",
+  "form": "Outweighs(expanding_welfare_state, higher_taxes, protecting_the_vulnerable)",
+  "evidence": [],
+  "no_form": "Outweighs(expanding_welfare_state, protecting_the_vulnerable, higher_taxes)",
+  "human_reviewed": false
+}

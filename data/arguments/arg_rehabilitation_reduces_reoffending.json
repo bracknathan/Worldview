@@ -1,0 +1,12 @@
+{
+  "id": "arg_rehabilitation_reduces_reoffending",
+  "stance": "pro",
+  "act": "rehabilitation_over_punishment",
+  "premises": [
+    "rehabilitation_reduces_reoffending",
+    "less_crime_is_good"
+  ],
+  "link": "and",
+  "supports": "rehabilitation_over_punishment_is_right",
+  "supports_answer": "yes"
+}

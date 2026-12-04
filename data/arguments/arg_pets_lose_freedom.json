@@ -1,0 +1,12 @@
+{
+  "id": "arg_pets_lose_freedom",
+  "stance": "con",
+  "act": "keeping_pets",
+  "premises": [
+    "pets_lose_freedom",
+    "restricted_animal_freedom_is_bad"
+  ],
+  "link": "and",
+  "supports": "keeping_pets_is_right",
+  "supports_answer": "no"
+}

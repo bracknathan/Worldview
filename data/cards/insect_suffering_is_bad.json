@@ -1,0 +1,9 @@
+{
+  "id": "insect_suffering_is_bad",
+  "text": "The suffering of insects is bad.",
+  "type": "value",
+  "topic": "animals",
+  "form": "Bad(insect_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "flying_is_right",
+  "text": "Go ahead and fly.",
+  "type": "should",
+  "topic": "climate",
+  "form": "Right(flying)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(flying)",
+  "no_text": "You shouldn't fly."
+}

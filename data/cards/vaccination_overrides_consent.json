@@ -1,0 +1,9 @@
+{
+  "id": "vaccination_overrides_consent",
+  "text": "Mandatory vaccination means deciding over people's bodies without their explicit consent.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(mandatory_vaccination, deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

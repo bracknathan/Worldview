@@ -1,0 +1,19 @@
+{
+  "meat_gives_pleasure": "yes",
+  "pleasure_is_good": "yes",
+  "meat_is_natural": "yes",
+  "being_natural_is_good": "no",
+  "meat_causes_animal_suffering": "yes",
+  "animal_suffering_is_bad": "yes",
+  "duel_eating_meat_animal_suffering_vs_pleasure": "yes",
+  "duel_eating_meat_animal_suffering_vs_natural": "yes",
+  "eating_meat_is_right": "yes",
+  "flying_gives_mobility": "yes",
+  "mobility_is_good": "yes",
+  "flying_causes_climate_damage": "yes",
+  "climate_damage_is_bad": "yes",
+  "duel_flying_climate_damage_vs_mobility": "no",
+  "taxes_reduce_inequality": "yes",
+  "less_inequality_is_good": "yes",
+  "taxes_slow_growth": "skip"
+}

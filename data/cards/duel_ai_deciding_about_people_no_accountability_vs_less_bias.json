@@ -1,0 +1,10 @@
+{
+  "id": "duel_ai_deciding_about_people_no_accountability_vs_less_bias",
+  "text": "The lack of accountability when AI makes decisions about people weighs more than the reduced human bias when AI makes decisions about people.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(ai_deciding_about_people, no_accountability, less_bias)",
+  "no_form": "Outweighs(ai_deciding_about_people, less_bias, no_accountability)",
+  "evidence": [],
+  "human_reviewed": false
+}

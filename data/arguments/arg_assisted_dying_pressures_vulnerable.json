@@ -1,0 +1,12 @@
+{
+  "id": "arg_assisted_dying_pressures_vulnerable",
+  "stance": "con",
+  "act": "assisted_dying",
+  "premises": [
+    "assisted_dying_pressures_vulnerable",
+    "pressure_on_vulnerable_people_is_bad"
+  ],
+  "link": "and",
+  "supports": "assisted_dying_is_right",
+  "supports_answer": "no"
+}

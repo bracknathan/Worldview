@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_executing_innocents_vs_just_retribution",
+  "text": "The innocent people executed under the death penalty weigh more than the deserved punishment that the death penalty gives the worst criminals.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, executing_innocents, just_retribution)",
+  "no_form": "Outweighs(death_penalty, just_retribution, executing_innocents)",
+  "evidence": [],
+  "human_reviewed": false
+}

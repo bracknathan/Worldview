@@ -1,0 +1,9 @@
+{
+  "id": "children_will_suffer",
+  "text": "Having a child exposes a new person to the suffering of life.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, exposing_new_person_to_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

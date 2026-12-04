@@ -1,0 +1,10 @@
+{
+  "id": "duel_cosmetic_surgery_health_risks_vs_self_determination",
+  "text": "The health risks of cosmetic surgery weigh more than the self-determination expressed by cosmetic surgery.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(cosmetic_surgery, health_risks, self_determination)",
+  "no_form": "Outweighs(cosmetic_surgery, self_determination, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

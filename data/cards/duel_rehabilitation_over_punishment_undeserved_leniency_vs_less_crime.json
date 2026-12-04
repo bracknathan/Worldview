@@ -1,0 +1,10 @@
+{
+  "id": "duel_rehabilitation_over_punishment_undeserved_leniency_vs_less_crime",
+  "text": "The undeserved leniency of prisons focused on rehabilitation weighs more than the reduction in crime from prisons focused on rehabilitation.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(rehabilitation_over_punishment, undeserved_leniency, less_crime)",
+  "no_form": "Outweighs(rehabilitation_over_punishment, less_crime, undeserved_leniency)",
+  "evidence": [],
+  "human_reviewed": false
+}

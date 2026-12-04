@@ -1,0 +1,9 @@
+{
+  "id": "restricted_freedom_is_bad",
+  "text": "Restricting people's freedom is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(restricted_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

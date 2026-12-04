@@ -1,0 +1,15 @@
+{
+  "id": "immigrants_overrepresented_in_crime",
+  "text": "People with a migration background are over-represented in crime statistics.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(people_with_migration_background, overrepresentation_in_crime_statistics)",
+  "evidence": [],
+  "bears_on": [
+    {
+      "card": "limiting_immigration_reduces_crime",
+      "relation": "supports"
+    }
+  ],
+  "human_reviewed": false
+}

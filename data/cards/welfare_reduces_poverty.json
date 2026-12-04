@@ -1,0 +1,9 @@
+{
+  "id": "welfare_reduces_poverty",
+  "text": "A bigger welfare state reduces poverty.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(expanding_welfare_state, less_poverty)",
+  "evidence": [],
+  "human_reviewed": false
+}

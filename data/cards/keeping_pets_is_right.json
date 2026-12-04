@@ -1,0 +1,11 @@
+{
+  "id": "keeping_pets_is_right",
+  "text": "Go ahead and keep pets.",
+  "type": "should",
+  "topic": "animals",
+  "form": "Right(keeping_pets)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(keeping_pets)",
+  "no_text": "Don't keep pets."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_embryo_editing_prevents_disease",
+  "stance": "pro",
+  "act": "editing_embryos",
+  "premises": [
+    "embryo_editing_prevents_disease",
+    "preventing_disease_is_good"
+  ],
+  "link": "and",
+  "supports": "editing_embryos_is_right",
+  "supports_answer": "yes"
+}

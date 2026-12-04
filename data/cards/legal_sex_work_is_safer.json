@@ -1,0 +1,9 @@
+{
+  "id": "legal_sex_work_is_safer",
+  "text": "Legalising sex work makes working conditions safer.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(legalising_sex_work, safer_working_conditions)",
+  "evidence": [],
+  "human_reviewed": false
+}

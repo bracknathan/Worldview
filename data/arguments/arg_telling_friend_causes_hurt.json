@@ -1,0 +1,12 @@
+{
+  "id": "arg_telling_friend_causes_hurt",
+  "stance": "con",
+  "act": "telling_a_friend_about_cheating",
+  "premises": [
+    "telling_friend_causes_hurt",
+    "emotional_hurt_is_bad"
+  ],
+  "link": "and",
+  "supports": "telling_a_friend_about_cheating_is_right",
+  "supports_answer": "no"
+}

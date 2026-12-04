@@ -1,0 +1,11 @@
+{
+  "id": "limiting_immigration_is_right",
+  "text": "Limit immigration.",
+  "type": "should",
+  "topic": "migration",
+  "form": "Right(limiting_immigration)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(limiting_immigration)",
+  "no_text": "Don't limit immigration."
+}

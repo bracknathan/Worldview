@@ -1,0 +1,9 @@
+{
+  "id": "limiting_immigration_turns_away_refugees",
+  "text": "Limiting immigration would turn away people who flee danger.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, refugees_turned_away)",
+  "evidence": [],
+  "human_reviewed": false
+}

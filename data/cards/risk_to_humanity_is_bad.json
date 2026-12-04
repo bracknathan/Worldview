@@ -1,0 +1,9 @@
+{
+  "id": "risk_to_humanity_is_bad",
+  "text": "Risks to the survival of humanity are bad.",
+  "type": "value",
+  "topic": "tech",
+  "form": "Bad(risk_to_humanity)",
+  "evidence": [],
+  "human_reviewed": false
+}

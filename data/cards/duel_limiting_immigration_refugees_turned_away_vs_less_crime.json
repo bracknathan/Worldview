@@ -1,0 +1,10 @@
+{
+  "id": "duel_limiting_immigration_refugees_turned_away_vs_less_crime",
+  "text": "Turning away people who flee danger by limiting immigration weighs more than the reduction in crime from limiting immigration.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(limiting_immigration, refugees_turned_away, less_crime)",
+  "evidence": [],
+  "no_form": "Outweighs(limiting_immigration, less_crime, refugees_turned_away)",
+  "human_reviewed": false
+}

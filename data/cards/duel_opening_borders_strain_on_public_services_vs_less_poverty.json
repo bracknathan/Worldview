@@ -1,0 +1,10 @@
+{
+  "id": "duel_opening_borders_strain_on_public_services_vs_less_poverty",
+  "text": "The strain on public services from rich countries opening their borders more weighs more than the global poverty reduced by rich countries opening their borders more.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(opening_borders, strain_on_public_services, less_poverty)",
+  "no_form": "Outweighs(opening_borders, less_poverty, strain_on_public_services)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_banning_hate_speech_restricted_free_speech_vs_protecting_minorities",
+  "text": "The restriction of free speech by a ban on hate speech weighs more than the protection of minorities that a ban on hate speech gives.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(banning_hate_speech, restricted_free_speech, protecting_minorities)",
+  "no_form": "Outweighs(banning_hate_speech, protecting_minorities, restricted_free_speech)",
+  "evidence": [],
+  "human_reviewed": false
+}

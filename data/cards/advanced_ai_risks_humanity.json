@@ -1,0 +1,9 @@
+{
+  "id": "advanced_ai_risks_humanity",
+  "text": "Developing advanced AI creates risks to the survival of humanity.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(developing_advanced_ai, risk_to_humanity)",
+  "evidence": [],
+  "human_reviewed": false
+}

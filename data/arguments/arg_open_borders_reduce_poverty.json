@@ -1,0 +1,12 @@
+{
+  "id": "arg_open_borders_reduce_poverty",
+  "stance": "pro",
+  "act": "opening_borders",
+  "premises": [
+    "open_borders_reduce_poverty",
+    "less_poverty_is_good"
+  ],
+  "link": "and",
+  "supports": "opening_borders_is_right",
+  "supports_answer": "yes"
+}

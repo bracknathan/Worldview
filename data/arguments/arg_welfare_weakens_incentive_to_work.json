@@ -1,0 +1,12 @@
+{
+  "id": "arg_welfare_weakens_incentive_to_work",
+  "stance": "con",
+  "act": "expanding_welfare_state",
+  "premises": [
+    "welfare_weakens_incentive_to_work",
+    "weaker_incentive_to_work_is_bad"
+  ],
+  "link": "and",
+  "supports": "expanding_welfare_state_is_right",
+  "supports_answer": "no"
+}

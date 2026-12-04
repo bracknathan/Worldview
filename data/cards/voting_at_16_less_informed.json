@@ -1,0 +1,9 @@
+{
+  "id": "voting_at_16_less_informed",
+  "text": "Letting 16-year-olds vote leads to less informed voting decisions.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(voting_at_16, less_informed_decisions)",
+  "evidence": [],
+  "human_reviewed": false
+}

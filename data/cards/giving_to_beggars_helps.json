@@ -1,0 +1,9 @@
+{
+  "id": "giving_to_beggars_helps",
+  "text": "Giving money to someone who begs helps a person in need.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(giving_to_beggars, helping_someone_in_need)",
+  "evidence": [],
+  "human_reviewed": false
+}

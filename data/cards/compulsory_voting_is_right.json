@@ -1,0 +1,11 @@
+{
+  "id": "compulsory_voting_is_right",
+  "text": "Make voting compulsory.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(compulsory_voting)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(compulsory_voting)",
+  "no_text": "Don't make voting compulsory."
+}

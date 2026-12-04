@@ -1,0 +1,10 @@
+{
+  "id": "duel_legal_abortion_ending_unborn_life_vs_self_determination",
+  "text": "Ending an unborn human life through abortion weighs more than women's self-determination that legal abortion respects.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(legal_abortion, ending_unborn_life, self_determination)",
+  "no_form": "Outweighs(legal_abortion, self_determination, ending_unborn_life)",
+  "evidence": [],
+  "human_reviewed": false
+}

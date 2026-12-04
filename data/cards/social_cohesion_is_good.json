@@ -1,0 +1,9 @@
+{
+  "id": "social_cohesion_is_good",
+  "text": "Social cohesion is good.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(social_cohesion)",
+  "evidence": [],
+  "human_reviewed": false
+}

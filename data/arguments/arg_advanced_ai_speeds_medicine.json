@@ -1,0 +1,12 @@
+{
+  "id": "arg_advanced_ai_speeds_medicine",
+  "stance": "pro",
+  "act": "developing_advanced_ai",
+  "premises": [
+    "advanced_ai_speeds_medicine",
+    "medical_progress_is_good"
+  ],
+  "link": "and",
+  "supports": "developing_advanced_ai_is_right",
+  "supports_answer": "yes"
+}

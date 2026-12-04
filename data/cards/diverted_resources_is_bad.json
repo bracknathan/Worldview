@@ -1,0 +1,9 @@
+{
+  "id": "diverted_resources_is_bad",
+  "text": "Diverting resources away from urgent problems is bad.",
+  "type": "value",
+  "topic": "tech",
+  "form": "Bad(diverted_resources)",
+  "evidence": [],
+  "human_reviewed": false
+}

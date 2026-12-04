@@ -1,0 +1,9 @@
+{
+  "id": "hunting_causes_suffering",
+  "text": "Hunting causes animal suffering.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(hunting, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

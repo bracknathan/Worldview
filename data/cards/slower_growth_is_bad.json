@@ -1,0 +1,9 @@
+{
+  "id": "slower_growth_is_bad",
+  "text": "Slower economic growth is bad.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Bad(slower_growth)",
+  "evidence": [],
+  "human_reviewed": false
+}

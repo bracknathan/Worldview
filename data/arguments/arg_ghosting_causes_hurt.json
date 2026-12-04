@@ -1,0 +1,12 @@
+{
+  "id": "arg_ghosting_causes_hurt",
+  "stance": "con",
+  "act": "ghosting",
+  "premises": [
+    "ghosting_causes_hurt",
+    "emotional_hurt_is_bad"
+  ],
+  "link": "and",
+  "supports": "ghosting_is_right",
+  "supports_answer": "no"
+}

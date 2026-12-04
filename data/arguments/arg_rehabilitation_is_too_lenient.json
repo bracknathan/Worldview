@@ -1,0 +1,12 @@
+{
+  "id": "arg_rehabilitation_is_too_lenient",
+  "stance": "con",
+  "act": "rehabilitation_over_punishment",
+  "premises": [
+    "rehabilitation_is_too_lenient",
+    "undeserved_leniency_is_bad"
+  ],
+  "link": "and",
+  "supports": "rehabilitation_over_punishment_is_right",
+  "supports_answer": "no"
+}

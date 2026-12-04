@@ -1,0 +1,9 @@
+{
+  "id": "welfare_reduces_personal_responsibility",
+  "text": "A bigger welfare state takes responsibility away from individuals.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(expanding_welfare_state, less_personal_responsibility)",
+  "evidence": [],
+  "human_reviewed": false
+}

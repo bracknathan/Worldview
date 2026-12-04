@@ -1,0 +1,11 @@
+{
+  "id": "taxing_unhealthy_food_is_right",
+  "text": "Tax unhealthy food.",
+  "type": "should",
+  "topic": "health",
+  "form": "Right(taxing_unhealthy_food)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(taxing_unhealthy_food)",
+  "no_text": "Don't tax unhealthy food."
+}

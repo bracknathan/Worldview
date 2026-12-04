@@ -1,0 +1,10 @@
+{
+  "id": "duel_limiting_immigration_labour_shortage_vs_less_crime",
+  "text": "The worse labour shortages caused by limiting immigration weigh more than the reduction in crime from limiting immigration.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(limiting_immigration, labour_shortage, less_crime)",
+  "evidence": [],
+  "no_form": "Outweighs(limiting_immigration, less_crime, labour_shortage)",
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "reporting_colleague_restores_fairness",
+  "text": "Reporting a colleague who cheats on expenses restores fairness at work.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(reporting_a_colleague, fairness_at_work)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "hunting_keeps_populations_healthy",
+  "text": "Hunting keeps wildlife populations healthy.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(hunting, healthy_wildlife_populations)",
+  "evidence": [],
+  "human_reviewed": false
+}

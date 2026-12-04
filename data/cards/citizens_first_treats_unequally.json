@@ -1,0 +1,9 @@
+{
+  "id": "citizens_first_treats_unequally",
+  "text": "A state putting its own citizens first treats people unequally because of where they were born.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(prioritising_own_citizens, unequal_treatment_by_origin)",
+  "evidence": [],
+  "human_reviewed": false
+}

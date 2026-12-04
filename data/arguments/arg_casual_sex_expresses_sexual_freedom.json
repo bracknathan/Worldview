@@ -1,0 +1,12 @@
+{
+  "id": "arg_casual_sex_expresses_sexual_freedom",
+  "stance": "pro",
+  "act": "having_casual_sex",
+  "premises": [
+    "casual_sex_expresses_sexual_freedom",
+    "sexual_freedom_is_good"
+  ],
+  "link": "and",
+  "supports": "having_casual_sex_is_right",
+  "supports_answer": "yes"
+}

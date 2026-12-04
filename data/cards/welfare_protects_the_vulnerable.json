@@ -1,0 +1,9 @@
+{
+  "id": "welfare_protects_the_vulnerable",
+  "text": "A bigger welfare state protects people who cannot help themselves.",
+  "type": "claim",
+  "topic": "politics",
+  "form": "Has(expanding_welfare_state, protecting_the_vulnerable)",
+  "evidence": [],
+  "human_reviewed": false
+}

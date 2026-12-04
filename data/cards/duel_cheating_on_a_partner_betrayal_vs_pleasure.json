@@ -1,0 +1,10 @@
+{
+  "id": "duel_cheating_on_a_partner_betrayal_vs_pleasure",
+  "text": "The betrayal of a partner through cheating weighs more than the pleasure of cheating on a partner.",
+  "type": "tradeoff",
+  "topic": "sex",
+  "form": "Outweighs(cheating_on_a_partner, betrayal, pleasure)",
+  "no_form": "Outweighs(cheating_on_a_partner, pleasure, betrayal)",
+  "evidence": [],
+  "human_reviewed": false
+}

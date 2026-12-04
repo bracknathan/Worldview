@@ -1,0 +1,9 @@
+{
+  "id": "meat_is_natural",
+  "text": "Eating meat is natural.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, natural)",
+  "evidence": [],
+  "human_reviewed": false
+}

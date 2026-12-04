@@ -1,0 +1,12 @@
+{
+  "id": "arg_welfare_protects_the_vulnerable",
+  "stance": "pro",
+  "act": "expanding_welfare_state",
+  "premises": [
+    "welfare_protects_the_vulnerable",
+    "protecting_the_vulnerable_is_good"
+  ],
+  "link": "and",
+  "supports": "expanding_welfare_state_is_right",
+  "supports_answer": "yes"
+}

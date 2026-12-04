@@ -1,0 +1,12 @@
+{
+  "id": "arg_cheating_gives_pleasure",
+  "stance": "pro",
+  "act": "cheating_on_a_partner",
+  "premises": [
+    "cheating_gives_pleasure",
+    "pleasure_is_good"
+  ],
+  "link": "and",
+  "supports": "cheating_on_a_partner_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_donating_leaves_less_money",
+  "stance": "con",
+  "act": "donating_ten_percent",
+  "premises": [
+    "donating_leaves_less_money",
+    "less_money_for_own_family_is_bad"
+  ],
+  "link": "and",
+  "supports": "donating_ten_percent_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_keeping_animals_in_zoos_animal_suffering_vs_species_conservation",
+  "text": "The animal suffering caused by keeping animals in zoos weighs more than the endangered species that zoos help save.",
+  "type": "tradeoff",
+  "topic": "animals",
+  "form": "Outweighs(keeping_animals_in_zoos, animal_suffering, species_conservation)",
+  "no_form": "Outweighs(keeping_animals_in_zoos, species_conservation, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

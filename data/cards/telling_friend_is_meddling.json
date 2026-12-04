@@ -1,0 +1,9 @@
+{
+  "id": "telling_friend_is_meddling",
+  "text": "Telling a friend that their partner cheats means interfering in their relationship.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(telling_a_friend_about_cheating, meddling)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "illegal_downloads_cost_artists",
+  "text": "Downloading films illegally makes artists lose income.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(downloading_illegally, artists_losing_income)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_voting_at_16_less_informed",
+  "stance": "con",
+  "act": "voting_at_16",
+  "premises": [
+    "voting_at_16_less_informed",
+    "less_informed_decisions_is_bad"
+  ],
+  "link": "and",
+  "supports": "voting_at_16_is_right",
+  "supports_answer": "no"
+}

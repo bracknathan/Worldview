@@ -1,0 +1,9 @@
+{
+  "id": "hate_speech_ban_protects_minorities",
+  "text": "Banning hate speech protects minorities from hostility.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(banning_hate_speech, protecting_minorities)",
+  "evidence": [],
+  "human_reviewed": false
+}

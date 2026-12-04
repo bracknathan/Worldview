@@ -1,0 +1,12 @@
+{
+  "id": "arg_citizens_first_treats_unequally",
+  "stance": "con",
+  "act": "prioritising_own_citizens",
+  "premises": [
+    "citizens_first_treats_unequally",
+    "unequal_treatment_by_origin_is_bad"
+  ],
+  "link": "and",
+  "supports": "prioritising_own_citizens_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "social_media_ban_helps_mental_health",
+  "text": "Banning social media for under-16s improves the mental health of young people.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, youth_mental_health)",
+  "evidence": [],
+  "human_reviewed": false
+}

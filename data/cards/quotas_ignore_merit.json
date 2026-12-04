@@ -1,0 +1,9 @@
+{
+  "id": "quotas_ignore_merit",
+  "text": "Gender quotas mean that people are chosen for reasons other than merit.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(gender_quotas, not_hiring_on_merit)",
+  "evidence": [],
+  "human_reviewed": false
+}

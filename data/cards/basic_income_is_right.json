@@ -1,0 +1,11 @@
+{
+  "id": "basic_income_is_right",
+  "text": "Introduce an unconditional basic income.",
+  "type": "should",
+  "topic": "econ",
+  "form": "Right(basic_income)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(basic_income)",
+  "no_text": "Don't introduce an unconditional basic income."
+}

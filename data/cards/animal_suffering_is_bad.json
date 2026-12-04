@@ -1,0 +1,9 @@
+{
+  "id": "animal_suffering_is_bad",
+  "text": "Animal suffering is bad.",
+  "type": "value",
+  "topic": "animals",
+  "form": "Bad(animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

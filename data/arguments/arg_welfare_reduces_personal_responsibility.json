@@ -1,0 +1,12 @@
+{
+  "id": "arg_welfare_reduces_personal_responsibility",
+  "stance": "con",
+  "act": "expanding_welfare_state",
+  "premises": [
+    "welfare_reduces_personal_responsibility",
+    "less_personal_responsibility_is_bad"
+  ],
+  "link": "and",
+  "supports": "expanding_welfare_state_is_right",
+  "supports_answer": "no"
+}

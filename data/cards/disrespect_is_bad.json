@@ -1,0 +1,9 @@
+{
+  "id": "disrespect_is_bad",
+  "text": "Treating people with disrespect is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(disrespect)",
+  "evidence": [],
+  "human_reviewed": false
+}

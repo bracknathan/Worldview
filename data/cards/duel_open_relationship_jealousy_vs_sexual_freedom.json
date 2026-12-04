@@ -1,0 +1,10 @@
+{
+  "id": "duel_open_relationship_jealousy_vs_sexual_freedom",
+  "text": "The jealousy that an open relationship causes weighs more than the sexual freedom that an open relationship gives.",
+  "type": "tradeoff",
+  "topic": "sex",
+  "form": "Outweighs(open_relationship, jealousy, sexual_freedom)",
+  "evidence": [],
+  "no_form": "Outweighs(open_relationship, sexual_freedom, jealousy)",
+  "human_reviewed": false
+}

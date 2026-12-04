@@ -1,0 +1,10 @@
+{
+  "id": "duel_expanding_welfare_state_less_personal_responsibility_vs_less_poverty",
+  "text": "The loss of personal responsibility under a bigger welfare state weighs more than the lower poverty achieved by a bigger welfare state.",
+  "type": "tradeoff",
+  "topic": "politics",
+  "form": "Outweighs(expanding_welfare_state, less_personal_responsibility, less_poverty)",
+  "evidence": [],
+  "no_form": "Outweighs(expanding_welfare_state, less_poverty, less_personal_responsibility)",
+  "human_reviewed": false
+}

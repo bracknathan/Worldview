@@ -1,0 +1,12 @@
+{
+  "id": "arg_illegal_downloads_break_law",
+  "stance": "con",
+  "act": "downloading_illegally",
+  "premises": [
+    "illegal_downloads_break_law",
+    "breaking_the_law_is_bad"
+  ],
+  "link": "and",
+  "supports": "downloading_illegally_is_right",
+  "supports_answer": "no"
+}

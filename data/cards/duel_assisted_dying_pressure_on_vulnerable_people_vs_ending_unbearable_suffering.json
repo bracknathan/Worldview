@@ -1,0 +1,10 @@
+{
+  "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_ending_unbearable_suffering",
+  "text": "The pressure on vulnerable people from legal assisted dying weighs more than the unbearable suffering that legal assisted dying ends.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(assisted_dying, pressure_on_vulnerable_people, ending_unbearable_suffering)",
+  "no_form": "Outweighs(assisted_dying, ending_unbearable_suffering, pressure_on_vulnerable_people)",
+  "evidence": [],
+  "human_reviewed": false
+}

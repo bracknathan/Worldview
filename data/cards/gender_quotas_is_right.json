@@ -1,0 +1,11 @@
+{
+  "id": "gender_quotas_is_right",
+  "text": "Introduce gender quotas for leading positions.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(gender_quotas)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(gender_quotas)",
+  "no_text": "Don't introduce gender quotas for leading positions."
+}

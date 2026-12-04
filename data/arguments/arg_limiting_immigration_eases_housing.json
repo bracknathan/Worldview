@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_eases_housing",
+  "stance": "pro",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_eases_housing",
+    "less_pressure_on_housing_is_good"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "yes"
+}

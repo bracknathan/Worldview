@@ -1,0 +1,11 @@
+{
+  "id": "compulsory_service_is_right",
+  "text": "Make military or civil service compulsory.",
+  "type": "should",
+  "topic": "justice",
+  "form": "Right(compulsory_service)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(compulsory_service)",
+  "no_text": "Don't make military or civil service compulsory."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_casual_sex_causes_emotional_hurt",
+  "stance": "con",
+  "act": "having_casual_sex",
+  "premises": [
+    "casual_sex_causes_emotional_hurt",
+    "emotional_hurt_is_bad"
+  ],
+  "link": "and",
+  "supports": "having_casual_sex_is_right",
+  "supports_answer": "no"
+}

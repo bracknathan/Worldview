@@ -1,0 +1,9 @@
+{
+  "id": "ghosting_is_disrespectful",
+  "text": "Ghosting someone treats them with disrespect.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(ghosting, disrespect)",
+  "evidence": [],
+  "human_reviewed": false
+}

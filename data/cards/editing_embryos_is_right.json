@@ -1,0 +1,11 @@
+{
+  "id": "editing_embryos_is_right",
+  "text": "Allow editing the genes of embryos to prevent disease.",
+  "type": "should",
+  "topic": "tech",
+  "form": "Right(editing_embryos)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(editing_embryos)",
+  "no_text": "Don't allow editing the genes of embryos."
+}

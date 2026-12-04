@@ -1,0 +1,9 @@
+{
+  "id": "surveillance_costs_privacy",
+  "text": "More surveillance means a loss of privacy.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(mass_surveillance, loss_of_privacy)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "labour_shortage_is_bad",
+  "text": "Labour shortages are bad.",
+  "type": "value",
+  "topic": "migration",
+  "form": "Bad(labour_shortage)",
+  "evidence": [],
+  "human_reviewed": false
+}

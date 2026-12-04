@@ -1,0 +1,12 @@
+{
+  "id": "arg_embryo_editing_leads_to_designer_babies",
+  "stance": "con",
+  "act": "editing_embryos",
+  "premises": [
+    "embryo_editing_leads_to_designer_babies",
+    "designer_babies_is_bad"
+  ],
+  "link": "and",
+  "supports": "editing_embryos_is_right",
+  "supports_answer": "no"
+}

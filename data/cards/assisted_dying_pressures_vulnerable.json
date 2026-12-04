@@ -1,0 +1,9 @@
+{
+  "id": "assisted_dying_pressures_vulnerable",
+  "text": "Legal assisted dying makes vulnerable people feel pressured to die.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, pressure_on_vulnerable_people)",
+  "evidence": [],
+  "human_reviewed": false
+}

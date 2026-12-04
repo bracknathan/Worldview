@@ -1,0 +1,9 @@
+{
+  "id": "executing_innocents_is_bad",
+  "text": "Executing innocent people is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(executing_innocents)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "quotas_represent_women",
+  "text": "Gender quotas lead to a fair representation of women in leading positions.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(gender_quotas, fair_representation_of_women)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "spanking_harms_children",
+  "text": "Spanking children physically harms them.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(spanking_children, harm_to_children)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_high_inheritance_tax_taking_family_wealth_vs_less_inequality",
+  "text": "Taking away what families have built up through a high inheritance tax weighs more than the lower inequality achieved by a high inheritance tax.",
+  "type": "tradeoff",
+  "topic": "econ",
+  "form": "Outweighs(high_inheritance_tax, taking_family_wealth, less_inequality)",
+  "no_form": "Outweighs(high_inheritance_tax, less_inequality, taking_family_wealth)",
+  "evidence": [],
+  "human_reviewed": false
+}

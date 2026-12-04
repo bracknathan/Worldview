@@ -1,0 +1,9 @@
+{
+  "id": "meat_causes_animal_suffering",
+  "text": "Eating meat causes animal suffering.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, animal_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

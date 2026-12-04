@@ -1,0 +1,9 @@
+{
+  "id": "open_relationship_causes_jealousy",
+  "text": "An open relationship causes jealousy.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(open_relationship, jealousy)",
+  "evidence": [],
+  "human_reviewed": false
+}

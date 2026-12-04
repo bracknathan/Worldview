@@ -1,0 +1,12 @@
+{
+  "id": "arg_advanced_ai_risks_humanity",
+  "stance": "con",
+  "act": "developing_advanced_ai",
+  "premises": [
+    "advanced_ai_risks_humanity",
+    "risk_to_humanity_is_bad"
+  ],
+  "link": "and",
+  "supports": "developing_advanced_ai_is_right",
+  "supports_answer": "no"
+}

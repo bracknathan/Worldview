@@ -1,0 +1,9 @@
+{
+  "id": "species_conservation_is_good",
+  "text": "Saving endangered species is good.",
+  "type": "value",
+  "topic": "animals",
+  "form": "Good(species_conservation)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "illegal_downloads_break_law",
+  "text": "Downloading films illegally breaks the law.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(downloading_illegally, breaking_the_law)",
+  "evidence": [],
+  "human_reviewed": false
+}

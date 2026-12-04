@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_turns_away_refugees",
+  "stance": "con",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_turns_away_refugees",
+    "turning_away_refugees_is_bad"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "no"
+}

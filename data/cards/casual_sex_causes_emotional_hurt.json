@@ -1,0 +1,9 @@
+{
+  "id": "casual_sex_causes_emotional_hurt",
+  "text": "Casual sex often causes emotional hurt.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(having_casual_sex, emotional_hurt)",
+  "evidence": [],
+  "human_reviewed": false
+}

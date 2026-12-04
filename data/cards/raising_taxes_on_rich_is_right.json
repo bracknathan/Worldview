@@ -1,0 +1,11 @@
+{
+  "id": "raising_taxes_on_rich_is_right",
+  "text": "Raise taxes on the rich.",
+  "type": "should",
+  "topic": "econ",
+  "form": "Right(raising_taxes_on_rich)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(raising_taxes_on_rich)",
+  "no_text": "Don't raise taxes on the rich."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "assisted_dying_is_right",
+  "text": "Legalise assisted dying.",
+  "type": "should",
+  "topic": "life",
+  "form": "Right(assisted_dying)",
+  "evidence": [],
+  "human_reviewed": false,
+  "no_form": "Wrong(assisted_dying)",
+  "no_text": "Don't legalise assisted dying."
+}

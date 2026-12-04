@@ -1,0 +1,9 @@
+{
+  "id": "rehabilitation_is_too_lenient",
+  "text": "Prisons focused on rehabilitation give criminals less punishment than they deserve.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(rehabilitation_over_punishment, undeserved_leniency)",
+  "evidence": [],
+  "human_reviewed": false
+}

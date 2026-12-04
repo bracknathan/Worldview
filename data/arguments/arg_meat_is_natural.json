@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_is_natural",
+  "stance": "pro",
+  "act": "eating_meat",
+  "premises": [
+    "meat_is_natural",
+    "being_natural_is_good"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "yes"
+}

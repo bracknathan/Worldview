@@ -1,0 +1,9 @@
+{
+  "id": "giving_to_beggars_funds_addiction",
+  "text": "Giving money to someone who begs often funds an addiction.",
+  "type": "claim",
+  "topic": "everyday",
+  "form": "Has(giving_to_beggars, funding_addiction)",
+  "evidence": [],
+  "human_reviewed": false
+}

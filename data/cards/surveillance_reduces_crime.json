@@ -1,0 +1,9 @@
+{
+  "id": "surveillance_reduces_crime",
+  "text": "More surveillance reduces crime.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(mass_surveillance, less_crime)",
+  "evidence": [],
+  "human_reviewed": false
+}

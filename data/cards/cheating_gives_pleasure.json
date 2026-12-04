@@ -1,0 +1,9 @@
+{
+  "id": "cheating_gives_pleasure",
+  "text": "Cheating on a partner gives pleasure.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(cheating_on_a_partner, pleasure)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_ghosting_disrespect_vs_avoiding_awkwardness",
+  "text": "The disrespect shown by ghosting someone weighs more than the awkward conversation that ghosting avoids.",
+  "type": "tradeoff",
+  "topic": "everyday",
+  "form": "Outweighs(ghosting, disrespect, avoiding_awkwardness)",
+  "no_form": "Outweighs(ghosting, avoiding_awkwardness, disrespect)",
+  "evidence": [],
+  "human_reviewed": false
+}

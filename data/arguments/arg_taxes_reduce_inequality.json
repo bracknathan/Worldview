@@ -1,0 +1,12 @@
+{
+  "id": "arg_taxes_reduce_inequality",
+  "stance": "pro",
+  "act": "raising_taxes_on_rich",
+  "premises": [
+    "taxes_reduce_inequality",
+    "less_inequality_is_good"
+  ],
+  "link": "and",
+  "supports": "raising_taxes_on_rich_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_legalising_cannabis_health_risks_vs_self_determination",
+  "text": "The health risks from more cannabis use weigh more than the self-determination of adults that legal cannabis respects.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(legalising_cannabis, health_risks, self_determination)",
+  "no_form": "Outweighs(legalising_cannabis, self_determination, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

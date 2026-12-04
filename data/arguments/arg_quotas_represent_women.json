@@ -1,0 +1,12 @@
+{
+  "id": "arg_quotas_represent_women",
+  "stance": "pro",
+  "act": "gender_quotas",
+  "premises": [
+    "quotas_represent_women",
+    "fair_representation_of_women_is_good"
+  ],
+  "link": "and",
+  "supports": "gender_quotas_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "legal_sex_work_respects_self_determination",
+  "text": "Legalising sex work respects the self-determination of sex workers.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(legalising_sex_work, self_determination)",
+  "evidence": [],
+  "human_reviewed": false
+}
