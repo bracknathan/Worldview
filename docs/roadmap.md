@@ -109,7 +109,7 @@ Open ideas and next steps.
 ## Platform
 - [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
 - [x] Create a git repository
-- [ ] Set up web hosting
+- [ ] Set up web hosting: first Firebase for a test with friends, later Infomaniak and an own domain (see [setup.md](setup.md))
 
 ## Deeper layers per card (later)
 - [ ] Tap a reason to "explore" or "challenge" it: claims show a summary of the literature review, values show background from philosophy or political science (e.g. typical left or right core values)

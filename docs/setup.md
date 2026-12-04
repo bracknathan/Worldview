@@ -5,7 +5,13 @@
 - English only.
 - Later, maybe: iOS/Android app, more languages, Swiss-specific questions and cards.
 
-## Hosting & domain
+## Phase 1: test with friends (decided 2026-12-04)
+- Use **Firebase** for the test with friends, before moving to Infomaniak and an own domain.
+- Firestore in region `europe-west6` (Zurich), anonymous auth (no login), to collect answers.
+- Hosting for the test, e.g. GitHub Pages or Firebase Hosting (still open).
+- Later: move to Infomaniak and an own domain (see below).
+
+## Hosting & domain (later)
 - **Provider:** Infomaniak (Swiss company, Swiss data centres).
 - **Plan:** Web Hosting (approx. CHF 11/month), which includes PHP, MariaDB, SSH, free SSL and up to 20 sites. The free Starter plan is not enough because it has no PHP and no database.
 - **Domain:** buy a new one (e.g. `myworldview.com` or `my-world-view.com`, approx. CHF 10–15/year) and attach it to the same hosting.
