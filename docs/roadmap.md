@@ -105,6 +105,8 @@ Open ideas and next steps.
 
 ## Review
 - [ ] Every card has a field `human_reviewed` (currently false everywhere). Go through all cards and set it to true once approved
+- [ ] Maybe start versioning cards, and record for each version who human-verified it (e.g. reviewer and date instead of the bare `human_reviewed` flag)
+- [ ] Players can give feedback on single cards
 
 ## Platform
 - [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
