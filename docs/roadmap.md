@@ -42,7 +42,7 @@ Open ideas and next steps.
 - [ ] Later, needs a community: delay the reveal. "See tomorrow what other people voted", since everyone needs time to answer
   - Open question: which screen opens the next day? Yesterday's result first, then today's spotlight? What is most engaging?
   - Idea: one result card that fades in step by step. First repeat the question ("Death penalty: yes or no?"), then "x% see it like you" (big), then "Your estimate: y%" (small)
-  - Open question: exclude undecided players from the 100%? (e.g. show the undecided share separately)
+  - Show one bar over all 100% (Yes / Undecided / No). The headline "x% see it like you" is based on everyone
 - [ ] Later, needs a community: friend notifications, e.g. "Lena answered yesterday's spotlight, differently than you". Curiosity pulls you back
 
 ## Card detail view
