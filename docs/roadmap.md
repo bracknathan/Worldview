@@ -64,6 +64,7 @@ Open ideas and next steps.
 
 ## Competitive and cooperative mode (future)
 - [ ] Build a worldview as a team: players play cards, compete or find consensus
+- [ ] Groups in the app, e.g. school classes or friend groups (like WhatsApp groups), with group results ("7 of 22 in your class think like you")
 
 ## Philosophical tools (future)
 - [ ] Thought experiments to bring out logical differences
@@ -125,6 +126,7 @@ Open ideas and next steps.
 ## More ideas (from Ideensammlung)
 - [ ] Action "Challenge" a card: criticise it or show its weaknesses
 - [ ] "What do others think?": show survey data or this game's data on every card ("62% believe this")
+  - Decision: until further notice, survey data is the main source for percentages, since there is no community yet. Show the game's own numbers only above a minimum sample (e.g. 50 answers)
 - [ ] New spotlights for people who swim against the stream: "You are one of only 15% who believe spanking children is okay"
 - [ ] Ironic titles in the profile, e.g. "modest utilitarian" or "empirically strong, but incoherent"
 - [ ] Later: a physical card game as a spin-off (parties, workshops)
