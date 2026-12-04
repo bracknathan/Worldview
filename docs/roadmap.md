@@ -41,6 +41,8 @@ Open ideas and next steps.
 - [ ] Choose spotlight topics that are as divided as possible (close to 50/50): like in "would you rather" questions, it is most fun when there is NO agreement
 - [ ] Later, needs a community: delay the reveal. "See tomorrow what other people voted", since everyone needs time to answer
   - Open question: which screen opens the next day? Yesterday's result first, then today's spotlight? What is most engaging?
+  - Idea: one result card that fades in step by step. First repeat the question ("Death penalty: yes or no?"), then "x% see it like you" (big), then "Your estimate: y%" (small)
+  - Open question: exclude undecided players from the 100%? (e.g. show the undecided share separately)
 - [ ] Later, needs a community: friend notifications, e.g. "Lena answered yesterday's spotlight, differently than you". Curiosity pulls you back
 
 ## Card detail view
@@ -51,6 +53,7 @@ Open ideas and next steps.
 
 ## Mini-games
 - [ ] Guess the crowd: guess what percentage agrees with a card before seeing it. Points for the tag "People reader" (Menschenkenner)
+  - The guess is entered with a slider
 - [ ] Steelman: pick the strongest reason for the side you rejected. Points for the tag "Bridge builder"
 
 ## Game goals (tied to theories of truth)
@@ -74,6 +77,7 @@ Open ideas and next steps.
 - [ ] MASSIVELY expand the current argument tree and cards to cover all kinds of topics
 - [ ] Use [smartvote](https://www.smartvote.ch) and the [2020s Political Compass](https://britmonkey.com/2020s-political-compass/) as inspiration for further questions
 - [ ] Go through psychology and philosophy topics more thoroughly
+- [ ] Every conclusion needs at least one pro and one contra argument, ideally several
 
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
