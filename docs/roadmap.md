@@ -1,4 +1,6 @@
-# TODO
+# Roadmap
+
+Open ideas and next steps.
 
 ## Evidence for empirical cards
 - [ ] Back empirical cards with scientific literature
@@ -46,7 +48,7 @@
 
 ## Platform
 - [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
-- [ ] Create a git repository
+- [x] Create a git repository
 - [ ] Set up web hosting
 
 ## Deeper layers per card (later)

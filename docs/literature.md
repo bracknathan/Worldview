@@ -1,4 +1,4 @@
-# Literatur Worldview
+# Literature
 
 ## Logik und Sprache (neurosymbolisch)
 - **Olausson et al. (2023): LINC – A Neurosymbolic Approach for Logical Reasoning by Combining Language Models with First-Order Logic Provers.** EMNLP 2023. https://arxiv.org/abs/2310.15164

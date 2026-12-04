@@ -1,7 +1,7 @@
-# Worldview – Setup
+# Setup and hosting
 
 ## Scope (v1)
-- Web game (React) that runs in any browser, desktop and mobile.
+- Web game (plain HTML/JS, see [architecture.md](architecture.md)) that runs in any browser, desktop and mobile. A later switch to React is an open question in the [roadmap](roadmap.md#tech-stack).
 - English only.
 - Later, maybe: iOS/Android app, more languages, Swiss-specific questions and cards.
 
@@ -9,7 +9,7 @@
 - **Provider:** Infomaniak (Swiss company, Swiss data centres).
 - **Plan:** Web Hosting (approx. CHF 11/month), which includes PHP, MariaDB, SSH, free SSL and up to 20 sites. The free Starter plan is not enough because it has no PHP and no database.
 - **Domain:** buy a new one (e.g. `myworldview.com` or `my-world-view.com`, approx. CHF 10–15/year) and attach it to the same hosting.
-- **Deploy:** run `npm run build` and upload the `dist/` folder via SFTP. This can be automated later with git and a GitHub Action.
+- **Deploy:** run `python3 game/build_data.py`, then upload the `game/` folder via SFTP (no build step needed). This can be automated later with git and a GitHub Action.
 
 ## Database: options
 | Option | Data location | Company | Effort | Cost |
@@ -45,7 +45,7 @@ Effort: roughly 1–3 days if done properly. You are responsible for its securit
 ## Next steps
 1. Choose and buy a domain.
 2. Book Infomaniak Web Hosting and attach the domain.
-3. Build the React game (SVG/CSS graphics, few dependencies).
+3. ~~Build the game~~ (done: plain HTML/JS in `game/`).
 4. Write a PHP endpoint `save.php` and a MariaDB table (browser ID, timestamp, game data).
 5. Publish a privacy policy and go live.
 6. Later: login, demographics, more languages, apps.
