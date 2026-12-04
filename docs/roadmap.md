@@ -38,6 +38,10 @@ Open ideas and next steps.
   - Next screen: "Which reasons for it are the best?", then the topic is explored from different angles (its reasons)
   - Button "Skip daily spotlight"
   - Open question: how to design these in-between screens (e.g. as a layer over the card stack)
+- [ ] Choose spotlight topics that are as divided as possible (close to 50/50): like in "would you rather" questions, it is most fun when there is NO agreement
+- [ ] Later, needs a community: delay the reveal. "See tomorrow what other people voted", since everyone needs time to answer
+  - Open question: which screen opens the next day? Yesterday's result first, then today's spotlight? What is most engaging?
+- [ ] Later, needs a community: friend notifications, e.g. "Lena answered yesterday's spotlight, differently than you". Curiosity pulls you back
 
 ## Card detail view
 - [ ] Opening a card shows, without overloading the view:
