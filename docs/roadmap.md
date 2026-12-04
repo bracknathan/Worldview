@@ -25,7 +25,7 @@ Open ideas and next steps.
 
 ## Mismatches
 - [x] Only one kind of mismatch. It is triggered when all of these hold: (1) the player answered the verdict card of an act; (2) the player has judged every reason (claim and value) of that act; (3) at least one accepted reason points against the verdict and no accepted reason points for it. Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
-- [ ] Mismatch screen, light and funny (no red), options in this order: explore reasons you haven't seen yet; "I have a reason you don't have" (free text, also shows gaps in the argument tree); change your mind
+- [ ] Mismatch screen, light and funny (no red). A mismatch only appears once every reason is judged, so the options are: change an answer (the verdict or a reason); "I have a reason you don't have" (free text, also shows gaps in the argument tree)
 - [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
 - [ ] Drop trade-off cards as swipe cards; `Outweighs` stays in the logic and is set implicitly from the verdict
 
@@ -87,6 +87,7 @@ Open ideas and next steps.
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
 - [ ] Start with things everyone has an opinion on, not with abstract philosophy
 - [ ] Cluster topics: in the first 20 to 30 swipes, explore only 3 to 4 topics, so reasons for an act get explored before a mismatch is shown
+- [ ] Topic handling, open question: should several cards on the same topic come in a row, or should the start explore more varied topics? Idea: start varied with the main questions of many topics, then go deeper in blocks of 3 to 5 cards where the player shows interest
 - [ ] Later, once we have player data: use it to improve the card selection process
 - [x] Don't ask trivial premises: ask the contested premise (e.g. P1, C1) and accept the trivial one (e.g. P2) implicitly, as people do in everyday arguments
   - Done with a manual `trivial` field on 64 value cards (2026-12-04)
