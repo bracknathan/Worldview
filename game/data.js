@@ -5020,5 +5020,137 @@ window.WV_DATA = {
     "topic": "sex"
    }
   }
+ },
+ "surveys": {
+  "opt_out_organ_donation": {
+   "yes": 60.2,
+   "no": 39.8,
+   "question": "Popular vote on the amended Transplantation Act (opt-out organ donation)",
+   "country": "Switzerland",
+   "year": 2022,
+   "kind": "vote",
+   "source": "Swissvotes, vote of 15 May 2022",
+   "url": "https://swissvotes.ch/vote/656"
+  },
+  "banning_hate_speech": {
+   "yes": 63.1,
+   "no": 36.9,
+   "question": "Popular vote on extending the criminal ban on hate and discrimination to sexual orientation",
+   "country": "Switzerland",
+   "year": 2020,
+   "kind": "vote",
+   "source": "SRF, vote of 9 February 2020",
+   "url": "https://www.srf.ch/news/schweiz/abstimmungen-9-februar-2020/anti-diskriminierungs-gesetz/ja-zur-anti-diskriminierung-breiter-konsens-mit-klassischem-roestigraben"
+  },
+  "basic_income": {
+   "yes": 23.1,
+   "no": 76.9,
+   "question": "Popular vote on the initiative for an unconditional basic income",
+   "country": "Switzerland",
+   "year": 2016,
+   "kind": "vote",
+   "source": "SRF, vote of 5 June 2016",
+   "url": "https://www.srf.ch/news/schweiz/grundeinkommen-wuchtiges-nein-zum-bedingungslosen-grundeinkommen"
+  },
+  "mass_surveillance": {
+   "yes": 65.5,
+   "no": 34.5,
+   "question": "Popular vote on the Intelligence Service Act, which gave the intelligence service more surveillance powers",
+   "country": "Switzerland",
+   "year": 2016,
+   "kind": "vote",
+   "source": "SRF, vote of 25 September 2016",
+   "url": "https://www.srf.ch/news/schweiz/nachrichtendienst-gesetz-einmuetiges-ja-zum-neuen-nachrichtendienst-gesetz"
+  },
+  "limiting_immigration": {
+   "yes": 38.3,
+   "no": 61.7,
+   "question": "Popular vote on the initiative to limit immigration by ending free movement with the EU",
+   "country": "Switzerland",
+   "year": 2020,
+   "kind": "vote",
+   "source": "SRF, vote of 27 September 2020",
+   "url": "https://www.srf.ch/news/begrenzungsinitiative/begrenzungsinitiative-stimmvolk-lehnt-svp-initiative-klar-ab"
+  },
+  "expanding_welfare_state": {
+   "yes": 58.2,
+   "no": 41.8,
+   "question": "Popular vote on a 13th monthly state pension payment",
+   "country": "Switzerland",
+   "year": 2024,
+   "kind": "vote",
+   "source": "Swissinfo, vote of 3 March 2024",
+   "url": "https://www.swissinfo.ch/ger/eidgenoessische-volksabstimmungen-vom-3--maerz-2024/49138584"
+  },
+  "legal_abortion": {
+   "yes": 72.2,
+   "no": 27.8,
+   "question": "Popular vote on legal abortion in the first 12 weeks",
+   "country": "Switzerland",
+   "year": 2002,
+   "kind": "vote",
+   "source": "Wikipedia, 2002 Swiss referendums (citing Nohlen & St\u00f6ver 2010)",
+   "url": "https://en.wikipedia.org/wiki/2002_Swiss_referendums"
+  },
+  "death_penalty": {
+   "yes": 52,
+   "no": 39,
+   "question": "Is the death penalty morally acceptable or morally wrong?",
+   "country": "USA",
+   "year": 2026,
+   "kind": "survey",
+   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+  },
+  "animal_testing_for_medicine": {
+   "yes": 45,
+   "no": 48,
+   "question": "Is medical testing on animals morally acceptable or morally wrong?",
+   "country": "USA",
+   "year": 2026,
+   "kind": "survey",
+   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+  },
+  "assisted_dying": {
+   "yes": 49,
+   "no": 45,
+   "question": "Is doctor-assisted suicide morally acceptable or morally wrong?",
+   "country": "USA",
+   "year": 2026,
+   "kind": "survey",
+   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+  },
+  "cheating_on_a_partner": {
+   "yes": 7,
+   "no": 89,
+   "question": "Is an extramarital affair morally acceptable or morally wrong?",
+   "country": "USA",
+   "year": 2026,
+   "kind": "survey",
+   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+  },
+  "ai_deciding_about_people": {
+   "yes": 7,
+   "no": 71,
+   "question": "Do you favor or oppose employers using AI to make final hiring decisions?",
+   "country": "USA",
+   "year": 2022,
+   "kind": "survey",
+   "source": "Pew Research Center, December 2022, 11,004 adults",
+   "url": "https://www.pewresearch.org/internet/2023/04/20/ai-in-hiring-and-evaluating-workers-what-americans-think/"
+  },
+  "editing_embryos": {
+   "yes": 30,
+   "no": 30,
+   "question": "Is gene editing to greatly reduce a baby's risk of a serious disease a good idea or a bad idea? (39% not sure)",
+   "country": "USA",
+   "year": 2021,
+   "kind": "survey",
+   "source": "Pew Research Center, November 2021",
+   "url": "https://www.pewresearch.org/internet/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/"
+  }
  }
 };

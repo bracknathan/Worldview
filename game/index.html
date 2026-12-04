@@ -143,6 +143,10 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .reasons{display:flex;flex-direction:column;gap:8px}
 .reason,.issue{display:block;width:100%;text-align:left;min-height:auto;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;color:#16161a;font:400 15px/1.4 Inter,sans-serif}
 .reason b{font-weight:600}.issue b{font-weight:600;color:#b2382c}
+.poll{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin:-6px 0 14px;padding:3px 12px;background:rgba(255,255,255,.6);border:1px solid rgba(22,22,26,.12);color:#16161a;font:500 13px Inter,sans-serif}
+.poll b{font-weight:600}.poll i{font-style:normal;color:rgba(22,22,26,.5)}
+.psrc{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin:-6px 0 14px;color:#16161a}
+.psrc a{color:inherit}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
 @media(max-width:600px){.pans{gap:10px}.chip p{font-size:15px}.lvl h3{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.drift{animation:none}.cloud.anim,.beam,.pan,#deck{transition:none}}
@@ -370,6 +374,7 @@ inner.querySelector(".x").onclick=e=>{e.stopPropagation();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
+inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
 inner.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();refresh();layout(false)})}
 function lvTopic(k){
@@ -390,6 +395,9 @@ const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
 let h='<h3>'+esc(ACTS[act].title)+'</h3>';
 h+='<div class="view">'+(view==="open"?'<span class="noview">No view yet</span>':esc(view==="right"?vc.text:vc.no_text))+'</div>';
+const sv=(DATA.surveys||{})[act];
+if(sv&&view!=="open"){const pc=Math.round(view==="right"?sv.yes:sv.no);
+h+='<button class="poll" data-poll="1" aria-expanded="false">'+(sv.kind==="vote"?'<b>'+pc+'%</b> voted this way':'<b>'+pc+'%</b> agree')+' <i>›</i></button><div class="psrc" hidden>“'+esc(sv.question)+'”<br>'+Math.round(sv.yes)+'% for, '+Math.round(sv.no)+'% against. '+esc(sv.country)+', '+sv.year+'.<br>Source: <a href="'+esc(sv.url)+'" target="_blank" rel="noopener">'+esc(sv.source)+'</a></div>'}
 if(view==="open"&&!P.length&&!C.length){h+='<p class="sub">You haven’t found any reasons here yet.</p>'}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 h+='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
