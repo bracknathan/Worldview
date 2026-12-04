@@ -23,6 +23,12 @@ Open ideas and next steps.
     - Comment function on cards (see Comments)
     - Real pragmatism needs people to talk to each other: comment button, or better, having to discuss a dilemma or a disagreement with friends
 
+## Game goals (tied to theories of truth)
+- [ ] Coherence: make a cloud tension-free (no mismatches left in a topic)
+- [ ] Correspondence: challenge yourself, read up on a card (literature review), be scientist-minded
+- [ ] Discourse ethics / pragmatism: engage with the community (comments, friends, discussing disagreements)
+- [ ] Open question: are these goals enough to keep players engaged, or does the game need a stronger driver?
+
 ## Competitive and cooperative mode (future)
 - [ ] Build a worldview as a team: players play cards, compete or find consensus
 
