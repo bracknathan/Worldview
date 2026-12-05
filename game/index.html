@@ -183,6 +183,17 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .spdots i.cur{transform:scale(1.3)}
 .spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
+/* gentle first-run hints with a hand-drawn arrow */
+#coach{position:fixed;z-index:8;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;pointer-events:none;transform:translateX(-50%);animation:coachin .6s ease-out}
+#coach .ctext{font:italic 400 21px/1.15 'Instrument Serif',serif;color:var(--ink);background:var(--bg);padding:2px 10px;border-radius:10px;white-space:nowrap}
+#coach svg{width:34px;height:40px;animation:bob 1.4s ease-in-out infinite}
+#coach path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#coach[hidden]{display:none}
+#coach.down{flex-direction:column}#coach.down svg{transform:rotate(180deg)}
+@keyframes bob{50%{translate:0 -6px}}
+@keyframes coachin{from{opacity:0}}
+body.coaching #hint,body.coaching #dprog{opacity:0}
+@media(prefers-reduced-motion:reduce){#coach svg,#coach{animation:none}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
 @media(max-width:600px){.pans{gap:10px}.chip p{font-size:15px}.lvl h3{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.drift{animation:none}.cloud.anim,.beam,.pan,#deck{transition:none}}
@@ -198,6 +209,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 <div class="btns" id="btns"><button data-v="no">No</button><button class="ink" data-v="yes">Yes</button><div class="sub"><button class="ghost" data-v="skip">Undecided</button><button class="ghost" data-v="pass">Not interested</button></div></div>
 </div>
 <button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
+<div id="coach" aria-live="polite" hidden><span class="ctext"></span><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 64 C 10 50, 46 34, 28 8"/><path d="M19 17 L28 7 L36 18"/></svg></div>
 <script src="data.js"></script>
 <script>
 {
@@ -283,7 +295,8 @@ if(SP.end&&lean())unlean(false);
 if(spotOn()){renderSpot();return}
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
-{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
+let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
+label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
 const chip=deckTopic?'<span class="chipf">'+esc(deckName())+'<button aria-label="All topics" id="clearTopic">×</button></span>':"";
 if(act){const rd=reasonsDone(act),n=1+rd+flow(act).length;$("#dprog").style.flex="1";$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(n,c.type==="should"?0:1+rd)+chip+'</div>'}else $("#dprog").innerHTML=chip}
 if(deckTopic)$("#clearTopic").onclick=()=>{deckTopic=null;renderDeck()};
@@ -291,7 +304,7 @@ $("#btns").style.visibility=q.length?"visible":"hidden";
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
-stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>').join("");
+stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+esc(i===show.length-1?label:"")+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>').join("");
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- intro topic ----------
 the game starts with one act, picked at random among acts with survey numbers; afterwards free swiping.
@@ -320,19 +333,31 @@ return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
 function spotNext(dir){if(busy)return;SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
 $("#skipIntro").onclick=()=>{if(mode!=="swipe")setMode("swipe");spotEnd()};
+/* first-run hints: tap a cloud to explore, then tap Swipe to go back to other topics */
+let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
+const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
+function coach(){const el=$("#coach");let t=null,txt="",down=false;
+if(!lean()&&mode==="swipe"&&!CO.cloud){const ks=Object.keys(TOPICS).filter(k=>answered(k)),k=SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0];if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to explore your worldview"}}
+else if(mode==="sky"&&!sel&&CO.cloud&&!CO.swipe){t=$("#pull");txt="Tap here to swipe other topics";down=true}
+document.body.classList.toggle("coaching",!!t);
+if(!t){el.hidden=true;return}
+el.querySelector(".ctext").textContent=txt;el.classList.toggle("down",down);el.hidden=false;
+const r=t.getBoundingClientRect(),hw=el.offsetWidth/2+8,cx=Math.min(Math.max(r.left+r.width/2,hw),innerWidth-hw);
+el.style.left=cx+"px";if(down){el.style.top="";el.style.bottom=(innerHeight-r.top+6)+"px"}else{el.style.bottom="";el.style.top=(r.bottom+4)+"px"}}
+const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
 function unlean(fanfare){if(!lean())return;document.body.classList.remove("lean");
 if(!fanfare){layout(true);return}
 const k=ACTS[SP.act].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]');
-setTimeout(()=>{layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},500)}
+setTimeout(()=>{layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}coachSoon(1400)},500)}
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
 if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
 +'<div class="ssplit"><b data-w="'+yes+'"></b></div><div class="slegend"><span>For '+yes+'%</span><span>Against '+(100-yes)+'%</span></div><div class="ssrc">'+esc(sv.question)+'. '+esc(sv.country)+', '+sv.year+'.</div>'+hint}
 if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give. Swipe right if you agree, left if you don’t.</p>'+hint;
-return '<div class="stmt">Thanks for sharing your worldview.</div><p class="ssub">Your answers now fill a cloud up there. Tap it any time to explore your worldview.</p><div class="sacts"><button class="main" data-a="sky">Explore my worldview</button><button data-a="explore">Explore other topics</button></div>'}
+return '<div class="stmt">Thanks for sharing your worldview.</div><div class="sacts"><button class="main" data-a="sky">Explore my worldview</button><button data-a="explore">Explore other topics</button></div>'}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
@@ -341,7 +366,7 @@ $("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'</div>';
 
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
-stage.innerHTML='<div class="card top"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
+stage.innerHTML='<div class="card top"><span class="kind"></span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
 curId=null;$("#btns").style.visibility="hidden";
 stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
@@ -417,10 +442,11 @@ let mode="swipe";
 let returnTo=null;
 function setMode(m,topic){
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null;renderDeck()}
-mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh()}
+if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.swipe){CO.swipe=1;saveCO()}
+$("#coach").hidden=true;mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh();coachSoon()}
 const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.display=returnTo?"":"none"};
 $("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.display="none";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
-{let armed=0;const r=$("#reset");r.onclick=()=>{if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
+{let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
 if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(sel)select(null);setTimeout(go2,sel?500:0)}else{nav=[{t:"topic",k:t.topic}];go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]})}};
@@ -456,7 +482,7 @@ if(!animate||reduced())return;
 cl.forEach((c,i)=>{const a=before[i],b=c.getBoundingClientRect();if(!a.width||!b.width)return;
 c.style.transform="translate(calc(-50% + "+((a.left+a.width/2)-(b.left+b.width/2))+"px),calc(-50% + "+((a.top+a.height/2)-(b.top+b.height/2))+"px)) scale("+(a.width/b.width)+","+(a.height/b.height)+")"});
 sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
-function select(k,quiet){const prev=sel;sel=k;nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
+function select(k,quiet){const prev=sel;sel=k;$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
 const go=step=>{nav.push(step);renderInner(true)},back=()=>{if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
@@ -556,7 +582,7 @@ const q=queue();if(!q.length)return;
 if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(e.key in m)answer(q[0].id,m[e.key]);return}
 if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
-addEventListener("resize",()=>{layout(false);drawAG()});
+addEventListener("resize",()=>{layout(false);drawAG();coach()});
 if(!SP.end)document.body.classList.add("lean");
 tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();
 }

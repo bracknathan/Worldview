@@ -14,7 +14,7 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 - English, analytic, plain ("dummy-proof"), no LLM-style phrasing.
 - Every card must be self-contained: no "this", "it", or "the X" pointing to something outside the card.
 - Politically balanced: playable for left and right; the strongest reasons on both sides.
-- Shown to players only as "Claim" or "Value".
+- Every card is a "Claim" or a "Value" in the data (logically important). The swipe card itself shows the act or topic it belongs to instead (none during the intro topic); "Claim"/"Value" appear only in the worldview view.
 
 ## Survey numbers
 - Only real opinion surveys (e.g. Sotomo, Gallup, Pew, YouGov, Ipsos, WVS, ESS) that ask the act's question or a closely related one.
