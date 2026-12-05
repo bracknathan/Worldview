@@ -1,0 +1,15 @@
+{
+  "id": "social_media_ban_ends_peer_pressure",
+  "text": "Banning social media for under-16s frees young people from the pressure to be online because everyone else is.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, freedom_from_pressure_to_be_online)",
+  "evidence": [
+    {
+      "summary": "US students valued their own TikTok access, yet would also pay to have TikTok switched off for everyone on campus. Many use it mainly because the others do (Bursztyn et al. 2025).",
+      "reference": "Bursztyn, Handel, Jiménez-Durán & Roth (2025), When Product Markets Become Collective Traps, American Economic Review",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

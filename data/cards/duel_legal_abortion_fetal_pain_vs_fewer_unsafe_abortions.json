@@ -1,0 +1,10 @@
+{
+  "id": "duel_legal_abortion_fetal_pain_vs_fewer_unsafe_abortions",
+  "text": "For legal abortion, fetal pain weighs more than fewer unsafe abortions.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(legal_abortion, fetal_pain, fewer_unsafe_abortions)",
+  "no_form": "Outweighs(legal_abortion, fewer_unsafe_abortions, fetal_pain)",
+  "evidence": [],
+  "human_reviewed": false
+}

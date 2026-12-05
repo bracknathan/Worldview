@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "justice",
   "form": "Has(compulsory_service, social_cohesion)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In Spain, young men randomly sent to do military service in another region felt more sympathy for people from that region decades later (Bagues & Roth 2023). Whether a service year has the same effect today is not known.",
+      "reference": "Bagues & Roth (2023), Interregional Contact and the Formation of a Shared Identity, American Economic Journal: Economic Policy 15(3)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

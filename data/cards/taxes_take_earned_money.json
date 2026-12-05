@@ -1,0 +1,10 @@
+{
+  "id": "taxes_take_earned_money",
+  "text": "Raising taxes on the rich takes more of the money they earned.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, taking_earned_money)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "abortion_legal_prevents_unsafe_abortions",
+  "text": "Legal abortion prevents dangerous illegal abortions.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, fewer_unsafe_abortions)",
+  "evidence": [
+    {
+      "summary": "Where abortion is banned or heavily restricted, only about 1 in 4 abortions are safe; where it is legal on broad grounds, nearly 9 in 10 are. Restrictions don't lower the number of abortions (Ganatra et al. 2017).",
+      "reference": "Ganatra et al. (2017), The Lancet 390(10110), summarised by WHO (2017)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

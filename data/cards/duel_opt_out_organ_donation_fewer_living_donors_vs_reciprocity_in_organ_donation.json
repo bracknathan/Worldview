@@ -1,0 +1,10 @@
+{
+  "id": "duel_opt_out_organ_donation_fewer_living_donors_vs_reciprocity_in_organ_donation",
+  "text": "For opt-out organ donation, fewer living donors weighs more than reciprocity in organ donation.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(opt_out_organ_donation, fewer_living_donors, reciprocity_in_organ_donation)",
+  "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, fewer_living_donors)",
+  "evidence": [],
+  "human_reviewed": false
+}

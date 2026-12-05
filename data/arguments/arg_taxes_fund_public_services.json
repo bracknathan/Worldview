@@ -1,0 +1,12 @@
+{
+  "id": "arg_taxes_fund_public_services",
+  "stance": "pro",
+  "act": "raising_taxes_on_rich",
+  "premises": [
+    "taxes_fund_public_services",
+    "better_funded_public_services_is_good"
+  ],
+  "link": "and",
+  "supports": "raising_taxes_on_rich_is_right",
+  "supports_answer": "yes"
+}

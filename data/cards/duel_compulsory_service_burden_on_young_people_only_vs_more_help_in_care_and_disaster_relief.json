@@ -1,0 +1,10 @@
+{
+  "id": "duel_compulsory_service_burden_on_young_people_only_vs_more_help_in_care_and_disaster_relief",
+  "text": "For compulsory military or civil service, burden on young people only weighs more than more help in care and disaster relief.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(compulsory_service, burden_on_young_people_only, more_help_in_care_and_disaster_relief)",
+  "no_form": "Outweighs(compulsory_service, more_help_in_care_and_disaster_relief, burden_on_young_people_only)",
+  "evidence": [],
+  "human_reviewed": false
+}

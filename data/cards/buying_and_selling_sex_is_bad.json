@@ -1,0 +1,15 @@
+{
+  "id": "buying_and_selling_sex_is_bad",
+  "text": "Sex being bought and sold is bad.",
+  "type": "value",
+  "topic": "sex",
+  "form": "Bad(buying_and_selling_sex)",
+  "evidence": [
+    {
+      "summary": "Pateman (1988) and Satz (2010) argue that selling sex treats a person's body as a commodity and deepens inequality between men and women. Nussbaum (1998) replies that many jobs sell bodily services, and stigma, not the sale, causes most harm.",
+      "reference": "Pateman (1988), The Sexual Contract; Satz (2010), Why Some Things Should Not Be for Sale; Nussbaum (1998), Journal of Legal Studies 27(S2)",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

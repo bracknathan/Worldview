@@ -1,0 +1,15 @@
+{
+  "id": "preserving_national_culture_is_good",
+  "text": "Preserving a country's culture is good.",
+  "type": "value",
+  "topic": "migration",
+  "form": "Good(preserving_national_culture)",
+  "evidence": [
+    {
+      "summary": "Walzer (1983): a community may decide who joins it, because shared culture and membership are part of what makes it a community. Carens (1987) replies that citizenship in a rich country is like a feudal privilege that birth hands out.",
+      "reference": "Walzer (1983), Spheres of Justice; Carens (1987), Aliens and Citizens: The Case for Open Borders, Review of Politics 49(2)",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_compulsory_service_burden_on_young_people_only_vs_stronger_defence",
+  "text": "For compulsory military or civil service, burden on young people only weighs more than stronger defence.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(compulsory_service, burden_on_young_people_only, stronger_defence)",
+  "no_form": "Outweighs(compulsory_service, stronger_defence, burden_on_young_people_only)",
+  "evidence": [],
+  "human_reviewed": false
+}

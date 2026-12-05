@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "sex",
   "form": "Has(legalising_sex_work, safer_working_conditions)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "A review of studies from 33 countries found that sex workers facing repressive policing were three times as likely to suffer sexual or physical violence (Platt et al. 2018).",
+      "reference": "Platt et al. (2018), PLoS Medicine 15(12)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_selects_against_disability",
+  "stance": "con",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_selects_against_disability",
+    "ending_pregnancies_because_of_disability_is_bad"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "no"
+}

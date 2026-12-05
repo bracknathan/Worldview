@@ -1,0 +1,10 @@
+{
+  "id": "privacy_loss_from_age_checks_is_bad",
+  "text": "Losing privacy online is bad.",
+  "type": "value",
+  "topic": "tech",
+  "form": "Bad(privacy_loss_from_age_checks)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

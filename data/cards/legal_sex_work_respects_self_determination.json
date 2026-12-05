@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "sex",
   "form": "Has(legalising_sex_work, self_determination)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Sex workers differ widely: some choose the work freely, others enter it because of poverty, drugs or force (Vanwesenbeeck 2001). How many choose freely is hard to measure.",
+      "reference": "Vanwesenbeeck (2001), Annual Review of Sex Research 12",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

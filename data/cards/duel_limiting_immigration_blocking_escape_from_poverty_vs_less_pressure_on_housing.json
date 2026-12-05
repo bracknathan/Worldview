@@ -1,0 +1,10 @@
+{
+  "id": "duel_limiting_immigration_blocking_escape_from_poverty_vs_less_pressure_on_housing",
+  "text": "For limiting immigration, blocking escape from poverty weighs more than less pressure on housing.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(limiting_immigration, blocking_escape_from_poverty, less_pressure_on_housing)",
+  "no_form": "Outweighs(limiting_immigration, less_pressure_on_housing, blocking_escape_from_poverty)",
+  "evidence": [],
+  "human_reviewed": false
+}

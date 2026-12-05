@@ -1,0 +1,15 @@
+{
+  "id": "compulsory_service_costs_education_and_earnings",
+  "text": "Compulsory service costs young people time for education and earnings.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_service, lost_education_and_earnings)",
+  "evidence": [
+    {
+      "summary": "Dutch men who did military service earned about 5% less ten years later (Imbens & van der Klaauw 1995). A German study found no lasting effect on wages (Bauer et al. 2012).",
+      "reference": "Imbens & van der Klaauw (1995), Journal of Business & Economic Statistics 13(2); Bauer, Bender, Paloyo & Schmidt (2012), European Economic Review 56(4)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

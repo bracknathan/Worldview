@@ -1,0 +1,15 @@
+{
+  "id": "abortion_can_cause_fetal_pain",
+  "text": "Abortion can cause pain to the unborn child.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, fetal_pain)",
+  "evidence": [
+    {
+      "summary": "Many experts held that a fetus can't feel pain before 24 weeks. Two researchers with opposite views on abortion now argue it may be possible from about 12 weeks (Derbyshire & Bockmann 2020). In the US, about 93% of abortions happen by week 13 (CDC 2024).",
+      "reference": "Derbyshire & Bockmann (2020), Reconsidering fetal pain, Journal of Medical Ethics 46(1); CDC (2024), Abortion Surveillance, United States, 2022",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

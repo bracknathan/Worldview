@@ -1,0 +1,15 @@
+{
+  "id": "taxes_fund_public_services",
+  "text": "Raising taxes on the rich brings more money for public services such as schools and healthcare.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, better_funded_public_services)",
+  "evidence": [
+    {
+      "summary": "In the US, the top 1% earned 22% of income and paid 40% of federal income tax in 2022 (Tax Foundation 2025). Higher rates bring more money only if the rich don't shift or hide income, which they partly do (Saez, Slemrod & Giertz 2012).",
+      "reference": "Tax Foundation (2025), Summary of the Latest Federal Income Tax Data; Saez, Slemrod & Giertz (2012), Journal of Economic Literature 50(1)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

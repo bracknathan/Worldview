@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "tech",
   "form": "Has(banning_social_media_under_16, youth_mental_health)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Haidt (2024) links the rise in teen anxiety and depression since about 2012 to smartphones and social media. Others find the link weak: screen use explains at most 0.4% of differences in teen well-being (Orben & Przybylski 2019). Adults who quit Facebook for four weeks felt somewhat better (Allcott et al. 2020).",
+      "reference": "Haidt (2024), The Anxious Generation; Orben & Przybylski (2019), Nature Human Behaviour 3; Allcott, Braghieri, Eichmeyer & Gentzkow (2020), American Economic Review 110(3)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

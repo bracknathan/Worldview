@@ -247,6 +247,19 @@ body.guide #deck{pointer-events:none}
 <script>
 {
 const DATA=window.WV_DATA,CARDS={},ARGS=DATA.arguments,TAX=DATA.taxonomy,TOPICS=DATA.topics.topics,ACTS=DATA.topics.acts;
+/* only worked-out acts are shown: a survey number and an info text on every asked reason. The rest stays in data/ */
+{const byId={};DATA.cards.forEach(c=>byId[c.id]=c);
+const core=new Set(Object.keys(DATA.surveys||{}).filter(a=>{const as=DATA.arguments.filter(x=>x.act===a);return ACTS[a]&&byId[a+"_is_right"]&&as.length&&as.every(x=>x.premises.every(id=>byId[id]&&(byId[id].trivial||(byId[id].evidence||[]).length)))}));
+const keep=new Set([...core].map(a=>a+"_is_right"));
+DATA.arguments.forEach(x=>{if(core.has(x.act))x.premises.forEach(id=>keep.add(id))});
+DATA.cards.forEach(c=>{const m=(c.form||"").match(/^Outweighs\((\w+),/);if(m&&core.has(m[1]))keep.add(c.id)});
+for(let i=DATA.arguments.length-1;i>=0;i--)if(!core.has(DATA.arguments[i].act))DATA.arguments.splice(i,1);
+for(let i=DATA.cards.length-1;i>=0;i--)if(!keep.has(DATA.cards[i].id))DATA.cards.splice(i,1);
+Object.keys(ACTS).forEach(a=>{if(!core.has(a))delete ACTS[a]});
+/* a shared card (e.g. a value) moves to the cloud of the first act it belongs to, so only clouds of worked-out acts remain */
+const home={};core.forEach(a=>home[a+"_is_right"]=ACTS[a].topic);DATA.arguments.forEach(x=>x.premises.forEach(id=>{if(!home[id])home[id]=ACTS[x.act].topic}));
+DATA.cards.forEach(c=>{const m=(c.form||"").match(/^Outweighs\((\w+),/);const t=m?ACTS[m[1]].topic:home[c.id];if(t)c.topic=t});
+const used=new Set([...core].map(a=>ACTS[a].topic));Object.keys(TOPICS).forEach(t=>{if(!used.has(t))delete TOPICS[t]})}
 DATA.cards.forEach(c=>CARDS[c.id]=c);
 /* "Claim"/"Value" (card.type) is only in the data, never shown to players */
 const PAL={core:["#f6d5e5","#c9c6ff","#ffe9d1"],animals:["#ffe0cc","#ffb8b0","#fff1c9"],nature:["#dff3e8","#bfe3ff","#f4f0c8"],climate:["#d6ecff","#b9c7ff","#d9fbf1"],econ:["#efe2ff","#ffc6e3","#dcd8ff"],sex:["#ffd6e0","#ffb3c7","#ffe8d6"],everyday:["#fde7c8","#f9c9b6","#fff3da"],tech:["#d9e2ff","#c2d0ff","#e6f5ff"],justice:["#e6e1f7","#cfc6f2","#f2ecff"],health:["#d7f3ec","#b5e8dc","#ecfbf6"],life:["#f2dfe6","#e6c3d2","#fbeef2"],mind:["#ece9e2","#d8d3c8","#f7f4ee"],politics:["#fff0cf","#ffcfa8","#ffe4f0"],migration:["#e3f7d9","#cdeffa","#fbe6d5"]};

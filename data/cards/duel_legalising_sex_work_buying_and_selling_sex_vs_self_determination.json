@@ -1,0 +1,10 @@
+{
+  "id": "duel_legalising_sex_work_buying_and_selling_sex_vs_self_determination",
+  "text": "For legalising sex work, buying and selling sex weighs more than self determination.",
+  "type": "tradeoff",
+  "topic": "sex",
+  "form": "Outweighs(legalising_sex_work, buying_and_selling_sex, self_determination)",
+  "no_form": "Outweighs(legalising_sex_work, self_determination, buying_and_selling_sex)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "better_funded_public_services_is_good",
+  "text": "Better funded public services are good.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Good(better_funded_public_services)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

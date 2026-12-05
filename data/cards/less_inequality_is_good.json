@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "econ",
   "form": "Good(less_inequality)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Rawls (1971): inequalities are only fair if they also help the worst off. Frankfurt (1987) disagrees: what matters is that everyone has enough, not that everyone has the same.",
+      "reference": "Rawls (1971), A Theory of Justice; Frankfurt (1987), Equality as a Moral Ideal, Ethics 98(1)",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

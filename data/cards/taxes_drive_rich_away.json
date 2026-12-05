@@ -1,0 +1,15 @@
+{
+  "id": "taxes_drive_rich_away",
+  "text": "Raising taxes on the rich makes some of them move away or hide money abroad.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, tax_flight)",
+  "evidence": [
+    {
+      "summary": "Top earners do move for lower taxes, especially those whose work is not tied to one place (Kleven et al. 2020). About 8% of the world's household financial wealth sits in tax havens (Zucman 2013).",
+      "reference": "Kleven, Landais, Muñoz & Stantcheva (2020), Journal of Economic Perspectives 34(2); Zucman (2013), Quarterly Journal of Economics 128(3)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "health",
   "form": "Has(opt_out_organ_donation, deciding_over_others_bodies)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Since 2020, the Netherlands uses opt-out. In 2026, 25% of adults were registered as donors only because they never answered, among 18 to 24-year-olds 43% (Statistics Netherlands 2026).",
+      "reference": "Statistics Netherlands CBS (2026), More people are registered as having no objection to organ donation",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

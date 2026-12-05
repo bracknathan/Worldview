@@ -1,0 +1,10 @@
+{
+  "id": "duel_raising_taxes_on_rich_taking_earned_money_vs_less_political_power_of_the_very_rich",
+  "text": "For raising taxes on the rich, taking earned money weighs more than less political power of the very rich.",
+  "type": "tradeoff",
+  "topic": "econ",
+  "form": "Outweighs(raising_taxes_on_rich, taking_earned_money, less_political_power_of_the_very_rich)",
+  "no_form": "Outweighs(raising_taxes_on_rich, less_political_power_of_the_very_rich, taking_earned_money)",
+  "evidence": [],
+  "human_reviewed": false
+}

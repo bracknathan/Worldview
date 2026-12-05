@@ -1,0 +1,10 @@
+{
+  "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_donation_matching_peoples_wishes",
+  "text": "For opt-out organ donation, deciding over others bodies weighs more than donation matching peoples wishes.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, donation_matching_peoples_wishes)",
+  "no_form": "Outweighs(opt_out_organ_donation, donation_matching_peoples_wishes, deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

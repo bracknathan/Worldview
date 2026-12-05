@@ -1,0 +1,12 @@
+{
+  "id": "arg_taxes_take_earned_money",
+  "stance": "con",
+  "act": "raising_taxes_on_rich",
+  "premises": [
+    "taxes_take_earned_money",
+    "taking_earned_money_is_bad"
+  ],
+  "link": "and",
+  "supports": "raising_taxes_on_rich_is_right",
+  "supports_answer": "no"
+}

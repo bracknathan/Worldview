@@ -1,0 +1,15 @@
+{
+  "id": "compulsory_service_strengthens_defence",
+  "text": "Compulsory service makes the country's defence stronger.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_service, stronger_defence)",
+  "evidence": [
+    {
+      "summary": "Sweden brought back conscription in 2017 because too few people volunteered. Economists argue that a volunteer army costs the economy less overall, because draftees are taken away from more productive work (Poutvaara & Wagener 2007).",
+      "reference": "Poutvaara & Wagener (2007), European Journal of Political Economy 23(4)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

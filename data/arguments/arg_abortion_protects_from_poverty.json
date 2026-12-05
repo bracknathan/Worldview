@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_protects_from_poverty",
+  "stance": "pro",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_legal_protects_from_poverty",
+    "women_avoiding_poverty_is_good"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "yes"
+}

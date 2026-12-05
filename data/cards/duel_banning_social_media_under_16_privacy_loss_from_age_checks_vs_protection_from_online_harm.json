@@ -1,0 +1,10 @@
+{
+  "id": "duel_banning_social_media_under_16_privacy_loss_from_age_checks_vs_protection_from_online_harm",
+  "text": "For banning social media for under-16s, privacy loss from age checks weighs more than protection from online harm.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(banning_social_media_under_16, privacy_loss_from_age_checks, protection_from_online_harm)",
+  "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, privacy_loss_from_age_checks)",
+  "evidence": [],
+  "human_reviewed": false
+}

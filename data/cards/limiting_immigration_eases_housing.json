@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "migration",
   "form": "Has(limiting_immigration, less_pressure_on_housing)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In US cities, immigration equal to 1% of the population raised rents and house prices by about 1% (Saiz 2007). How much depends on how fast new homes are built.",
+      "reference": "Saiz (2007), Immigration and housing rents in American cities, Journal of Urban Economics 61(2)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

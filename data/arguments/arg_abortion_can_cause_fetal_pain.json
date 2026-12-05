@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_can_cause_fetal_pain",
+  "stance": "con",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_can_cause_fetal_pain",
+    "fetal_pain_is_bad"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "social_media_ban_protects_from_harm",
+  "text": "Banning social media for under-16s protects children from bullying and contact with strangers online.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, protection_from_online_harm)",
+  "evidence": [
+    {
+      "summary": "46% of US teens have experienced at least one form of cyberbullying (Pew 2022). Bullying also happens in chat apps and at school, which a social media ban may not reach.",
+      "reference": "Pew Research Center (2022), Teens and Cyberbullying 2022",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

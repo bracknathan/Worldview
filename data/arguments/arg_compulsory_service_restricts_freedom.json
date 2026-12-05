@@ -4,7 +4,7 @@
   "act": "compulsory_service",
   "premises": [
     "compulsory_service_restricts_freedom",
-    "restricted_freedom_is_bad"
+    "forced_service_for_the_state_is_bad"
   ],
   "link": "and",
   "supports": "compulsory_service_is_right",

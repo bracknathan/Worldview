@@ -1,0 +1,12 @@
+{
+  "id": "arg_taxes_drive_rich_away",
+  "stance": "con",
+  "act": "raising_taxes_on_rich",
+  "premises": [
+    "taxes_drive_rich_away",
+    "tax_flight_is_bad"
+  ],
+  "link": "and",
+  "supports": "raising_taxes_on_rich_is_right",
+  "supports_answer": "no"
+}

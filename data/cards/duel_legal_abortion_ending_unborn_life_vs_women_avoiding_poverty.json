@@ -1,0 +1,10 @@
+{
+  "id": "duel_legal_abortion_ending_unborn_life_vs_women_avoiding_poverty",
+  "text": "For legal abortion, ending unborn life weighs more than women avoiding poverty.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(legal_abortion, ending_unborn_life, women_avoiding_poverty)",
+  "no_form": "Outweighs(legal_abortion, women_avoiding_poverty, ending_unborn_life)",
+  "evidence": [],
+  "human_reviewed": false
+}

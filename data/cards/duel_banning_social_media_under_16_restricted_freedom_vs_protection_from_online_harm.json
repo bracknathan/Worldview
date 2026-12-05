@@ -1,0 +1,10 @@
+{
+  "id": "duel_banning_social_media_under_16_restricted_freedom_vs_protection_from_online_harm",
+  "text": "For banning social media for under-16s, restricted freedom weighs more than protection from online harm.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(banning_social_media_under_16, restricted_freedom, protection_from_online_harm)",
+  "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, restricted_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

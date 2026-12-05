@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_service_burdens_only_young",
+  "stance": "con",
+  "act": "compulsory_service",
+  "premises": [
+    "compulsory_service_burdens_only_young",
+    "burden_on_young_people_only_is_bad"
+  ],
+  "link": "and",
+  "supports": "compulsory_service_is_right",
+  "supports_answer": "no"
+}

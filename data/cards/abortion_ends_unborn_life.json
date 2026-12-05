@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(legal_abortion, ending_unborn_life)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "From fertilisation on, the embryo is a living human organism with its own DNA (Moore, Persaud & Torchia 2019). Whether it is already a person with a right to life is not something biology can settle.",
+      "reference": "Moore, Persaud & Torchia (2019), The Developing Human: Clinically Oriented Embryology, 11th ed.",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

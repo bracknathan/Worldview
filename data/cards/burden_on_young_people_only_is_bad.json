@@ -1,0 +1,15 @@
+{
+  "id": "burden_on_young_people_only_is_bad",
+  "text": "Putting the burden of national service on young people only is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(burden_on_young_people_only)",
+  "evidence": [
+    {
+      "summary": "Daniels (1988): treating age groups differently need not be unfair, since everyone passes through every age. That only holds if the rule stays the same over time, so that every generation serves.",
+      "reference": "Daniels (1988), Am I My Parents' Keeper?",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

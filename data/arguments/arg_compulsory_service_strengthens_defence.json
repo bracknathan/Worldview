@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_service_strengthens_defence",
+  "stance": "pro",
+  "act": "compulsory_service",
+  "premises": [
+    "compulsory_service_strengthens_defence",
+    "stronger_defence_is_good"
+  ],
+  "link": "and",
+  "supports": "compulsory_service_is_right",
+  "supports_answer": "yes"
+}

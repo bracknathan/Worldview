@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(legal_abortion, self_determination)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In a US study, most women gave several reasons for an abortion: 74% said a baby would interfere with work, school or caring for others, and 73% said they could not afford a baby (Finer et al. 2005).",
+      "reference": "Finer, Frohwirth, Dauphinee, Singh & Moore (2005), Perspectives on Sexual and Reproductive Health 37(3)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

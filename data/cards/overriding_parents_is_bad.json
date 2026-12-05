@@ -1,0 +1,15 @@
+{
+  "id": "overriding_parents_is_bad",
+  "text": "The state taking decisions away from parents is bad.",
+  "type": "value",
+  "topic": "tech",
+  "form": "Bad(overriding_parents)",
+  "evidence": [
+    {
+      "summary": "Mill (1859) warned against the state deciding how people live, but accepted rules where children can't protect themselves. Brighouse & Swift (2014) argue that parents' rights over children exist only to serve the children's interests.",
+      "reference": "Mill (1859), On Liberty; Brighouse & Swift (2014), Family Values",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

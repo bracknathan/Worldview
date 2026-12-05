@@ -1,0 +1,15 @@
+{
+  "id": "taking_earned_money_is_bad",
+  "text": "Taking away money people earned is bad.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Bad(taking_earned_money)",
+  "evidence": [
+    {
+      "summary": "Locke (1689): what you gain by your own work is yours. Rawls (1971) replies that talent and luck are not earned, so no one fully deserves what they bring in.",
+      "reference": "Locke (1689), Second Treatise of Government; Rawls (1971), A Theory of Justice",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

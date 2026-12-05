@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "econ",
   "form": "Has(raising_taxes_on_rich, slower_growth)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Tax increases in general slow the economy: a rise of 1% of GDP lowers output by about 2 to 3% (Romer & Romer 2010). But cuts in top tax rates since 1960 did not bring faster growth (Piketty, Saez & Stantcheva 2014).",
+      "reference": "Romer & Romer (2010), American Economic Review 100(3); Piketty, Saez & Stantcheva (2014), American Economic Journal: Economic Policy 6(1)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

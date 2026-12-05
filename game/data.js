@@ -1,12 +1,63 @@
 window.WV_DATA = {
  "cards": [
   {
+   "id": "abortion_can_cause_fetal_pain",
+   "text": "Abortion can cause pain to the unborn child.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, fetal_pain)",
+   "evidence": [
+    {
+     "summary": "Many experts held that a fetus can't feel pain before 24 weeks. Two researchers with opposite views on abortion now argue it may be possible from about 12 weeks (Derbyshire & Bockmann 2020). In the US, about 93% of abortions happen by week 13 (CDC 2024).",
+     "reference": "Derbyshire & Bockmann (2020), Reconsidering fetal pain, Journal of Medical Ethics 46(1); CDC (2024), Abortion Surveillance, United States, 2022",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "abortion_ends_unborn_life",
    "text": "Abortion ends an unborn human life.",
    "type": "claim",
    "topic": "life",
    "form": "Has(legal_abortion, ending_unborn_life)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "From fertilisation on, the embryo is a living human organism with its own DNA (Moore, Persaud & Torchia 2019). Whether it is already a person with a right to life is not something biology can settle.",
+     "reference": "Moore, Persaud & Torchia (2019), The Developing Human: Clinically Oriented Embryology, 11th ed.",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "abortion_legal_prevents_unsafe_abortions",
+   "text": "Legal abortion prevents dangerous illegal abortions.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, fewer_unsafe_abortions)",
+   "evidence": [
+    {
+     "summary": "Where abortion is banned or heavily restricted, only about 1 in 4 abortions are safe; where it is legal on broad grounds, nearly 9 in 10 are. Restrictions don't lower the number of abortions (Ganatra et al. 2017).",
+     "reference": "Ganatra et al. (2017), The Lancet 390(10110), summarised by WHO (2017)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "abortion_legal_protects_from_poverty",
+   "text": "Legal abortion protects women from poverty caused by an unwanted pregnancy.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, women_avoiding_poverty)",
+   "evidence": [
+    {
+     "summary": "In a US study, women who were turned away from a wanted abortion were almost four times as likely to live below the poverty line six months later, and the gap lasted for years (Foster et al. 2018).",
+     "reference": "Foster et al. (2018), American Journal of Public Health 108(3) (Turnaway Study)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -15,7 +66,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "life",
    "form": "Has(legal_abortion, self_determination)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In a US study, most women gave several reasons for an abortion: 74% said a baby would interfere with work, school or caring for others, and 73% said they could not afford a baby (Finer et al. 2005).",
+     "reference": "Finer, Frohwirth, Dauphinee, Singh & Moore (2005), Perspectives on Sexual and Reproductive Health 37(3)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "abortion_selects_against_disability",
+   "text": "Legal abortion leads many parents to end a pregnancy when a test shows a disability such as Down syndrome.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(legal_abortion, ending_pregnancies_because_of_disability)",
+   "evidence": [
+    {
+     "summary": "In US studies, about two thirds of parents who learned before birth that their child would have Down syndrome ended the pregnancy (Natoli et al. 2012). Rates differ a lot between countries and have been falling.",
+     "reference": "Natoli, Ackerman, McDermott & Edwards (2012), Prenatal Diagnosis 32(2)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -393,6 +465,16 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "better_funded_public_services_is_good",
+   "text": "Better funded public services are good.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Good(better_funded_public_services)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "better_health_is_good",
    "text": "Better health is good.",
    "type": "value",
@@ -422,12 +504,57 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "blocking_escape_from_poverty_is_bad",
+   "text": "Keeping people from escaping poverty is bad.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Bad(blocking_escape_from_poverty)",
+   "evidence": [
+    {
+     "summary": "Carens (2013): keeping poor people out of rich countries is hard to justify, since no one chose where they were born. Miller (2016) answers that states may give priority to their own members and should help the poor where they live.",
+     "reference": "Carens (2013), The Ethics of Immigration; Miller (2016), Strangers in Our Midst",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "breaking_the_law_is_bad",
    "text": "Breaking the law is bad.",
    "type": "value",
    "topic": "justice",
    "form": "Bad(breaking_the_law)",
    "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "burden_on_young_people_only_is_bad",
+   "text": "Putting the burden of national service on young people only is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(burden_on_young_people_only)",
+   "evidence": [
+    {
+     "summary": "Daniels (1988): treating age groups differently need not be unfair, since everyone passes through every age. That only holds if the rule stays the same over time, so that every generation serves.",
+     "reference": "Daniels (1988), Am I My Parents' Keeper?",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "buying_and_selling_sex_is_bad",
+   "text": "Sex being bought and sold is bad.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Bad(buying_and_selling_sex)",
+   "evidence": [
+    {
+     "summary": "Pateman (1988) and Satz (2010) argue that selling sex treats a person's body as a commodity and deepens inequality between men and women. Nussbaum (1998) replies that many jobs sell bodily services, and stigma, not the sale, causes most harm.",
+     "reference": "Pateman (1988), The Sexual Contract; Satz (2010), Why Some Things Should Not Be for Sale; Nussbaum (1998), Journal of Legal Studies 27(S2)",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -750,7 +877,43 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "justice",
    "form": "Has(compulsory_service, social_cohesion)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In Spain, young men randomly sent to do military service in another region felt more sympathy for people from that region decades later (Bagues & Roth 2023). Whether a service year has the same effect today is not known.",
+     "reference": "Bagues & Roth (2023), Interregional Contact and the Formation of a Shared Identity, American Economic Journal: Economic Policy 15(3)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_service_burdens_only_young",
+   "text": "Compulsory service puts the burden of national service on young people only.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, burden_on_young_people_only)",
+   "evidence": [
+    {
+     "summary": "Economists show that a draft benefits older generations at the cost of the young and all future generations: it works like a hidden tax on youth (Poutvaara & Wagener 2007).",
+     "reference": "Poutvaara & Wagener (2007), European Journal of Political Economy 23(4)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_service_costs_education_and_earnings",
+   "text": "Compulsory service costs young people time for education and earnings.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, lost_education_and_earnings)",
+   "evidence": [
+    {
+     "summary": "Dutch men who did military service earned about 5% less ten years later (Imbens & van der Klaauw 1995). A German study found no lasting effect on wages (Bauer et al. 2012).",
+     "reference": "Imbens & van der Klaauw (1995), Journal of Business & Economic Statistics 13(2); Bauer, Bender, Paloyo & Schmidt (2012), European Economic Review 56(4)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -765,12 +928,43 @@ window.WV_DATA = {
    "no_text": "Don't make military or civil service compulsory."
   },
   {
-   "id": "compulsory_service_restricts_freedom",
-   "text": "Compulsory military or civil service restricts people's freedom.",
+   "id": "compulsory_service_provides_care",
+   "text": "Compulsory civil service provides help in hospitals, care homes and disaster relief.",
    "type": "claim",
    "topic": "justice",
-   "form": "Has(compulsory_service, restricted_freedom)",
+   "form": "Has(compulsory_service, more_help_in_care_and_disaster_relief)",
+   "evidence": [
+    {
+     "summary": "In Switzerland, people in civilian service worked nearly 1.9 million days in 2025, about 15% of them in health care (Swiss Federal Office for Civilian Service, via SRF 2026).",
+     "reference": "Swiss Federal Office for Civilian Service ZIVI, annual figures 2025, reported by SRF (2026)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "compulsory_service_restricts_freedom",
+   "text": "Compulsory service forces people to serve the state.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, forced_service_for_the_state)",
    "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "compulsory_service_strengthens_defence",
+   "text": "Compulsory service makes the country's defence stronger.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(compulsory_service, stronger_defence)",
+   "evidence": [
+    {
+     "summary": "Sweden brought back conscription in 2017 because too few people volunteered. Economists argue that a volunteer army costs the economy less overall, because draftees are taken away from more productive work (Poutvaara & Wagener 2007).",
+     "reference": "Poutvaara & Wagener (2007), European Journal of Political Economy 23(4)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -1070,6 +1264,31 @@ window.WV_DATA = {
    "no_text": "You don't have to donate 10% of your income."
   },
   {
+   "id": "donation_matching_peoples_wishes_is_good",
+   "text": "Organ donation matching people's own wishes is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(donation_matching_peoples_wishes)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "donation_not_a_free_gift_is_bad",
+   "text": "Organ donation not being a freely given gift is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(donation_not_a_free_gift)",
+   "evidence": [
+    {
+     "summary": "Titmuss (1970): giving blood or organs as a free gift builds solidarity between strangers. Saunders (2010) replies that staying silent after fair information can count as a real choice.",
+     "reference": "Titmuss (1970), The Gift Relationship; Saunders (2010), Normative consent and opt-out organ donation, Journal of Medical Ethics 36(2)",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "downloading_illegally_is_right",
    "text": "It's okay to download films illegally.",
    "type": "should",
@@ -1197,6 +1416,86 @@ window.WV_DATA = {
    "topic": "justice",
    "form": "Outweighs(banning_hate_speech, restricted_free_speech, protecting_minorities)",
    "no_form": "Outweighs(banning_hate_speech, protecting_minorities, restricted_free_speech)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_overriding_parents_vs_freedom_from_pressure_to_be_online",
+   "text": "For banning social media for under-16s, overriding parents weighs more than freedom from pressure to be online.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, overriding_parents, freedom_from_pressure_to_be_online)",
+   "no_form": "Outweighs(banning_social_media_under_16, freedom_from_pressure_to_be_online, overriding_parents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_overriding_parents_vs_protection_from_online_harm",
+   "text": "For banning social media for under-16s, overriding parents weighs more than protection from online harm.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, overriding_parents, protection_from_online_harm)",
+   "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, overriding_parents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_overriding_parents_vs_youth_mental_health",
+   "text": "For banning social media for under-16s, overriding parents weighs more than youth mental health.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, overriding_parents, youth_mental_health)",
+   "no_form": "Outweighs(banning_social_media_under_16, youth_mental_health, overriding_parents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_privacy_loss_from_age_checks_vs_freedom_from_pressure_to_be_online",
+   "text": "For banning social media for under-16s, privacy loss from age checks weighs more than freedom from pressure to be online.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, privacy_loss_from_age_checks, freedom_from_pressure_to_be_online)",
+   "no_form": "Outweighs(banning_social_media_under_16, freedom_from_pressure_to_be_online, privacy_loss_from_age_checks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_privacy_loss_from_age_checks_vs_protection_from_online_harm",
+   "text": "For banning social media for under-16s, privacy loss from age checks weighs more than protection from online harm.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, privacy_loss_from_age_checks, protection_from_online_harm)",
+   "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, privacy_loss_from_age_checks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_privacy_loss_from_age_checks_vs_youth_mental_health",
+   "text": "For banning social media for under-16s, privacy loss from age checks weighs more than youth mental health.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, privacy_loss_from_age_checks, youth_mental_health)",
+   "no_form": "Outweighs(banning_social_media_under_16, youth_mental_health, privacy_loss_from_age_checks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_restricted_freedom_vs_freedom_from_pressure_to_be_online",
+   "text": "For banning social media for under-16s, restricted freedom weighs more than freedom from pressure to be online.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, restricted_freedom, freedom_from_pressure_to_be_online)",
+   "no_form": "Outweighs(banning_social_media_under_16, freedom_from_pressure_to_be_online, restricted_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_banning_social_media_under_16_restricted_freedom_vs_protection_from_online_harm",
+   "text": "For banning social media for under-16s, restricted freedom weighs more than protection from online harm.",
+   "type": "tradeoff",
+   "topic": "tech",
+   "form": "Outweighs(banning_social_media_under_16, restricted_freedom, protection_from_online_harm)",
+   "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, restricted_freedom)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -1351,12 +1650,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
-   "id": "duel_compulsory_service_restricted_freedom_vs_social_cohesion",
-   "text": "The restricted freedom under compulsory service weighs more than the social cohesion built by compulsory service.",
+   "id": "duel_compulsory_service_burden_on_young_people_only_vs_more_help_in_care_and_disaster_relief",
+   "text": "For compulsory military or civil service, burden on young people only weighs more than more help in care and disaster relief.",
    "type": "tradeoff",
    "topic": "justice",
-   "form": "Outweighs(compulsory_service, restricted_freedom, social_cohesion)",
-   "no_form": "Outweighs(compulsory_service, social_cohesion, restricted_freedom)",
+   "form": "Outweighs(compulsory_service, burden_on_young_people_only, more_help_in_care_and_disaster_relief)",
+   "no_form": "Outweighs(compulsory_service, more_help_in_care_and_disaster_relief, burden_on_young_people_only)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_burden_on_young_people_only_vs_social_cohesion",
+   "text": "For compulsory military or civil service, burden on young people only weighs more than social cohesion.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, burden_on_young_people_only, social_cohesion)",
+   "no_form": "Outweighs(compulsory_service, social_cohesion, burden_on_young_people_only)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_burden_on_young_people_only_vs_stronger_defence",
+   "text": "For compulsory military or civil service, burden on young people only weighs more than stronger defence.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, burden_on_young_people_only, stronger_defence)",
+   "no_form": "Outweighs(compulsory_service, stronger_defence, burden_on_young_people_only)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_forced_service_for_the_state_vs_more_help_in_care_and_disaster_relief",
+   "text": "For compulsory military or civil service, forced service for the state weighs more than more help in care and disaster relief.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, forced_service_for_the_state, more_help_in_care_and_disaster_relief)",
+   "no_form": "Outweighs(compulsory_service, more_help_in_care_and_disaster_relief, forced_service_for_the_state)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_forced_service_for_the_state_vs_social_cohesion",
+   "text": "For compulsory military or civil service, forced service for the state weighs more than social cohesion.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, forced_service_for_the_state, social_cohesion)",
+   "no_form": "Outweighs(compulsory_service, social_cohesion, forced_service_for_the_state)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_forced_service_for_the_state_vs_stronger_defence",
+   "text": "For compulsory military or civil service, forced service for the state weighs more than stronger defence.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, forced_service_for_the_state, stronger_defence)",
+   "no_form": "Outweighs(compulsory_service, stronger_defence, forced_service_for_the_state)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_lost_education_and_earnings_vs_more_help_in_care_and_disaster_relief",
+   "text": "For compulsory military or civil service, lost education and earnings weighs more than more help in care and disaster relief.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, lost_education_and_earnings, more_help_in_care_and_disaster_relief)",
+   "no_form": "Outweighs(compulsory_service, more_help_in_care_and_disaster_relief, lost_education_and_earnings)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_lost_education_and_earnings_vs_social_cohesion",
+   "text": "For compulsory military or civil service, lost education and earnings weighs more than social cohesion.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, lost_education_and_earnings, social_cohesion)",
+   "no_form": "Outweighs(compulsory_service, social_cohesion, lost_education_and_earnings)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_compulsory_service_lost_education_and_earnings_vs_stronger_defence",
+   "text": "For compulsory military or civil service, lost education and earnings weighs more than stronger defence.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(compulsory_service, lost_education_and_earnings, stronger_defence)",
+   "no_form": "Outweighs(compulsory_service, stronger_defence, lost_education_and_earnings)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -1901,12 +2280,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_legal_abortion_ending_pregnancies_because_of_disability_vs_fewer_unsafe_abortions",
+   "text": "For legal abortion, ending pregnancies because of disability weighs more than fewer unsafe abortions.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_pregnancies_because_of_disability, fewer_unsafe_abortions)",
+   "no_form": "Outweighs(legal_abortion, fewer_unsafe_abortions, ending_pregnancies_because_of_disability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_ending_pregnancies_because_of_disability_vs_self_determination",
+   "text": "For legal abortion, ending pregnancies because of disability weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_pregnancies_because_of_disability, self_determination)",
+   "no_form": "Outweighs(legal_abortion, self_determination, ending_pregnancies_because_of_disability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_ending_pregnancies_because_of_disability_vs_women_avoiding_poverty",
+   "text": "For legal abortion, ending pregnancies because of disability weighs more than women avoiding poverty.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_pregnancies_because_of_disability, women_avoiding_poverty)",
+   "no_form": "Outweighs(legal_abortion, women_avoiding_poverty, ending_pregnancies_because_of_disability)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_ending_unborn_life_vs_fewer_unsafe_abortions",
+   "text": "For legal abortion, ending unborn life weighs more than fewer unsafe abortions.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_unborn_life, fewer_unsafe_abortions)",
+   "no_form": "Outweighs(legal_abortion, fewer_unsafe_abortions, ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_legal_abortion_ending_unborn_life_vs_self_determination",
    "text": "Ending an unborn human life through abortion weighs more than women's self-determination that legal abortion respects.",
    "type": "tradeoff",
    "topic": "life",
    "form": "Outweighs(legal_abortion, ending_unborn_life, self_determination)",
    "no_form": "Outweighs(legal_abortion, self_determination, ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_ending_unborn_life_vs_women_avoiding_poverty",
+   "text": "For legal abortion, ending unborn life weighs more than women avoiding poverty.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, ending_unborn_life, women_avoiding_poverty)",
+   "no_form": "Outweighs(legal_abortion, women_avoiding_poverty, ending_unborn_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_fetal_pain_vs_fewer_unsafe_abortions",
+   "text": "For legal abortion, fetal pain weighs more than fewer unsafe abortions.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, fetal_pain, fewer_unsafe_abortions)",
+   "no_form": "Outweighs(legal_abortion, fewer_unsafe_abortions, fetal_pain)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_fetal_pain_vs_self_determination",
+   "text": "For legal abortion, fetal pain weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, fetal_pain, self_determination)",
+   "no_form": "Outweighs(legal_abortion, self_determination, fetal_pain)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legal_abortion_fetal_pain_vs_women_avoiding_poverty",
+   "text": "For legal abortion, fetal pain weighs more than women avoiding poverty.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(legal_abortion, fetal_pain, women_avoiding_poverty)",
+   "no_form": "Outweighs(legal_abortion, women_avoiding_poverty, fetal_pain)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -2001,6 +2460,46 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_legalising_sex_work_buying_and_selling_sex_vs_less_hiv",
+   "text": "For legalising sex work, buying and selling sex weighs more than less hiv.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, buying_and_selling_sex, less_hiv)",
+   "no_form": "Outweighs(legalising_sex_work, less_hiv, buying_and_selling_sex)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_buying_and_selling_sex_vs_safer_working_conditions",
+   "text": "For legalising sex work, buying and selling sex weighs more than safer working conditions.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, buying_and_selling_sex, safer_working_conditions)",
+   "no_form": "Outweighs(legalising_sex_work, safer_working_conditions, buying_and_selling_sex)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_buying_and_selling_sex_vs_self_determination",
+   "text": "For legalising sex work, buying and selling sex weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, buying_and_selling_sex, self_determination)",
+   "no_form": "Outweighs(legalising_sex_work, self_determination, buying_and_selling_sex)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_exploitation_vs_less_hiv",
+   "text": "For legalising sex work, exploitation weighs more than less hiv.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, exploitation, less_hiv)",
+   "no_form": "Outweighs(legalising_sex_work, less_hiv, exploitation)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_legalising_sex_work_exploitation_vs_safer_working_conditions",
    "text": "The exploitation that legal sex work makes easier weighs more than the safer working conditions of legal sex work.",
    "type": "tradeoff",
@@ -2018,6 +2517,66 @@ window.WV_DATA = {
    "form": "Outweighs(legalising_sex_work, exploitation, self_determination)",
    "evidence": [],
    "no_form": "Outweighs(legalising_sex_work, self_determination, exploitation)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_human_trafficking_vs_less_hiv",
+   "text": "For legalising sex work, human trafficking weighs more than less hiv.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, human_trafficking, less_hiv)",
+   "no_form": "Outweighs(legalising_sex_work, less_hiv, human_trafficking)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_human_trafficking_vs_safer_working_conditions",
+   "text": "For legalising sex work, human trafficking weighs more than safer working conditions.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, human_trafficking, safer_working_conditions)",
+   "no_form": "Outweighs(legalising_sex_work, safer_working_conditions, human_trafficking)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_sex_work_human_trafficking_vs_self_determination",
+   "text": "For legalising sex work, human trafficking weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "sex",
+   "form": "Outweighs(legalising_sex_work, human_trafficking, self_determination)",
+   "no_form": "Outweighs(legalising_sex_work, self_determination, human_trafficking)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_blocking_escape_from_poverty_vs_less_crime",
+   "text": "For limiting immigration, blocking escape from poverty weighs more than less crime.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, blocking_escape_from_poverty, less_crime)",
+   "no_form": "Outweighs(limiting_immigration, less_crime, blocking_escape_from_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_blocking_escape_from_poverty_vs_less_pressure_on_housing",
+   "text": "For limiting immigration, blocking escape from poverty weighs more than less pressure on housing.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, blocking_escape_from_poverty, less_pressure_on_housing)",
+   "no_form": "Outweighs(limiting_immigration, less_pressure_on_housing, blocking_escape_from_poverty)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_blocking_escape_from_poverty_vs_preserving_national_culture",
+   "text": "For limiting immigration, blocking escape from poverty weighs more than preserving national culture.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, blocking_escape_from_poverty, preserving_national_culture)",
+   "no_form": "Outweighs(limiting_immigration, preserving_national_culture, blocking_escape_from_poverty)",
+   "evidence": [],
    "human_reviewed": false
   },
   {
@@ -2041,6 +2600,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_limiting_immigration_labour_shortage_vs_preserving_national_culture",
+   "text": "For limiting immigration, labour shortage weighs more than preserving national culture.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, labour_shortage, preserving_national_culture)",
+   "no_form": "Outweighs(limiting_immigration, preserving_national_culture, labour_shortage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_limiting_immigration_refugees_turned_away_vs_less_crime",
    "text": "Turning away people who flee danger by limiting immigration weighs more than the reduction in crime from limiting immigration.",
    "type": "tradeoff",
@@ -2058,6 +2627,16 @@ window.WV_DATA = {
    "form": "Outweighs(limiting_immigration, refugees_turned_away, less_pressure_on_housing)",
    "evidence": [],
    "no_form": "Outweighs(limiting_immigration, less_pressure_on_housing, refugees_turned_away)",
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_limiting_immigration_refugees_turned_away_vs_preserving_national_culture",
+   "text": "For limiting immigration, refugees turned away weighs more than preserving national culture.",
+   "type": "tradeoff",
+   "topic": "migration",
+   "form": "Outweighs(limiting_immigration, refugees_turned_away, preserving_national_culture)",
+   "no_form": "Outweighs(limiting_immigration, preserving_national_culture, refugees_turned_away)",
+   "evidence": [],
    "human_reviewed": false
   },
   {
@@ -2111,12 +2690,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_donation_matching_peoples_wishes",
+   "text": "For opt-out organ donation, deciding over others bodies weighs more than donation matching peoples wishes.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, donation_matching_peoples_wishes)",
+   "no_form": "Outweighs(opt_out_organ_donation, donation_matching_peoples_wishes, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_reciprocity_in_organ_donation",
+   "text": "For opt-out organ donation, deciding over others bodies weighs more than reciprocity in organ donation.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, reciprocity_in_organ_donation)",
+   "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_saving_lives",
    "text": "Deciding over people's bodies without explicit consent through opt-out organ donation weighs more than the lives saved by opt-out organ donation.",
    "type": "tradeoff",
    "topic": "health",
    "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, saving_lives)",
    "no_form": "Outweighs(opt_out_organ_donation, saving_lives, deciding_over_others_bodies)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_donation_not_a_free_gift_vs_donation_matching_peoples_wishes",
+   "text": "For opt-out organ donation, donation not a free gift weighs more than donation matching peoples wishes.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, donation_not_a_free_gift, donation_matching_peoples_wishes)",
+   "no_form": "Outweighs(opt_out_organ_donation, donation_matching_peoples_wishes, donation_not_a_free_gift)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_donation_not_a_free_gift_vs_reciprocity_in_organ_donation",
+   "text": "For opt-out organ donation, donation not a free gift weighs more than reciprocity in organ donation.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, donation_not_a_free_gift, reciprocity_in_organ_donation)",
+   "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, donation_not_a_free_gift)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_donation_not_a_free_gift_vs_saving_lives",
+   "text": "For opt-out organ donation, donation not a free gift weighs more than saving lives.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, donation_not_a_free_gift, saving_lives)",
+   "no_form": "Outweighs(opt_out_organ_donation, saving_lives, donation_not_a_free_gift)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_fewer_living_donors_vs_donation_matching_peoples_wishes",
+   "text": "For opt-out organ donation, fewer living donors weighs more than donation matching peoples wishes.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, fewer_living_donors, donation_matching_peoples_wishes)",
+   "no_form": "Outweighs(opt_out_organ_donation, donation_matching_peoples_wishes, fewer_living_donors)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_fewer_living_donors_vs_reciprocity_in_organ_donation",
+   "text": "For opt-out organ donation, fewer living donors weighs more than reciprocity in organ donation.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, fewer_living_donors, reciprocity_in_organ_donation)",
+   "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, fewer_living_donors)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_opt_out_organ_donation_fewer_living_donors_vs_saving_lives",
+   "text": "For opt-out organ donation, fewer living donors weighs more than saving lives.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(opt_out_organ_donation, fewer_living_donors, saving_lives)",
+   "no_form": "Outweighs(opt_out_organ_donation, saving_lives, fewer_living_donors)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -2131,12 +2790,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_raising_taxes_on_rich_slower_growth_vs_better_funded_public_services",
+   "text": "For raising taxes on the rich, slower growth weighs more than better funded public services.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, slower_growth, better_funded_public_services)",
+   "no_form": "Outweighs(raising_taxes_on_rich, better_funded_public_services, slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_raising_taxes_on_rich_slower_growth_vs_less_inequality",
    "text": "The slower growth caused by raising taxes on the rich weighs more than the lower inequality achieved by raising taxes on the rich.",
    "type": "tradeoff",
    "topic": "econ",
    "form": "Outweighs(raising_taxes_on_rich, slower_growth, less_inequality)",
    "no_form": "Outweighs(raising_taxes_on_rich, less_inequality, slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_slower_growth_vs_less_political_power_of_the_very_rich",
+   "text": "For raising taxes on the rich, slower growth weighs more than less political power of the very rich.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, slower_growth, less_political_power_of_the_very_rich)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_political_power_of_the_very_rich, slower_growth)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_taking_earned_money_vs_better_funded_public_services",
+   "text": "For raising taxes on the rich, taking earned money weighs more than better funded public services.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, taking_earned_money, better_funded_public_services)",
+   "no_form": "Outweighs(raising_taxes_on_rich, better_funded_public_services, taking_earned_money)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_taking_earned_money_vs_less_inequality",
+   "text": "For raising taxes on the rich, taking earned money weighs more than less inequality.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, taking_earned_money, less_inequality)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_inequality, taking_earned_money)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_taking_earned_money_vs_less_political_power_of_the_very_rich",
+   "text": "For raising taxes on the rich, taking earned money weighs more than less political power of the very rich.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, taking_earned_money, less_political_power_of_the_very_rich)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_political_power_of_the_very_rich, taking_earned_money)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_tax_flight_vs_better_funded_public_services",
+   "text": "For raising taxes on the rich, tax flight weighs more than better funded public services.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, tax_flight, better_funded_public_services)",
+   "no_form": "Outweighs(raising_taxes_on_rich, better_funded_public_services, tax_flight)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_tax_flight_vs_less_inequality",
+   "text": "For raising taxes on the rich, tax flight weighs more than less inequality.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, tax_flight, less_inequality)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_inequality, tax_flight)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_raising_taxes_on_rich_tax_flight_vs_less_political_power_of_the_very_rich",
+   "text": "For raising taxes on the rich, tax flight weighs more than less political power of the very rich.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(raising_taxes_on_rich, tax_flight, less_political_power_of_the_very_rich)",
+   "no_form": "Outweighs(raising_taxes_on_rich, less_political_power_of_the_very_rich, tax_flight)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -2300,6 +3039,21 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "ending_pregnancies_because_of_disability_is_bad",
+   "text": "Ending a pregnancy because the child would have a disability is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(ending_pregnancies_because_of_disability)",
+   "evidence": [
+    {
+     "summary": "Asch (1999): selecting against disability sends the message that disabled lives are worth less. Savulescu (2001) argues that parents may, and even should, choose the child with the best chance of a good life.",
+     "reference": "Asch (1999), American Journal of Public Health 89(11); Savulescu (2001), Procreative Beneficence, Bioethics 15(5-6)",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "ending_unbearable_suffering_is_good",
    "text": "Ending unbearable suffering is good.",
    "type": "value",
@@ -2315,7 +3069,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "life",
    "form": "Bad(ending_unborn_life)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Marquis (1989): abortion is wrong because it takes away a future like ours, just as killing an adult does. Thomson (1971) replies that even if the fetus has a right to life, no one has a right to use another person's body to stay alive.",
+     "reference": "Marquis (1989), Why Abortion Is Immoral, Journal of Philosophy 86(4); Thomson (1971), A Defense of Abortion, Philosophy & Public Affairs 1(1)",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2384,11 +3144,41 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "fetal_pain_is_bad",
+   "text": "Causing pain to an unborn child is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(fetal_pain)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "fewer_living_donors_is_bad",
+   "text": "Fewer living organ donors is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(fewer_living_donors)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "fewer_murders_is_good",
    "text": "Fewer murders is good.",
    "type": "value",
    "topic": "justice",
    "form": "Good(fewer_murders)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "fewer_unsafe_abortions_is_good",
+   "text": "Fewer dangerous abortions is good.",
+   "type": "value",
+   "topic": "life",
+   "form": "Good(fewer_unsafe_abortions)",
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
@@ -2450,11 +3240,36 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "forced_service_for_the_state_is_bad",
+   "text": "The state forcing people to serve is bad, even for a good cause.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(forced_service_for_the_state)",
+   "evidence": [
+    {
+     "summary": "Rousseau (1762): citizens who enjoy the state's protection owe it service in return. Nozick (1974) sees forced work for the state as a violation of people owning themselves.",
+     "reference": "Rousseau (1762), The Social Contract; Nozick (1974), Anarchy, State, and Utopia",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "free_access_to_culture_is_good",
    "text": "Free access to films and music is good.",
    "type": "value",
    "topic": "everyday",
    "form": "Good(free_access_to_culture)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "freedom_from_pressure_to_be_online_is_good",
+   "text": "Young people being free from the pressure to be online is good.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Good(freedom_from_pressure_to_be_online)",
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
@@ -2744,6 +3559,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "human_trafficking_is_bad",
+   "text": "Human trafficking is bad.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Bad(human_trafficking)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "humans_have_free_will",
    "text": "Humans have free will.",
    "type": "claim",
@@ -2963,7 +3788,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "sex",
    "form": "Has(legalising_sex_work, exploitation)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "After New Zealand decriminalised sex work, workers in brothels felt less pressured to take clients they didn't want (Abel, Fitzgerald & Brunton 2007). Critics argue that prostitution harms women even when it is legal (Farley 2004).",
+     "reference": "Abel, Fitzgerald & Brunton (2007), University of Otago report to the Prostitution Law Review Committee; Farley (2004), Violence Against Women 10(10)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "legal_sex_work_increases_trafficking",
+   "text": "Legalising sex work increases human trafficking.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, human_trafficking)",
+   "evidence": [
+    {
+     "summary": "A study of 116 countries found more reported human trafficking into countries where prostitution is legal (Cho, Dreher & Neumayer 2013). The authors note that data are poor, and legal markets may simply detect more cases.",
+     "reference": "Cho, Dreher & Neumayer (2013), World Development 41",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2972,7 +3818,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "sex",
    "form": "Has(legalising_sex_work, safer_working_conditions)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "A review of studies from 33 countries found that sex workers facing repressive policing were three times as likely to suffer sexual or physical violence (Platt et al. 2018).",
+     "reference": "Platt et al. (2018), PLoS Medicine 15(12)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "legal_sex_work_reduces_hiv",
+   "text": "Legalising sex work reduces the spread of HIV.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, less_hiv)",
+   "evidence": [
+    {
+     "summary": "A model estimated that decriminalising sex work could prevent 33 to 46% of new HIV infections among sex workers and their clients over ten years (Shannon et al. 2015). This is a projection, not a measured result.",
+     "reference": "Shannon et al. (2015), The Lancet 385(9962)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2981,8 +3848,24 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "sex",
    "form": "Has(legalising_sex_work, self_determination)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Sex workers differ widely: some choose the work freely, others enter it because of poverty, drugs or force (Vanwesenbeeck 2001). How many choose freely is hard to measure.",
+     "reference": "Vanwesenbeeck (2001), Annual Review of Sex Research 12",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
+  },
+  {
+   "id": "legal_sex_work_sells_sex",
+   "text": "Legalising sex work makes sex a service that can legally be bought.",
+   "type": "claim",
+   "topic": "sex",
+   "form": "Has(legalising_sex_work, buying_and_selling_sex)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "legalising_cannabis_is_right",
@@ -3027,12 +3910,28 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "less_hiv_is_good",
+   "text": "Less spread of HIV is good.",
+   "type": "value",
+   "topic": "sex",
+   "form": "Good(less_hiv)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "less_inequality_is_good",
    "text": "Less inequality is good.",
    "type": "value",
    "topic": "econ",
    "form": "Good(less_inequality)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Rawls (1971): inequalities are only fair if they also help the worst off. Frankfurt (1987) disagrees: what matters is that everyone has enough, not that everyone has the same.",
+     "reference": "Rawls (1971), A Theory of Justice; Frankfurt (1987), Equality as a Moral Ideal, Ethics 98(1)",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3065,6 +3964,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "less_political_power_of_the_very_rich_is_good",
+   "text": "The very rich having less political power is good.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Good(less_political_power_of_the_very_rich)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "less_poverty_is_good",
    "text": "Less poverty is good.",
    "type": "value",
@@ -3095,12 +4004,33 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "limiting_immigration_blocks_escape_from_poverty",
+   "text": "Limiting immigration keeps people from escaping poverty by moving to a richer country.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, blocking_escape_from_poverty)",
+   "evidence": [
+    {
+     "summary": "The same worker earns about 2.7 times as much in the US as at home, in a typical developing country (Clemens, Montenegro & Pritchett 2019). Moving is one of the most effective ways out of poverty, but it can also cost poor countries skilled workers.",
+     "reference": "Clemens, Montenegro & Pritchett (2019), The Place Premium, Review of Economics and Statistics 101(2)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "limiting_immigration_eases_housing",
    "text": "Limiting immigration would ease the pressure on housing.",
    "type": "claim",
    "topic": "migration",
    "form": "Has(limiting_immigration, less_pressure_on_housing)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In US cities, immigration equal to 1% of the population raised rents and house prices by about 1% (Saiz 2007). How much depends on how fast new homes are built.",
+     "reference": "Saiz (2007), Immigration and housing rents in American cities, Journal of Urban Economics 61(2)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3115,12 +4045,33 @@ window.WV_DATA = {
    "no_text": "Don't limit immigration."
   },
   {
+   "id": "limiting_immigration_preserves_culture",
+   "text": "Limiting immigration helps preserve the country's culture.",
+   "type": "claim",
+   "topic": "migration",
+   "form": "Has(limiting_immigration, preserving_national_culture)",
+   "evidence": [
+    {
+     "summary": "A review of 87 studies found that more ethnic diversity goes with lower trust between people (Dinesen, Schaeffer & S\u00f8nderskov 2020). Whether this harms a country's culture or just changes it is a question of values.",
+     "reference": "Dinesen, Schaeffer & S\u00f8nderskov (2020), Annual Review of Political Science 23",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "limiting_immigration_reduces_crime",
    "text": "Limiting immigration would reduce crime.",
    "type": "claim",
    "topic": "migration",
    "form": "Has(limiting_immigration, less_crime)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In the US, states with more undocumented immigrants did not have more violent crime (Light & Miller 2018). In Britain, a wave of asylum seekers came with a modest rise in property crime, while workers from Eastern Europe came with slightly less crime (Bell, Fasani & Machin 2013).",
+     "reference": "Light & Miller (2018), Criminology 56(2); Bell, Fasani & Machin (2013), Review of Economics and Statistics 95(4)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3129,7 +4080,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "migration",
    "form": "Has(limiting_immigration, refugees_turned_away)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "At the end of 2024, 123 million people were forcibly displaced; 67% of refugees live in a neighbouring country (UNHCR 2025). Under the Refugee Convention, states may not send refugees back to danger, whatever their immigration limits.",
+     "reference": "UNHCR (2025), Global Trends: Forced Displacement in 2024; Refugee Convention (1951)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3138,7 +4095,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "migration",
    "form": "Has(limiting_immigration, labour_shortage)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Over ten years, immigrants made up 70% of the growth of Europe's workforce and 47% in the US, and many new hires in fast-growing jobs such as health care (OECD 2014). Critics say shortages can also be met by training and higher wages.",
+     "reference": "OECD (2014), Is migration good for the economy?, Migration Policy Debates",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3162,6 +4125,16 @@ window.WV_DATA = {
    "type": "value",
    "topic": "tech",
    "form": "Bad(loss_of_privacy)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "lost_education_and_earnings_is_bad",
+   "text": "Young people losing time for education and earnings is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(lost_education_and_earnings)",
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
@@ -3429,6 +4402,16 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "more_help_in_care_and_disaster_relief_is_good",
+   "text": "More help in care and disaster relief is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(more_help_in_care_and_disaster_relief)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "more_youth_cannabis_use_is_bad",
    "text": "More young people using cannabis is bad.",
    "type": "value",
@@ -3579,6 +4562,56 @@ window.WV_DATA = {
    "no_text": "Rich countries shouldn't open their borders more."
   },
   {
+   "id": "opt_out_ends_gift",
+   "text": "Under opt-out, organ donation is the default instead of a freely given gift.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, donation_not_a_free_gift)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "opt_out_fewer_living_donors",
+   "text": "Opt-out leads to fewer people donating a kidney while alive.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, fewer_living_donors)",
+   "evidence": [
+    {
+     "summary": "Opt-out countries had far fewer living donors, 4.8 per million people versus 15.7 in opt-in countries (Arshad, Anderson & Sharif 2019). This is a correlation: the countries also differ in other ways.",
+     "reference": "Arshad, Anderson & Sharif (2019), Kidney International 95(6)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "opt_out_is_reciprocal",
+   "text": "Under opt-out, people who would accept an organ are also donors unless they object.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, reciprocity_in_organ_donation)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "opt_out_matches_wishes",
+   "text": "Opt-out matches what most people want: they support organ donation but never register.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(opt_out_organ_donation, donation_matching_peoples_wishes)",
+   "evidence": [
+    {
+     "summary": "In Germany, 84% see organ donation positively, but only 44% have written down their decision (BZgA 2023). Opt-out fills this gap, but it also counts people who simply never thought about it.",
+     "reference": "Federal Centre for Health Education BZgA (2023), Repr\u00e4sentativbefragung Organspende 2022",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "opt_out_organ_donation_is_right",
    "text": "Make everyone an organ donor unless they opt out.",
    "type": "should",
@@ -3595,7 +4628,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "health",
    "form": "Has(opt_out_organ_donation, deciding_over_others_bodies)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Since 2020, the Netherlands uses opt-out. In 2026, 25% of adults were registered as donors only because they never answered, among 18 to 24-year-olds 43% (Statistics Netherlands 2026).",
+     "reference": "Statistics Netherlands CBS (2026), More people are registered as having no objection to organ donation",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3604,7 +4643,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "health",
    "form": "Has(opt_out_organ_donation, saving_lives)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Countries with opt-out have far more registered donors (Johnson & Goldstein 2003). But a comparison of 35 countries found no clear rise in organs actually donated after death (Arshad, Anderson & Sharif 2019).",
+     "reference": "Johnson & Goldstein (2003), Do defaults save lives?, Science 302(5649); Arshad, Anderson & Sharif (2019), Kidney International 95(6)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3618,6 +4663,21 @@ window.WV_DATA = {
     {
      "card": "limiting_immigration_reduces_crime",
      "relation": "undermines"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "overriding_parents_is_bad",
+   "text": "The state taking decisions away from parents is bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(overriding_parents)",
+   "evidence": [
+    {
+     "summary": "Mill (1859) warned against the state deciding how people live, but accepted rules where children can't protect themselves. Brighouse & Swift (2014) argue that parents' rights over children exist only to serve the children's interests.",
+     "reference": "Mill (1859), On Liberty; Brighouse & Swift (2014), Family Values",
+     "kind": "philosophy"
     }
    ],
    "human_reviewed": false
@@ -3675,6 +4735,21 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "preserving_national_culture_is_good",
+   "text": "Preserving a country's culture is good.",
+   "type": "value",
+   "topic": "migration",
+   "form": "Good(preserving_national_culture)",
+   "evidence": [
+    {
+     "summary": "Walzer (1983): a community may decide who joins it, because shared culture and membership are part of what makes it a community. Carens (1987) replies that citizenship in a rich country is like a feudal privilege that birth hands out.",
+     "reference": "Walzer (1983), Spheres of Justice; Carens (1987), Aliens and Citizens: The Case for Open Borders, Review of Politics 49(2)",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "pressure_on_vulnerable_people_is_bad",
    "text": "Vulnerable people feeling pressured to die is bad.",
    "type": "value",
@@ -3706,6 +4781,16 @@ window.WV_DATA = {
    "no_text": "A state shouldn't put its own citizens first."
   },
   {
+   "id": "privacy_loss_from_age_checks_is_bad",
+   "text": "Losing privacy online is bad.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Bad(privacy_loss_from_age_checks)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "protecting_minorities_is_good",
    "text": "Protecting minorities from hostility is good.",
    "type": "value",
@@ -3721,6 +4806,16 @@ window.WV_DATA = {
    "type": "value",
    "topic": "politics",
    "form": "Good(protecting_the_vulnerable)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "protection_from_online_harm_is_good",
+   "text": "Protecting children from bullying and strangers online is good.",
+   "type": "value",
+   "topic": "tech",
+   "form": "Good(protection_from_online_harm)",
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
@@ -3761,6 +4856,21 @@ window.WV_DATA = {
    "topic": "mind",
    "form": null,
    "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "reciprocity_in_organ_donation_is_good",
+   "text": "People who would accept an organ also being willing to give one is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(reciprocity_in_organ_donation)",
+   "evidence": [
+    {
+     "summary": "Hart (1955): whoever benefits from a shared system owes a fair share in return. Nozick (1974) objects that benefits you didn't ask for create no duty to give.",
+     "reference": "Hart (1955), Are There Any Natural Rights?, Philosophical Review 64(2); Nozick (1974), Anarchy, State, and Utopia",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3980,12 +5090,73 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "social_media_ban_ends_peer_pressure",
+   "text": "Banning social media for under-16s frees young people from the pressure to be online because everyone else is.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, freedom_from_pressure_to_be_online)",
+   "evidence": [
+    {
+     "summary": "US students valued their own TikTok access, yet would also pay to have TikTok switched off for everyone on campus. Many use it mainly because the others do (Bursztyn et al. 2025).",
+     "reference": "Bursztyn, Handel, Jim\u00e9nez-Dur\u00e1n & Roth (2025), When Product Markets Become Collective Traps, American Economic Review",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "social_media_ban_helps_mental_health",
    "text": "Banning social media for under-16s improves the mental health of young people.",
    "type": "claim",
    "topic": "tech",
    "form": "Has(banning_social_media_under_16, youth_mental_health)",
+   "evidence": [
+    {
+     "summary": "Haidt (2024) links the rise in teen anxiety and depression since about 2012 to smartphones and social media. Others find the link weak: screen use explains at most 0.4% of differences in teen well-being (Orben & Przybylski 2019). Adults who quit Facebook for four weeks felt somewhat better (Allcott et al. 2020).",
+     "reference": "Haidt (2024), The Anxious Generation; Orben & Przybylski (2019), Nature Human Behaviour 3; Allcott, Braghieri, Eichmeyer & Gentzkow (2020), American Economic Review 110(3)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "social_media_ban_needs_age_checks",
+   "text": "Banning social media for under-16s requires age checks that collect personal data from everyone.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, privacy_loss_from_age_checks)",
+   "evidence": [
+    {
+     "summary": "France's data protection authority found that current age checks either collect a lot of personal data or are easy to get around (CNIL 2022). Privacy-friendly methods exist but are not yet widely used.",
+     "reference": "CNIL (2022), Online age verification: balancing privacy and the protection of minors",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "social_media_ban_overrides_parents",
+   "text": "Banning social media for under-16s takes the decision away from parents.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, overriding_parents)",
    "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "social_media_ban_protects_from_harm",
+   "text": "Banning social media for under-16s protects children from bullying and contact with strangers online.",
+   "type": "claim",
+   "topic": "tech",
+   "form": "Has(banning_social_media_under_16, protection_from_online_harm)",
+   "evidence": [
+    {
+     "summary": "46% of US teens have experienced at least one form of cyberbullying (Pew 2022). Bullying also happens in chat apps and at school, which a social media ban may not reach.",
+     "reference": "Pew Research Center (2022), Teens and Cyberbullying 2022",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3994,7 +5165,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "tech",
    "form": "Has(banning_social_media_under_16, restricted_freedom)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "80% of US teens say social media makes them feel more connected to their friends, and 67% say it gives them people who support them in hard times (Pew 2022). 38% also feel overwhelmed by the drama.",
+     "reference": "Pew Research Center (2022), Connection, Creativity and Drama: Teen Life on Social Media in 2022",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -4090,6 +5267,16 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "stronger_defence_is_good",
+   "text": "A strong national defence is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(stronger_defence)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "success_depends_on_effort",
    "text": "Whether you succeed in life depends mostly on your own effort.",
    "type": "claim",
@@ -4155,6 +5342,21 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "taking_earned_money_is_bad",
+   "text": "Taking away money people earned is bad.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Bad(taking_earned_money)",
+   "evidence": [
+    {
+     "summary": "Locke (1689): what you gain by your own work is yours. Rawls (1971) replies that talent and luck are not earned, so no one fully deserves what they bring in.",
+     "reference": "Locke (1689), Second Treatise of Government; Rawls (1971), A Theory of Justice",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "taking_family_wealth_is_bad",
    "text": "Taking away what a family has built up is bad.",
    "type": "value",
@@ -4164,12 +5366,73 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "tax_flight_is_bad",
+   "text": "Rich people moving away or hiding money abroad is bad.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Bad(tax_flight)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "taxes_drive_rich_away",
+   "text": "Raising taxes on the rich makes some of them move away or hide money abroad.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, tax_flight)",
+   "evidence": [
+    {
+     "summary": "Top earners do move for lower taxes, especially those whose work is not tied to one place (Kleven et al. 2020). About 8% of the world's household financial wealth sits in tax havens (Zucman 2013).",
+     "reference": "Kleven, Landais, Mu\u00f1oz & Stantcheva (2020), Journal of Economic Perspectives 34(2); Zucman (2013), Quarterly Journal of Economics 128(3)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "taxes_fund_public_services",
+   "text": "Raising taxes on the rich brings more money for public services such as schools and healthcare.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, better_funded_public_services)",
+   "evidence": [
+    {
+     "summary": "In the US, the top 1% earned 22% of income and paid 40% of federal income tax in 2022 (Tax Foundation 2025). Higher rates bring more money only if the rich don't shift or hide income, which they partly do (Saez, Slemrod & Giertz 2012).",
+     "reference": "Tax Foundation (2025), Summary of the Latest Federal Income Tax Data; Saez, Slemrod & Giertz (2012), Journal of Economic Literature 50(1)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "taxes_limit_political_power",
+   "text": "Raising taxes on the rich limits the political power of the very rich.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, less_political_power_of_the_very_rich)",
+   "evidence": [
+    {
+     "summary": "US policy follows the wishes of the rich much more than those of average citizens (Gilens & Page 2014). Others find that both groups mostly want the same things (Enns 2015). Whether higher taxes would change this has not been tested.",
+     "reference": "Gilens & Page (2014), Perspectives on Politics 12(3); Enns (2015), Perspectives on Politics 13(4)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "taxes_reduce_inequality",
    "text": "Raising taxes on the rich from today's level reduces inequality.",
    "type": "claim",
    "topic": "econ",
    "form": "Has(raising_taxes_on_rich, less_inequality)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In 18 rich countries, where top tax rates fell after 1960, the top 1% took a larger share of income (Piketty, Saez & Stantcheva 2014). This is a correlation; other forces such as technology also shape inequality.",
+     "reference": "Piketty, Saez & Stantcheva (2014), American Economic Journal: Economic Policy 6(1)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -4178,8 +5441,24 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "econ",
    "form": "Has(raising_taxes_on_rich, slower_growth)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Tax increases in general slow the economy: a rise of 1% of GDP lowers output by about 2 to 3% (Romer & Romer 2010). But cuts in top tax rates since 1960 did not bring faster growth (Piketty, Saez & Stantcheva 2014).",
+     "reference": "Romer & Romer (2010), American Economic Review 100(3); Piketty, Saez & Stantcheva (2014), American Economic Journal: Economic Policy 6(1)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
+  },
+  {
+   "id": "taxes_take_earned_money",
+   "text": "Raising taxes on the rich takes more of the money they earned.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(raising_taxes_on_rich, taking_earned_money)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "taxing_unhealthy_food_is_right",
@@ -4451,6 +5730,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "women_avoiding_poverty_is_good",
+   "text": "Women avoiding poverty is good.",
+   "type": "value",
+   "topic": "life",
+   "form": "Good(women_avoiding_poverty)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "young_peoples_voice_is_good",
    "text": "Young people having a voice in politics is good.",
    "type": "value",
@@ -4500,6 +5789,18 @@ window.WV_DATA = {
  ],
  "arguments": [
   {
+   "id": "arg_abortion_can_cause_fetal_pain",
+   "stance": "con",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_can_cause_fetal_pain",
+    "fetal_pain_is_bad"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_abortion_ends_unborn_life",
    "stance": "con",
    "act": "legal_abortion",
@@ -4512,6 +5813,30 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_abortion_prevents_unsafe_abortions",
+   "stance": "pro",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_legal_prevents_unsafe_abortions",
+    "fewer_unsafe_abortions_is_good"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_abortion_protects_from_poverty",
+   "stance": "pro",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_legal_protects_from_poverty",
+    "women_avoiding_poverty_is_good"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_abortion_respects_choice",
    "stance": "pro",
    "act": "legal_abortion",
@@ -4522,6 +5847,18 @@ window.WV_DATA = {
    "link": "and",
    "supports": "legal_abortion_is_right",
    "supports_answer": "yes"
+  },
+  {
+   "id": "arg_abortion_selects_against_disability",
+   "stance": "con",
+   "act": "legal_abortion",
+   "premises": [
+    "abortion_selects_against_disability",
+    "ending_pregnancies_because_of_disability_is_bad"
+   ],
+   "link": "and",
+   "supports": "legal_abortion_is_right",
+   "supports_answer": "no"
   },
   {
    "id": "arg_advanced_ai_risks_humanity",
@@ -5004,16 +6341,64 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_compulsory_service_burdens_only_young",
+   "stance": "con",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_burdens_only_young",
+    "burden_on_young_people_only_is_bad"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_compulsory_service_costs_education_and_earnings",
+   "stance": "con",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_costs_education_and_earnings",
+    "lost_education_and_earnings_is_bad"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_compulsory_service_provides_care",
+   "stance": "pro",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_provides_care",
+    "more_help_in_care_and_disaster_relief_is_good"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_compulsory_service_restricts_freedom",
    "stance": "con",
    "act": "compulsory_service",
    "premises": [
     "compulsory_service_restricts_freedom",
-    "restricted_freedom_is_bad"
+    "forced_service_for_the_state_is_bad"
    ],
    "link": "and",
    "supports": "compulsory_service_is_right",
    "supports_answer": "no"
+  },
+  {
+   "id": "arg_compulsory_service_strengthens_defence",
+   "stance": "pro",
+   "act": "compulsory_service",
+   "premises": [
+    "compulsory_service_strengthens_defence",
+    "stronger_defence_is_good"
+   ],
+   "link": "and",
+   "supports": "compulsory_service_is_right",
+   "supports_answer": "yes"
   },
   {
    "id": "arg_compulsory_voting_is_representative",
@@ -5436,12 +6821,36 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_legal_sex_work_increases_trafficking",
+   "stance": "con",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_increases_trafficking",
+    "human_trafficking_is_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_legal_sex_work_is_safer",
    "stance": "pro",
    "act": "legalising_sex_work",
    "premises": [
     "legal_sex_work_is_safer",
     "safer_working_conditions_are_good"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_legal_sex_work_reduces_hiv",
+   "stance": "pro",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_reduces_hiv",
+    "less_hiv_is_good"
    ],
    "link": "and",
    "supports": "legalising_sex_work_is_right",
@@ -5460,12 +6869,48 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_legal_sex_work_sells_sex",
+   "stance": "con",
+   "act": "legalising_sex_work",
+   "premises": [
+    "legal_sex_work_sells_sex",
+    "buying_and_selling_sex_is_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_sex_work_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_limiting_immigration_blocks_escape_from_poverty",
+   "stance": "con",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_blocks_escape_from_poverty",
+    "blocking_escape_from_poverty_is_bad"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_limiting_immigration_eases_housing",
    "stance": "pro",
    "act": "limiting_immigration",
    "premises": [
     "limiting_immigration_eases_housing",
     "less_pressure_on_housing_is_good"
+   ],
+   "link": "and",
+   "supports": "limiting_immigration_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_limiting_immigration_preserves_culture",
+   "stance": "pro",
+   "act": "limiting_immigration",
+   "premises": [
+    "limiting_immigration_preserves_culture",
+    "preserving_national_culture_is_good"
    ],
    "link": "and",
    "supports": "limiting_immigration_is_right",
@@ -5652,6 +7097,54 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_opt_out_ends_gift",
+   "stance": "con",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_ends_gift",
+    "donation_not_a_free_gift_is_bad"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_opt_out_fewer_living_donors",
+   "stance": "con",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_fewer_living_donors",
+    "fewer_living_donors_is_bad"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_opt_out_is_reciprocal",
+   "stance": "pro",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_is_reciprocal",
+    "reciprocity_in_organ_donation_is_good"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_opt_out_matches_wishes",
+   "stance": "pro",
+   "act": "opt_out_organ_donation",
+   "premises": [
+    "opt_out_matches_wishes",
+    "donation_matching_peoples_wishes_is_good"
+   ],
+   "link": "and",
+   "supports": "opt_out_organ_donation_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_opt_out_overrides_consent",
    "stance": "con",
    "act": "opt_out_organ_donation",
@@ -5820,12 +7313,60 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_social_media_ban_ends_peer_pressure",
+   "stance": "pro",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_ends_peer_pressure",
+    "freedom_from_pressure_to_be_online_is_good"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_social_media_ban_helps_mental_health",
    "stance": "pro",
    "act": "banning_social_media_under_16",
    "premises": [
     "social_media_ban_helps_mental_health",
     "youth_mental_health_is_good"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_social_media_ban_needs_age_checks",
+   "stance": "con",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_needs_age_checks",
+    "privacy_loss_from_age_checks_is_bad"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_social_media_ban_overrides_parents",
+   "stance": "con",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_overrides_parents",
+    "overriding_parents_is_bad"
+   ],
+   "link": "and",
+   "supports": "banning_social_media_under_16_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_social_media_ban_protects_from_harm",
+   "stance": "pro",
+   "act": "banning_social_media_under_16",
+   "premises": [
+    "social_media_ban_protects_from_harm",
+    "protection_from_online_harm_is_good"
    ],
    "link": "and",
    "supports": "banning_social_media_under_16_is_right",
@@ -5892,6 +7433,42 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_taxes_drive_rich_away",
+   "stance": "con",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_drive_rich_away",
+    "tax_flight_is_bad"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_taxes_fund_public_services",
+   "stance": "pro",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_fund_public_services",
+    "better_funded_public_services_is_good"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_taxes_limit_political_power",
+   "stance": "pro",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_limit_political_power",
+    "less_political_power_of_the_very_rich_is_good"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_taxes_reduce_inequality",
    "stance": "pro",
    "act": "raising_taxes_on_rich",
@@ -5910,6 +7487,18 @@ window.WV_DATA = {
    "premises": [
     "taxes_slow_growth",
     "slower_growth_is_bad"
+   ],
+   "link": "and",
+   "supports": "raising_taxes_on_rich_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_taxes_take_earned_money",
+   "stance": "con",
+   "act": "raising_taxes_on_rich",
+   "premises": [
+    "taxes_take_earned_money",
+    "taking_earned_money_is_bad"
    ],
    "link": "and",
    "supports": "raising_taxes_on_rich_is_right",

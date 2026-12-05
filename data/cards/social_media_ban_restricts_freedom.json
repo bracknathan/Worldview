@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "tech",
   "form": "Has(banning_social_media_under_16, restricted_freedom)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "80% of US teens say social media makes them feel more connected to their friends, and 67% say it gives them people who support them in hard times (Pew 2022). 38% also feel overwhelmed by the drama.",
+      "reference": "Pew Research Center (2022), Connection, Creativity and Drama: Teen Life on Social Media in 2022",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

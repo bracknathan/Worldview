@@ -1,0 +1,10 @@
+{
+  "id": "fewer_unsafe_abortions_is_good",
+  "text": "Fewer dangerous abortions is good.",
+  "type": "value",
+  "topic": "life",
+  "form": "Good(fewer_unsafe_abortions)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

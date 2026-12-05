@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "migration",
   "form": "Has(limiting_immigration, labour_shortage)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Over ten years, immigrants made up 70% of the growth of Europe's workforce and 47% in the US, and many new hires in fast-growing jobs such as health care (OECD 2014). Critics say shortages can also be met by training and higher wages.",
+      "reference": "OECD (2014), Is migration good for the economy?, Migration Policy Debates",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

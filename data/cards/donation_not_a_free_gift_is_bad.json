@@ -1,0 +1,15 @@
+{
+  "id": "donation_not_a_free_gift_is_bad",
+  "text": "Organ donation not being a freely given gift is bad.",
+  "type": "value",
+  "topic": "health",
+  "form": "Bad(donation_not_a_free_gift)",
+  "evidence": [
+    {
+      "summary": "Titmuss (1970): giving blood or organs as a free gift builds solidarity between strangers. Saunders (2010) replies that staying silent after fair information can count as a real choice.",
+      "reference": "Titmuss (1970), The Gift Relationship; Saunders (2010), Normative consent and opt-out organ donation, Journal of Medical Ethics 36(2)",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -31,6 +31,6 @@ Example answer sets for `evaluate`. Each maps card ids to `"yes"`, `"no"` or `"s
 
 ## Game (`game/`)
 Plain HTML/JS, no build tool and no dependencies.
-- `index.html`: the whole game (UI and game logic).
+- `index.html`: the whole game (UI and game logic). For now it shows only worked-out acts (a survey entry and an info text on every asked reason); all other cards stay in `data/` but are hidden, and shared cards move to the cloud of the first worked-out act they belong to.
 - `build_data.py`: bundles everything in `data/` into `data.js`. Run `python3 game/build_data.py` after every change in `data/`.
 - `data.js`: generated, do not edit by hand. Lets the game run when `index.html` is opened as a plain file.

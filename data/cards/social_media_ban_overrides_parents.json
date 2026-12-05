@@ -1,0 +1,10 @@
+{
+  "id": "social_media_ban_overrides_parents",
+  "text": "Banning social media for under-16s takes the decision away from parents.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, overriding_parents)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

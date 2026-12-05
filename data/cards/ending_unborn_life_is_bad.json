@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "life",
   "form": "Bad(ending_unborn_life)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Marquis (1989): abortion is wrong because it takes away a future like ours, just as killing an adult does. Thomson (1971) replies that even if the fetus has a right to life, no one has a right to use another person's body to stay alive.",
+      "reference": "Marquis (1989), Why Abortion Is Immoral, Journal of Philosophy 86(4); Thomson (1971), A Defense of Abortion, Philosophy & Public Affairs 1(1)",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

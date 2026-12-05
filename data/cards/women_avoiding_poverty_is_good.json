@@ -1,0 +1,10 @@
+{
+  "id": "women_avoiding_poverty_is_good",
+  "text": "Women avoiding poverty is good.",
+  "type": "value",
+  "topic": "life",
+  "form": "Good(women_avoiding_poverty)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_social_media_ban_protects_from_harm",
+  "stance": "pro",
+  "act": "banning_social_media_under_16",
+  "premises": [
+    "social_media_ban_protects_from_harm",
+    "protection_from_online_harm_is_good"
+  ],
+  "link": "and",
+  "supports": "banning_social_media_under_16_is_right",
+  "supports_answer": "yes"
+}

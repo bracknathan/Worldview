@@ -1,0 +1,10 @@
+{
+  "id": "duel_compulsory_service_lost_education_and_earnings_vs_more_help_in_care_and_disaster_relief",
+  "text": "For compulsory military or civil service, lost education and earnings weighs more than more help in care and disaster relief.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(compulsory_service, lost_education_and_earnings, more_help_in_care_and_disaster_relief)",
+  "no_form": "Outweighs(compulsory_service, more_help_in_care_and_disaster_relief, lost_education_and_earnings)",
+  "evidence": [],
+  "human_reviewed": false
+}

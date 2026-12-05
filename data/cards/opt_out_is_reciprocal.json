@@ -1,0 +1,10 @@
+{
+  "id": "opt_out_is_reciprocal",
+  "text": "Under opt-out, people who would accept an organ are also donors unless they object.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, reciprocity_in_organ_donation)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_opt_out_organ_donation_deciding_over_others_bodies_vs_reciprocity_in_organ_donation",
+  "text": "For opt-out organ donation, deciding over others bodies weighs more than reciprocity in organ donation.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(opt_out_organ_donation, deciding_over_others_bodies, reciprocity_in_organ_donation)",
+  "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, deciding_over_others_bodies)",
+  "evidence": [],
+  "human_reviewed": false
+}

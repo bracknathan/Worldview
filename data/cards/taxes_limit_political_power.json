@@ -1,0 +1,15 @@
+{
+  "id": "taxes_limit_political_power",
+  "text": "Raising taxes on the rich limits the political power of the very rich.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(raising_taxes_on_rich, less_political_power_of_the_very_rich)",
+  "evidence": [
+    {
+      "summary": "US policy follows the wishes of the rich much more than those of average citizens (Gilens & Page 2014). Others find that both groups mostly want the same things (Enns 2015). Whether higher taxes would change this has not been tested.",
+      "reference": "Gilens & Page (2014), Perspectives on Politics 12(3); Enns (2015), Perspectives on Politics 13(4)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_raising_taxes_on_rich_slower_growth_vs_better_funded_public_services",
+  "text": "For raising taxes on the rich, slower growth weighs more than better funded public services.",
+  "type": "tradeoff",
+  "topic": "econ",
+  "form": "Outweighs(raising_taxes_on_rich, slower_growth, better_funded_public_services)",
+  "no_form": "Outweighs(raising_taxes_on_rich, better_funded_public_services, slower_growth)",
+  "evidence": [],
+  "human_reviewed": false
+}

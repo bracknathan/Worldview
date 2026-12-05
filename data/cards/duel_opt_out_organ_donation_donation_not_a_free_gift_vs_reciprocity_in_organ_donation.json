@@ -1,0 +1,10 @@
+{
+  "id": "duel_opt_out_organ_donation_donation_not_a_free_gift_vs_reciprocity_in_organ_donation",
+  "text": "For opt-out organ donation, donation not a free gift weighs more than reciprocity in organ donation.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(opt_out_organ_donation, donation_not_a_free_gift, reciprocity_in_organ_donation)",
+  "no_form": "Outweighs(opt_out_organ_donation, reciprocity_in_organ_donation, donation_not_a_free_gift)",
+  "evidence": [],
+  "human_reviewed": false
+}

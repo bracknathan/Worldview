@@ -1,0 +1,10 @@
+{
+  "id": "duel_legal_abortion_ending_pregnancies_because_of_disability_vs_self_determination",
+  "text": "For legal abortion, ending pregnancies because of disability weighs more than self determination.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(legal_abortion, ending_pregnancies_because_of_disability, self_determination)",
+  "no_form": "Outweighs(legal_abortion, self_determination, ending_pregnancies_because_of_disability)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_opt_out_matches_wishes",
+  "stance": "pro",
+  "act": "opt_out_organ_donation",
+  "premises": [
+    "opt_out_matches_wishes",
+    "donation_matching_peoples_wishes_is_good"
+  ],
+  "link": "and",
+  "supports": "opt_out_organ_donation_is_right",
+  "supports_answer": "yes"
+}

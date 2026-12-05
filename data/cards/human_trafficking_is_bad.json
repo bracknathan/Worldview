@@ -1,0 +1,10 @@
+{
+  "id": "human_trafficking_is_bad",
+  "text": "Human trafficking is bad.",
+  "type": "value",
+  "topic": "sex",
+  "form": "Bad(human_trafficking)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

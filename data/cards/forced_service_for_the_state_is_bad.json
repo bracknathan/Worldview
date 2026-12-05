@@ -1,0 +1,15 @@
+{
+  "id": "forced_service_for_the_state_is_bad",
+  "text": "The state forcing people to serve is bad, even for a good cause.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(forced_service_for_the_state)",
+  "evidence": [
+    {
+      "summary": "Rousseau (1762): citizens who enjoy the state's protection owe it service in return. Nozick (1974) sees forced work for the state as a violation of people owning themselves.",
+      "reference": "Rousseau (1762), The Social Contract; Nozick (1974), Anarchy, State, and Utopia",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

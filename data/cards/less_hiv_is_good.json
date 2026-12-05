@@ -1,0 +1,10 @@
+{
+  "id": "less_hiv_is_good",
+  "text": "Less spread of HIV is good.",
+  "type": "value",
+  "topic": "sex",
+  "form": "Good(less_hiv)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

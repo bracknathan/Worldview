@@ -1,0 +1,10 @@
+{
+  "id": "duel_raising_taxes_on_rich_tax_flight_vs_less_inequality",
+  "text": "For raising taxes on the rich, tax flight weighs more than less inequality.",
+  "type": "tradeoff",
+  "topic": "econ",
+  "form": "Outweighs(raising_taxes_on_rich, tax_flight, less_inequality)",
+  "no_form": "Outweighs(raising_taxes_on_rich, less_inequality, tax_flight)",
+  "evidence": [],
+  "human_reviewed": false
+}

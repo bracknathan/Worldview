@@ -1,0 +1,12 @@
+{
+  "id": "arg_compulsory_service_costs_education_and_earnings",
+  "stance": "con",
+  "act": "compulsory_service",
+  "premises": [
+    "compulsory_service_costs_education_and_earnings",
+    "lost_education_and_earnings_is_bad"
+  ],
+  "link": "and",
+  "supports": "compulsory_service_is_right",
+  "supports_answer": "no"
+}

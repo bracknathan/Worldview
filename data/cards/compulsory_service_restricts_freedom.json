@@ -1,9 +1,10 @@
 {
   "id": "compulsory_service_restricts_freedom",
-  "text": "Compulsory military or civil service restricts people's freedom.",
+  "text": "Compulsory service forces people to serve the state.",
   "type": "claim",
   "topic": "justice",
-  "form": "Has(compulsory_service, restricted_freedom)",
+  "form": "Has(compulsory_service, forced_service_for_the_state)",
   "evidence": [],
-  "human_reviewed": false
+  "human_reviewed": false,
+  "trivial": true
 }

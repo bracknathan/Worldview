@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_preserves_culture",
+  "stance": "pro",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_preserves_culture",
+    "preserving_national_culture_is_good"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "yes"
+}

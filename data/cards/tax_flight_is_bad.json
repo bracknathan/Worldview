@@ -1,0 +1,10 @@
+{
+  "id": "tax_flight_is_bad",
+  "text": "Rich people moving away or hiding money abroad is bad.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Bad(tax_flight)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

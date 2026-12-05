@@ -1,0 +1,10 @@
+{
+  "id": "duel_limiting_immigration_refugees_turned_away_vs_preserving_national_culture",
+  "text": "For limiting immigration, refugees turned away weighs more than preserving national culture.",
+  "type": "tradeoff",
+  "topic": "migration",
+  "form": "Outweighs(limiting_immigration, refugees_turned_away, preserving_national_culture)",
+  "no_form": "Outweighs(limiting_immigration, preserving_national_culture, refugees_turned_away)",
+  "evidence": [],
+  "human_reviewed": false
+}

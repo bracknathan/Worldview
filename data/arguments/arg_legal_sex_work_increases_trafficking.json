@@ -1,0 +1,12 @@
+{
+  "id": "arg_legal_sex_work_increases_trafficking",
+  "stance": "con",
+  "act": "legalising_sex_work",
+  "premises": [
+    "legal_sex_work_increases_trafficking",
+    "human_trafficking_is_bad"
+  ],
+  "link": "and",
+  "supports": "legalising_sex_work_is_right",
+  "supports_answer": "no"
+}

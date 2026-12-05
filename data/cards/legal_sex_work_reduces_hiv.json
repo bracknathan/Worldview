@@ -1,0 +1,15 @@
+{
+  "id": "legal_sex_work_reduces_hiv",
+  "text": "Legalising sex work reduces the spread of HIV.",
+  "type": "claim",
+  "topic": "sex",
+  "form": "Has(legalising_sex_work, less_hiv)",
+  "evidence": [
+    {
+      "summary": "A model estimated that decriminalising sex work could prevent 33 to 46% of new HIV infections among sex workers and their clients over ten years (Shannon et al. 2015). This is a projection, not a measured result.",
+      "reference": "Shannon et al. (2015), The Lancet 385(9962)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

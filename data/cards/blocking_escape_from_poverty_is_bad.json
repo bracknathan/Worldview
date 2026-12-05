@@ -1,0 +1,15 @@
+{
+  "id": "blocking_escape_from_poverty_is_bad",
+  "text": "Keeping people from escaping poverty is bad.",
+  "type": "value",
+  "topic": "migration",
+  "form": "Bad(blocking_escape_from_poverty)",
+  "evidence": [
+    {
+      "summary": "Carens (2013): keeping poor people out of rich countries is hard to justify, since no one chose where they were born. Miller (2016) answers that states may give priority to their own members and should help the poor where they live.",
+      "reference": "Carens (2013), The Ethics of Immigration; Miller (2016), Strangers in Our Midst",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

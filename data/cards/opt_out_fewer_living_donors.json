@@ -1,0 +1,15 @@
+{
+  "id": "opt_out_fewer_living_donors",
+  "text": "Opt-out leads to fewer people donating a kidney while alive.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, fewer_living_donors)",
+  "evidence": [
+    {
+      "summary": "Opt-out countries had far fewer living donors, 4.8 per million people versus 15.7 in opt-in countries (Arshad, Anderson & Sharif 2019). This is a correlation: the countries also differ in other ways.",
+      "reference": "Arshad, Anderson & Sharif (2019), Kidney International 95(6)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

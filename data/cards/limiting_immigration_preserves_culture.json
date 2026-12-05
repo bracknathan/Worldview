@@ -1,0 +1,15 @@
+{
+  "id": "limiting_immigration_preserves_culture",
+  "text": "Limiting immigration helps preserve the country's culture.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, preserving_national_culture)",
+  "evidence": [
+    {
+      "summary": "A review of 87 studies found that more ethnic diversity goes with lower trust between people (Dinesen, Schaeffer & Sønderskov 2020). Whether this harms a country's culture or just changes it is a question of values.",
+      "reference": "Dinesen, Schaeffer & Sønderskov (2020), Annual Review of Political Science 23",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "health",
   "form": "Has(opt_out_organ_donation, saving_lives)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Countries with opt-out have far more registered donors (Johnson & Goldstein 2003). But a comparison of 35 countries found no clear rise in organs actually donated after death (Arshad, Anderson & Sharif 2019).",
+      "reference": "Johnson & Goldstein (2003), Do defaults save lives?, Science 302(5649); Arshad, Anderson & Sharif (2019), Kidney International 95(6)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

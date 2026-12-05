@@ -1,0 +1,12 @@
+{
+  "id": "arg_limiting_immigration_blocks_escape_from_poverty",
+  "stance": "con",
+  "act": "limiting_immigration",
+  "premises": [
+    "limiting_immigration_blocks_escape_from_poverty",
+    "blocking_escape_from_poverty_is_bad"
+  ],
+  "link": "and",
+  "supports": "limiting_immigration_is_right",
+  "supports_answer": "no"
+}

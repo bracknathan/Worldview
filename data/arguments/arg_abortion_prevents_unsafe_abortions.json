@@ -1,0 +1,12 @@
+{
+  "id": "arg_abortion_prevents_unsafe_abortions",
+  "stance": "pro",
+  "act": "legal_abortion",
+  "premises": [
+    "abortion_legal_prevents_unsafe_abortions",
+    "fewer_unsafe_abortions_is_good"
+  ],
+  "link": "and",
+  "supports": "legal_abortion_is_right",
+  "supports_answer": "yes"
+}

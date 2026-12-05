@@ -1,0 +1,10 @@
+{
+  "id": "donation_matching_peoples_wishes_is_good",
+  "text": "Organ donation matching people's own wishes is good.",
+  "type": "value",
+  "topic": "health",
+  "form": "Good(donation_matching_peoples_wishes)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

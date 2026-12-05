@@ -1,0 +1,15 @@
+{
+  "id": "abortion_legal_protects_from_poverty",
+  "text": "Legal abortion protects women from poverty caused by an unwanted pregnancy.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, women_avoiding_poverty)",
+  "evidence": [
+    {
+      "summary": "In a US study, women who were turned away from a wanted abortion were almost four times as likely to live below the poverty line six months later, and the gap lasted for years (Foster et al. 2018).",
+      "reference": "Foster et al. (2018), American Journal of Public Health 108(3) (Turnaway Study)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

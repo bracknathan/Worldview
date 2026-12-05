@@ -1,0 +1,10 @@
+{
+  "id": "duel_compulsory_service_burden_on_young_people_only_vs_social_cohesion",
+  "text": "For compulsory military or civil service, burden on young people only weighs more than social cohesion.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(compulsory_service, burden_on_young_people_only, social_cohesion)",
+  "no_form": "Outweighs(compulsory_service, social_cohesion, burden_on_young_people_only)",
+  "evidence": [],
+  "human_reviewed": false
+}

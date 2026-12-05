@@ -1,0 +1,15 @@
+{
+  "id": "ending_pregnancies_because_of_disability_is_bad",
+  "text": "Ending a pregnancy because the child would have a disability is bad.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(ending_pregnancies_because_of_disability)",
+  "evidence": [
+    {
+      "summary": "Asch (1999): selecting against disability sends the message that disabled lives are worth less. Savulescu (2001) argues that parents may, and even should, choose the child with the best chance of a good life.",
+      "reference": "Asch (1999), American Journal of Public Health 89(11); Savulescu (2001), Procreative Beneficence, Bioethics 15(5-6)",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

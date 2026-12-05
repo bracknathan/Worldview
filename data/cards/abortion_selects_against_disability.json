@@ -1,0 +1,15 @@
+{
+  "id": "abortion_selects_against_disability",
+  "text": "Legal abortion leads many parents to end a pregnancy when a test shows a disability such as Down syndrome.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(legal_abortion, ending_pregnancies_because_of_disability)",
+  "evidence": [
+    {
+      "summary": "In US studies, about two thirds of parents who learned before birth that their child would have Down syndrome ended the pregnancy (Natoli et al. 2012). Rates differ a lot between countries and have been falling.",
+      "reference": "Natoli, Ackerman, McDermott & Edwards (2012), Prenatal Diagnosis 32(2)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

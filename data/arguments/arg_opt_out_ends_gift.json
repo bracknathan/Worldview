@@ -1,0 +1,12 @@
+{
+  "id": "arg_opt_out_ends_gift",
+  "stance": "con",
+  "act": "opt_out_organ_donation",
+  "premises": [
+    "opt_out_ends_gift",
+    "donation_not_a_free_gift_is_bad"
+  ],
+  "link": "and",
+  "supports": "opt_out_organ_donation_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "social_media_ban_needs_age_checks",
+  "text": "Banning social media for under-16s requires age checks that collect personal data from everyone.",
+  "type": "claim",
+  "topic": "tech",
+  "form": "Has(banning_social_media_under_16, privacy_loss_from_age_checks)",
+  "evidence": [
+    {
+      "summary": "France's data protection authority found that current age checks either collect a lot of personal data or are easy to get around (CNIL 2022). Privacy-friendly methods exist but are not yet widely used.",
+      "reference": "CNIL (2022), Online age verification: balancing privacy and the protection of minors",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

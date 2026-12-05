@@ -1,0 +1,10 @@
+{
+  "id": "duel_legal_abortion_fetal_pain_vs_self_determination",
+  "text": "For legal abortion, fetal pain weighs more than self determination.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(legal_abortion, fetal_pain, self_determination)",
+  "no_form": "Outweighs(legal_abortion, self_determination, fetal_pain)",
+  "evidence": [],
+  "human_reviewed": false
+}

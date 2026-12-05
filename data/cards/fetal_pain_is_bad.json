@@ -1,0 +1,10 @@
+{
+  "id": "fetal_pain_is_bad",
+  "text": "Causing pain to an unborn child is bad.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(fetal_pain)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

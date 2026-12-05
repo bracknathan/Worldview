@@ -1,0 +1,10 @@
+{
+  "id": "lost_education_and_earnings_is_bad",
+  "text": "Young people losing time for education and earnings is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(lost_education_and_earnings)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

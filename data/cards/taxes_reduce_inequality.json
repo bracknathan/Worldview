@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "econ",
   "form": "Has(raising_taxes_on_rich, less_inequality)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In 18 rich countries, where top tax rates fell after 1960, the top 1% took a larger share of income (Piketty, Saez & Stantcheva 2014). This is a correlation; other forces such as technology also shape inequality.",
+      "reference": "Piketty, Saez & Stantcheva (2014), American Economic Journal: Economic Policy 6(1)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

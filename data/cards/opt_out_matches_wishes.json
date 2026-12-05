@@ -1,0 +1,15 @@
+{
+  "id": "opt_out_matches_wishes",
+  "text": "Opt-out matches what most people want: they support organ donation but never register.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, donation_matching_peoples_wishes)",
+  "evidence": [
+    {
+      "summary": "In Germany, 84% see organ donation positively, but only 44% have written down their decision (BZgA 2023). Opt-out fills this gap, but it also counts people who simply never thought about it.",
+      "reference": "Federal Centre for Health Education BZgA (2023), Repräsentativbefragung Organspende 2022",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

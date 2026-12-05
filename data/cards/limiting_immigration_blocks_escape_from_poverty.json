@@ -1,0 +1,15 @@
+{
+  "id": "limiting_immigration_blocks_escape_from_poverty",
+  "text": "Limiting immigration keeps people from escaping poverty by moving to a richer country.",
+  "type": "claim",
+  "topic": "migration",
+  "form": "Has(limiting_immigration, blocking_escape_from_poverty)",
+  "evidence": [
+    {
+      "summary": "The same worker earns about 2.7 times as much in the US as at home, in a typical developing country (Clemens, Montenegro & Pritchett 2019). Moving is one of the most effective ways out of poverty, but it can also cost poor countries skilled workers.",
+      "reference": "Clemens, Montenegro & Pritchett (2019), The Place Premium, Review of Economics and Statistics 101(2)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

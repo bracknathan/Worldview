@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "migration",
   "form": "Has(limiting_immigration, less_crime)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In the US, states with more undocumented immigrants did not have more violent crime (Light & Miller 2018). In Britain, a wave of asylum seekers came with a modest rise in property crime, while workers from Eastern Europe came with slightly less crime (Bell, Fasani & Machin 2013).",
+      "reference": "Light & Miller (2018), Criminology 56(2); Bell, Fasani & Machin (2013), Review of Economics and Statistics 95(4)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

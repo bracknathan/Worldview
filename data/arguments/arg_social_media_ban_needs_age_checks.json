@@ -1,0 +1,12 @@
+{
+  "id": "arg_social_media_ban_needs_age_checks",
+  "stance": "con",
+  "act": "banning_social_media_under_16",
+  "premises": [
+    "social_media_ban_needs_age_checks",
+    "privacy_loss_from_age_checks_is_bad"
+  ],
+  "link": "and",
+  "supports": "banning_social_media_under_16_is_right",
+  "supports_answer": "no"
+}

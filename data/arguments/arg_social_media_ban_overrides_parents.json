@@ -1,0 +1,12 @@
+{
+  "id": "arg_social_media_ban_overrides_parents",
+  "stance": "con",
+  "act": "banning_social_media_under_16",
+  "premises": [
+    "social_media_ban_overrides_parents",
+    "overriding_parents_is_bad"
+  ],
+  "link": "and",
+  "supports": "banning_social_media_under_16_is_right",
+  "supports_answer": "no"
+}

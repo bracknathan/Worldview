@@ -1,0 +1,10 @@
+{
+  "id": "opt_out_ends_gift",
+  "text": "Under opt-out, organ donation is the default instead of a freely given gift.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(opt_out_organ_donation, donation_not_a_free_gift)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

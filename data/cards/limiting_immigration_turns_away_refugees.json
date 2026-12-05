@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "migration",
   "form": "Has(limiting_immigration, refugees_turned_away)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "At the end of 2024, 123 million people were forcibly displaced; 67% of refugees live in a neighbouring country (UNHCR 2025). Under the Refugee Convention, states may not send refugees back to danger, whatever their immigration limits.",
+      "reference": "UNHCR (2025), Global Trends: Forced Displacement in 2024; Refugee Convention (1951)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

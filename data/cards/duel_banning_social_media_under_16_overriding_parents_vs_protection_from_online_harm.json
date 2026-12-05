@@ -1,0 +1,10 @@
+{
+  "id": "duel_banning_social_media_under_16_overriding_parents_vs_protection_from_online_harm",
+  "text": "For banning social media for under-16s, overriding parents weighs more than protection from online harm.",
+  "type": "tradeoff",
+  "topic": "tech",
+  "form": "Outweighs(banning_social_media_under_16, overriding_parents, protection_from_online_harm)",
+  "no_form": "Outweighs(banning_social_media_under_16, protection_from_online_harm, overriding_parents)",
+  "evidence": [],
+  "human_reviewed": false
+}

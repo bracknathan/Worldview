@@ -1,0 +1,15 @@
+{
+  "id": "compulsory_service_provides_care",
+  "text": "Compulsory civil service provides help in hospitals, care homes and disaster relief.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(compulsory_service, more_help_in_care_and_disaster_relief)",
+  "evidence": [
+    {
+      "summary": "In Switzerland, people in civilian service worked nearly 1.9 million days in 2025, about 15% of them in health care (Swiss Federal Office for Civilian Service, via SRF 2026).",
+      "reference": "Swiss Federal Office for Civilian Service ZIVI, annual figures 2025, reported by SRF (2026)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

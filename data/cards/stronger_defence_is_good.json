@@ -1,0 +1,10 @@
+{
+  "id": "stronger_defence_is_good",
+  "text": "A strong national defence is good.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Good(stronger_defence)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}
