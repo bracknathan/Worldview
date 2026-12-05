@@ -150,6 +150,7 @@ Open ideas and next steps.
 
 
 ## Comments (later)
+- [ ] Future idea (not urgent): small icons on the swipe card, a lightbulb that opens "What scientists/philosophers say" and a speech bubble that jumps to the comments. Careful not to overload the swipe card
 - [ ] Later: show on each card how others voted, as a playful thumbs up / thumbs down display instead of another bar chart
 - [ ] Comment function: logged-in players can comment on single cards, and others see the comments
   - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
