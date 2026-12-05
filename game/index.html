@@ -108,9 +108,10 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .card .stmt{padding-bottom:30px}
 /* swipe direction: always visible, grows on the side you drag towards */
 .swy{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;pointer-events:none}
-.swy button{pointer-events:auto;background:transparent;border:0;min-height:40px;padding:4px 10px;font:500 16px Inter,sans-serif;color:var(--mut);transition:transform .15s,opacity .15s,color .15s}
-.swy b{font-weight:400;font-size:19px}
-.swy .no b{margin-right:6px}.swy .yes b{margin-left:6px}
+.swy button{pointer-events:auto;display:flex;align-items:center;gap:6px;background:transparent;border:0;min-height:44px;padding:4px 8px;font:italic 400 22px/1 'Instrument Serif',serif;color:color-mix(in srgb,var(--ink) 72%,transparent);transition:transform .15s,opacity .15s,color .15s}
+.swy svg{width:42px;height:22px;overflow:visible}
+.swy path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.swy .yes svg{transform:scaleX(-1)}
 .swy .no{transform-origin:left center}.swy .yes{transform-origin:right center}
 .btns{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btns button{min-height:42px;font-size:14px;color:var(--mut)}
@@ -175,7 +176,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .card.sl .ssplit b{background:#fff;width:0;transition:width 1.1s cubic-bezier(.3,0,.2,1)}
 .card.sl .slegend{display:flex;justify-content:space-between;font-size:13px}
 .card.sl .ssrc{font-size:12px}
-.card.sl .shint{position:absolute;bottom:22px;left:26px;right:26px;font-size:13px;display:flex;justify-content:space-between;gap:8px;text-align:center}
+.card.sl .shint{position:absolute;bottom:22px;left:26px;right:26px;font-size:13px;display:flex;justify-content:center;gap:8px;text-align:center}
 .card.sl .sacts{display:grid;gap:10px}
 .card.sl .sacts button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .card.sl .sacts button.main{background:#fff;color:#241d5c;border-color:#fff}
@@ -360,7 +361,7 @@ filling=true;layout(false);
 setTimeout(()=>document.body.classList.remove("lean"),900); /* 1. the clouds fade in, all still empty */
 setTimeout(()=>{filling=false;layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},2100); /* 2. the intro topic's cloud fills */
 setTimeout(coach,3900)} /* 3. the arrow: tap here to explore your worldview */
-function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
+function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>Tap to continue</span></div>';
 if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
@@ -428,7 +429,8 @@ const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
 opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
 $("#mmskip").onclick=e=>{e.stopPropagation();answer(c.id,"skip")};
 bindDrag(el,c.id,right=>pick(right?R:L),dx=>{opts[0].classList.toggle("lean",dx<-30);opts[1].classList.toggle("lean",dx>30);opts[0].classList.toggle("fade",dx>30);opts[1].classList.toggle("fade",dx<-30)})}
-const SWY='<div class="swy"><button class="no" data-sw="no"><b>←</b>No</button><button class="yes" data-sw="yes">Yes<b>→</b></button></div>';
+const ARW='<svg viewBox="0 0 42 22" aria-hidden="true"><path d="M40 15 C 31 4, 18 20, 4 10"/><path d="M11 4 L3.5 10 L12 14"/></svg>';
+const SWY='<div class="swy"><button class="no" data-sw="no">'+ARW+'No</button><button class="yes" data-sw="yes">Yes'+ARW+'</button></div>';
 function bindDrag(el,id,choose,onMove){
 let x0=null,y0=0,dx=0;const yb=el.querySelector(".swy .yes"),nb=el.querySelector(".swy .no");
 el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=e=>{e.stopPropagation();answer(id,b.dataset.sw)});
