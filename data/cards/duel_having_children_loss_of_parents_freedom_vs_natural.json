@@ -1,0 +1,10 @@
+{
+  "id": "duel_having_children_loss_of_parents_freedom_vs_natural",
+  "text": "For having children, loss of parents freedom weighs more than natural.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(having_children, loss_of_parents_freedom, natural)",
+  "no_form": "Outweighs(having_children, natural, loss_of_parents_freedom)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(assisted_dying, pressure_on_vulnerable_people)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "A study of Oregon and the Netherlands found no higher rates among the elderly, poor, disabled or minorities; users were rather better off than average (Battin et al. 2007). Critics reply that pressure is hard to measure with such data (Finlay & George 2011).",
+      "reference": "Battin et al. (2007), Journal of Medical Ethics 33(10); Finlay & George (2011), Journal of Medical Ethics 37(3)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

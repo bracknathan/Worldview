@@ -339,12 +339,12 @@ const show=q.slice(0,2).reverse();
 stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS:"")+'<div class="stmt">'+esc(c.text)+'</div>'+(top?teachHTML():"")+SWY+'</div>'}).join("");
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- intro topic ----------
-the game starts with one act, picked at random among acts with survey numbers; afterwards free swiping.
+the game starts with one act, picked at random among the worked-out acts ("intro": true in surveys.json); afterwards free swiping.
 in-between cards (s) are tapped or swiped away; the verdict and the reasons are normal cards. */
 let curId=null;
 function newSpot(){let o=null;try{o=JSON.parse(localStorage.getItem("wv_intro")||"null")}catch(e){}
 if(o&&(o.end||ACTS[o.act]))return o;
-const has=Object.keys(DATA.surveys||{}).filter(a=>ACTS[a]&&CARDS[a+"_is_right"]),fresh=has.filter(a=>!(a+"_is_right" in A)),pool=fresh.length?fresh:has;
+const sv=Object.keys(DATA.surveys||{}).filter(a=>ACTS[a]&&CARDS[a+"_is_right"]),core=sv.filter(a=>DATA.surveys[a].intro),has=core.length?core:sv,fresh=has.filter(a=>!(a+"_is_right" in A)),pool=fresh.length?fresh:has;
 return pool.length?{act:pool[Math.floor(Math.random()*pool.length)],step:0,end:false}:{end:true}}
 let SP=newSpot();
 const saveSpot=()=>{try{localStorage.setItem("wv_intro",JSON.stringify(SP))}catch(e){}};

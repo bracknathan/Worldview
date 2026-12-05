@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_provides_nutrients",
+  "stance": "pro",
+  "act": "eating_meat",
+  "premises": [
+    "meat_provides_nutrients",
+    "important_nutrients_are_good"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "yes"
+}

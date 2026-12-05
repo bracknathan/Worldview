@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "politics",
   "form": "Bad(higher_taxes)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Nozick (1974) compared taxing earnings to forced labour. Murphy & Nagel (2002) reply that there is no pre-tax income to own: property itself rests on laws that taxes pay for.",
+      "reference": "Nozick (1974), Anarchy, State, and Utopia; Murphy & Nagel (2002), The Myth of Ownership",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

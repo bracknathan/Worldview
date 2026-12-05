@@ -7,11 +7,12 @@ How the data, the logic checker and the game fit together.
   - `form` is the card's formula when the player says Yes; `no_form` (optional) is the formula for No, otherwise No means the negation of `form`.
   - `human_reviewed` is false until Nathan has approved the card.
   - `trivial: true` marks a premise almost everyone accepts. The game does not ask it and treats it as accepted.
+  - `evidence`: info texts shown on tap as "What scientists say" (claims) or "What philosophers say" (values): `[{summary, reference, kind}]`, short plain text with inline citations like "Kant 1785"; `reference` holds the full sources. Never invent sources.
 - `arguments/*.json`: premises (a claim AND a value) lead to a conclusion of the form `<act>_is_right`.
 - `axioms.json`: game rules that hold for every player and are not cards (e.g. nothing is both right and wrong).
 - `taxonomy.json`: kind-of hierarchy (`Includes`). A value of a general kind carries over to every special kind.
 - `topics.json`: the clouds (topics) and the acts inside them.
-- `surveys.json`: real opinion survey results per act (no popular votes) (yes %, no %, question, country, year, source, url). Shown in the act view as "x% agree"; tapping it shows the source. Only checked figures, never invented ones.
+- `surveys.json`: real opinion survey results per act (no popular votes) (yes %, no %, question, country, year, source, url). Shown in the act view as "x% agree"; tapping it shows the source. Only checked figures, never invented ones. Acts with `"intro": true` are the pool the intro topic is sampled from (worked out with 3 pro, 3 con and info texts).
 
 ## Logic checker (`worldview_logic.py`)
 Uses the z3 SMT solver (`pip install z3-solver`).

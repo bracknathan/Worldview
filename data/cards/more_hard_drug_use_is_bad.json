@@ -1,0 +1,10 @@
+{
+  "id": "more_hard_drug_use_is_bad",
+  "text": "More people using harder drugs is bad.",
+  "type": "value",
+  "topic": "health",
+  "form": "Bad(more_hard_drug_use)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "death_penalty_prevents_reoffending",
+  "text": "The death penalty makes sure that a murderer can never kill again.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, murderers_never_killing_again)",
+  "evidence": [
+    {
+      "summary": "True for the person executed. But prison also protects well: of 558 US death-row inmates whose sentences were changed to prison in 1972, 6 killed again in prison and 1 after release (Marquart & Sorensen 1989).",
+      "reference": "Marquart & Sorensen (1989), Loyola of Los Angeles Law Review 23(1)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

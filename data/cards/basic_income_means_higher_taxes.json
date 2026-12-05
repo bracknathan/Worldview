@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "econ",
   "form": "Has(basic_income, higher_taxes)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "$1,000 a month for every US adult costs about $3 trillion a year, close to half of all federal spending. Economists call a basic income big enough to help the poor “enormously expensive” (Hoynes & Rothstein 2019).",
+      "reference": "Hoynes & Rothstein (2019), Annual Review of Economics 11",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

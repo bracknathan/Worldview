@@ -1,0 +1,15 @@
+{
+  "id": "children_are_natural",
+  "text": "Having children is natural.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, natural)",
+  "evidence": [
+    {
+      "summary": "Every species passes on its genes, and most people in history had children. Today more people choose not to: 47% of US adults under 50 without children say they will probably never have any, up from 37% in 2018 (Pew 2024).",
+      "reference": "Pew Research Center (2024), The Experiences of U.S. Adults Who Don't Have Children",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_children_are_natural",
+  "stance": "pro",
+  "act": "having_children",
+  "premises": [
+    "children_are_natural",
+    "being_natural_is_good"
+  ],
+  "link": "and",
+  "supports": "having_children_is_right",
+  "supports_answer": "yes"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_state_killing_vs_just_retribution",
+  "text": "For death penalty, state killing weighs more than just retribution.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, state_killing, just_retribution)",
+  "no_form": "Outweighs(death_penalty, just_retribution, state_killing)",
+  "evidence": [],
+  "human_reviewed": false
+}

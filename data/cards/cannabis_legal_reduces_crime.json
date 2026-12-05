@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "health",
   "form": "Has(legalising_cannabis, less_crime)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "After US states legalised medical cannabis, violent crime tied to drug cartels fell near the Mexican border (Gavrilova, Kamada & Zoutman 2019). In Washington, rapes and thefts fell after legalisation (Dragone et al. 2019). The black market doesn't vanish: in Canada, about 7 in 10 users buy only legally (Statistics Canada 2024).",
+      "reference": "Gavrilova, Kamada & Zoutman (2019), Economic Journal 129(617); Dragone, Prarolo, Vanin & Zanella (2019), Journal of Economic Behavior & Organization 159; Statistics Canada (2024), National Cannabis Survey 2023",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

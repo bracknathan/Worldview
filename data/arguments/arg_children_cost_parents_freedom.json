@@ -1,0 +1,12 @@
+{
+  "id": "arg_children_cost_parents_freedom",
+  "stance": "con",
+  "act": "having_children",
+  "premises": [
+    "children_cost_parents_freedom",
+    "loss_of_parents_freedom_is_bad"
+  ],
+  "link": "and",
+  "supports": "having_children_is_right",
+  "supports_answer": "no"
+}

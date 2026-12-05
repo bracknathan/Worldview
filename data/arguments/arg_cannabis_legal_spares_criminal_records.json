@@ -1,0 +1,12 @@
+{
+  "id": "arg_cannabis_legal_spares_criminal_records",
+  "stance": "pro",
+  "act": "legalising_cannabis",
+  "premises": [
+    "cannabis_legal_spares_criminal_records",
+    "no_criminal_records_for_cannabis_users_is_good"
+  ],
+  "link": "and",
+  "supports": "legalising_cannabis_is_right",
+  "supports_answer": "yes"
+}

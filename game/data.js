@@ -124,12 +124,58 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "assisted_dying_despite_depression",
+   "text": "Under legal assisted dying, some people die whose wish to die comes from treatable depression.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, deaths_from_treatable_depression)",
+   "evidence": [
+    {
+     "summary": "In an Oregon study, 1 in 4 people asking for help in dying had depression. 3 of the 18 who got the lethal drug were depressed and died soon after (Ganzini, Goy & Dobscha 2008). Most who got the drug were not depressed.",
+     "reference": "Ganzini, Goy & Dobscha (2008), BMJ 337:a1682",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "assisted_dying_ends_human_life",
+   "text": "Assisted dying means deliberately ending a human life.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, deliberately_ending_a_human_life)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "assisted_dying_ends_suffering",
    "text": "Legal assisted dying lets people end unbearable suffering.",
    "type": "claim",
    "topic": "life",
    "form": "Has(assisted_dying, ending_unbearable_suffering)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In Oregon, people who chose assisted dying most often named losing autonomy (90%) and losing joy in life (89%). Pain or fear of pain came far lower (30%) (Oregon Health Authority 2025). The suffering is often less about pain than about losing control.",
+     "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "assisted_dying_gives_dignity",
+   "text": "Legal assisted dying lets people die with dignity.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(assisted_dying, dying_with_dignity)",
+   "evidence": [
+    {
+     "summary": "69% of people who chose assisted dying in Oregon named loss of dignity as a concern (Oregon Health Authority 2025). What dignity means differs: for some it is control over the end, for others accepting care.",
+     "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -149,7 +195,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "life",
    "form": "Has(assisted_dying, pressure_on_vulnerable_people)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "A study of Oregon and the Netherlands found no higher rates among the elderly, poor, disabled or minorities; users were rather better off than average (Battin et al. 2007). Critics reply that pressure is hard to measure with such data (Finlay & George 2011).",
+     "reference": "Battin et al. (2007), Journal of Medical Ethics 33(10); Finlay & George (2011), Journal of Medical Ethics 37(3)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -158,7 +210,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "life",
    "form": "Has(assisted_dying, self_determination)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Losing autonomy is the reason named most often in Oregon (90%). Whether every choice is free is harder to tell: 47% also say they feel like a burden on their family (Oregon Health Authority 2025).",
+     "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -204,6 +262,36 @@ window.WV_DATA = {
    "no_text": "Don't ban social media for under-16s."
   },
   {
+   "id": "basic_income_cuts_bureaucracy",
+   "text": "An unconditional basic income replaces complicated welfare bureaucracy.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, less_welfare_bureaucracy)",
+   "evidence": [
+    {
+     "summary": "In Finland's trial, recipients no longer had to report income or join job programmes (Kangas et al. 2020). But to be affordable, a basic income must replace existing aid, and then some people in need lose out (Hoynes & Rothstein 2019).",
+     "reference": "Kangas, Jauhiainen, Simanainen & Ylik\u00e4nn\u00f6 (2020), Ministry of Social Affairs and Health, Finland; Hoynes & Rothstein (2019), Annual Review of Economics 11",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "basic_income_gives_freedom_to_choose_work",
+   "text": "An unconditional basic income gives people more freedom to choose their work.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, freedom_to_choose_work)",
+   "evidence": [
+    {
+     "summary": "In a US trial paying $1,000 a month for three years, people worked 1 to 2 hours less per week, but did not move to better jobs (Vivalt et al. 2024).",
+     "reference": "Vivalt, Rhodes, Bartik, Broockman & Miller (2024), NBER Working Paper 32719",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "basic_income_is_right",
    "text": "Introduce an unconditional basic income.",
    "type": "should",
@@ -220,8 +308,24 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "econ",
    "form": "Has(basic_income, higher_taxes)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "$1,000 a month for every US adult costs about $3 trillion a year, close to half of all federal spending. Economists call a basic income big enough to help the poor \u201cenormously expensive\u201d (Hoynes & Rothstein 2019).",
+     "reference": "Hoynes & Rothstein (2019), Annual Review of Economics 11",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
+  },
+  {
+   "id": "basic_income_pays_people_who_choose_not_to_work",
+   "text": "An unconditional basic income also pays people who could work but choose not to.",
+   "type": "claim",
+   "topic": "econ",
+   "form": "Has(basic_income, paying_people_who_choose_not_to_work)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "basic_income_reduces_poverty",
@@ -229,7 +333,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "econ",
    "form": "Has(basic_income, less_poverty)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In Finland's trial, people with a basic income felt better and less stressed (Kangas et al. 2020). For a whole country it depends on what it replaces: a basic income sends much money to the middle class, and one big enough to help the poor is very expensive (Hoynes & Rothstein 2019).",
+     "reference": "Kangas, Jauhiainen, Simanainen & Ylik\u00e4nn\u00f6 (2020), Suomen perustulokokeilun arviointi, Ministry of Social Affairs and Health; Hoynes & Rothstein (2019), Annual Review of Economics 11",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -238,7 +348,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "econ",
    "form": "Has(basic_income, weaker_incentive_to_work)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "In a US trial with $1,000 a month, people worked 1 to 2 hours less per week and earned about $1,900 less a year (Vivalt et al. 2024). In Finland, recipients worked slightly more, about 6 days over a year (Kangas et al. 2020).",
+     "reference": "Vivalt, Rhodes, Bartik, Broockman & Miller (2024), NBER Working Paper 32719; Kangas, Jauhiainen, Simanainen & Ylik\u00e4nn\u00f6 (2020), Ministry of Social Affairs and Health, Finland",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -257,7 +373,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "nature",
    "form": "Good(natural)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Hume (1739): from what is, you can't conclude what ought to be. Mill (1874) adds that nature also brings disease and cruelty, so \u201cnatural\u201d can't simply mean good. Defenders reply that our nature tells us what makes a human life go well.",
+     "reference": "Hume (1739), A Treatise of Human Nature; Mill (1874), Nature",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -314,7 +436,43 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "health",
    "form": "Has(legalising_cannabis, health_risks)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Daily use of strong cannabis goes with about five times the risk of psychosis (Di Forti et al. 2019). Legal sale also lets the state control strength and purity, which can lower some risks.",
+     "reference": "Di Forti et al. (2019), Lancet Psychiatry 6(5)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_leads_to_harder_drugs",
+   "text": "Legalising cannabis leads more people to use harder drugs.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, more_hard_drug_use)",
+   "evidence": [
+    {
+     "summary": "Most users of harder drugs started with cannabis, but most cannabis users never move on. Many researchers think shared risk factors explain both (Vanyukov et al. 2012). In Washington, use of other drugs fell after legalisation (Dragone et al. 2019).",
+     "reference": "Vanyukov et al. (2012), Drug and Alcohol Dependence 123 Suppl 1; Dragone, Prarolo, Vanin & Zanella (2019), Journal of Economic Behavior & Organization 159",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_more_youth_use",
+   "text": "Legalising cannabis leads more young people to use cannabis.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, more_youth_cannabis_use)",
+   "evidence": [
+    {
+     "summary": "Results differ. A large US study found 8% less teen use after legalisation, maybe because shops check age (Anderson et al. 2019). In Washington, teens saw cannabis as less harmful afterwards and their use rose slightly (Cerd\u00e1 et al. 2017).",
+     "reference": "Anderson, Hansen, Rees & Sabia (2019), JAMA Pediatrics 173(9); Cerd\u00e1 et al. (2017), JAMA Pediatrics 171(2)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -323,7 +481,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "health",
    "form": "Has(legalising_cannabis, less_crime)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "After US states legalised medical cannabis, violent crime tied to drug cartels fell near the Mexican border (Gavrilova, Kamada & Zoutman 2019). In Washington, rapes and thefts fell after legalisation (Dragone et al. 2019). The black market doesn't vanish: in Canada, about 7 in 10 users buy only legally (Statistics Canada 2024).",
+     "reference": "Gavrilova, Kamada & Zoutman (2019), Economic Journal 129(617); Dragone, Prarolo, Vanin & Zanella (2019), Journal of Economic Behavior & Organization 159; Statistics Canada (2024), National Cannabis Survey 2023",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -332,7 +496,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "health",
    "form": "Has(legalising_cannabis, self_determination)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "About 1 in 11 cannabis users becomes dependent at some point; for alcohol it is about 1 in 4 (Lopez-Quintero et al. 2011). Most users stay in control of their use, a minority doesn't.",
+     "reference": "Lopez-Quintero et al. (2011), Drug and Alcohol Dependence 115(1-2)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "cannabis_legal_spares_criminal_records",
+   "text": "Legalising cannabis spares users a criminal record.",
+   "type": "claim",
+   "topic": "health",
+   "form": "Has(legalising_cannabis, no_criminal_records_for_cannabis_users)",
+   "evidence": [
+    {
+     "summary": "A criminal record roughly halves the chance of being called back after a job application (Pager 2003).",
+     "reference": "Pager (2003), The Mark of a Criminal Record, American Journal of Sociology 108(5)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -410,12 +595,78 @@ window.WV_DATA = {
    "no_text": "Never cheat on a partner."
   },
   {
+   "id": "children_are_natural",
+   "text": "Having children is natural.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, natural)",
+   "evidence": [
+    {
+     "summary": "Every species passes on its genes, and most people in history had children. Today more people choose not to: 47% of US adults under 50 without children say they will probably never have any, up from 37% in 2018 (Pew 2024).",
+     "reference": "Pew Research Center (2024), The Experiences of U.S. Adults Who Don't Have Children",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "children_cause_climate_damage",
+   "text": "Having a child adds a lot of greenhouse gas emissions.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, climate_damage)",
+   "evidence": [
+    {
+     "summary": "One study counts about 58 tonnes of CO2 a year for one extra child in a rich country, far more than any other personal choice (Wynes & Nicholas 2017). Critics say the number counts all future descendants and ignores that energy will get cleaner.",
+     "reference": "Wynes & Nicholas (2017), Environmental Research Letters 12(7)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "children_cost_parents_freedom",
+   "text": "Having children costs parents much of their free time and money.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, loss_of_parents_freedom)",
+   "evidence": [
+    {
+     "summary": "A middle-income US family spends about $233,000 to raise a child to age 18 (Lino et al. 2017). Parents also have less free time, but many say children give their life more meaning (Nelson et al. 2013).",
+     "reference": "Lino et al. (2017), Expenditures on Children by Families, 2015, USDA; Nelson et al. (2013), Psychological Science 24(1)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "children_give_meaning",
    "text": "Having children gives parents a meaningful life.",
    "type": "claim",
    "topic": "life",
    "form": "Has(having_children, meaningful_life)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Parents report more meaning in life than people without children (Nelson et al. 2013). Whether they are also happier depends on the country: where there is paid parental leave and cheap childcare, the happiness gap disappears (Glass, Simon & Andersson 2016).",
+     "reference": "Nelson, Kushlev, English, Dunn & Lyubomirsky (2013), Psychological Science 24(1); Glass, Simon & Andersson (2016), American Journal of Sociology 122(3)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "children_keep_society_going",
+   "text": "Having children makes sure that society has a next generation.",
+   "type": "claim",
+   "topic": "life",
+   "form": "Has(having_children, next_generation)",
+   "evidence": [
+    {
+     "summary": "In more than half of all countries, women now have fewer than 2.1 children on average, too few to keep the population stable without migration (UN 2024). Pensions and care for the old depend on younger people working.",
+     "reference": "United Nations (2024), World Population Prospects 2024: Summary of Results",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -424,7 +675,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "life",
    "form": "Has(having_children, exposing_new_person_to_suffering)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Benatar (2006) argues that people overrate how good their lives are. Psychologists do find that people remember the good more than the bad (Matlin & Stang 1978). Others reply that a life a person judges as good is good for that person.",
+     "reference": "Benatar (2006), Better Never to Have Been; Matlin & Stang (1978), The Pollyanna Principle",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -584,12 +841,48 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "death_penalty_deters_murder",
+   "text": "The death penalty deters people from committing murder.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, fewer_murders)",
+   "evidence": [
+    {
+     "summary": "Some economists found fewer murders after executions (Dezhbakhsh, Rubin & Shepherd 2003). A review by the US National Research Council (2012) concluded that the studies can't show whether the death penalty deters more than life in prison.",
+     "reference": "Dezhbakhsh, Rubin & Shepherd (2003), American Law and Economics Review 5(2); National Research Council (2012), Deterrence and the Death Penalty",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
    "id": "death_penalty_executes_innocents",
    "text": "With the death penalty, some innocent people get executed.",
    "type": "claim",
    "topic": "justice",
    "form": "Has(death_penalty, executing_innocents)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "At least 4% of people sentenced to death in the US are probably innocent (Gross et al. 2014). Many were freed in time; how many were executed is unknown. Supporters reply that DNA tests make such errors rarer.",
+     "reference": "Gross, O'Brien, Hu & Kennedy (2014), PNAS 111(20)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "death_penalty_is_applied_unequally",
+   "text": "The death penalty is imposed unequally, depending on the race of the people involved.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, unequal_treatment_by_race)",
+   "evidence": [
+    {
+     "summary": "A US government review found that in 82% of studies, killers of white victims were more likely to get the death penalty (GAO 1990). A RAND study of federal cases found the race effect disappeared once the details of the crimes were taken into account (Klein et al. 2006).",
+     "reference": "US General Accounting Office (1990), GGD-90-57; Klein, Berk & Hickman (2006), RAND TR-389",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -598,7 +891,13 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "justice",
    "form": "Has(death_penalty, just_retribution)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "When people pick a punishment, they mostly go by what the offender deserves, not by what prevents future crime (Carlsmith, Darley & Robinson 2002). Whether death is ever deserved can't be measured. It's a moral question.",
+     "reference": "Carlsmith, Darley & Robinson (2002), Journal of Personality and Social Psychology 83(2)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -613,6 +912,41 @@ window.WV_DATA = {
    "no_text": "Don't allow the death penalty."
   },
   {
+   "id": "death_penalty_is_state_killing",
+   "text": "The death penalty means the state kills a person.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, state_killing)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "death_penalty_prevents_reoffending",
+   "text": "The death penalty makes sure that a murderer can never kill again.",
+   "type": "claim",
+   "topic": "justice",
+   "form": "Has(death_penalty, murderers_never_killing_again)",
+   "evidence": [
+    {
+     "summary": "True for the person executed. But prison also protects well: of 558 US death-row inmates whose sentences were changed to prison in 1972, 6 killed again in prison and 1 after release (Marquart & Sorensen 1989).",
+     "reference": "Marquart & Sorensen (1989), Loyola of Los Angeles Law Review 23(1)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "deaths_from_treatable_depression_are_bad",
+   "text": "People dying because of treatable depression is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(deaths_from_treatable_depression)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "deciding_over_others_bodies_is_bad",
    "text": "Deciding over someone's body without their explicit consent is bad.",
    "type": "value",
@@ -621,6 +955,21 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "deliberately_ending_a_human_life_is_bad",
+   "text": "Deliberately ending a human life is bad, even when the person asks for it.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(deliberately_ending_a_human_life)",
+   "evidence": [
+    {
+     "summary": "Many religions and Kant (1785) hold that a human life may not be ended on purpose, even by one's own choice. Velleman (1999) argues that dignity can forbid giving up one's life. Rachels (1975) replies: if letting a patient die is allowed, actively helping can't be worse.",
+     "reference": "Kant (1785), Groundwork of the Metaphysics of Morals; Velleman (1999), A Right of Self-Termination?, Ethics 109(3); Rachels (1975), Active and Passive Euthanasia, NEJM 292",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
   },
   {
    "id": "designer_babies_is_bad",
@@ -752,6 +1101,76 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_assisted_dying_deaths_from_treatable_depression_vs_dying_with_dignity",
+   "text": "For assisted dying, deaths from treatable depression weighs more than dying with dignity.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deaths_from_treatable_depression, dying_with_dignity)",
+   "no_form": "Outweighs(assisted_dying, dying_with_dignity, deaths_from_treatable_depression)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_deaths_from_treatable_depression_vs_ending_unbearable_suffering",
+   "text": "For assisted dying, deaths from treatable depression weighs more than ending unbearable suffering.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deaths_from_treatable_depression, ending_unbearable_suffering)",
+   "no_form": "Outweighs(assisted_dying, ending_unbearable_suffering, deaths_from_treatable_depression)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_deaths_from_treatable_depression_vs_self_determination",
+   "text": "For assisted dying, deaths from treatable depression weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deaths_from_treatable_depression, self_determination)",
+   "no_form": "Outweighs(assisted_dying, self_determination, deaths_from_treatable_depression)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_deliberately_ending_a_human_life_vs_dying_with_dignity",
+   "text": "For assisted dying, deliberately ending a human life weighs more than dying with dignity.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deliberately_ending_a_human_life, dying_with_dignity)",
+   "no_form": "Outweighs(assisted_dying, dying_with_dignity, deliberately_ending_a_human_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_deliberately_ending_a_human_life_vs_ending_unbearable_suffering",
+   "text": "For assisted dying, deliberately ending a human life weighs more than ending unbearable suffering.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deliberately_ending_a_human_life, ending_unbearable_suffering)",
+   "no_form": "Outweighs(assisted_dying, ending_unbearable_suffering, deliberately_ending_a_human_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_deliberately_ending_a_human_life_vs_self_determination",
+   "text": "For assisted dying, deliberately ending a human life weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, deliberately_ending_a_human_life, self_determination)",
+   "no_form": "Outweighs(assisted_dying, self_determination, deliberately_ending_a_human_life)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_dying_with_dignity",
+   "text": "For assisted dying, pressure on vulnerable people weighs more than dying with dignity.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(assisted_dying, pressure_on_vulnerable_people, dying_with_dignity)",
+   "no_form": "Outweighs(assisted_dying, dying_with_dignity, pressure_on_vulnerable_people)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_ending_unbearable_suffering",
    "text": "The pressure on vulnerable people from legal assisted dying weighs more than the unbearable suffering that legal assisted dying ends.",
    "type": "tradeoff",
@@ -792,6 +1211,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_basic_income_higher_taxes_vs_freedom_to_choose_work",
+   "text": "For unconditional basic income, higher taxes weighs more than freedom to choose work.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, higher_taxes, freedom_to_choose_work)",
+   "no_form": "Outweighs(basic_income, freedom_to_choose_work, higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_basic_income_higher_taxes_vs_less_poverty",
    "text": "The higher taxes needed for a basic income weigh more than the lower poverty achieved by a basic income.",
    "type": "tradeoff",
@@ -802,12 +1231,72 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_basic_income_higher_taxes_vs_less_welfare_bureaucracy",
+   "text": "For unconditional basic income, higher taxes weighs more than less welfare bureaucracy.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, higher_taxes, less_welfare_bureaucracy)",
+   "no_form": "Outweighs(basic_income, less_welfare_bureaucracy, higher_taxes)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_paying_people_who_choose_not_to_work_vs_freedom_to_choose_work",
+   "text": "For unconditional basic income, paying people who choose not to work weighs more than freedom to choose work.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, paying_people_who_choose_not_to_work, freedom_to_choose_work)",
+   "no_form": "Outweighs(basic_income, freedom_to_choose_work, paying_people_who_choose_not_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_paying_people_who_choose_not_to_work_vs_less_poverty",
+   "text": "For unconditional basic income, paying people who choose not to work weighs more than less poverty.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, paying_people_who_choose_not_to_work, less_poverty)",
+   "no_form": "Outweighs(basic_income, less_poverty, paying_people_who_choose_not_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_paying_people_who_choose_not_to_work_vs_less_welfare_bureaucracy",
+   "text": "For unconditional basic income, paying people who choose not to work weighs more than less welfare bureaucracy.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, paying_people_who_choose_not_to_work, less_welfare_bureaucracy)",
+   "no_form": "Outweighs(basic_income, less_welfare_bureaucracy, paying_people_who_choose_not_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_weaker_incentive_to_work_vs_freedom_to_choose_work",
+   "text": "For unconditional basic income, weaker incentive to work weighs more than freedom to choose work.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, weaker_incentive_to_work, freedom_to_choose_work)",
+   "no_form": "Outweighs(basic_income, freedom_to_choose_work, weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_basic_income_weaker_incentive_to_work_vs_less_poverty",
    "text": "The weaker incentive to work under a basic income weighs more than the lower poverty achieved by a basic income.",
    "type": "tradeoff",
    "topic": "econ",
    "form": "Outweighs(basic_income, weaker_incentive_to_work, less_poverty)",
    "no_form": "Outweighs(basic_income, less_poverty, weaker_incentive_to_work)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_basic_income_weaker_incentive_to_work_vs_less_welfare_bureaucracy",
+   "text": "For unconditional basic income, weaker incentive to work weighs more than less welfare bureaucracy.",
+   "type": "tradeoff",
+   "topic": "econ",
+   "form": "Outweighs(basic_income, weaker_incentive_to_work, less_welfare_bureaucracy)",
+   "no_form": "Outweighs(basic_income, less_welfare_bureaucracy, weaker_incentive_to_work)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -892,12 +1381,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_death_penalty_executing_innocents_vs_fewer_murders",
+   "text": "For death penalty, executing innocents weighs more than fewer murders.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, executing_innocents, fewer_murders)",
+   "no_form": "Outweighs(death_penalty, fewer_murders, executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_death_penalty_executing_innocents_vs_just_retribution",
    "text": "The innocent people executed under the death penalty weigh more than the deserved punishment that the death penalty gives the worst criminals.",
    "type": "tradeoff",
    "topic": "justice",
    "form": "Outweighs(death_penalty, executing_innocents, just_retribution)",
    "no_form": "Outweighs(death_penalty, just_retribution, executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_executing_innocents_vs_murderers_never_killing_again",
+   "text": "For death penalty, executing innocents weighs more than murderers never killing again.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, executing_innocents, murderers_never_killing_again)",
+   "no_form": "Outweighs(death_penalty, murderers_never_killing_again, executing_innocents)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_state_killing_vs_fewer_murders",
+   "text": "For death penalty, state killing weighs more than fewer murders.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, state_killing, fewer_murders)",
+   "no_form": "Outweighs(death_penalty, fewer_murders, state_killing)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_state_killing_vs_just_retribution",
+   "text": "For death penalty, state killing weighs more than just retribution.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, state_killing, just_retribution)",
+   "no_form": "Outweighs(death_penalty, just_retribution, state_killing)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_state_killing_vs_murderers_never_killing_again",
+   "text": "For death penalty, state killing weighs more than murderers never killing again.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, state_killing, murderers_never_killing_again)",
+   "no_form": "Outweighs(death_penalty, murderers_never_killing_again, state_killing)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_unequal_treatment_by_race_vs_fewer_murders",
+   "text": "For death penalty, unequal treatment by race weighs more than fewer murders.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, unequal_treatment_by_race, fewer_murders)",
+   "no_form": "Outweighs(death_penalty, fewer_murders, unequal_treatment_by_race)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_unequal_treatment_by_race_vs_just_retribution",
+   "text": "For death penalty, unequal treatment by race weighs more than just retribution.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, unequal_treatment_by_race, just_retribution)",
+   "no_form": "Outweighs(death_penalty, just_retribution, unequal_treatment_by_race)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_death_penalty_unequal_treatment_by_race_vs_murderers_never_killing_again",
+   "text": "For death penalty, unequal treatment by race weighs more than murderers never killing again.",
+   "type": "tradeoff",
+   "topic": "justice",
+   "form": "Outweighs(death_penalty, unequal_treatment_by_race, murderers_never_killing_again)",
+   "no_form": "Outweighs(death_penalty, murderers_never_killing_again, unequal_treatment_by_race)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -942,6 +1511,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_eating_meat_animal_suffering_vs_important_nutrients",
+   "text": "For eating meat, animal suffering weighs more than important nutrients.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, animal_suffering, important_nutrients)",
+   "no_form": "Outweighs(eating_meat, important_nutrients, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_eating_meat_animal_suffering_vs_natural",
    "text": "The animal suffering caused by eating meat weighs more than the fact that eating meat is natural.",
    "type": "tradeoff",
@@ -958,6 +1537,66 @@ window.WV_DATA = {
    "topic": "animals",
    "form": "Outweighs(eating_meat, animal_suffering, pleasure)",
    "no_form": "Outweighs(eating_meat, pleasure, animal_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_climate_damage_vs_important_nutrients",
+   "text": "For eating meat, climate damage weighs more than important nutrients.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, climate_damage, important_nutrients)",
+   "no_form": "Outweighs(eating_meat, important_nutrients, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_climate_damage_vs_natural",
+   "text": "For eating meat, climate damage weighs more than natural.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, climate_damage, natural)",
+   "no_form": "Outweighs(eating_meat, natural, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_climate_damage_vs_pleasure",
+   "text": "For eating meat, climate damage weighs more than pleasure.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, climate_damage, pleasure)",
+   "no_form": "Outweighs(eating_meat, pleasure, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_health_risks_vs_important_nutrients",
+   "text": "For eating meat, health risks weighs more than important nutrients.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, health_risks, important_nutrients)",
+   "no_form": "Outweighs(eating_meat, important_nutrients, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_health_risks_vs_natural",
+   "text": "For eating meat, health risks weighs more than natural.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, health_risks, natural)",
+   "no_form": "Outweighs(eating_meat, natural, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_eating_meat_health_risks_vs_pleasure",
+   "text": "For eating meat, health risks weighs more than pleasure.",
+   "type": "tradeoff",
+   "topic": "animals",
+   "form": "Outweighs(eating_meat, health_risks, pleasure)",
+   "no_form": "Outweighs(eating_meat, pleasure, health_risks)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -1122,12 +1761,92 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_having_children_climate_damage_vs_meaningful_life",
+   "text": "For having children, climate damage weighs more than meaningful life.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, climate_damage, meaningful_life)",
+   "no_form": "Outweighs(having_children, meaningful_life, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_climate_damage_vs_natural",
+   "text": "For having children, climate damage weighs more than natural.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, climate_damage, natural)",
+   "no_form": "Outweighs(having_children, natural, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_climate_damage_vs_next_generation",
+   "text": "For having children, climate damage weighs more than next generation.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, climate_damage, next_generation)",
+   "no_form": "Outweighs(having_children, next_generation, climate_damage)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_having_children_exposing_new_person_to_suffering_vs_meaningful_life",
    "text": "Exposing a new person to suffering by having a child weighs more than the meaning that having children gives parents.",
    "type": "tradeoff",
    "topic": "life",
    "form": "Outweighs(having_children, exposing_new_person_to_suffering, meaningful_life)",
    "no_form": "Outweighs(having_children, meaningful_life, exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_exposing_new_person_to_suffering_vs_natural",
+   "text": "For having children, exposing new person to suffering weighs more than natural.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, exposing_new_person_to_suffering, natural)",
+   "no_form": "Outweighs(having_children, natural, exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_exposing_new_person_to_suffering_vs_next_generation",
+   "text": "For having children, exposing new person to suffering weighs more than next generation.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, exposing_new_person_to_suffering, next_generation)",
+   "no_form": "Outweighs(having_children, next_generation, exposing_new_person_to_suffering)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_loss_of_parents_freedom_vs_meaningful_life",
+   "text": "For having children, loss of parents freedom weighs more than meaningful life.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, loss_of_parents_freedom, meaningful_life)",
+   "no_form": "Outweighs(having_children, meaningful_life, loss_of_parents_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_loss_of_parents_freedom_vs_natural",
+   "text": "For having children, loss of parents freedom weighs more than natural.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, loss_of_parents_freedom, natural)",
+   "no_form": "Outweighs(having_children, natural, loss_of_parents_freedom)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_having_children_loss_of_parents_freedom_vs_next_generation",
+   "text": "For having children, loss of parents freedom weighs more than next generation.",
+   "type": "tradeoff",
+   "topic": "life",
+   "form": "Outweighs(having_children, loss_of_parents_freedom, next_generation)",
+   "no_form": "Outweighs(having_children, next_generation, loss_of_parents_freedom)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -1202,12 +1921,82 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "duel_legalising_cannabis_health_risks_vs_no_criminal_records_for_cannabis_users",
+   "text": "For legalising cannabis, health risks weighs more than no criminal records for cannabis users.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, health_risks, no_criminal_records_for_cannabis_users)",
+   "no_form": "Outweighs(legalising_cannabis, no_criminal_records_for_cannabis_users, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
    "id": "duel_legalising_cannabis_health_risks_vs_self_determination",
    "text": "The health risks from more cannabis use weigh more than the self-determination of adults that legal cannabis respects.",
    "type": "tradeoff",
    "topic": "health",
    "form": "Outweighs(legalising_cannabis, health_risks, self_determination)",
    "no_form": "Outweighs(legalising_cannabis, self_determination, health_risks)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_hard_drug_use_vs_less_crime",
+   "text": "For legalising cannabis, more hard drug use weighs more than less crime.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_hard_drug_use, less_crime)",
+   "no_form": "Outweighs(legalising_cannabis, less_crime, more_hard_drug_use)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_hard_drug_use_vs_no_criminal_records_for_cannabis_users",
+   "text": "For legalising cannabis, more hard drug use weighs more than no criminal records for cannabis users.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_hard_drug_use, no_criminal_records_for_cannabis_users)",
+   "no_form": "Outweighs(legalising_cannabis, no_criminal_records_for_cannabis_users, more_hard_drug_use)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_hard_drug_use_vs_self_determination",
+   "text": "For legalising cannabis, more hard drug use weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_hard_drug_use, self_determination)",
+   "no_form": "Outweighs(legalising_cannabis, self_determination, more_hard_drug_use)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_youth_cannabis_use_vs_less_crime",
+   "text": "For legalising cannabis, more youth cannabis use weighs more than less crime.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_youth_cannabis_use, less_crime)",
+   "no_form": "Outweighs(legalising_cannabis, less_crime, more_youth_cannabis_use)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_youth_cannabis_use_vs_no_criminal_records_for_cannabis_users",
+   "text": "For legalising cannabis, more youth cannabis use weighs more than no criminal records for cannabis users.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_youth_cannabis_use, no_criminal_records_for_cannabis_users)",
+   "no_form": "Outweighs(legalising_cannabis, no_criminal_records_for_cannabis_users, more_youth_cannabis_use)",
+   "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "duel_legalising_cannabis_more_youth_cannabis_use_vs_self_determination",
+   "text": "For legalising cannabis, more youth cannabis use weighs more than self determination.",
+   "type": "tradeoff",
+   "topic": "health",
+   "form": "Outweighs(legalising_cannabis, more_youth_cannabis_use, self_determination)",
+   "no_form": "Outweighs(legalising_cannabis, self_determination, more_youth_cannabis_use)",
    "evidence": [],
    "human_reviewed": false
   },
@@ -1442,6 +2231,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "dying_with_dignity_is_good",
+   "text": "Dying with dignity is good.",
+   "type": "value",
+   "topic": "life",
+   "form": "Good(dying_with_dignity)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "eating_meat_is_right",
    "text": "It's okay to eat meat.",
    "type": "should",
@@ -1556,7 +2355,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "life",
    "form": "Bad(exposing_new_person_to_suffering)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Benatar (2006): being born always harms, because the absence of pain is good even if no one enjoys it. Parfit (1984) answers that a life worth living is not a harm to the person who lives it.",
+     "reference": "Benatar (2006), Better Never to Have Been; Parfit (1984), Reasons and Persons",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -1574,6 +2379,16 @@ window.WV_DATA = {
    "type": "value",
    "topic": "everyday",
    "form": "Good(fairness_at_work)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "fewer_murders_is_good",
+   "text": "Fewer murders is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(fewer_murders)",
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
@@ -1643,6 +2458,21 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "freedom_to_choose_work_is_good",
+   "text": "Being free to choose one's work is good.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Good(freedom_to_choose_work)",
+   "evidence": [
+    {
+     "summary": "Van Parijs (1995): real freedom means having the means to do what you might want, including saying no to a bad job. White (2003) answers that whoever takes a share of society's wealth owes a fair contribution back.",
+     "reference": "Van Parijs (1995), Real Freedom for All; White (2003), The Civic Minimum",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
   },
   {
    "id": "funding_addiction_is_bad",
@@ -1895,7 +2725,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "politics",
    "form": "Bad(higher_taxes)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Nozick (1974) compared taxing earnings to forced labour. Murphy & Nagel (2002) reply that there is no pre-tax income to own: property itself rests on laws that taxes pay for.",
+     "reference": "Nozick (1974), Anarchy, State, and Utopia; Murphy & Nagel (2002), The Myth of Ownership",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -1988,6 +2824,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "important_nutrients_are_good",
+   "text": "Getting important nutrients is good.",
+   "type": "value",
+   "topic": "animals",
+   "form": "Good(important_nutrients)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "inheritance_tax_reduces_inequality",
    "text": "A high inheritance tax reduces inequality.",
    "type": "claim",
@@ -2039,7 +2885,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "justice",
    "form": "Good(just_retribution)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Kant (1797): punishment is owed because of the crime itself, so a murderer must die. Bentham (1789) disagrees: punishment adds suffering and is only justified if it prevents more harm.",
+     "reference": "Kant (1797), The Metaphysics of Morals; Bentham (1789), An Introduction to the Principles of Morals and Legislation",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2233,6 +3085,16 @@ window.WV_DATA = {
    "trivial": true
   },
   {
+   "id": "less_welfare_bureaucracy_is_good",
+   "text": "Less welfare bureaucracy is good.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Good(less_welfare_bureaucracy)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "limiting_immigration_eases_housing",
    "text": "Limiting immigration would ease the pressure on housing.",
    "type": "claim",
@@ -2277,6 +3139,21 @@ window.WV_DATA = {
    "topic": "migration",
    "form": "Has(limiting_immigration, labour_shortage)",
    "evidence": [],
+   "human_reviewed": false
+  },
+  {
+   "id": "loss_of_parents_freedom_is_bad",
+   "text": "Parents giving up much of their freedom is bad.",
+   "type": "value",
+   "topic": "life",
+   "form": "Bad(loss_of_parents_freedom)",
+   "evidence": [
+    {
+     "summary": "Mill (1859) sees freedom to shape your own life as central to wellbeing. Kittay (1999) replies that caring for others is not a loss of freedom but part of every human life: we all start out dependent.",
+     "reference": "Mill (1859), On Liberty; Kittay (1999), Love's Labor",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2383,7 +3260,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "animals",
    "form": "Has(eating_meat, animal_suffering)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Mammals and birds clearly feel pain. Fish have pain receptors and change their behaviour after injury (Sneddon et al. 2003), and many scientists signed a declaration that fish and other animals likely have conscious experience (New York Declaration 2024). Some argue fish brains are too simple to feel pain (Key 2016).",
+     "reference": "Sneddon, Braithwaite & Gentle (2003), Proceedings of the Royal Society B 270; New York Declaration on Animal Consciousness (2024); Key (2016), Why fish do not feel pain, Animal Sentience 3",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_causes_climate_damage",
+   "text": "Eating meat causes much more climate damage than eating plants.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, climate_damage)",
+   "evidence": [
+    {
+     "summary": "On average, 100 g of protein from beef causes about 25 kg of greenhouse gas, from tofu 1.6 kg, from peas 0.4 kg (Poore & Nemecek 2018). Chicken and pork cause much less than beef, and the same food varies a lot between farms.",
+     "reference": "Poore & Nemecek (2018), Science 360(6392), via Our World in Data",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2392,7 +3290,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "animals",
    "form": "Has(eating_meat, pleasure)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Taste is one of the main reasons people give for eating meat, next to it being natural, normal and necessary (Piazza et al. 2015). Taste is also learned: food preferences change with habit and culture.",
+     "reference": "Piazza et al. (2015), Rationalizing meat consumption. The 4Ns, Appetite 91",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_has_health_risks",
+   "text": "Eating a lot of red and processed meat raises the risk of cancer and heart disease.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, health_risks)",
+   "evidence": [
+    {
+     "summary": "The WHO cancer agency rates processed meat as causing cancer: 50 g a day raises the risk of bowel cancer by 18%. Red meat is rated \u201cprobably\u201d (IARC 2015). Others call the evidence weak and the risk for each person small (Johnston et al. 2019).",
+     "reference": "IARC (2015), Monographs vol. 114, press release 240; Johnston et al. (2019), Annals of Internal Medicine 171(10)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2401,7 +3320,28 @@ window.WV_DATA = {
    "type": "claim",
    "topic": "animals",
    "form": "Has(eating_meat, natural)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Human ancestors ate meat at least 2.6 million years ago, as cut marks on animal bones show (Dom\u00ednguez-Rodrigo et al. 2005). But humans can also live healthily without meat: nutrition experts call well-planned vegetarian diets healthy at all ages (Melina, Craig & Levin 2016).",
+     "reference": "Dom\u00ednguez-Rodrigo et al. (2005), Journal of Human Evolution 48(2); Melina, Craig & Levin (2016), Journal of the Academy of Nutrition and Dietetics 116(12)",
+     "kind": "science"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "meat_provides_nutrients",
+   "text": "Eating meat provides important nutrients such as protein, iron and vitamin B12.",
+   "type": "claim",
+   "topic": "animals",
+   "form": "Has(eating_meat, important_nutrients)",
+   "evidence": [
+    {
+     "summary": "Meat is a rich source of protein, iron and vitamin B12. Nutrition experts say well-planned vegetarian and vegan diets also cover all needs at every age, with vitamin B12 taken as a supplement (Melina, Craig & Levin 2016).",
+     "reference": "Melina, Craig & Levin (2016), Journal of the Academy of Nutrition and Dietetics 116(12)",
+     "kind": "science"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -2479,6 +3419,36 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "more_hard_drug_use_is_bad",
+   "text": "More people using harder drugs is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(more_hard_drug_use)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "more_youth_cannabis_use_is_bad",
+   "text": "More young people using cannabis is bad.",
+   "type": "value",
+   "topic": "health",
+   "form": "Bad(more_youth_cannabis_use)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
+   "id": "murderers_never_killing_again_is_good",
+   "text": "A murderer never being able to kill again is good.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Good(murderers_never_killing_again)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "nature_has_value_in_itself",
    "text": "Nature has value in itself, not only because it is useful to humans.",
    "type": "value",
@@ -2486,6 +3456,16 @@ window.WV_DATA = {
    "form": null,
    "evidence": [],
    "human_reviewed": false
+  },
+  {
+   "id": "next_generation_is_good",
+   "text": "Society having a next generation is good.",
+   "type": "value",
+   "topic": "life",
+   "form": "Good(next_generation)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
   },
   {
    "id": "no_accountability_is_bad",
@@ -2496,6 +3476,21 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "no_criminal_records_for_cannabis_users_is_good",
+   "text": "Cannabis users not getting a criminal record is good.",
+   "type": "value",
+   "topic": "health",
+   "form": "Good(no_criminal_records_for_cannabis_users)",
+   "evidence": [
+    {
+     "summary": "Husak (1992) argues that punishing drug users is unjust when the use mainly affects the users themselves. Devlin (1965) held that the law may protect a society's shared morals, even against private acts.",
+     "reference": "Husak (1992), Drugs and Rights; Devlin (1965), The Enforcement of Morals",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
   },
   {
    "id": "not_hiring_on_merit_is_bad",
@@ -2623,6 +3618,21 @@ window.WV_DATA = {
     {
      "card": "limiting_immigration_reduces_crime",
      "relation": "undermines"
+    }
+   ],
+   "human_reviewed": false
+  },
+  {
+   "id": "paying_people_who_choose_not_to_work_is_bad",
+   "text": "Paying people who could work but choose not to is bad.",
+   "type": "value",
+   "topic": "econ",
+   "form": "Bad(paying_people_who_choose_not_to_work)",
+   "evidence": [
+    {
+     "summary": "Rawls (1988): people who surf all day off Malibu shouldn't be supported by public money. Van Parijs (1991) replied that good jobs are scarce, so whoever has one enjoys a privilege, and the others deserve a share.",
+     "reference": "Rawls (1988), The Priority of Right and Ideas of the Good, Philosophy & Public Affairs 17(4); Van Parijs (1991), Why Surfers Should Be Fed, Philosophy & Public Affairs 20(2)",
+     "kind": "philosophy"
     }
    ],
    "human_reviewed": false
@@ -2922,7 +3932,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "core",
    "form": "Good(self_determination)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Mill (1859): over their own body and mind, people are sovereign. Six leading philosophers, among them Rawls and Nozick, used this to defend a right to assisted suicide (Dworkin et al. 1997). Kant (1785) disagreed: ending your life to escape pain treats yourself as a mere means.",
+     "reference": "Mill (1859), On Liberty; Dworkin, Nagel, Nozick, Rawls, Scanlon & Thomson (1997), Assisted Suicide: The Philosophers' Brief; Kant (1785), Groundwork of the Metaphysics of Morals",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3038,6 +4054,21 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "state_killing_is_bad",
+   "text": "The state killing a person is bad, even if the person is a murderer.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(state_killing)",
+   "evidence": [
+    {
+     "summary": "Beccaria (1764): citizens never gave the state the right to take their lives. Camus (1957) called an execution a murder planned in advance. Mill (1868) argued the opposite: a quick death can be more humane than life in prison.",
+     "reference": "Beccaria (1764), On Crimes and Punishments; Camus (1957), Reflections on the Guillotine; Mill (1868), speech in the House of Commons",
+     "kind": "philosophy"
+    }
+   ],
+   "human_reviewed": false
   },
   {
    "id": "state_paternalism_is_bad",
@@ -3294,6 +4325,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "unequal_treatment_by_race_is_bad",
+   "text": "Courts treating people unequally because of race is bad.",
+   "type": "value",
+   "topic": "justice",
+   "form": "Bad(unequal_treatment_by_race)",
+   "evidence": [],
+   "human_reviewed": false,
+   "trivial": true
+  },
+  {
    "id": "vaccination_improves_health",
    "text": "Mandatory vaccination improves public health.",
    "type": "claim",
@@ -3355,7 +4396,13 @@ window.WV_DATA = {
    "type": "value",
    "topic": "politics",
    "form": "Bad(weaker_incentive_to_work)",
-   "evidence": [],
+   "evidence": [
+    {
+     "summary": "Work gives more than money: skill, community and recognition (Gheaus & Herzog 2016). Russell (1932) argued the opposite: we work too much, and more leisure would make life better.",
+     "reference": "Gheaus & Herzog (2016), The Goods of Work (Other Than Money!), Journal of Social Philosophy 47(1); Russell (1932), In Praise of Idleness",
+     "kind": "philosophy"
+    }
+   ],
    "human_reviewed": false
   },
   {
@@ -3549,12 +4596,48 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_assisted_dying_despite_depression",
+   "stance": "con",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_despite_depression",
+    "deaths_from_treatable_depression_are_bad"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_assisted_dying_ends_human_life",
+   "stance": "con",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_ends_human_life",
+    "deliberately_ending_a_human_life_is_bad"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_assisted_dying_ends_suffering",
    "stance": "pro",
    "act": "assisted_dying",
    "premises": [
     "assisted_dying_ends_suffering",
     "ending_unbearable_suffering_is_good"
+   ],
+   "link": "and",
+   "supports": "assisted_dying_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_assisted_dying_gives_dignity",
+   "stance": "pro",
+   "act": "assisted_dying",
+   "premises": [
+    "assisted_dying_gives_dignity",
+    "dying_with_dignity_is_good"
    ],
    "link": "and",
    "supports": "assisted_dying_is_right",
@@ -3585,12 +4668,48 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_basic_income_cuts_bureaucracy",
+   "stance": "pro",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_cuts_bureaucracy",
+    "less_welfare_bureaucracy_is_good"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_basic_income_gives_freedom_to_choose_work",
+   "stance": "pro",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_gives_freedom_to_choose_work",
+    "freedom_to_choose_work_is_good"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_basic_income_means_higher_taxes",
    "stance": "con",
    "act": "basic_income",
    "premises": [
     "basic_income_means_higher_taxes",
     "higher_taxes_are_bad"
+   ],
+   "link": "and",
+   "supports": "basic_income_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_basic_income_pays_people_who_choose_not_to_work",
+   "stance": "con",
+   "act": "basic_income",
+   "premises": [
+    "basic_income_pays_people_who_choose_not_to_work",
+    "paying_people_who_choose_not_to_work_is_bad"
    ],
    "link": "and",
    "supports": "basic_income_is_right",
@@ -3633,6 +4752,30 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_cannabis_legal_leads_to_harder_drugs",
+   "stance": "con",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_leads_to_harder_drugs",
+    "more_hard_drug_use_is_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_cannabis_legal_more_youth_use",
+   "stance": "con",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_more_youth_use",
+    "more_youth_cannabis_use_is_bad"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_cannabis_legal_reduces_crime",
    "stance": "pro",
    "act": "legalising_cannabis",
@@ -3651,6 +4794,18 @@ window.WV_DATA = {
    "premises": [
     "cannabis_legal_respects_choice",
     "self_determination_is_good"
+   ],
+   "link": "and",
+   "supports": "legalising_cannabis_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_cannabis_legal_spares_criminal_records",
+   "stance": "pro",
+   "act": "legalising_cannabis",
+   "premises": [
+    "cannabis_legal_spares_criminal_records",
+    "no_criminal_records_for_cannabis_users_is_good"
    ],
    "link": "and",
    "supports": "legalising_cannabis_is_right",
@@ -3741,12 +4896,60 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_children_are_natural",
+   "stance": "pro",
+   "act": "having_children",
+   "premises": [
+    "children_are_natural",
+    "being_natural_is_good"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_children_cause_climate_damage",
+   "stance": "con",
+   "act": "having_children",
+   "premises": [
+    "children_cause_climate_damage",
+    "climate_damage_is_bad"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_children_cost_parents_freedom",
+   "stance": "con",
+   "act": "having_children",
+   "premises": [
+    "children_cost_parents_freedom",
+    "loss_of_parents_freedom_is_bad"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_children_give_meaning",
    "stance": "pro",
    "act": "having_children",
    "premises": [
     "children_give_meaning",
     "meaningful_life_is_good"
+   ],
+   "link": "and",
+   "supports": "having_children_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_children_keep_society_going",
+   "stance": "pro",
+   "act": "having_children",
+   "premises": [
+    "children_keep_society_going",
+    "next_generation_is_good"
    ],
    "link": "and",
    "supports": "having_children_is_right",
@@ -3861,6 +5064,18 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_death_penalty_deters_murder",
+   "stance": "pro",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_deters_murder",
+    "fewer_murders_is_good"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "yes"
+  },
+  {
    "id": "arg_death_penalty_executes_innocents",
    "stance": "con",
    "act": "death_penalty",
@@ -3873,12 +5088,48 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_death_penalty_is_applied_unequally",
+   "stance": "con",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_is_applied_unequally",
+    "unequal_treatment_by_race_is_bad"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_death_penalty_is_just_retribution",
    "stance": "pro",
    "act": "death_penalty",
    "premises": [
     "death_penalty_is_just_retribution",
     "just_retribution_is_good"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_death_penalty_is_state_killing",
+   "stance": "con",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_is_state_killing",
+    "state_killing_is_bad"
+   ],
+   "link": "and",
+   "supports": "death_penalty_is_right",
+   "supports_answer": "no"
+  },
+  {
+   "id": "arg_death_penalty_prevents_reoffending",
+   "stance": "pro",
+   "act": "death_penalty",
+   "premises": [
+    "death_penalty_prevents_reoffending",
+    "murderers_never_killing_again_is_good"
    ],
    "link": "and",
    "supports": "death_penalty_is_right",
@@ -4293,6 +5544,18 @@ window.WV_DATA = {
    "supports_answer": "no"
   },
   {
+   "id": "arg_meat_causes_climate_damage",
+   "stance": "con",
+   "act": "eating_meat",
+   "premises": [
+    "meat_causes_climate_damage",
+    "climate_damage_is_bad"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_meat_gives_pleasure",
    "stance": "pro",
    "act": "eating_meat",
@@ -4305,12 +5568,36 @@ window.WV_DATA = {
    "supports_answer": "yes"
   },
   {
+   "id": "arg_meat_has_health_risks",
+   "stance": "con",
+   "act": "eating_meat",
+   "premises": [
+    "meat_has_health_risks",
+    "health_risks_are_bad"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "no"
+  },
+  {
    "id": "arg_meat_is_natural",
    "stance": "pro",
    "act": "eating_meat",
    "premises": [
     "meat_is_natural",
     "being_natural_is_good"
+   ],
+   "link": "and",
+   "supports": "eating_meat_is_right",
+   "supports_answer": "yes"
+  },
+  {
+   "id": "arg_meat_provides_nutrients",
+   "stance": "pro",
+   "act": "eating_meat",
+   "premises": [
+    "meat_provides_nutrients",
+    "important_nutrients_are_good"
    ],
    "link": "and",
    "supports": "eating_meat_is_right",
@@ -5104,7 +6391,8 @@ window.WV_DATA = {
    "year": 2026,
    "source": "Gallup, October 2026, 1,200 adults",
    "url": "https://news.gallup.com/poll/716483/death-penalty-support-drops-below-majority-level.aspx",
-   "kind": "survey"
+   "kind": "survey",
+   "intro": true
   },
   "assisted_dying": {
    "yes": 66,
@@ -5114,7 +6402,8 @@ window.WV_DATA = {
    "year": 2024,
    "source": "Gallup Values and Beliefs survey, May 2024, 512 adults (half sample)",
    "url": "https://news.gallup.com/poll/648215/americans-favor-legal-euthanasia.aspx",
-   "kind": "survey"
+   "kind": "survey",
+   "intro": true
   },
   "legalising_cannabis": {
    "yes": 55,
@@ -5124,7 +6413,8 @@ window.WV_DATA = {
    "year": 2026,
    "source": "Pew Research Center, January 2026, 8,512 adults",
    "url": "https://www.pewresearch.org/short-reads/2026/05/26/facts-about-marijuana/",
-   "kind": "survey"
+   "kind": "survey",
+   "intro": true
   },
   "basic_income": {
    "yes": 45,
@@ -5134,7 +6424,8 @@ window.WV_DATA = {
    "year": 2020,
    "source": "Pew Research Center, July/August 2020, 5,501 adults",
    "url": "https://www.pewresearch.org/short-reads/2020/08/19/more-americans-oppose-than-favor-the-government-providing-a-universal-basic-income-for-all-adult-citizens/",
-   "kind": "survey"
+   "kind": "survey",
+   "intro": true
   },
   "raising_taxes_on_rich": {
    "yes": 58,
@@ -5275,6 +6566,28 @@ window.WV_DATA = {
    "source": "Pew Research Center, November 2021",
    "url": "https://www.pewresearch.org/internet/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/",
    "kind": "survey"
+  },
+  "eating_meat": {
+   "yes": 64,
+   "no": 23,
+   "question": "How do your views on the morality of eating animals align with your behavior? (Yes = don't believe killing animals for food is wrong, 57% eat them + 7% don't; No = believe it is wrong, 14% eat them + 9% don't; 13% don't know)",
+   "country": "USA",
+   "year": 2022,
+   "source": "YouGov, November 2022, 2,000 adult citizens",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Morality.pdf",
+   "kind": "survey",
+   "intro": true
+  },
+  "having_children": {
+   "yes": 83.5,
+   "no": 16.4,
+   "question": "How many children would you like to have? Women aged 20 to 29 (Yes = one or more: 5.0% one, 55.0% two, 23.5% three or more; No = none). Men: 82.4% one or more, 17.6% none.",
+   "country": "Switzerland",
+   "year": 2023,
+   "source": "Federal Statistical Office (BFS), Families and Generations Survey 2023: first results (2024), chart G4",
+   "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/32646267/master",
+   "kind": "survey",
+   "intro": true
   }
  }
 };

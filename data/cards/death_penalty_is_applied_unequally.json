@@ -1,0 +1,15 @@
+{
+  "id": "death_penalty_is_applied_unequally",
+  "text": "The death penalty is imposed unequally, depending on the race of the people involved.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, unequal_treatment_by_race)",
+  "evidence": [
+    {
+      "summary": "A US government review found that in 82% of studies, killers of white victims were more likely to get the death penalty (GAO 1990). A RAND study of federal cases found the race effect disappeared once the details of the crimes were taken into account (Klein et al. 2006).",
+      "reference": "US General Accounting Office (1990), GGD-90-57; Klein, Berk & Hickman (2006), RAND TR-389",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,15 @@
+{
+  "id": "assisted_dying_gives_dignity",
+  "text": "Legal assisted dying lets people die with dignity.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, dying_with_dignity)",
+  "evidence": [
+    {
+      "summary": "69% of people who chose assisted dying in Oregon named loss of dignity as a concern (Oregon Health Authority 2025). What dignity means differs: for some it is control over the end, for others accepting care.",
+      "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

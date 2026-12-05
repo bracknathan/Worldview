@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "core",
   "form": "Good(self_determination)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Mill (1859): over their own body and mind, people are sovereign. Six leading philosophers, among them Rawls and Nozick, used this to defend a right to assisted suicide (Dworkin et al. 1997). Kant (1785) disagreed: ending your life to escape pain treats yourself as a mere means.",
+      "reference": "Mill (1859), On Liberty; Dworkin, Nagel, Nozick, Rawls, Scanlon & Thomson (1997), Assisted Suicide: The Philosophers' Brief; Kant (1785), Groundwork of the Metaphysics of Morals",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

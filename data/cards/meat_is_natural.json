@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "animals",
   "form": "Has(eating_meat, natural)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Human ancestors ate meat at least 2.6 million years ago, as cut marks on animal bones show (Domínguez-Rodrigo et al. 2005). But humans can also live healthily without meat: nutrition experts call well-planned vegetarian diets healthy at all ages (Melina, Craig & Levin 2016).",
+      "reference": "Domínguez-Rodrigo et al. (2005), Journal of Human Evolution 48(2); Melina, Craig & Levin (2016), Journal of the Academy of Nutrition and Dietetics 116(12)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

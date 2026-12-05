@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "econ",
   "form": "Has(basic_income, less_poverty)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In Finland's trial, people with a basic income felt better and less stressed (Kangas et al. 2020). For a whole country it depends on what it replaces: a basic income sends much money to the middle class, and one big enough to help the poor is very expensive (Hoynes & Rothstein 2019).",
+      "reference": "Kangas, Jauhiainen, Simanainen & Ylikännö (2020), Suomen perustulokokeilun arviointi, Ministry of Social Affairs and Health; Hoynes & Rothstein (2019), Annual Review of Economics 11",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

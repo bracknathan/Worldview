@@ -1,5 +1,5 @@
 {
-  "note": "Real opinion survey results per act, shown as 'x% agree' (source, country and year on tap). yes = % for the act being right (Yes on the verdict card), no = % against. Only opinion surveys (e.g. Sotomo, Gallup, Pew, YouGov, Ipsos, WVS, ESS) that ask this act's question or a closely related one. No popular votes or referendum results, no single-policy proxies. Only figures checked against the named source; never invent or estimate. If no fitting survey exists, the act gets no entry.",
+  "note": "Real opinion survey results per act, shown as 'x% agree' (source, country and year on tap). yes = % for the act being right (Yes on the verdict card), no = % against. Only opinion surveys (e.g. Sotomo, Gallup, Pew, YouGov, Ipsos, WVS, ESS) that ask this act's question or a closely related one. No popular votes or referendum results, no single-policy proxies. Only figures checked against the named source; never invent or estimate. If no fitting survey exists, the act gets no entry. Acts with \"intro\": true form the pool the game's intro topic is sampled from (fully worked out: 3 pro, 3 con, info texts).",
   "surveys": {
     "legal_abortion": {
       "yes": 60,
@@ -19,7 +19,8 @@
       "year": 2026,
       "source": "Gallup, October 2026, 1,200 adults",
       "url": "https://news.gallup.com/poll/716483/death-penalty-support-drops-below-majority-level.aspx",
-      "kind": "survey"
+      "kind": "survey",
+      "intro": true
     },
     "assisted_dying": {
       "yes": 66,
@@ -29,7 +30,8 @@
       "year": 2024,
       "source": "Gallup Values and Beliefs survey, May 2024, 512 adults (half sample)",
       "url": "https://news.gallup.com/poll/648215/americans-favor-legal-euthanasia.aspx",
-      "kind": "survey"
+      "kind": "survey",
+      "intro": true
     },
     "legalising_cannabis": {
       "yes": 55,
@@ -39,7 +41,8 @@
       "year": 2026,
       "source": "Pew Research Center, January 2026, 8,512 adults",
       "url": "https://www.pewresearch.org/short-reads/2026/05/26/facts-about-marijuana/",
-      "kind": "survey"
+      "kind": "survey",
+      "intro": true
     },
     "basic_income": {
       "yes": 45,
@@ -49,7 +52,8 @@
       "year": 2020,
       "source": "Pew Research Center, July/August 2020, 5,501 adults",
       "url": "https://www.pewresearch.org/short-reads/2020/08/19/more-americans-oppose-than-favor-the-government-providing-a-universal-basic-income-for-all-adult-citizens/",
-      "kind": "survey"
+      "kind": "survey",
+      "intro": true
     },
     "raising_taxes_on_rich": {
       "yes": 58,
@@ -190,6 +194,28 @@
       "source": "Pew Research Center, November 2021",
       "url": "https://www.pewresearch.org/internet/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/",
       "kind": "survey"
+    },
+    "eating_meat": {
+      "yes": 64,
+      "no": 23,
+      "question": "How do your views on the morality of eating animals align with your behavior? (Yes = don't believe killing animals for food is wrong, 57% eat them + 7% don't; No = believe it is wrong, 14% eat them + 9% don't; 13% don't know)",
+      "country": "USA",
+      "year": 2022,
+      "source": "YouGov, November 2022, 2,000 adult citizens",
+      "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Morality.pdf",
+      "kind": "survey",
+      "intro": true
+    },
+    "having_children": {
+      "yes": 83.5,
+      "no": 16.4,
+      "question": "How many children would you like to have? Women aged 20 to 29 (Yes = one or more: 5.0% one, 55.0% two, 23.5% three or more; No = none). Men: 82.4% one or more, 17.6% none.",
+      "country": "Switzerland",
+      "year": 2023,
+      "source": "Federal Statistical Office (BFS), Families and Generations Survey 2023: first results (2024), chart G4",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/32646267/master",
+      "kind": "survey",
+      "intro": true
     }
   }
 }

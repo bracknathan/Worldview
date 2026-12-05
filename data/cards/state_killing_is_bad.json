@@ -1,0 +1,15 @@
+{
+  "id": "state_killing_is_bad",
+  "text": "The state killing a person is bad, even if the person is a murderer.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(state_killing)",
+  "evidence": [
+    {
+      "summary": "Beccaria (1764): citizens never gave the state the right to take their lives. Camus (1957) called an execution a murder planned in advance. Mill (1868) argued the opposite: a quick death can be more humane than life in prison.",
+      "reference": "Beccaria (1764), On Crimes and Punishments; Camus (1957), Reflections on the Guillotine; Mill (1868), speech in the House of Commons",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

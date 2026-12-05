@@ -1,0 +1,10 @@
+{
+  "id": "duel_legalising_cannabis_more_youth_cannabis_use_vs_self_determination",
+  "text": "For legalising cannabis, more youth cannabis use weighs more than self determination.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(legalising_cannabis, more_youth_cannabis_use, self_determination)",
+  "no_form": "Outweighs(legalising_cannabis, self_determination, more_youth_cannabis_use)",
+  "evidence": [],
+  "human_reviewed": false
+}

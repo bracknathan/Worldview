@@ -1,0 +1,10 @@
+{
+  "id": "murderers_never_killing_again_is_good",
+  "text": "A murderer never being able to kill again is good.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Good(murderers_never_killing_again)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

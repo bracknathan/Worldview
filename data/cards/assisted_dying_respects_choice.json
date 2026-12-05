@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(assisted_dying, self_determination)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Losing autonomy is the reason named most often in Oregon (90%). Whether every choice is free is harder to tell: 47% also say they feel like a burden on their family (Oregon Health Authority 2025).",
+      "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

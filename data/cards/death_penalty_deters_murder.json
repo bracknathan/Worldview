@@ -1,0 +1,15 @@
+{
+  "id": "death_penalty_deters_murder",
+  "text": "The death penalty deters people from committing murder.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, fewer_murders)",
+  "evidence": [
+    {
+      "summary": "Some economists found fewer murders after executions (Dezhbakhsh, Rubin & Shepherd 2003). A review by the US National Research Council (2012) concluded that the studies can't show whether the death penalty deters more than life in prison.",
+      "reference": "Dezhbakhsh, Rubin & Shepherd (2003), American Law and Economics Review 5(2); National Research Council (2012), Deterrence and the Death Penalty",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

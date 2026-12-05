@@ -1,0 +1,10 @@
+{
+  "id": "duel_assisted_dying_deliberately_ending_a_human_life_vs_self_determination",
+  "text": "For assisted dying, deliberately ending a human life weighs more than self determination.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(assisted_dying, deliberately_ending_a_human_life, self_determination)",
+  "no_form": "Outweighs(assisted_dying, self_determination, deliberately_ending_a_human_life)",
+  "evidence": [],
+  "human_reviewed": false
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_unequal_treatment_by_race_vs_just_retribution",
+  "text": "For death penalty, unequal treatment by race weighs more than just retribution.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, unequal_treatment_by_race, just_retribution)",
+  "no_form": "Outweighs(death_penalty, just_retribution, unequal_treatment_by_race)",
+  "evidence": [],
+  "human_reviewed": false
+}

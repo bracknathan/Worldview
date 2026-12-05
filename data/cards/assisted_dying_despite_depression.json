@@ -1,0 +1,15 @@
+{
+  "id": "assisted_dying_despite_depression",
+  "text": "Under legal assisted dying, some people die whose wish to die comes from treatable depression.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, deaths_from_treatable_depression)",
+  "evidence": [
+    {
+      "summary": "In an Oregon study, 1 in 4 people asking for help in dying had depression. 3 of the 18 who got the lethal drug were depressed and died soon after (Ganzini, Goy & Dobscha 2008). Most who got the drug were not depressed.",
+      "reference": "Ganzini, Goy & Dobscha (2008), BMJ 337:a1682",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

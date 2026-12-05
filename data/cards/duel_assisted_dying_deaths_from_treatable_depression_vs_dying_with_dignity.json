@@ -1,0 +1,10 @@
+{
+  "id": "duel_assisted_dying_deaths_from_treatable_depression_vs_dying_with_dignity",
+  "text": "For assisted dying, deaths from treatable depression weighs more than dying with dignity.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(assisted_dying, deaths_from_treatable_depression, dying_with_dignity)",
+  "no_form": "Outweighs(assisted_dying, dying_with_dignity, deaths_from_treatable_depression)",
+  "evidence": [],
+  "human_reviewed": false
+}

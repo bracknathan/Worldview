@@ -7,6 +7,9 @@ Open ideas and next steps.
 - [ ] Allow papers that support or contradict a card
   - Open question: are papers their own cards, or attachments to an existing card?
 - [ ] Future: an LLM or research assistant writes a short literature review with references for each card
+- [x] First info texts ("What scientists say" / "What philosophers say") with sources for the 6 worked-out topics (death penalty, assisted dying, cannabis, basic income, eating meat, having children). Stored in `evidence` of each card, `human_reviewed` stays false
+- [ ] Approve and reject function for info texts, plus a comment field to suggest improvements
+- [ ] Upper limit for the length of info texts (e.g. 50 words)
 
 ## Scope of applicability
 - [ ] Make explicit what a card applies to (scope, generalizability, representativeness)

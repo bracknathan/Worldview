@@ -1,0 +1,15 @@
+{
+  "id": "cannabis_legal_leads_to_harder_drugs",
+  "text": "Legalising cannabis leads more people to use harder drugs.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, more_hard_drug_use)",
+  "evidence": [
+    {
+      "summary": "Most users of harder drugs started with cannabis, but most cannabis users never move on. Many researchers think shared risk factors explain both (Vanyukov et al. 2012). In Washington, use of other drugs fell after legalisation (Dragone et al. 2019).",
+      "reference": "Vanyukov et al. (2012), Drug and Alcohol Dependence 123 Suppl 1; Dragone, Prarolo, Vanin & Zanella (2019), Journal of Economic Behavior & Organization 159",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

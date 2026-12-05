@@ -1,0 +1,15 @@
+{
+  "id": "freedom_to_choose_work_is_good",
+  "text": "Being free to choose one's work is good.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Good(freedom_to_choose_work)",
+  "evidence": [
+    {
+      "summary": "Van Parijs (1995): real freedom means having the means to do what you might want, including saying no to a bad job. White (2003) answers that whoever takes a share of society's wealth owes a fair contribution back.",
+      "reference": "Van Parijs (1995), Real Freedom for All; White (2003), The Civic Minimum",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

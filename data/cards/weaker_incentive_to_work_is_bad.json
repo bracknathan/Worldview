@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "politics",
   "form": "Bad(weaker_incentive_to_work)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Work gives more than money: skill, community and recognition (Gheaus & Herzog 2016). Russell (1932) argued the opposite: we work too much, and more leisure would make life better.",
+      "reference": "Gheaus & Herzog (2016), The Goods of Work (Other Than Money!), Journal of Social Philosophy 47(1); Russell (1932), In Praise of Idleness",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

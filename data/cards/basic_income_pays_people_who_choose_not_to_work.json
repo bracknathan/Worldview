@@ -1,0 +1,10 @@
+{
+  "id": "basic_income_pays_people_who_choose_not_to_work",
+  "text": "An unconditional basic income also pays people who could work but choose not to.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(basic_income, paying_people_who_choose_not_to_work)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

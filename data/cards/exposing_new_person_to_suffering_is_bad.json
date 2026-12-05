@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "life",
   "form": "Bad(exposing_new_person_to_suffering)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Benatar (2006): being born always harms, because the absence of pain is good even if no one enjoys it. Parfit (1984) answers that a life worth living is not a harm to the person who lives it.",
+      "reference": "Benatar (2006), Better Never to Have Been; Parfit (1984), Reasons and Persons",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

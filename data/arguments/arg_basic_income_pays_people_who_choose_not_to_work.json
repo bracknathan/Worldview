@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_pays_people_who_choose_not_to_work",
+  "stance": "con",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_pays_people_who_choose_not_to_work",
+    "paying_people_who_choose_not_to_work_is_bad"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_having_children_exposing_new_person_to_suffering_vs_natural",
+  "text": "For having children, exposing new person to suffering weighs more than natural.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(having_children, exposing_new_person_to_suffering, natural)",
+  "no_form": "Outweighs(having_children, natural, exposing_new_person_to_suffering)",
+  "evidence": [],
+  "human_reviewed": false
+}

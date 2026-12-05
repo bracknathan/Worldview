@@ -1,0 +1,15 @@
+{
+  "id": "meat_has_health_risks",
+  "text": "Eating a lot of red and processed meat raises the risk of cancer and heart disease.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, health_risks)",
+  "evidence": [
+    {
+      "summary": "The WHO cancer agency rates processed meat as causing cancer: 50 g a day raises the risk of bowel cancer by 18%. Red meat is rated “probably” (IARC 2015). Others call the evidence weak and the risk for each person small (Johnston et al. 2019).",
+      "reference": "IARC (2015), Monographs vol. 114, press release 240; Johnston et al. (2019), Annals of Internal Medicine 171(10)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

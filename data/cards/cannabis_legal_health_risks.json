@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "health",
   "form": "Has(legalising_cannabis, health_risks)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Daily use of strong cannabis goes with about five times the risk of psychosis (Di Forti et al. 2019). Legal sale also lets the state control strength and purity, which can lower some risks.",
+      "reference": "Di Forti et al. (2019), Lancet Psychiatry 6(5)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

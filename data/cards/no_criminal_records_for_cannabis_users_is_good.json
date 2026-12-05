@@ -1,0 +1,15 @@
+{
+  "id": "no_criminal_records_for_cannabis_users_is_good",
+  "text": "Cannabis users not getting a criminal record is good.",
+  "type": "value",
+  "topic": "health",
+  "form": "Good(no_criminal_records_for_cannabis_users)",
+  "evidence": [
+    {
+      "summary": "Husak (1992) argues that punishing drug users is unjust when the use mainly affects the users themselves. Devlin (1965) held that the law may protect a society's shared morals, even against private acts.",
+      "reference": "Husak (1992), Drugs and Rights; Devlin (1965), The Enforcement of Morals",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

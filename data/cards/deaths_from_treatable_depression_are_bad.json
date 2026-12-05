@@ -1,0 +1,10 @@
+{
+  "id": "deaths_from_treatable_depression_are_bad",
+  "text": "People dying because of treatable depression is bad.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(deaths_from_treatable_depression)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "arg_death_penalty_is_state_killing",
+  "stance": "con",
+  "act": "death_penalty",
+  "premises": [
+    "death_penalty_is_state_killing",
+    "state_killing_is_bad"
+  ],
+  "link": "and",
+  "supports": "death_penalty_is_right",
+  "supports_answer": "no"
+}
