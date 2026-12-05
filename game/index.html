@@ -329,6 +329,7 @@ let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="s
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
 DOTS=act?dotsHTML(1+reasonsDone(act)+flow(act).length,c.type==="should"?0:1+reasonsDone(act)):"";$("#dprog").innerHTML=""}
 $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
+if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
