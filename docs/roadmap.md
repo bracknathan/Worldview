@@ -152,6 +152,7 @@ Open ideas and next steps.
 ## Comments (later)
 - [ ] Comment function: logged-in players can comment on single cards, and others see the comments
   - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
+  - Annina helps Nathan with login security
 
 ## Worldview Wrapped (later)
 - [ ] Something shareable like Spotify Wrapped: highlights of your unpopular opinions, friends with other opinions, your most dear topics, etc.
