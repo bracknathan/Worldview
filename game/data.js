@@ -13,7 +13,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Experts now disagree on when a fetus can feel pain."
   },
   {
    "id": "abortion_ends_unborn_life",
@@ -28,7 +29,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Biology says human; whether it is a person, biology can't say."
   },
   {
    "id": "abortion_legal_prevents_unsafe_abortions",
@@ -43,7 +45,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Bans don't lower abortion numbers, but make them less safe."
   },
   {
    "id": "abortion_legal_protects_from_poverty",
@@ -58,7 +61,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Women denied an abortion were almost four times likelier to be poor."
   },
   {
    "id": "abortion_respects_choice",
@@ -73,7 +77,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Most women name work, school or money among their reasons."
   },
   {
    "id": "abortion_selects_against_disability",
@@ -88,7 +93,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Two in three end the pregnancy after a Down syndrome diagnosis."
   },
   {
    "id": "advanced_ai_risks_humanity",
@@ -208,7 +214,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "One in four people asking for help in dying was depressed."
   },
   {
    "id": "assisted_dying_ends_human_life",
@@ -233,7 +240,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "People choosing to die fear losing control more than pain."
   },
   {
    "id": "assisted_dying_gives_dignity",
@@ -248,7 +256,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Two in three people who chose to die feared losing dignity."
   },
   {
    "id": "assisted_dying_is_right",
@@ -274,7 +283,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Users of assisted dying tend to be better off, not worse."
   },
   {
    "id": "assisted_dying_respects_choice",
@@ -289,7 +299,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Nine in ten name autonomy, almost half feel a burden."
   },
   {
    "id": "attention_to_urgent_problems_is_good",
@@ -346,7 +357,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Less paperwork, but replacing aid can hurt people in need."
   },
   {
    "id": "basic_income_gives_freedom_to_choose_work",
@@ -361,7 +373,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "People worked a little less, but didn't find better jobs."
   },
   {
    "id": "basic_income_is_right",
@@ -387,7 +400,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "A US basic income would cost about $3 trillion a year."
   },
   {
    "id": "basic_income_pays_people_who_choose_not_to_work",
@@ -412,7 +426,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Recipients felt better, but most of the money reaches the middle class."
   },
   {
    "id": "basic_income_weakens_incentive",
@@ -427,7 +442,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "US recipients worked less; Finnish recipients worked slightly more."
   },
   {
    "id": "beauty_is_good",
@@ -452,7 +468,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "From what is, can we conclude what ought to be?"
   },
   {
    "id": "betrayal_is_bad",
@@ -516,7 +533,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Does where you were born decide what you deserve?"
   },
   {
    "id": "breaking_the_law_is_bad",
@@ -540,7 +558,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is it unfair if everyone is young once?"
   },
   {
    "id": "buying_and_selling_sex_is_bad",
@@ -555,7 +574,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is selling sex different from selling other bodily work?"
   },
   {
    "id": "cannabis_legal_health_risks",
@@ -570,7 +590,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Daily strong cannabis goes with five times the psychosis risk."
   },
   {
    "id": "cannabis_legal_leads_to_harder_drugs",
@@ -585,7 +606,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Most cannabis users never move on to harder drugs."
   },
   {
    "id": "cannabis_legal_more_youth_use",
@@ -600,7 +622,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Studies disagree: teen use fell in one, rose in another."
   },
   {
    "id": "cannabis_legal_reduces_crime",
@@ -615,7 +638,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Crime fell in some places, but the black market stays."
   },
   {
    "id": "cannabis_legal_respects_choice",
@@ -630,7 +654,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "About one in eleven users becomes dependent."
   },
   {
    "id": "cannabis_legal_spares_criminal_records",
@@ -645,7 +670,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "A criminal record halves your chances of a job callback."
   },
   {
    "id": "casual_sex_causes_emotional_hurt",
@@ -734,7 +760,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Almost half of childless US adults under 50 expect to stay so."
   },
   {
    "id": "children_cause_climate_damage",
@@ -749,7 +776,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "One study counts 58 tonnes of CO2 a year per child."
   },
   {
    "id": "children_cost_parents_freedom",
@@ -764,7 +792,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Raising a US child to 18 costs about $233,000."
   },
   {
    "id": "children_give_meaning",
@@ -779,7 +808,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Parents find more meaning; their happiness depends on the country."
   },
   {
    "id": "children_keep_society_going",
@@ -794,7 +824,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "In over half of all countries, birth rates are below replacement."
   },
   {
    "id": "children_will_suffer",
@@ -809,7 +840,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Do we see our own lives too rosily?"
   },
   {
    "id": "citizens_first_is_loyal",
@@ -884,7 +916,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Serving far from home made Spaniards like other regions more."
   },
   {
    "id": "compulsory_service_burdens_only_young",
@@ -899,7 +932,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Economists call the draft a hidden tax on the young."
   },
   {
    "id": "compulsory_service_costs_education_and_earnings",
@@ -914,7 +948,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Dutch veterans earned 5% less; German ones, no difference."
   },
   {
    "id": "compulsory_service_is_right",
@@ -940,7 +975,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Swiss civilian servants worked nearly 1.9 million days in 2025."
   },
   {
    "id": "compulsory_service_restricts_freedom",
@@ -965,7 +1001,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Sweden brought conscription back; economists find volunteer armies cheaper."
   },
   {
    "id": "compulsory_voting_is_representative",
@@ -1047,7 +1084,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Researchers still can't tell whether executions prevent murders."
   },
   {
    "id": "death_penalty_executes_innocents",
@@ -1062,7 +1100,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "At least 4% of US death row is probably innocent."
   },
   {
    "id": "death_penalty_is_applied_unequally",
@@ -1077,7 +1116,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "The victim's race mattered in most studies, but not in all."
   },
   {
    "id": "death_penalty_is_just_retribution",
@@ -1092,7 +1132,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "We punish mostly for what people deserve, not for deterrence."
   },
   {
    "id": "death_penalty_is_right",
@@ -1128,7 +1169,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Of 558 spared death-row inmates, 7 killed again."
   },
   {
    "id": "deaths_from_treatable_depression_are_bad",
@@ -1163,7 +1205,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is helping someone die worse than letting them die?"
   },
   {
    "id": "designer_babies_is_bad",
@@ -1286,7 +1329,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Can staying silent count as a real choice?"
   },
   {
    "id": "downloading_illegally_is_right",
@@ -3051,7 +3095,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Does testing for disability say some lives are worth less?"
   },
   {
    "id": "ending_unbearable_suffering_is_good",
@@ -3076,7 +3121,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Does a right to life include a right to someone's body?"
   },
   {
    "id": "executing_innocents_is_bad",
@@ -3122,7 +3168,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Can being born harm you?"
   },
   {
    "id": "fair_representation_of_women_is_good",
@@ -3252,7 +3299,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Do we owe the state service for its protection?"
   },
   {
    "id": "free_access_to_culture_is_good",
@@ -3287,7 +3335,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is real freedom the freedom to say no to a bad job?"
   },
   {
    "id": "funding_addiction_is_bad",
@@ -3547,7 +3596,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is taxing your work like forced labour?"
   },
   {
    "id": "human_suffering_is_bad",
@@ -3717,7 +3767,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Should punishment pay back the crime or prevent the next one?"
   },
   {
    "id": "keeping_animals_in_zoos_is_right",
@@ -3795,7 +3846,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "In New Zealand, legal brothel workers felt less pressured."
   },
   {
    "id": "legal_sex_work_increases_trafficking",
@@ -3810,7 +3862,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Legal prostitution goes with more reported trafficking, data are weak."
   },
   {
    "id": "legal_sex_work_is_safer",
@@ -3825,7 +3878,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Repressive policing triples the risk of violence for sex workers."
   },
   {
    "id": "legal_sex_work_reduces_hiv",
@@ -3840,7 +3894,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "A model says a third of HIV infections could be avoided."
   },
   {
    "id": "legal_sex_work_respects_self_determination",
@@ -3855,7 +3910,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Some choose sex work freely, others are pushed into it."
   },
   {
    "id": "legal_sex_work_sells_sex",
@@ -3932,7 +3988,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Should everyone have the same, or just enough?"
   },
   {
    "id": "less_informed_decisions_is_bad",
@@ -4016,7 +4073,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "The same worker earns 2.7 times more in the US."
   },
   {
    "id": "limiting_immigration_eases_housing",
@@ -4031,7 +4089,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "In US cities, more immigrants meant higher rents."
   },
   {
    "id": "limiting_immigration_is_right",
@@ -4057,7 +4116,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "More diversity goes with a bit less trust between people."
   },
   {
    "id": "limiting_immigration_reduces_crime",
@@ -4072,7 +4132,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "More undocumented immigrants did not mean more violent crime."
   },
   {
    "id": "limiting_immigration_turns_away_refugees",
@@ -4087,7 +4148,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Two in three refugees stay in a neighbouring country."
   },
   {
    "id": "limiting_immigration_worsens_labour_shortage",
@@ -4102,7 +4164,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Immigrants made up 70% of Europe's workforce growth."
   },
   {
    "id": "loss_of_parents_freedom_is_bad",
@@ -4117,7 +4180,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is caring for others a loss of freedom?"
   },
   {
    "id": "loss_of_privacy_is_bad",
@@ -4240,7 +4304,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Fish react to injury much like animals in pain."
   },
   {
    "id": "meat_causes_climate_damage",
@@ -4255,7 +4320,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Beef protein causes about 60 times the emissions of peas."
   },
   {
    "id": "meat_gives_pleasure",
@@ -4270,7 +4336,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Taste is one of four reasons people give for eating meat."
   },
   {
    "id": "meat_has_health_risks",
@@ -4285,7 +4352,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "50 g of processed meat a day: 18% more bowel cancer."
   },
   {
    "id": "meat_is_natural",
@@ -4300,7 +4368,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Our ancestors ate meat 2.6 million years ago."
   },
   {
    "id": "meat_provides_nutrients",
@@ -4315,7 +4384,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Well-planned vegetarian diets cover all needs, plus vitamin B12."
   },
   {
    "id": "meddling_is_bad",
@@ -4473,7 +4543,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "May the law punish what harms only yourself?"
   },
   {
    "id": "not_hiring_on_merit_is_bad",
@@ -4584,7 +4655,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Opt-out countries have about a third as many living donors."
   },
   {
    "id": "opt_out_is_reciprocal",
@@ -4609,7 +4681,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "84% of Germans support donation, but only 44% wrote it down."
   },
   {
    "id": "opt_out_organ_donation_is_right",
@@ -4635,7 +4708,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "A quarter of Dutch adults are donors because they never answered."
   },
   {
    "id": "opt_out_saves_lives",
@@ -4650,7 +4724,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "More registered donors, but not clearly more organs donated."
   },
   {
    "id": "overrepresentation_explained_by_circumstances",
@@ -4680,7 +4755,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Do parents' rights exist for the parents or the children?"
   },
   {
    "id": "paying_people_who_choose_not_to_work_is_bad",
@@ -4695,7 +4771,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Should society feed the surfers?"
   },
   {
    "id": "people_get_what_they_deserve",
@@ -4747,7 +4824,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is citizenship a fair membership or a birth privilege?"
   },
   {
    "id": "pressure_on_vulnerable_people_is_bad",
@@ -4871,7 +4949,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Does receiving benefits oblige you to give?"
   },
   {
    "id": "rehabilitation_is_too_lenient",
@@ -5049,7 +5128,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Are you sovereign over your own body and life?"
   },
   {
    "id": "sex_is_pleasurable",
@@ -5102,7 +5182,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Students would pay to switch TikTok off for everyone."
   },
   {
    "id": "social_media_ban_helps_mental_health",
@@ -5117,7 +5198,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Researchers disagree on how much social media harms teens."
   },
   {
    "id": "social_media_ban_needs_age_checks",
@@ -5132,7 +5214,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Today's age checks collect much data or are easily tricked."
   },
   {
    "id": "social_media_ban_overrides_parents",
@@ -5157,7 +5240,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Almost half of US teens have been bullied online."
   },
   {
    "id": "social_media_ban_restricts_freedom",
@@ -5172,7 +5256,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "80% of teens say social media connects them to friends."
   },
   {
    "id": "some_acts_always_wrong",
@@ -5245,7 +5330,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Did we ever give the state the right to kill us?"
   },
   {
    "id": "state_paternalism_is_bad",
@@ -5354,7 +5440,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Do you deserve what your talent and luck bring in?"
   },
   {
    "id": "taking_family_wealth_is_bad",
@@ -5388,7 +5475,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "About 8% of household financial wealth sits in tax havens."
   },
   {
    "id": "taxes_fund_public_services",
@@ -5403,7 +5491,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "The US top 1% pays 40% of federal income tax."
   },
   {
    "id": "taxes_limit_political_power",
@@ -5418,7 +5507,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "US policy follows the rich more than average citizens."
   },
   {
    "id": "taxes_reduce_inequality",
@@ -5433,7 +5523,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Where top tax rates fell, the top 1% got richer."
   },
   {
    "id": "taxes_slow_growth",
@@ -5448,7 +5539,8 @@ window.WV_DATA = {
      "kind": "science"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Tax rises slow growth, but top tax cuts didn't speed it up."
   },
   {
    "id": "taxes_take_earned_money",
@@ -5682,7 +5774,8 @@ window.WV_DATA = {
      "kind": "philosophy"
     }
    ],
-   "human_reviewed": false
+   "human_reviewed": false,
+   "teaser": "Is work good for us beyond the money?"
   },
   {
    "id": "welfare_means_higher_taxes",
