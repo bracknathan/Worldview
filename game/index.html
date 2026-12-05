@@ -125,7 +125,7 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .rb small{position:absolute;top:58px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px Inter,sans-serif;color:var(--mut)}
 .rb:disabled{opacity:.35;cursor:default}
-.btns.noans [data-v]{visibility:hidden}
+.btns.noans [data-v]{visibility:hidden}.btns.first{visibility:hidden}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
@@ -313,6 +313,7 @@ const rest=pool.filter(c=>!seen.has(c)).sort((x,y)=>(x.type==="should"?0:tier(x)
 return [...trade,...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
+$("#btns").classList.remove("first");
 if(SP.end&&lean())unlean(false);
 if(spotOn()){renderSpot();return}
 $("#dprog").style.flex="";
@@ -396,7 +397,8 @@ return '<div class="stmt">Thanks for sharing your worldview.</div>'+(CO.cloud?hi
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
-$("#dprog").innerHTML="";DOTS=dotsHTML(5+nr,pos);
+$("#dprog").innerHTML="";DOTS=SP.step===0?"":dotsHTML(5+nr,pos); /* the very first card: no dots, no back button */
+$("#btns").classList.toggle("first",SP.step===0);
 
 if(!c.s){curId=c.id;$("#btns").classList.toggle("noans",("visible")!=="visible");
 if(c.type==="tradeoff"){renderMismatch(c);return}
