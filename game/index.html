@@ -621,7 +621,8 @@ f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+
 setTimeout(()=>{f.remove();delete A[id];A[id]=v;save();setWhy(id,v);layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
 else{if(el){el.style.transition="transform .28s ease-in,opacity .28s";el.style.transform="translateY(-30px) scale(.94)";el.style.opacity=0}
 setTimeout(()=>{delete A[id];A[id]=v;save();setWhy(id,v);busy=false;afterAnswer();refresh();layout(true)},260)}}
-document.querySelectorAll("#btns button[data-v]").forEach(b=>b.onclick=()=>{if(curId)answer(curId,b.dataset.v)});
+let pulledAt=0; /* the tap on the Swipe button must not land on the answer buttons that appear under the finger */
+document.querySelectorAll("#btns button[data-v]").forEach(b=>b.onclick=()=>{if(curId&&Date.now()-pulledAt>600)answer(curId,b.dataset.v)});
 /* ---------- modes ---------- */
 let mode="swipe";
 let returnTo=null;
@@ -662,7 +663,7 @@ document.addEventListener("touchstart",e=>{const t=e.touches[0];if(e.touches.len
 document.addEventListener("touchend",e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{capture:true,passive:true});
 document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")start(e.clientX,e.clientY,e.target)},true);
 document.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")end(e.clientX,e.clientY)},true);
-let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;pullGo()}});
+let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",e=>{if(p0!==null){p0=null;pulledAt=Date.now();e.preventDefault();pullGo()}});
 pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;pullGo()}})}
 /* ---------- sky ---------- */
 const sky=$("#sky");let sel=null,nav=[];
