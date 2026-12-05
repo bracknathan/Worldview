@@ -342,7 +342,7 @@ $("#skipIntro").onclick=()=>{if(mode!=="swipe")setMode("swipe");spotEnd()};
 let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
 function coach(){const el=$("#coach");let t=null,txt="",down=false;
-if(!lean()&&mode==="swipe"&&!CO.cloud){const ks=Object.keys(TOPICS).filter(k=>answered(k)),k=SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0];if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to explore your worldview"}}
+if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const ks=Object.keys(TOPICS).filter(k=>answered(k)),k=SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0];if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to explore your worldview"}}
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.swipe){t=$("#pull");txt="Tap here to swipe other topics";down=true}
 document.body.classList.toggle("coaching",!!t);
 if(!t){el.hidden=true;return}
@@ -352,10 +352,14 @@ el.style.left=cx+"px";if(down){el.style.top="";el.style.bottom=(innerHeight-r.to
 const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
-function unlean(fanfare){if(!lean())return;document.body.classList.remove("lean");
-if(!fanfare){layout(true);return}
+let filling=false;
+function unlean(fanfare){if(!lean())return;
+if(!fanfare){document.body.classList.remove("lean");layout(true);return}
 const k=ACTS[SP.act].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]');
-setTimeout(()=>{layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}coachSoon(1400)},500)}
+filling=true;layout(false);
+setTimeout(()=>document.body.classList.remove("lean"),900); /* 1. the clouds fade in, all still empty */
+setTimeout(()=>{filling=false;layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},2100); /* 2. the intro topic's cloud fills */
+setTimeout(coach,3900)} /* 3. the arrow: tap here to explore your worldview */
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
 if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
@@ -377,7 +381,7 @@ curId=null;$("#btns").style.visibility="hidden";
 stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
 const el=stage.querySelector(".card.top");
 el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
-if(a==="explore")spotEnd();else if(a==="sky"){const k=ACTS[SP.act].topic;spotEnd();setMode("sky");setTimeout(()=>select(k),600)}}});
+if(a==="explore")spotEnd();else if(a==="sky"){spotEnd();setMode("sky")}}});
 const big=el.querySelector(".sbig");if(big){const to=+big.dataset.n,t0=performance.now(),d=reduced()?0:900;const f=t=>{const k=d?1:Math.min(1,(t-t0)/d);big.textContent=Math.round(to*(1-(1-k)**3))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const w=el.querySelector(".ssplit b");if(w)requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.width=w.dataset.w+"%"));
 if(c.s==="done"){unlean(true);return}
@@ -480,7 +484,7 @@ const W=innerWidth,H=innerHeight,cl=[...sky.querySelectorAll(".cloud")],before=c
 const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip"))||150;
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
-if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()?12+14*Math.sqrt(n):7)}
+if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()&&!filling?12+14*Math.sqrt(n):7)}
 else if(sel&&k===sel){const m=Math.min(28,W*.035);x=W/2;y=(H+60)/2;w=W-2*m;h=H-60-m}
 else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
 else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
