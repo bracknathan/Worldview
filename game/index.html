@@ -607,8 +607,8 @@ const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
 const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
-let h='<h3>'+esc(ACTS[act].title)+'</h3>';
-h+='<div class="view">'+(view==="open"?'<span class="noview">No view yet</span>':esc(view==="right"?vc.text:vc.no_text))+'</div>';
+/* only the user's stance, not the act title they just tapped; with no answer yet, the title */
+let h=view==="open"?'<h3>'+esc(ACTS[act].title)+'</h3>':'<div class="view">'+esc(view==="right"?vc.text:vc.no_text)+'</div>';
 const sv=(DATA.surveys||{})[act];
 if(sv&&view!=="open"){const pc=Math.round(view==="right"?sv.yes:sv.no);
 h+='<button class="poll" data-poll="1" aria-expanded="false">'+(sv.kind==="vote"?'<b>'+pc+'%</b> voted this way':'<b>'+pc+'%</b> agree')+' <i>›</i></button><div class="psrc" hidden>'+(()=>{const o=svN(sv);return 'Yes '+o.y+'%'+(o.u?' · Undecided '+o.u+'%':'')+' · No '+o.n+'%<br>'+svSrc(sv)})()+'</div>'}
