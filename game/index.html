@@ -132,7 +132,7 @@ body.sky #deck{transform:scale(.12);opacity:0;pointer-events:none}
 #pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(180deg,#2a2a31,#121216);color:#f6f4ef;border:0;border-radius:99px;padding:10px 34px 15px;font:500 16px/1 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -14px rgba(22,22,26,.55);touch-action:none;min-height:auto;transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .45s}
 #pull:active{transform:translate(-50%,0) scale(.97)}
 #pull i{width:28px;height:3px;border-radius:3px;background:currentColor;opacity:.4}
-body.zoomed #pull{z-index:6}.cloud.sel .inner{padding-bottom:96px}body.swipe #pull{transform:translate(-50%,-30%) scale(1.8);opacity:0;pointer-events:none}
+body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scale(1.8);opacity:0;pointer-events:none}
 .ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
 .ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
@@ -540,10 +540,15 @@ if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(se
 $("#undo").onclick=undo;
 $("#home").onclick=()=>{if(!lean())setMode(mode==="swipe"?"sky":"swipe")};
 /* vertical swipes switch views: down opens the clouds, up goes back to swiping */
-{let g=null;document.addEventListener("pointerdown",e=>{g={x:e.clientX,y:e.clientY}},true);
-document.addEventListener("pointerup",e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;g=null;if(Math.abs(dy)<80||Math.abs(dy)<1.5*Math.abs(dx))return;
-if(dy>0&&mode==="swipe"&&!lean()&&!busy)setMode("sky")
-else if(dy<0&&mode==="sky"&&!sel)setMode("swipe")},true);
+{let g=null;/* vertical swipes switch views. Touch events, because iOS cancels pointer events once it starts scrolling */
+const start=(x,y,t)=>{const sc=t&&t.closest&&t.closest(".cloud.sel .inner");g={x,y,end:!sc||sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4}};
+const end=(x,y)=>{if(!g)return;const dx=x-g.x,dy=y-g.y,s=g;g=null;if(Math.abs(dy)<70||Math.abs(dy)<1.5*Math.abs(dx))return;
+if(dy>0&&mode==="swipe"&&!lean()&&!busy)setMode("sky");
+else if(dy<0&&mode==="sky"&&s.end)pullGo()};
+document.addEventListener("touchstart",e=>{const t=e.touches[0];if(e.touches.length===1)start(t.clientX,t.clientY,e.target);else g=null},{capture:true,passive:true});
+document.addEventListener("touchend",e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY)},{capture:true,passive:true});
+document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")start(e.clientX,e.clientY,e.target)},true);
+document.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")end(e.clientX,e.clientY)},true);
 let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;pullGo()}});
 pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;pullGo()}})}
 /* ---------- sky ---------- */
@@ -564,7 +569,7 @@ const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyVal
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
 if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()&&!filling?12+14*Math.sqrt(n):7)}
-else if(sel&&k===sel){const m=Math.min(28,W*.035);x=W/2;y=(H+60)/2;w=W-2*m;h=H-60-m}
+else if(sel&&k===sel){const m=Math.min(28,W*.035),B=92;/* leave room below for the Swipe button on the page background */x=W/2;w=W-2*m;h=H-60-B;y=60+h/2}
 else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
 else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
 c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
