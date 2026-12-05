@@ -240,6 +240,15 @@ body.guide #deck{pointer-events:none}
 #privacyBtn{position:fixed;right:max(5vw,18px);bottom:max(10px,env(safe-area-inset-bottom));z-index:6;background:none;border:0;padding:4px;min-height:auto;font-size:12px;color:var(--mut);opacity:0;pointer-events:none;transition:opacity .4s}
 body.sky:not(.zoomed) #privacyBtn{opacity:.8;pointer-events:auto}
 /* privacy note: plain text on the page colour, no box */
+#infoBtn{position:fixed;left:max(5vw,18px);bottom:max(10px,env(safe-area-inset-bottom));z-index:6;background:none;border:0;padding:4px;min-height:auto;font-size:12px;color:var(--mut);opacity:0;pointer-events:none;transition:opacity .4s}
+body.sky:not(.zoomed) #infoBtn{opacity:.8;pointer-events:auto}
+#info{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:24px;cursor:pointer}
+#info[hidden]{display:none}
+#info>div{max-width:420px;margin:max(40px,8vh) auto 40px}
+#info h2{font:400 30px/1.1 'Instrument Serif',serif;margin:0 0 14px}
+#info h3{font:400 22px/1.2 'Instrument Serif',serif;margin:22px 0 8px}
+#info p{font-size:15px;line-height:1.55;margin:0 0 12px}
+#info .pclose{font-size:12px;color:var(--mut);margin-top:22px}
 #privacy{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
 #privacy[hidden]{display:none}
 #privacy>div{max-width:420px}
@@ -259,7 +268,10 @@ body.sky:not(.zoomed) #privacyBtn{opacity:.8;pointer-events:auto}
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button class="rb" id="undo" aria-label="Back one card"><svg viewBox="0 0 24 24"><path d="M4.5 5.5v4.8h4.8"/><path d="M5.2 14.6a7.6 7.6 0 1 0 1.6-7.6L4.5 10.3"/></svg><small>Back</small></button><button class="rb" data-v="skip" aria-label="Undecided"><svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 18h.01"/></svg><small>Undecided</small></button><button class="rb" data-v="pass" aria-label="Not interested"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2 17.2 6.8"/></svg><small>Not interested</small></button></div>
 </div>
-<button id="privacyBtn" type="button">Privacy</button>
+<button id="infoBtn" type="button">Info</button><button id="privacyBtn" type="button">Privacy</button>
+<div id="info" role="dialog" aria-label="Info" hidden><div><h2>Worldview</h2><p>Record what you think about hard questions, see what others think, and explore the reasons.</p>
+<h3>How to play</h3><p>Swipe a card right for yes or left for no, or tap Undecided. Every answer adds to your clouds, one for each topic. Tap a cloud to see your views and the reasons behind them.</p><p>If your reasons point against your own answer, you'll see a mismatch. That isn't a mistake, just something to think about.</p>
+<h3>Three ways to test a view</h3><p>Does it match the facts? <i>What scientists say</i> shows the current research.</p><p>Does it fit with your other views? Mismatches show where your answers pull against each other.</p><p>Does it hold up with other people? <i>What others think</i> and the discussions let you compare and argue.</p><p>Philosophers call these the correspondence, coherence and pragmatist ideas of truth.</p><p class="pclose">Tap anywhere to close</p></div></div>
 <button id="pull" aria-label="Swipe new topic"><i></i><span id="pullt">Swipe new topic</span></button>
 <div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
 <script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */
@@ -394,11 +406,16 @@ function flow(act){const out=[];if(!act||A[act+"_is_right"]==="pass"||ARGS.some(
 ARGS.filter(a=>a.act===act).sort((x,y)=>order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
 if(askable(has))out.push(has);else if(ans(has.id)==="yes"){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.push(CARDS[vo.via])}});
 return [...new Set(out)]}
+const QS=new Set(); /* questions shown in this session: when you come back, reasons start again with their question */
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
 const score=c=>order[c.id]*interest(c.topic)*afterIntro(c.topic)*(early&&EASY.has(c.topic)?3:1);
-const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fl=[...(fv&&pool.includes(fv)?[fv]:[]),...flow(fa)].filter(c=>pool.includes(c)), /* the question itself comes before its reasons */seen=new Set([...trade,...fl]);
-const rest=pool.filter(c=>!seen.has(c)).sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
+const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fr=flow(fa).filter(c=>pool.includes(c)),fl=[...(fv&&(pool.includes(fv)||(fr.length&&!QS.has(fa)&&inDeck(fv)))?[fv]:[]),...fr], /* the question itself comes before its reasons */seen=new Set([...trade,...fl]);
+/* reasons never come alone: an act with open reasons is represented by its question, which comes first (again, if already answered) */
+const isR=c=>c.type!=="should"&&ARGS.some(a=>a.premises.includes(c.id)),back=[];
+for(const c of pool)if(!seen.has(c)&&isR(c))for(const a of ARGS)if(a.premises.includes(c.id)&&a.act!==fa){const v=CARDS[a.act+"_is_right"];
+if(v&&!back.includes(v)&&inDeck(v)&&(A[v.id]==="yes"||A[v.id]==="no"||A[v.id]==="skip")&&flow(a.act).some(x=>pool.includes(x)))back.push(v)}
+const rest=[...pool.filter(c=>!seen.has(c)&&!isR(c)),...back].sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
 return [...trade,...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
@@ -576,11 +593,11 @@ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 /* after a main question, outside the intro: a short card "Why do you think so?" before its reasons, like in the intro */
 let why=null;
 let whyK="why";
-const setWhy=(id,v)=>{const c=CARDS[id];if(!c||!SP.end||(deckTopic||"").startsWith("one:"))return;
+const setWhy=(id,v)=>{const c=CARDS[id];if(c&&c.type==="should")QS.add(c.p.act);if(!c||!SP.end||(deckTopic||"").startsWith("one:"))return;
 if(c.type==="should"){if((v==="yes"||v==="no")&&flow(c.p.act).length){why=c.p.act;whyK="why"}return}
 /* after the last reason of a question: a short card that mirrors your view (a mismatch card takes its place) */
 const fa=focusAct(),g=fa&&A[fa+"_is_right"];
-if(fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!flow(fa).length&&!actState(fa).mismatch){why=fa;whyK="view"}};
+if(fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!(()=>{const n=queue()[0];return n&&flow(fa).includes(n)})()&&!actState(fa).mismatch){why=fa;whyK="view"}};
 function viewText(act){const s=actState(act),vc=CARDS[act+"_is_right"],no=A[vc.id]==="no",b=(no?s.cons:s.pros).filter(x=>x.active)[0];
 const v=(no?vc.no_text:vc.text).replace(/\.$/,"");return b?v+", mainly because "+b.has.text[0].toLowerCase()+b.has.text.slice(1):v+"."}
 function whyNext(d){const el=stage.querySelector(".card.top");why=null;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+(d<0?-440:440)+"px) rotate("+(d<0?-18:18)+"deg)";el.style.opacity=0}setTimeout(renderDeck,280)}
@@ -598,9 +615,9 @@ if(el&&dir&&cloud&&!reduced()&&!lean()){const r=el.getBoundingClientRect(),t=clo
 f.classList.add("fly");Object.assign(f.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto",transform:"rotate("+dir*6+"deg)"});
 document.body.appendChild(f);el.style.visibility="hidden";f.offsetWidth;
 f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.05)";f.style.opacity=".15";
-setTimeout(()=>{f.remove();A[id]=v;save();setWhy(id,v);layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
+setTimeout(()=>{f.remove();delete A[id];A[id]=v;save();setWhy(id,v);layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
 else{if(el){el.style.transition="transform .28s ease-in,opacity .28s";el.style.transform="translateY(-30px) scale(.94)";el.style.opacity=0}
-setTimeout(()=>{A[id]=v;save();setWhy(id,v);busy=false;afterAnswer();refresh();layout(true)},260)}}
+setTimeout(()=>{delete A[id];A[id]=v;save();setWhy(id,v);busy=false;afterAnswer();refresh();layout(true)},260)}}
 document.querySelectorAll("#btns button[data-v]").forEach(b=>b.onclick=()=>{if(curId)answer(curId,b.dataset.v)});
 /* ---------- modes ---------- */
 let mode="swipe";
@@ -624,6 +641,7 @@ function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textCo
 function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
 function goBack(r){returnTo=r;setMode("sky")}
+$("#infoBtn").onclick=()=>{$("#info").hidden=false;$("#info").scrollTop=0};$("#info").onclick=()=>{$("#info").hidden=true};
 $("#privacyBtn").onclick=()=>{$("#privacy").hidden=false};$("#privacy").onclick=()=>{$("#privacy").hidden=true};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");HIST.length=0;topbar();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
@@ -727,7 +745,7 @@ const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
 /* short title, your full statement, and the answer buttons to change it any time */
-let h='<span class="kind">'+esc(ACTS[act].title)+'</span><div class="view">'+esc(gut==="no"?vc.no_text:vc.text)+'</div>'+ynHTML(vc.id,gut);
+let h='<span class="kind">'+esc(ACTS[act].title)+'</span><div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
 if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';

@@ -14,6 +14,7 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 - English, analytic, plain ("dummy-proof"), no LLM-style phrasing.
 - Every card must be self-contained: no "this", "it", or "the X" pointing to something outside the card.
 - Politically balanced: playable for left and right; the strongest reasons on both sides.
+- Phrase statements positively ("Ban social media for under-16s.", not "Don't ban ..."), so that No is never a double negative. Next to Yes/Undecided/No the positive statement is always shown; the negated stance sentence (`no_text`) only appears where there are no answer buttons (e.g. the "Your view" card or a mismatch).
 - Every card is a "Claim" or a "Value" in the data (logically important), but players never see these words anywhere. The swipe card shows only the statement and the progress dots, no topic or act title.
 
 ## Survey numbers
