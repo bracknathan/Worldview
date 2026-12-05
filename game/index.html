@@ -97,8 +97,8 @@ body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
 .ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
-#deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:top .7s cubic-bezier(.65,0,.25,1),transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
-body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
+#deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;transform-origin:50% calc(100% - 45px);display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:top .7s cubic-bezier(.65,0,.25,1),transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
+body.sky #deck{transform:scale(.12);opacity:0;pointer-events:none}
 .dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:center;gap:8px;align-items:center}
 .chipf{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px}
 .chipf button{min-height:24px;width:24px;padding:0;border:0;background:transparent}
@@ -129,9 +129,10 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
-#pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
-#pull i{width:30px;height:4px;border-radius:4px;background:currentColor;opacity:.5}
-body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+#pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(180deg,#2a2a31,#121216);color:#f6f4ef;border:0;border-radius:99px;padding:10px 34px 15px;font:500 16px/1 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -14px rgba(22,22,26,.55);touch-action:none;min-height:auto;transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .45s}
+#pull:active{transform:translate(-50%,0) scale(.97)}
+#pull i{width:28px;height:3px;border-radius:3px;background:currentColor;opacity:.4}
+body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}body.swipe #pull{transform:translate(-50%,-30%) scale(1.8);opacity:0;pointer-events:none}
 .ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
 .ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
@@ -238,7 +239,7 @@ body.guide #deck{pointer-events:none}
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button class="rb" id="undo" aria-label="Back one card"><svg viewBox="0 0 24 24"><path d="M4.5 5.5v4.8h4.8"/><path d="M5.2 14.6a7.6 7.6 0 1 0 1.6-7.6L4.5 10.3"/></svg><small>Back</small></button><button class="rb" data-v="skip" aria-label="Undecided"><svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 18h.01"/></svg><small>Undecided</small></button><button class="rb" data-v="pass" aria-label="Not interested"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2 17.2 6.8"/></svg><small>Not interested</small></button></div>
 </div>
-<button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
+<button id="pull" aria-label="Swipe new topic"><i></i>Swipe new topic</button>
 <div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
 <script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */
 (function(){var B="__BUILD__";if(B.indexOf("BUILD")>0||location.protocol==="file:")return;fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('var B="'+B+'"')<0){var k="wv_reload";if(sessionStorage.getItem(k)!==B){sessionStorage.setItem(k,B);location.reload()}}}).catch(function(){})})();</script>
@@ -384,7 +385,7 @@ const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>
 if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
-else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap Swipe to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
+else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
 document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil");
 if(!t){el.hidden=true;return}
 const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||(kind==="spot"&&cy>innerHeight*.55);
