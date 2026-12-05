@@ -713,7 +713,7 @@ const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id):"")+evSec(vc);
+h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
@@ -723,7 +723,7 @@ const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act
 const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
 const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
 h+=ynHTML(id,a);
-h+=(a==="yes"||a==="no"||a==="skip"?othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a,c.id):"")+evSec(c);
+h+=(a==="yes"||a==="no"||a==="skip"?othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a,c.id)+evSec(c):""); /* no info before your own answer */
 return h}
 const ynHTML=(id,a)=>'<div class="yn">'+[["yes","Yes"],["skip","Undecided"],["no","No"]].map(([v,l])=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+l+'</button>').join("")+'</div>';
 /* info sections: a title and a short teaser; a tap opens the details. Empty sections are left out */
