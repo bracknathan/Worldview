@@ -8,11 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, modern, quiet confidence; nothing explains, everything invites
-   IDEA: you swipe cards, and every answer feeds a small cloud of thoughts below the deck; tap it and it unfolds into your worldview
-   PICTURE: the swipe card is home; below it a little cluster of idea clouds that grows; unfolded, the clouds fill the screen
+   IDEA: you swipe cards, and every answer feeds a small cloud of thoughts above the deck; tap it and it unfolds into your worldview
+   PICTURE: the swipe card is home; above it a little cluster of idea clouds that grows; unfolded, the clouds fill the screen
    COLOUR/TYPE: warm paper white or graphite, pastel clouds per topic, ink accents; Instrument Serif + Inter
-   LAYOUT: fixed full-screen stage; mini cloud strip at the bottom in swipe mode, full cloud field in worldview mode */
-:root{color-scheme:light dark;--top:52px;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px}
+   LAYOUT: fixed full-screen stage; mini cloud strip on top in swipe mode (hidden until the intro topic is done), full cloud field in worldview mode */
+:root{color-scheme:light dark;--top:56px;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -24,8 +24,16 @@ button.ghost{background:transparent;border-color:transparent;color:var(--mut)}
 #top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px max(5vw,18px) 0;pointer-events:none}
 #top h1{font:400 26px/1 'Instrument Serif',serif;margin:0;pointer-events:auto;cursor:pointer}
 #stats{font-size:13px;color:#b2382c;transition:opacity .4s;cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:auto}
-#hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
+#hint{position:fixed;top:calc(var(--strip) - 8px);left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
 body.sky #hint{opacity:0}
+/* lean start: the worldview is hidden until the intro topic is done */
+body.lean #sky,body.lean #hint,body.lean #stats{opacity:0;pointer-events:none!important}
+body.lean #reset,body:not(.lean) #skipIntro{display:none}
+body.lean #sky .cloud{pointer-events:none}
+body.lean #deck{top:var(--top)}
+#sky{transition:opacity .8s}
+.cloud.reveal .blob{animation:reveal 1.6s ease-in-out 2}
+@keyframes reveal{50%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(255,255,255,.7),0 0 40px 10px color-mix(in srgb,var(--c2) 70%,transparent)}}
 #sky{position:fixed;inset:0;z-index:3;overflow:hidden}
 body.swipe #sky{pointer-events:none}
 body.swipe #sky .cloud{pointer-events:auto}
@@ -86,8 +94,8 @@ body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
 .ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
-#deck{position:fixed;left:0;right:0;top:var(--top);bottom:var(--strip);z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 18px 4px;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
-body.sky #deck{transform:translateY(-105%);opacity:0;pointer-events:none}
+#deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:top .7s cubic-bezier(.65,0,.25,1),transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
+body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:center;gap:8px;align-items:center}
 .chipf{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px}
 .chipf button{min-height:24px;width:24px;padding:0;border:0;background:transparent}
@@ -104,9 +112,9 @@ body.sky #deck{transform:translateY(-105%);opacity:0;pointer-events:none}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
-#pull{position:fixed;left:50%;top:var(--top);transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
+#pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
 #pull i{width:30px;height:4px;border-radius:4px;background:currentColor;opacity:.5}
-body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;pointer-events:none}
+body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 .ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
 .ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
@@ -174,7 +182,6 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;poi
 .spdots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
 .spdots i.cur{transform:scale(1.3)}
 .spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
-#spskip{min-height:30px;padding:2px 8px;font-size:13px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
 @media(max-width:600px){.pans{gap:10px}.chip p{font-size:15px}.lvl h3{font-size:30px}}
@@ -182,7 +189,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;poi
 </style>
 </head>
 <body class="swipe">
-<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
+<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
 <div id="deck" role="region" aria-label="Card deck">
@@ -190,7 +197,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;poi
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button data-v="no">No</button><button class="ink" data-v="yes">Yes</button><div class="sub"><button class="ghost" data-v="skip">Undecided</button><button class="ghost" data-v="pass">Not interested</button></div></div>
 </div>
-<button id="pull" aria-label="Back to swiping">Swipe<i></i></button>
+<button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
 <script src="data.js"></script>
 <script>
 {
@@ -257,19 +264,22 @@ const deckName=()=>deckTopic.startsWith("act:")?ACTS[deckTopic.slice(4)].title:T
 const EASY=new Set(["everyday","sex","animals","health","life"]);
 function interest(t){let y=0,s=0;for(const k in A){const c=CARDS[k];if(!c||c.topic!==t)continue;if(A[k]==="pass")s++;else if(A[k]!=="skip")y++}return Math.max(.05,(1+.3*y)/(1+4*s))}
 function focusAct(){if(deckTopic&&deckTopic.startsWith("act:"))return deckTopic.slice(4);
-const k=Object.keys(A).filter(k=>CARDS[k]&&CARDS[k].type==="should").pop();return k&&A[k]!=="pass"?CARDS[k].p.act:null}
+const k=Object.keys(A).filter(k=>CARDS[k]&&CARDS[k].type==="should").pop();return k&&A[k]!=="pass"&&!(SP.end&&CARDS[k].p.act===SP.act)?CARDS[k].p.act:null}
+/* right after the intro topic, other topics come first */
+const afterIntro=t=>SP.end&&SP.act&&ACTS[SP.act]&&t===ACTS[SP.act].topic&&Object.keys(A).length-(SP.n0||0)<15?.1:1;
 function flow(act){const out=[];if(!act||A[act+"_is_right"]==="pass"||ARGS.some(a=>a.act===act&&A[a.premises[0]]==="pass"))return out;
 ARGS.filter(a=>a.act===act).sort((x,y)=>order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
 if(askable(has))out.push(has);else if(ans(has.id)==="yes"){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.push(CARDS[vo.via])}});
 return [...new Set(out)]}
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
-const score=c=>order[c.id]*interest(c.topic)*(early&&EASY.has(c.topic)?3:1);
+const score=c=>order[c.id]*interest(c.topic)*afterIntro(c.topic)*(early&&EASY.has(c.topic)?3:1);
 const trade=pool.filter(c=>c.type==="tradeoff"),fl=flow(focusAct()).filter(c=>pool.includes(c)),seen=new Set([...trade,...fl]);
 const rest=pool.filter(c=>!seen.has(c)).sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
 return [...trade,...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
+if(SP.end&&lean())unlean(false);
 if(spotOn()){renderSpot();return}
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
@@ -308,20 +318,27 @@ if(SP.step===1)return CARDS[v];
 if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
 function spotNext(dir){if(busy)return;SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
-function spotEnd(){SP.end=true;saveSpot();renderDeck()}
+function spotEnd(){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
+$("#skipIntro").onclick=()=>{if(mode!=="swipe")setMode("swipe");spotEnd()};
+/* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
+const lean=()=>document.body.classList.contains("lean");
+function unlean(fanfare){if(!lean())return;document.body.classList.remove("lean");
+if(!fanfare){layout(true);return}
+const k=ACTS[SP.act].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]');
+setTimeout(()=>{layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},500)}
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
 if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
 +'<div class="ssplit"><b data-w="'+yes+'"></b></div><div class="slegend"><span>For '+yes+'%</span><span>Against '+(100-yes)+'%</span></div><div class="ssrc">'+esc(sv.question)+'. '+esc(sv.country)+', '+sv.year+'.</div>'+hint}
 if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give. Swipe right if you agree, left if you don’t.</p>'+hint;
-return '<div class="stmt">Thanks for sharing your worldview.</div><p class="ssub">Keep swiping to explore other topics.</p><div class="sacts"><button class="main" data-a="explore">Keep swiping</button></div>'}
+return '<div class="stmt">Thanks for sharing your worldview.</div><p class="ssub">Your answers now fill a cloud up there. Tap it any time to explore your worldview.</p><div class="sacts"><button class="main" data-a="sky">Explore my worldview</button><button data-a="explore">Explore other topics</button></div>'}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
 $("#dprog").style.flex="1";
-$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip this topic</button></div>';
-$("#spskip").onclick=spotEnd;
+$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'</div>';
+
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
 stage.innerHTML='<div class="card top"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
@@ -330,10 +347,10 @@ curId=null;$("#btns").style.visibility="hidden";
 stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
 const el=stage.querySelector(".card.top");
 el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
-if(a==="explore")spotEnd()}});
+if(a==="explore")spotEnd();else if(a==="sky"){const k=ACTS[SP.act].topic;spotEnd();setMode("sky");setTimeout(()=>select(k),600)}}});
 const big=el.querySelector(".sbig");if(big){const to=+big.dataset.n,t0=performance.now(),d=reduced()?0:900;const f=t=>{const k=d?1:Math.min(1,(t-t0)/d);big.textContent=Math.round(to*(1-(1-k)**3))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const w=el.querySelector(".ssplit b");if(w)requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.width=w.dataset.w+"%"));
-if(c.s==="done")return;
+if(c.s==="done"){unlean(true);return}
 let x0=null,dx=0,moved=false;
 el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;moved=false;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
@@ -387,7 +404,7 @@ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 function answer(id,v,forceDir){
 if(busy)return;busy=true;const el=stage.querySelector(".card.top"),dir=(v==="skip"||v==="pass")?0:(forceDir||(v==="yes"?1:-1));
 const cloud=sky.querySelector('.cloud[data-k="'+CARDS[id].topic+'"]');
-if(el&&dir&&cloud&&!reduced()){const r=el.getBoundingClientRect(),t=cloud.getBoundingClientRect(),f=el.cloneNode(true);
+if(el&&dir&&cloud&&!reduced()&&!lean()){const r=el.getBoundingClientRect(),t=cloud.getBoundingClientRect(),f=el.cloneNode(true);
 f.classList.add("fly");Object.assign(f.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto",transform:"rotate("+dir*6+"deg)"});
 document.body.appendChild(f);el.style.visibility="hidden";f.offsetWidth;
 f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.05)";f.style.opacity=".15";
@@ -404,14 +421,14 @@ mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classLi
 const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.display=returnTo?"":"none"};
 $("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.display="none";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
-A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
+A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
 if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(sel)select(null);setTimeout(go2,sel?500:0)}else{nav=[{t:"topic",k:t.topic}];go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]})}};
-$("#home").onclick=()=>setMode(mode==="swipe"?"sky":"swipe");
+$("#home").onclick=()=>{if(!lean())setMode(mode==="swipe"?"sky":"swipe")};
 {let y0=null;const d=$("#deck");d.addEventListener("pointerdown",e=>{if(e.target.closest(".card,button"))return;y0=e.clientY});
-d.addEventListener("pointerup",e=>{if(y0!==null&&y0-e.clientY>70)setMode("sky");y0=null});
+d.addEventListener("pointerup",e=>{if(y0!==null&&e.clientY-y0>70&&!lean())setMode("sky");y0=null});
 let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;setMode("swipe")}});
-pl.addEventListener("pointermove",e=>{if(p0!==null&&e.clientY-p0>30){p0=null;setMode("swipe")}})}
+pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;setMode("swipe")}})}
 /* ---------- sky ---------- */
 const sky=$("#sky");let sel=null,nav=[];
 const answered=k=>DATA.cards.filter(c=>c.topic===k&&(A[c.id]==="yes"||A[c.id]==="no")).length;
@@ -429,10 +446,10 @@ const W=innerWidth,H=innerHeight,cl=[...sky.querySelectorAll(".cloud")],before=c
 const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip"))||150;
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
-if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=H-strip+(i%2?28:0)+(strip-28)/2-10;w=h=Math.min(span/cl.length*1.6,n?12+14*Math.sqrt(n):7)}
+if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()?12+14*Math.sqrt(n):7)}
 else if(sel&&k===sel){const m=Math.min(28,W*.035);x=W/2;y=(H+60)/2;w=W-2*m;h=H-60-m}
 else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
-else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=150+(H-240)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
+else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
 c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
 c.classList.toggle("sel",k===sel);c.tabIndex=k===sel?-1:0});
 if(!animate||reduced())return;
@@ -540,6 +557,7 @@ if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key=
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(e.key in m)answer(q[0].id,m[e.key]);return}
 if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
 addEventListener("resize",()=>{layout(false);drawAG()});
+if(!SP.end)document.body.classList.add("lean");
 tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();
 }
 </script>
