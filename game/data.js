@@ -6391,8 +6391,7 @@ window.WV_DATA = {
    "year": 2026,
    "source": "Gallup, October 2026, 1,200 adults",
    "url": "https://news.gallup.com/poll/716483/death-penalty-support-drops-below-majority-level.aspx",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   },
   "assisted_dying": {
    "yes": 66,
@@ -6402,8 +6401,7 @@ window.WV_DATA = {
    "year": 2024,
    "source": "Gallup Values and Beliefs survey, May 2024, 512 adults (half sample)",
    "url": "https://news.gallup.com/poll/648215/americans-favor-legal-euthanasia.aspx",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   },
   "legalising_cannabis": {
    "yes": 55,
@@ -6413,8 +6411,7 @@ window.WV_DATA = {
    "year": 2026,
    "source": "Pew Research Center, January 2026, 8,512 adults",
    "url": "https://www.pewresearch.org/short-reads/2026/05/26/facts-about-marijuana/",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   },
   "basic_income": {
    "yes": 45,
@@ -6424,8 +6421,7 @@ window.WV_DATA = {
    "year": 2020,
    "source": "Pew Research Center, July/August 2020, 5,501 adults",
    "url": "https://www.pewresearch.org/short-reads/2020/08/19/more-americans-oppose-than-favor-the-government-providing-a-universal-basic-income-for-all-adult-citizens/",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   },
   "raising_taxes_on_rich": {
    "yes": 58,
@@ -6575,8 +6571,7 @@ window.WV_DATA = {
    "year": 2022,
    "source": "YouGov, November 2022, 2,000 adult citizens",
    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Morality.pdf",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   },
   "having_children": {
    "yes": 83.5,
@@ -6586,8 +6581,7 @@ window.WV_DATA = {
    "year": 2023,
    "source": "Federal Statistical Office (BFS), Families and Generations Survey 2023: first results (2024), chart G4",
    "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/32646267/master",
-   "kind": "survey",
-   "intro": true
+   "kind": "survey"
   }
  }
 };
