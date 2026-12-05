@@ -11,7 +11,7 @@ How the data, the logic checker and the game fit together.
 - `axioms.json`: game rules that hold for every player and are not cards (e.g. nothing is both right and wrong).
 - `taxonomy.json`: kind-of hierarchy (`Includes`). A value of a general kind carries over to every special kind.
 - `topics.json`: the clouds (topics) and the acts inside them.
-- `surveys.json`: real vote or survey results per act (yes %, no %, question, country, year, source, url). Shown in the act view as "x% agree"; tapping it shows the source. Only checked figures, never invented ones.
+- `surveys.json`: real opinion survey results per act (no popular votes) (yes %, no %, question, country, year, source, url). Shown in the act view as "x% agree"; tapping it shows the source. Only checked figures, never invented ones.
 
 ## Logic checker (`worldview_logic.py`)
 Uses the z3 SMT solver (`pip install z3-solver`).

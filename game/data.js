@@ -5086,75 +5086,155 @@ window.WV_DATA = {
   }
  },
  "surveys": {
-  "opt_out_organ_donation": {
-   "yes": 60.2,
-   "no": 39.8,
-   "question": "Popular vote on the amended Transplantation Act (opt-out organ donation)",
-   "country": "Switzerland",
-   "year": 2022,
-   "kind": "vote",
-   "source": "Swissvotes, vote of 15 May 2022",
-   "url": "https://swissvotes.ch/vote/656"
-  },
-  "banning_hate_speech": {
-   "yes": 63.1,
-   "no": 36.9,
-   "question": "Popular vote on extending the criminal ban on hate and discrimination to sexual orientation",
-   "country": "Switzerland",
-   "year": 2020,
-   "kind": "vote",
-   "source": "SRF, vote of 9 February 2020",
-   "url": "https://www.srf.ch/news/schweiz/abstimmungen-9-februar-2020/anti-diskriminierungs-gesetz/ja-zur-anti-diskriminierung-breiter-konsens-mit-klassischem-roestigraben"
-  },
-  "basic_income": {
-   "yes": 23.1,
-   "no": 76.9,
-   "question": "Popular vote on the initiative for an unconditional basic income",
-   "country": "Switzerland",
-   "year": 2016,
-   "kind": "vote",
-   "source": "SRF, vote of 5 June 2016",
-   "url": "https://www.srf.ch/news/schweiz/grundeinkommen-wuchtiges-nein-zum-bedingungslosen-grundeinkommen"
-  },
-  "mass_surveillance": {
-   "yes": 65.5,
-   "no": 34.5,
-   "question": "Popular vote on the Intelligence Service Act, which gave the intelligence service more surveillance powers",
-   "country": "Switzerland",
-   "year": 2016,
-   "kind": "vote",
-   "source": "SRF, vote of 25 September 2016",
-   "url": "https://www.srf.ch/news/schweiz/nachrichtendienst-gesetz-einmuetiges-ja-zum-neuen-nachrichtendienst-gesetz"
-  },
-  "limiting_immigration": {
-   "yes": 38.3,
-   "no": 61.7,
-   "question": "Popular vote on the initiative to limit immigration by ending free movement with the EU",
-   "country": "Switzerland",
-   "year": 2020,
-   "kind": "vote",
-   "source": "SRF, vote of 27 September 2020",
-   "url": "https://www.srf.ch/news/begrenzungsinitiative/begrenzungsinitiative-stimmvolk-lehnt-svp-initiative-klar-ab"
-  },
   "legal_abortion": {
-   "yes": 72.2,
-   "no": 27.8,
-   "question": "Popular vote on legal abortion in the first 12 weeks",
-   "country": "Switzerland",
-   "year": 2002,
-   "kind": "vote",
-   "source": "Wikipedia, 2002 Swiss referendums (citing Nohlen & St\u00f6ver 2010)",
-   "url": "https://en.wikipedia.org/wiki/2002_Swiss_referendums"
-  },
-  "death_penalty": {
-   "yes": 52,
-   "no": 39,
-   "question": "Is the death penalty morally acceptable or morally wrong?",
+   "yes": 60,
+   "no": 38,
+   "question": "Should abortion be legal in all or most cases, or illegal in all or most cases?",
    "country": "USA",
    "year": 2026,
-   "kind": "survey",
-   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
-   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+   "source": "Pew Research Center, January 2026, 8,512 adults",
+   "url": "https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-continue-to-say-abortion-should-be-legal-in-all-or-most-cases/",
+   "kind": "survey"
+  },
+  "death_penalty": {
+   "yes": 49,
+   "no": 45,
+   "question": "Are you in favor of the death penalty for a person convicted of murder?",
+   "country": "USA",
+   "year": 2026,
+   "source": "Gallup, October 2026, 1,200 adults",
+   "url": "https://news.gallup.com/poll/716483/death-penalty-support-drops-below-majority-level.aspx",
+   "kind": "survey"
+  },
+  "assisted_dying": {
+   "yes": 66,
+   "no": 30,
+   "question": "When a person has a disease that cannot be cured and is living in severe pain, should doctors be allowed by law to assist the patient to commit suicide if the patient requests it?",
+   "country": "USA",
+   "year": 2024,
+   "source": "Gallup Values and Beliefs survey, May 2024, 512 adults (half sample)",
+   "url": "https://news.gallup.com/poll/648215/americans-favor-legal-euthanasia.aspx",
+   "kind": "survey"
+  },
+  "legalising_cannabis": {
+   "yes": 55,
+   "no": 44,
+   "question": "Should marijuana be legal for medical and recreational use, legal only for medical use, or not legal? (No = 33% medical only + 11% not legal)",
+   "country": "USA",
+   "year": 2026,
+   "source": "Pew Research Center, January 2026, 8,512 adults",
+   "url": "https://www.pewresearch.org/short-reads/2026/05/26/facts-about-marijuana/",
+   "kind": "survey"
+  },
+  "basic_income": {
+   "yes": 45,
+   "no": 54,
+   "question": "Would you favor or oppose the federal government providing a guaranteed income, sometimes called a Universal Basic Income, of about $1,000 a month for all adult citizens, whether or not they work?",
+   "country": "USA",
+   "year": 2020,
+   "source": "Pew Research Center, July/August 2020, 5,501 adults",
+   "url": "https://www.pewresearch.org/short-reads/2020/08/19/more-americans-oppose-than-favor-the-government-providing-a-universal-basic-income-for-all-adult-citizens/",
+   "kind": "survey"
+  },
+  "raising_taxes_on_rich": {
+   "yes": 58,
+   "no": 40,
+   "question": "Should tax rates on household income over $400,000 be raised, lowered or kept the same? (No = 19% lowered + 21% kept the same)",
+   "country": "USA",
+   "year": 2025,
+   "source": "Pew Research Center, January/February 2025, 5,086 adults",
+   "url": "https://www.pewresearch.org/short-reads/2025/03/19/most-americans-continue-to-favor-raising-taxes-on-corporations-higher-income-households/",
+   "kind": "survey"
+  },
+  "limiting_immigration": {
+   "yes": 29,
+   "no": 31,
+   "question": "Should immigration be kept at its present level, increased or decreased? (Yes = decreased, No = increased; 35% present level)",
+   "country": "USA",
+   "year": 2026,
+   "source": "Gallup, June 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+   "kind": "survey"
+  },
+  "opening_borders": {
+   "yes": 31,
+   "no": 29,
+   "question": "Should immigration be kept at its present level, increased or decreased? (Yes = increased, No = decreased; 35% present level)",
+   "country": "USA",
+   "year": 2026,
+   "source": "Gallup, June 2026, 1,001 adults",
+   "url": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx",
+   "kind": "survey"
+  },
+  "banning_social_media_under_16": {
+   "yes": 84,
+   "no": 16,
+   "question": "Do you support a ban on social media platforms for children under 16? (translated from German)",
+   "country": "Switzerland",
+   "year": 2026,
+   "source": "Sotomo for AXA, Cybersorgen-Monitor 2026, February/March 2026, 1,490 adults",
+   "url": "https://www.axa.ch/doc/ao16u",
+   "kind": "survey"
+  },
+  "compulsory_service": {
+   "yes": 62,
+   "no": 31,
+   "question": "Should Germany introduce compulsory military service? (Yes = 18% for men only + 44% for men and women; translated from German)",
+   "country": "Germany",
+   "year": 2025,
+   "source": "Ipsos, July 2025, 1,000 eligible voters",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2025-07/Ipsos-PM_Wehrpflicht_2025-07-11_1.pdf",
+   "kind": "survey"
+  },
+  "compulsory_voting": {
+   "yes": 45,
+   "no": 42,
+   "question": "Would you support or oppose making it a legal requirement to vote in elections?",
+   "country": "UK",
+   "year": 2022,
+   "source": "YouGov, May 2022",
+   "url": "https://yougov.com/en-gb/articles/42471-britons-are-split-whether-they-would-support-compu",
+   "kind": "survey"
+  },
+  "voting_at_16": {
+   "yes": 32,
+   "no": 57,
+   "question": "Do you think 16 and 17 year olds should or should not be allowed to vote in UK elections?",
+   "country": "UK",
+   "year": 2025,
+   "source": "YouGov, 17 July 2025, 5,538 adults",
+   "url": "https://yougov.com/en-gb/daily-results/20250717-32a3f-2",
+   "kind": "survey"
+  },
+  "legalising_sex_work": {
+   "yes": 66,
+   "no": 22,
+   "question": "Should prostitution be legally treated largely like other services? (translated from German)",
+   "country": "Germany",
+   "year": 2015,
+   "source": "YouGov, August 2015, 1,294 adults",
+   "url": "https://yougov.com/de-de/artikel/13117-legale-prostitution-mehrheit-befurwortet-status-qu",
+   "kind": "survey"
+  },
+  "opt_out_organ_donation": {
+   "yes": 47,
+   "no": 38,
+   "question": "Should everyone count as an organ donor unless they have explicitly objected (opt-out system)? (translated from German)",
+   "country": "Germany",
+   "year": 2019,
+   "source": "YouGov for RND, May 2019, reported by \u00c4rzte Zeitung",
+   "url": "https://www.aerztezeitung.de/Politik/Fast-jeder-Zweite-fuer-Widerspruchsloesung-255867.html",
+   "kind": "survey"
+  },
+  "civil_disobedience_for_climate": {
+   "yes": 14,
+   "no": 81,
+   "question": "Is the approach of the climate group Last Generation, such as road blockades, right or wrong? (translated from German)",
+   "country": "Germany",
+   "year": 2022,
+   "source": "Civey for Augsburger Allgemeine, November 2022, about 5,000 adults, reported by Tagesspiegel",
+   "url": "https://www.tagesspiegel.de/politik/grosse-mehrheit-der-deutschen-sieht-proteste-der-letzten-generation-kritisch-8845189.html",
+   "kind": "survey"
   },
   "animal_testing_for_medicine": {
    "yes": 45,
@@ -5162,19 +5242,9 @@ window.WV_DATA = {
    "question": "Is medical testing on animals morally acceptable or morally wrong?",
    "country": "USA",
    "year": 2026,
-   "kind": "survey",
    "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
-   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
-  },
-  "assisted_dying": {
-   "yes": 49,
-   "no": 45,
-   "question": "Is doctor-assisted suicide morally acceptable or morally wrong?",
-   "country": "USA",
-   "year": 2026,
-   "kind": "survey",
-   "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
-   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx",
+   "kind": "survey"
   },
   "cheating_on_a_partner": {
    "yes": 7,
@@ -5182,9 +5252,9 @@ window.WV_DATA = {
    "question": "Is an extramarital affair morally acceptable or morally wrong?",
    "country": "USA",
    "year": 2026,
-   "kind": "survey",
    "source": "Gallup Values and Beliefs survey, May 2026, 1,001 adults",
-   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx"
+   "url": "https://news.gallup.com/poll/710981/moral-acceptability-falls-several-behaviors.aspx",
+   "kind": "survey"
   },
   "ai_deciding_about_people": {
    "yes": 7,
@@ -5192,9 +5262,9 @@ window.WV_DATA = {
    "question": "Do you favor or oppose employers using AI to make final hiring decisions?",
    "country": "USA",
    "year": 2022,
-   "kind": "survey",
    "source": "Pew Research Center, December 2022, 11,004 adults",
-   "url": "https://www.pewresearch.org/internet/2023/04/20/ai-in-hiring-and-evaluating-workers-what-americans-think/"
+   "url": "https://www.pewresearch.org/internet/2023/04/20/ai-in-hiring-and-evaluating-workers-what-americans-think/",
+   "kind": "survey"
   },
   "editing_embryos": {
    "yes": 30,
@@ -5202,9 +5272,9 @@ window.WV_DATA = {
    "question": "Is gene editing to greatly reduce a baby's risk of a serious disease a good idea or a bad idea? (39% not sure)",
    "country": "USA",
    "year": 2021,
-   "kind": "survey",
    "source": "Pew Research Center, November 2021",
-   "url": "https://www.pewresearch.org/internet/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/"
+   "url": "https://www.pewresearch.org/internet/2022/03/17/americans-are-closely-divided-over-editing-a-babys-genes-to-reduce-serious-health-risk/",
+   "kind": "survey"
   }
  }
 };

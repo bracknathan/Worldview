@@ -17,7 +17,10 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 - Shown to players only as "Claim" or "Value".
 
 ## Survey numbers
-- Only use a survey or popular vote that asks the act's question or a closely related one. A vote on a single policy from the same area does not count (e.g. a 13th pension payment is not "expanding the welfare state").
+- Only real opinion surveys (e.g. Sotomo, Gallup, Pew, YouGov, Ipsos, WVS, ESS) that ask the act's question or a closely related one.
+- No popular votes or referendum results: a vote decides a concrete bill, not the act's question.
+- No single-policy proxies from the same area (e.g. a 13th pension payment is not "expanding the welfare state").
+- If no fitting survey exists, the act gets no percentage.
 - Always give source, country and year; the player sees "x% ..." first and the source on tap.
 - Never invent or estimate numbers.
 
