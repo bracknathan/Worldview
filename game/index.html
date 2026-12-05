@@ -381,10 +381,10 @@ let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
 function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]};
-if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="Or swipe down. Your answers fill a cloud for each topic.";kind="strip"}}
+if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
-else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap Swipe to explore a new topic";sub="Or swipe up from anywhere.\nTap anywhere to continue";kind="veil"}
+else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap Swipe to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
 document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil");
 if(!t){el.hidden=true;return}
 const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||(kind==="spot"&&cy>innerHeight*.55);
