@@ -8,11 +8,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, modern, quiet confidence; nothing explains, everything invites
-   IDEA: you swipe cards, and every answer feeds a small cloud of thoughts above the deck; tap it and it unfolds into your worldview
-   PICTURE: the swipe card is home; above it a little cluster of idea clouds that grows; unfolded, the clouds fill the screen
+   IDEA: you swipe cards, and every answer feeds a small cloud of thoughts below the deck; tap it and it unfolds into your worldview
+   PICTURE: the swipe card is home; below it a little cluster of idea clouds that grows; unfolded, the clouds fill the screen
    COLOUR/TYPE: warm paper white or graphite, pastel clouds per topic, ink accents; Instrument Serif + Inter
-   LAYOUT: fixed full-screen stage; mini cloud strip on top in swipe mode, full cloud field in worldview mode */
-:root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px}
+   LAYOUT: fixed full-screen stage; mini cloud strip at the bottom in swipe mode, full cloud field in worldview mode */
+:root{color-scheme:light dark;--top:52px;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -24,7 +24,7 @@ button.ghost{background:transparent;border-color:transparent;color:var(--mut)}
 #top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px max(5vw,18px) 0;pointer-events:none}
 #top h1{font:400 26px/1 'Instrument Serif',serif;margin:0;pointer-events:auto;cursor:pointer}
 #stats{font-size:13px;color:#b2382c;transition:opacity .4s;cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:auto}
-#hint{position:fixed;top:calc(var(--strip) - 8px);left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
+#hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
 body.sky #hint{opacity:0}
 #sky{position:fixed;inset:0;z-index:3;overflow:hidden}
 body.swipe #sky{pointer-events:none}
@@ -86,12 +86,12 @@ body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
 .ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
-#deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
-body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
+#deck{position:fixed;left:0;right:0;top:var(--top);bottom:var(--strip);z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 18px 4px;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
+body.sky #deck{transform:translateY(-105%);opacity:0;pointer-events:none}
 .dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:space-between;align-items:center}
 .chipf{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px}
 .chipf button{min-height:24px;width:24px;padding:0;border:0;background:transparent}
-.stage{position:relative;width:100%;max-width:520px;flex:1;max-height:460px;min-height:260px;margin:8px 0 22px}
+.stage{position:relative;width:100%;max-width:520px;flex:1;max-height:460px;min-height:240px;margin:8px 0 16px}
 .card{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 26px;display:flex;flex-direction:column;box-shadow:0 24px 60px -20px rgba(20,20,40,.18);touch-action:none;user-select:none;-webkit-user-select:none}
 .card .kind{color:var(--mut);font-size:13px}
 .card.back{transform:translateY(12px) scale(.955);opacity:.6}
@@ -104,9 +104,9 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
-#pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
+#pull{position:fixed;left:50%;top:var(--top);transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 24px 10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);touch-action:none;min-height:auto;transition:transform .5s,opacity .4s}
 #pull i{width:30px;height:4px;border-radius:4px;background:currentColor;opacity:.5}
-body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;pointer-events:none}
 .ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
 .ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
@@ -150,7 +150,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .poll b{font-weight:600}.poll i{font-style:normal;color:rgba(22,22,26,.5)}
 .psrc{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin:-6px 0 14px;color:#16161a}
 .psrc a{color:inherit}
-/* daily spotlight: in-between cards sit in the deck, in a deep version of the topic colour */
+/* intro topic: in-between cards sit in the deck, in a deep version of the topic colour */
 .card.sl{background:radial-gradient(120% 90% at 10% 0%,color-mix(in srgb,var(--sc) 60%,#2a2266),transparent 65%),radial-gradient(90% 70% at 100% 100%,#15102f,transparent 70%),color-mix(in srgb,var(--sc) 38%,#231c5a);border-color:transparent;color:#fff;box-shadow:0 18px 44px -14px rgba(40,30,110,.45);gap:16px;justify-content:center}
 .card.sl .kind,.card.sl .ssub,.card.sl .shint,.card.sl .slegend,.card.sl .ssrc{color:rgba(255,255,255,.8)}
 .card.sl .stmt{margin:0}
@@ -188,7 +188,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button data-v="no">No</button><button class="ink" data-v="yes">Yes</button><div class="sub"><button class="ghost" data-v="skip">Undecided</button><button class="ghost" data-v="pass">Not interested</button></div></div>
 </div>
-<button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
+<button id="pull" aria-label="Back to swiping">Swipe<i></i></button>
 <script src="data.js"></script>
 <script>
 {
@@ -281,17 +281,16 @@ if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
 stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>').join("");
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
-/* ---------- daily spotlight ----------
-one act per day, picked at random among acts with real survey numbers.
+/* ---------- intro topic ----------
+the game starts with one act, picked at random among acts with survey numbers; afterwards free swiping.
 in-between cards (s) are tapped or swiped away; the verdict and the reasons are normal cards. */
 let curId=null;
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-function newSpot(){let o=null;try{o=JSON.parse(localStorage.getItem("wv_spot")||"null")}catch(e){}
-if(o&&o.date===today()&&ACTS[o.act])return o;
+function newSpot(){let o=null;try{o=JSON.parse(localStorage.getItem("wv_intro")||"null")}catch(e){}
+if(o&&(o.end||ACTS[o.act]))return o;
 const has=Object.keys(DATA.surveys||{}).filter(a=>ACTS[a]&&CARDS[a+"_is_right"]),fresh=has.filter(a=>!(a+"_is_right" in A)),pool=fresh.length?fresh:has;
-return pool.length?{date:today(),act:pool[Math.floor(Math.random()*pool.length)],step:0,end:false}:{date:today(),end:true}}
+return pool.length?{act:pool[Math.floor(Math.random()*pool.length)],step:0,end:false}:{end:true}}
 let SP=newSpot();
-const saveSpot=()=>{try{localStorage.setItem("wv_spot",JSON.stringify(SP))}catch(e){}};
+const saveSpot=()=>{try{localStorage.setItem("wv_intro",JSON.stringify(SP))}catch(e){}};
 const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
 function spotReasons(){return [...DATA.cards.filter(c=>c.type==="tradeoff"&&c.p.act===SP.act&&askable(c)),...flow(SP.act)]}
 /* progress dots: one per card of an act (verdict + asked reasons) */
@@ -309,27 +308,27 @@ return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
 function spotNext(dir){if(busy)return;SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){SP.end=true;saveSpot();renderDeck()}
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
-if(c.s==="intro")return '<span class="kind">Today’s spotlight · '+esc(TOPICS[ACTS[act].topic])+'</span><div class="stmt">Share your worldview.</div><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
+if(c.s==="intro")return '<span class="kind">'+esc(TOPICS[ACTS[act].topic])+'</span><div class="stmt">Share your worldview.</div><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
 +'<div class="ssplit"><b data-w="'+yes+'"></b></div><div class="slegend"><span>For '+yes+'%</span><span>Against '+(100-yes)+'%</span></div><div class="ssrc">'+esc(sv.question)+'. '+esc(sv.country)+', '+sv.year+'.</div>'+hint}
 if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give. Swipe right if you agree, left if you don’t.</p>'+hint;
-return '<span class="kind">Spotlight done</span><div class="stmt">Thanks for sharing your worldview.</div><div class="sacts"><button class="main" data-a="share">Share your thoughts with the community</button><button data-a="explore">Explore other topics</button></div><div class="slinks"><button data-a="soon">Read up: science</button><button data-a="soon">Read up: philosophy</button></div>'}
+return '<div class="stmt">Thanks for sharing your worldview.</div><p class="ssub">Keep swiping to explore other topics.</p><div class="sacts"><button class="main" data-a="explore">Keep swiping</button></div>'}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
 $("#dprog").style.flex="1";
-$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip daily spotlight</button></div>';
+$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip intro</button></div>';
 $("#spskip").onclick=spotEnd;
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
-stage.innerHTML='<div class="card top"><span class="kind">'+(SP.step===1?"Today’s spotlight":KIND[c.type])+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
+stage.innerHTML='<div class="card top"><span class="kind">'+(SP.step===1?esc(TOPICS[ACTS[SP.act].topic]):KIND[c.type])+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
 curId=null;$("#btns").style.visibility="hidden";
-stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Daily spotlight">'+spotBody(c)+'</div>';
+stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
 const el=stage.querySelector(".card.top");
 el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
-if(a==="explore")spotEnd();else b.textContent=a==="share"?"Comments are coming soon":"Coming soon"}});
+if(a==="explore")spotEnd()}});
 const big=el.querySelector(".sbig");if(big){const to=+big.dataset.n,t0=performance.now(),d=reduced()?0:900;const f=t=>{const k=d?1:Math.min(1,(t-t0)/d);big.textContent=Math.round(to*(1-(1-k)**3))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const w=el.querySelector(".ssplit b");if(w)requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.width=w.dataset.w+"%"));
 if(c.s==="done")return;
@@ -403,14 +402,14 @@ mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classLi
 const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.visibility=returnTo?"visible":"hidden"};
 $("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.visibility="hidden";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
-A={};save();try{localStorage.removeItem("wv_spot")}catch(e){}SP=newSpot();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
+A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
 if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(sel)select(null);setTimeout(go2,sel?500:0)}else{nav=[{t:"topic",k:t.topic}];go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]})}};
 $("#home").onclick=()=>setMode(mode==="swipe"?"sky":"swipe");
 {let y0=null;const d=$("#deck");d.addEventListener("pointerdown",e=>{if(e.target.closest(".card,button"))return;y0=e.clientY});
-d.addEventListener("pointerup",e=>{if(y0!==null&&e.clientY-y0>70)setMode("sky");y0=null});
+d.addEventListener("pointerup",e=>{if(y0!==null&&y0-e.clientY>70)setMode("sky");y0=null});
 let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;setMode("swipe")}});
-pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;setMode("swipe")}})}
+pl.addEventListener("pointermove",e=>{if(p0!==null&&e.clientY-p0>30){p0=null;setMode("swipe")}})}
 /* ---------- sky ---------- */
 const sky=$("#sky");let sel=null,nav=[];
 const answered=k=>DATA.cards.filter(c=>c.topic===k&&(A[c.id]==="yes"||A[c.id]==="no")).length;
@@ -428,10 +427,10 @@ const W=innerWidth,H=innerHeight,cl=[...sky.querySelectorAll(".cloud")],before=c
 const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip"))||150;
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
-if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n?12+14*Math.sqrt(n):7)}
+if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=H-strip+(i%2?28:0)+(strip-28)/2-10;w=h=Math.min(span/cl.length*1.6,n?12+14*Math.sqrt(n):7)}
 else if(sel&&k===sel){const m=Math.min(28,W*.035);x=W/2;y=(H+60)/2;w=W-2*m;h=H-60-m}
 else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
-else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
+else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=150+(H-240)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
 c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
 c.classList.toggle("sel",k===sel);c.tabIndex=k===sel?-1:0});
 if(!animate||reduced())return;
@@ -487,7 +486,7 @@ h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(sub||s.mi
 if(vals.length)h+='<button class="bub" data-go="values:'+k+'"><b>Values</b><span>What you find good or bad</span></button>';
 h+='</div><button class="ink" data-deck="'+k+'" style="margin-bottom:6px">Swipe cards about '+esc(TOPICS[k].toLowerCase())+'</button>';
 const pick=T[0]?{id:T[0].ids[0],note:T[0].text,tense:true}:(()=>{const c=DATA.cards.find(c=>c.topic===k&&A[c.id]==="yes");return c?{id:c.id,note:"You said yes to this."}:null})();
-h+='<div class="label">'+(pick&&pick.tense?"Worth a second look":"Spotlight")+'</div>';
+h+='<div class="label">'+(pick&&pick.tense?"Worth a second look":"Highlight")+'</div>';
 h+=pick?'<button class="hl" data-go="card:'+pick.id+'"><span class="kind'+(pick.tense?" tension":"")+'">'+esc(pick.note)+'</span><p>'+esc(CARDS[pick.id].text)+'</p></button>':'<div class="empty">Nothing answered here yet. Swipe a few cards and this cloud fills up.</div>';
 return h}
 function lvAct(act){
