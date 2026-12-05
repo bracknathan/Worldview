@@ -236,6 +236,9 @@ body.guide #deck{pointer-events:none}
 .cnone{font-size:14px;color:rgba(22,22,26,.55);margin:6px 0}
 .cform{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.cform textarea{flex:1;font:15px/1.4 Inter,sans-serif;color:#16161a;background:transparent;border:0;border-bottom:1px solid rgba(22,22,26,.25);border-radius:0;padding:6px 2px;resize:vertical}
 .cform textarea:focus{outline:none;border-bottom-color:#16161a}.cform button{min-height:36px;padding:4px 14px;font-size:13px;background:#16161a;color:#fff;border:0}
+/* small grey link at the very bottom of the cloud view only */
+#privacyBtn{position:fixed;right:max(5vw,18px);bottom:max(10px,env(safe-area-inset-bottom));z-index:6;background:none;border:0;padding:4px;min-height:auto;font-size:12px;color:var(--mut);opacity:0;pointer-events:none;transition:opacity .4s}
+body.sky:not(.zoomed) #privacyBtn{opacity:.8;pointer-events:auto}
 /* privacy note: plain text on the page colour, no box */
 #privacy{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
 #privacy[hidden]{display:none}
@@ -247,7 +250,7 @@ body.guide #deck{pointer-events:none}
 </style>
 </head>
 <body class="swipe">
-<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button><button class="ghost" id="privacyBtn" style="min-height:30px;padding:2px 8px;font-size:13px">Privacy</button></span></div>
+<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
 <div id="privacy" role="dialog" aria-label="Privacy" hidden><div><h2>Privacy</h2><p>Your answers are kept in this browser. They are also saved, without your name, in a database in Frankfurt (Supabase), so that we can see how people answer.</p><p>What is stored: a random ID for this browser, each card, your answer and the time. No name, no email, no login.</p><p>Comments you write are shown to all players, without your name.</p><p>To have your answers deleted, send this ID to the person who shared the game with you:<br><code id="pid">not saved yet</code></p><p class="pclose">Tap anywhere to close</p></div></div>
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
@@ -256,6 +259,7 @@ body.guide #deck{pointer-events:none}
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button class="rb" id="undo" aria-label="Back one card"><svg viewBox="0 0 24 24"><path d="M4.5 5.5v4.8h4.8"/><path d="M5.2 14.6a7.6 7.6 0 1 0 1.6-7.6L4.5 10.3"/></svg><small>Back</small></button><button class="rb" data-v="skip" aria-label="Undecided"><svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 18h.01"/></svg><small>Undecided</small></button><button class="rb" data-v="pass" aria-label="Not interested"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2 17.2 6.8"/></svg><small>Not interested</small></button></div>
 </div>
+<button id="privacyBtn" type="button">Privacy</button>
 <button id="pull" aria-label="Swipe new topic"><i></i><span id="pullt">Swipe new topic</span></button>
 <div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
 <script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */

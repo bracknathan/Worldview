@@ -12,7 +12,7 @@
 - **What is stored:** table `answers`, one row per change of an answer: user ID, card ID, answer (`yes`, `no`, `undecided`, `not_interested`, `cleared`), time, game build. View `latest_answers` gives the current answer per player and card. Schema: [`supabase/schema.sql`](../supabase/schema.sql).
 - **Security:** Row Level Security; a player can only insert and read their own rows. The publishable key in `game/index.html` is public by design. Never put the secret key or the database password in the repo.
 - **Offline first:** `localStorage` (`wv_answers`) stays the source of truth. Changes wait in `wv_outbox` and are sent when Supabase is reachable; if Supabase fails, the game works as before. `supabase-js` is served from `game/vendor/supabase.js` (v2, no CDN) and loaded after the game starts.
-- **Privacy note:** "Privacy" in the top bar explains what is stored (also that comments are public, without name) and shows the player's ID, so they can ask for deletion.
+- **Privacy note:** a small grey "Privacy" link at the bottom of the cloud view explains what is stored (also that comments are public, without name) and shows the player's ID, so they can ask for deletion.
 - **Comments:** table `comments`, per card (verdict and reason cards) a list of threads; a thread has `parent_id` null, a reply points to its thread. Shown in "What others think" below the survey bar. Everyone can read; players can only post and delete their own. Moderation: delete rows in the Table Editor.
 
 ### One-time setup in the Supabase dashboard
