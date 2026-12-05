@@ -228,10 +228,27 @@ body.guide #deck{pointer-events:none}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
 @media(max-width:600px){.pans{gap:10px}.chip p{font-size:15px}.lvl h3{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.drift{animation:none}.cloud.anim,.beam,.pan,#deck{transition:none}}
+/* comments inside "What others think": plain text, no boxes */
+.disc{margin-top:14px;color:#16161a}.disc .clabel{font-size:12px;font-weight:600;color:rgba(22,22,26,.55);margin-bottom:6px}
+.cthread{padding:10px 0;border-top:1px solid rgba(22,22,26,.08)}.cm p{margin:0;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.cmeta{font-size:12px;color:rgba(22,22,26,.5)}
+.creplies{margin:6px 0 0 16px}.creplies .cm{margin-top:8px}
+.creply{background:none;border:0;padding:0;min-height:auto;font-size:12px;color:rgba(22,22,26,.6);text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+.cnone{font-size:14px;color:rgba(22,22,26,.55);margin:6px 0}
+.cform{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.cform textarea{flex:1;font:15px/1.4 Inter,sans-serif;color:#16161a;background:transparent;border:0;border-bottom:1px solid rgba(22,22,26,.25);border-radius:0;padding:6px 2px;resize:vertical}
+.cform textarea:focus{outline:none;border-bottom-color:#16161a}.cform button{min-height:36px;padding:4px 14px;font-size:13px;background:#16161a;color:#fff;border:0}
+/* privacy note: plain text on the page colour, no box */
+#privacy{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
+#privacy[hidden]{display:none}
+#privacy>div{max-width:420px}
+#privacy h2{font:400 30px/1.1 'Instrument Serif',serif;margin:0 0 14px}
+#privacy p{font-size:15px;line-height:1.55;margin:0 0 12px}
+#privacy code{font:12px ui-monospace,monospace;color:var(--mut);word-break:break-all}
+#privacy .pclose{font-size:12px;color:var(--mut);margin-top:22px}
 </style>
 </head>
 <body class="swipe">
-<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
+<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button><button class="ghost" id="privacyBtn" style="min-height:30px;padding:2px 8px;font-size:13px">Privacy</button></span></div>
+<div id="privacy" role="dialog" aria-label="Privacy" hidden><div><h2>Privacy</h2><p>Your answers are kept in this browser. They are also saved, without your name, in a database in Frankfurt (Supabase), so that we can see how people answer.</p><p>What is stored: a random ID for this browser, each card, your answer and the time. No name, no email, no login.</p><p>Comments you write are shown to all players, without your name.</p><p>To have your answers deleted, send this ID to the person who shared the game with you:<br><code id="pid">not saved yet</code></p><p class="pclose">Tap anywhere to close</p></div></div>
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
 <div id="deck" role="region" aria-label="Card deck">
@@ -280,7 +297,50 @@ const PARENT={};for(const [g,subs] of Object.entries(TAX))subs.forEach(s=>PARENT
 const ancestors=f=>{const r=[];while(PARENT[f]){f=PARENT[f];r.push(f)}return r};
 /* ---------- state ---------- */
 let A={};try{A=JSON.parse(localStorage.getItem("wv_answers")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("wv_answers",JSON.stringify(A))}catch(e){}};
+const save=()=>{try{localStorage.setItem("wv_answers",JSON.stringify(A))}catch(e){}sync.queue()};
+/* ---------- sync to Supabase: localStorage stays primary; if Supabase fails, the game does not notice ----------
+   Every change of an answer is appended to the table "answers" (see docs/setup.md). Unsent rows wait in wv_outbox. */
+const sync=(()=>{const URL_="https://zxuuskqmsaufibywdvlg.supabase.co",KEY="sb_publishable_odYZ4GVGTf-N7wmCvdThug_9FaerN4w";
+const NAME={yes:"yes",no:"no",skip:"undecided",pass:"not_interested"};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let sent=get("wv_synced",{}),out=get("wv_outbox",[]),db=null,busy=false,timer=null,dead=false;
+function queue(){const now=new Date().toISOString();let n=0;
+for(const k of new Set([...Object.keys(A),...Object.keys(sent)])){const v=A[k]in NAME?NAME[A[k]]:"cleared";if((sent[k]||"cleared")===v)continue;
+out.push({card_id:k,answer:v,answered_at:now,build:"__BUILD__"});if(v==="cleared")delete sent[k];else sent[k]=v;n++}
+if(n){put("wv_synced",sent);put("wv_outbox",out)}clearTimeout(timer);timer=setTimeout(flush,1500)}
+async function session(){if(!db)throw new Error("offline");let{data:{session}}=await db.auth.getSession();
+if(!session){const r=await db.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+showId(session.user.id);return session}
+async function flush(){if(!db||busy||!out.length)return;busy=true;
+try{await session();
+while(out.length){const b=out.slice(0,200),{error}=await db.from("answers").insert(b);if(error)throw error;out=out.slice(b.length);put("wv_outbox",out)}}
+catch(e){console.warn("sync later:",e&&e.message||e)}finally{busy=false}}
+function showId(id){const el=document.getElementById("pid");if(el&&id)el.textContent=id}
+function start(){if(window.supabase)return ready();const s=document.createElement("script");s.src="vendor/supabase.js?v=__BUILD__";s.async=true;s.onload=ready;s.onerror=()=>{dead=true;comments.mount(document)};document.head.appendChild(s)}
+async function ready(){try{db=window.supabase.createClient(URL_,KEY,{auth:{storageKey:"wv_auth",persistSession:true,autoRefreshToken:true}});
+const{data:{session:se}}=await db.auth.getSession();if(se)showId(se.user.id);queue();flush();comments.mount(document)}catch(e){console.warn("sync off:",e&&e.message||e)}}
+addEventListener("online",flush);addEventListener("load",()=>setTimeout(start,800));
+return{queue,flush,session,db:()=>db,dead:()=>dead}})();
+/* ---------- comments: per card a list of threads, each with replies (table "comments") ---------- */
+const comments=(()=>{const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const box=(ph,btn,parent)=>'<form class="cform" data-parent="'+(parent||"")+'"><textarea rows="2" maxlength="2000" placeholder="'+ph+'"></textarea><button type="submit">'+btn+'</button></form>';
+async function load(el){try{await load1(el)}catch(e){el.innerHTML='<p class="cnone">Comments could not be loaded.</p>'}}
+async function load1(el){const cid=el.dataset.cid,db=sync.db(),tz=el.closest(".sec")&&el.closest(".sec").querySelector(".ccount");
+if(!db){el.innerHTML=sync.dead()?'<p class="cnone">Comments are not available offline.</p>':"";return}
+let me=null;try{const{data}=await db.auth.getSession();me=data.session&&data.session.user.id}catch(e){}
+const{data,error}=await db.from("comments").select("id,parent_id,user_id,body,created_at").eq("card_id",cid).order("created_at");
+if(error){el.innerHTML='<p class="cnone">Comments could not be loaded.</p>';return}
+const top=data.filter(c=>!c.parent_id),kids=id=>data.filter(c=>c.parent_id===id);
+const one=c=>'<div class="cm"><p>'+esc(c.body)+'</p><span class="cmeta">'+(c.user_id===me?"You · ":"")+ago(c.created_at)+'</span></div>';
+el.innerHTML='<div class="clabel">Comments</div>'+top.map(t=>{const k=kids(t.id);return '<div class="cthread">'+one(t)+'<div class="creplies">'+k.map(one).join("")+'<button class="creply" type="button">Reply</button><div hidden>'+box("Write a reply","Reply",t.id)+'</div></div></div>'}).join("")+(top.length?"":'<p class="cnone">No comments yet.</p>')+box("Start a new thread","Post");
+const n=data.length?data.length+(data.length===1?" comment":" comments"):"";if(tz)tz.textContent=tz.dataset.solo?(n||"No comments yet"):(n&&" · "+n);
+el.querySelectorAll(".creply").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.nextElementSibling;d.hidden=!d.hidden;if(!d.hidden)d.querySelector("textarea").focus()});
+el.querySelectorAll(".cform").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const ta=f.querySelector("textarea"),body=ta.value.trim(),b=f.querySelector("button");if(!body)return;b.disabled=true;
+try{await sync.session();const{error}=await sync.db().from("comments").insert({card_id:cid,parent_id:f.dataset.parent?+f.dataset.parent:null,body});if(error)throw error;await load(el)}
+catch(err){b.disabled=false;b.textContent="Try again";console.warn("comment:",err&&err.message||err)}})}
+function mount(root){(root||document).querySelectorAll(".disc[data-cid]").forEach(load)}
+return{mount}})();
 const ans=id=>id in A?A[id]:(CARDS[id]&&CARDS[id].trivial?"yes":undefined); /* trivial premises count as accepted unless answered */
 /* ---------- logic (mirrors worldview_logic.py) ---------- */
 function valueOf(f,pol){
@@ -538,6 +598,7 @@ function pullLabel(){const t=$("#pullt");if(!t)return;t.textContent=fromCard&&se
 function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;setMode("sky");setTimeout(()=>{select(k);fromCard={k,deck:d};nav=[{t:"topic",k},{t:"card",k:id}];renderInner(true);pullLabel()},450)}
 function goBack(r){returnTo=r;setMode("sky")}
+$("#privacyBtn").onclick=()=>{$("#privacy").hidden=false};$("#privacy").onclick=()=>{$("#privacy").hidden=true};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");HIST.length=0;topbar();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
@@ -621,6 +682,7 @@ inner.querySelector(".x").onclick=e=>{e.stopPropagation();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
+comments.mount(inner);
 inner.querySelectorAll(".sech").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
@@ -647,7 +709,7 @@ const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-h+=othersSec((DATA.surveys||{})[act],gut)+evSec(vc);
+h+=othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc);
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
@@ -657,13 +719,14 @@ const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act
 const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
 const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
 h+='<div class="yn">'+[["yes","Yes"],["no","No"],["skip","Undecided"]].map(([v,l])=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+l+'</button>').join("")+'</div>';
-h+=othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a)+evSec(c);
+h+=othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a,c.id)+evSec(c);
 return h}
 /* info sections: a title and a short teaser; a tap opens the details. Empty sections are left out */
 function secHTML(title,teaser,body){return '<div class="sec"><button class="sech" aria-expanded="false"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="secb" hidden>'+body+'</div></div>'}
-function othersSec(sv,gut){if(!sv)return "";const o=svN(sv),f=gut==="no",mine=gut==="yes"||gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];
-const tz=mine?'<b>'+A1[1]+'%</b> see it like you':'<b>'+o.y+'%</b> say yes';
-return secHTML("What others think",tz,'<div class="obar"><b style="width:'+A1[1]+'%"></b><i style="width:'+o.u+'%"></i><s style="width:'+A2[1]+'%"></s></div><div class="olg"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="osrc">'+svSrc(sv)+'</div>')}
+function othersSec(sv,gut,cid){const disc='<div class="disc" data-cid="'+esc(cid)+'"></div>';
+if(!sv)return secHTML("What others think",'<span class="ccount" data-solo="1">Comments</span>',disc);const o=svN(sv),f=gut==="no",mine=gut==="yes"||gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];
+const tz=(mine?'<b>'+A1[1]+'%</b> see it like you':'<b>'+o.y+'%</b> say yes')+'<span class="ccount"></span>';
+return secHTML("What others think",tz,'<div class="obar"><b style="width:'+A1[1]+'%"></b><i style="width:'+o.u+'%"></i><s style="width:'+A2[1]+'%"></s></div><div class="olg"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="osrc">'+svSrc(sv)+'</div>'+disc)}
 function evSec(c){const ev=(c&&c.evidence)||[];if(!ev.length)return "";
 const sm=(ev[0].summary||"").replace(/\s*\([^)]*\)/g,""),tz=c.teaser||((sm.match(/^.*?[.!?](\s|$)/)||[sm])[0].trim()); /* fallback: first sentence without citations */
 return secHTML(c.type==="claim"?"What scientists say":"What philosophers say",esc(tz),ev.map(e=>'<div class="ev">'+esc(e.summary||"")+'<br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""))}
