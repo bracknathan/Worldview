@@ -214,6 +214,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 #scrim.down{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 96%,transparent) 0,color-mix(in srgb,var(--bg) 90%,transparent) 26%,transparent 50%)}
 #coach .ct,#coach .cs{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 body.coaching #scrim{opacity:1}
+body.coaching.swipe #deck{opacity:0;pointer-events:none}body.coaching.sky #pull{z-index:9}
 #scrim.tapaway{pointer-events:auto;cursor:pointer}
 #coach svg{width:14px;height:36px;overflow:visible;color:var(--ink)}
 #coach.down svg{transform:scaleY(-1)}
@@ -239,7 +240,9 @@ body.guide #deck{pointer-events:none}
 </div>
 <button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
 <div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
-<script src="data.js"></script>
+<script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */
+(function(){var B="__BUILD__";if(B.indexOf("BUILD")>0||location.protocol==="file:")return;fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('var B="'+B+'"')<0){var k="wv_reload";if(sessionStorage.getItem(k)!==B){sessionStorage.setItem(k,B);location.reload()}}}).catch(function(){})})();</script>
+<script src="data.js?v=__BUILD__"></script>
 <script>
 {
 const DATA=window.WV_DATA,CARDS={},ARGS=DATA.arguments,TAX=DATA.taxonomy,TOPICS=DATA.topics.topics,ACTS=DATA.topics.acts;
@@ -571,11 +574,11 @@ if(c){const [x3,y3]=pt(d,"r"),[x4,y4]=pt(c,"l");h+='<path d="M'+x3+' '+y3+' C'+(
 sv.innerHTML=h})}
 /* ---------- levels inside a cloud ---------- */
 const ansTag=id=>{const a=ans(id);if(a!=="yes"&&a!=="no")return"";return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
-const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="values"?"Good and bad":"Card";
+const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:"Card";
 function renderInner(swap){
 const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
 let h='<div class="crumbs"><button data-back="1" aria-label="Back">←</button><span class="ctitle">'+esc(TOPICS[sel]||"")+'</span><button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
-if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else if(cur.t==="values")h+=lvValues(cur.k);else h+=lvCard(cur.k);
+if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else h+=lvCard(cur.k);
 inner.innerHTML=h+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
@@ -590,7 +593,7 @@ function lvTopic(k){
 const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"),T=tensions().filter(t=>t.topic===k);
 let h='<div class="bubbles">';
 for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
-h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(sub||s.mismatch?'<span>'+esc(sub)+(s.mismatch?' · <span class="tension">mismatch</span>':'')+'</span>':'')+'</button>'}
+h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(s.mismatch?'<span><span class="tension">mismatch</span></span>':'')+'</button>'}
 h+='</div><button class="ink" data-deck="'+k+'" style="margin-bottom:6px">Swipe cards about '+esc(TOPICS[k].toLowerCase())+'</button>';
 return h}
 function lvAct(act){
@@ -613,14 +616,6 @@ if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mis
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
 h+='<button class="ink" data-deck="act:'+act+'" style="margin-top:18px">Explore reasons</button>';
 return h}
-function lvValues(k){
-const vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"&&(A[c.id]==="yes"||A[c.id]==="no")),T=tensions();
-const depth=c=>ancestors(c.p.f).length;
-const sorted=[...vals].sort((a,b)=>(ancestors(a.p.f).concat(a.p.f).join("/")).localeCompare(ancestors(b.p.f).concat(b.p.f).join("/")));
-let h='<h3>Good and bad</h3>';
-if(sorted.length)h+='<div class="rows">'+sorted.map(c=>{const d=Math.min(2,depth(c)),t=T.some(x=>x.ids.includes(c.id));return '<button class="row'+(d===1?" ind":d===2?" ind2":"")+(t?" tense":"")+'" data-go="card:'+c.id+'"><span>'+esc(c.text)+'</span>'+ansTag(c.id)+'</button>'}).join("")+'</div>';
-else h+='<p class="sub">You haven’t weighed in on any values here yet.</p>';
-return h+'<button class="ink" data-deck="'+k+'" style="margin-top:18px">Explore values</button>'}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
 let h='<div class="stmt">'+esc(c.text)+'</div>';
