@@ -24,10 +24,8 @@ button.ghost{background:transparent;border-color:transparent;color:var(--mut)}
 #top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px max(5vw,18px) 0;pointer-events:none}
 #top h1{font:400 26px/1 'Instrument Serif',serif;margin:0;pointer-events:auto;cursor:pointer}
 /* while swiping, an undo button takes the title's place */
-#undo{display:none;pointer-events:auto;min-height:40px;width:40px;padding:0;align-items:center;justify-content:center;background:transparent;border-color:var(--line);color:var(--ink);margin:-8px 0}
-#undo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#undo:disabled{opacity:.3;cursor:default}
-body.undoable #undo{display:inline-flex}body.undoable #home{display:none}
+
+
 #stats{font-size:13px;color:#b2382c;transition:opacity .4s;cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;min-height:auto}
 #hint{position:fixed;top:calc(var(--strip) - 8px);left:0;right:0;text-align:center;font-size:12px;color:var(--mut);z-index:4;pointer-events:none;transition:opacity .4s}
 body.sky #hint{opacity:0}
@@ -122,8 +120,12 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .swy .no svg{transform:scaleX(-1)}
 .card.back .swy{visibility:hidden}
 
-.btns{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btns button{min-height:42px;font-size:14px;color:var(--mut)}
+.btns{width:100%;max-width:520px;display:flex;justify-content:center;gap:28px}
+.rb{position:relative;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--card);border-color:var(--line);box-shadow:0 8px 20px -12px rgba(20,20,40,.35);margin-bottom:18px}
+.rb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rb small{position:absolute;top:58px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 11px Inter,sans-serif;color:var(--mut)}
+.rb:disabled{opacity:.35;cursor:default}
+.btns.noans [data-v]{visibility:hidden}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
@@ -196,6 +198,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .spdots i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut);opacity:.6}
 .spdots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
 .spdots i.cur{transform:scale(1.3)}
+.card .spdots{position:absolute;top:13px;left:0;right:0;gap:5px;pointer-events:none}.card .spdots i{width:6px;height:6px;border-width:1.2px}.card.sl .spdots i{border-color:rgba(255,255,255,.7)}.card.sl .spdots i.on{background:#fff;border-color:#fff}
 .spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
 /* first-run guidance: a small card plus the same fine curved arrow as on the swipe card */
@@ -219,13 +222,13 @@ body.guide #deck{opacity:.25;pointer-events:none;transition:opacity .5s}
 </style>
 </head>
 <body class="swipe">
-<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><button id="undo" aria-label="Back one card" title="Back one card"><svg viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 14.5A8 8 0 1 0 6.3 6.6L4 10"/></svg></button><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
+<div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
 <div id="deck" role="region" aria-label="Card deck">
 <div class="dtop"><button class="ghost" id="deckBack" style="min-height:30px;padding:2px 10px;font-size:14px;display:none">← Back</button><span id="dprog"></span></div>
 <div class="stage" id="stage"></div>
-<div class="btns" id="btns"><button data-v="skip">Undecided</button><button data-v="pass">Not interested</button></div>
+<div class="btns" id="btns"><button class="rb" id="undo" aria-label="Back one card"><svg viewBox="0 0 24 24"><path d="M4.5 5.5v4.8h4.8"/><path d="M5.2 14.6a7.6 7.6 0 1 0 1.6-7.6L4.5 10.3"/></svg><small>Back</small></button><button class="rb" data-v="skip" aria-label="Undecided"><svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 18h.01"/></svg><small>Undecided</small></button><button class="rb" data-v="pass" aria-label="Not interested"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2 17.2 6.8"/></svg><small>Not interested</small></button></div>
 </div>
 <button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
 <div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
@@ -234,7 +237,7 @@ body.guide #deck{opacity:.25;pointer-events:none;transition:opacity .5s}
 {
 const DATA=window.WV_DATA,CARDS={},ARGS=DATA.arguments,TAX=DATA.taxonomy,TOPICS=DATA.topics.topics,ACTS=DATA.topics.acts;
 DATA.cards.forEach(c=>CARDS[c.id]=c);
-const KIND={claim:"Claim",value:"Value",tradeoff:"Value",should:"Value"};
+/* "Claim"/"Value" (card.type) is only in the data, never shown to players */
 const PAL={core:["#f6d5e5","#c9c6ff","#ffe9d1"],animals:["#ffe0cc","#ffb8b0","#fff1c9"],nature:["#dff3e8","#bfe3ff","#f4f0c8"],climate:["#d6ecff","#b9c7ff","#d9fbf1"],econ:["#efe2ff","#ffc6e3","#dcd8ff"],sex:["#ffd6e0","#ffb3c7","#ffe8d6"],everyday:["#fde7c8","#f9c9b6","#fff3da"],tech:["#d9e2ff","#c2d0ff","#e6f5ff"],justice:["#e6e1f7","#cfc6f2","#f2ecff"],health:["#d7f3ec","#b5e8dc","#ecfbf6"],life:["#f2dfe6","#e6c3d2","#fbeef2"],mind:["#ece9e2","#d8d3c8","#f7f4ee"],politics:["#fff0cf","#ffcfa8","#ffe4f0"],migration:["#e3f7d9","#cdeffa","#fbe6d5"]};
 const SLOT={core:[14,10],mind:[42,6],everyday:[72,10],sex:[90,30],animals:[30,30],climate:[60,32],nature:[12,48],tech:[44,52],health:[78,54],life:[20,72],justice:[52,76],politics:[86,78],econ:[18,94],migration:[60,96]};
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -285,7 +288,7 @@ return out}
 /* ---------- deck ---------- */
 const order={};DATA.cards.forEach(c=>order[c.id]=Math.random());
 const tier=c=>c.type==="tradeoff"?0:(c.type==="claim"||c.type==="should")?1:2;
-function askable(c){if(c.id in A||c.trivial)return false;if(c.type!=="tradeoff")return true;
+function askable(c){if(c.id in A||c.trivial||c.type==="tradeoff")return false;return true;
 const s=actState(c.p.act),f=x=>[...s.pros,...s.cons].find(y=>y.f===x);const a=f(c.p.a),b=f(c.p.b);return !!(a&&b&&a.active&&b.active)}
 let deckTopic=null;
 const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);if(!v.trivial)ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
@@ -317,13 +320,13 @@ const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
 const chip=deckTopic?'<span class="chipf">'+esc(deckName())+'<button aria-label="All topics" id="clearTopic">×</button></span>':"";
-if(act){const rd=reasonsDone(act),n=1+rd+flow(act).length;$("#dprog").style.flex="1";$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(n,c.type==="should"?0:1+rd)+chip+'</div>'}else $("#dprog").innerHTML=chip}
+DOTS=act?dotsHTML(1+reasonsDone(act)+flow(act).length,c.type==="should"?0:1+reasonsDone(act)):"";$("#dprog").innerHTML=chip}
 if(deckTopic)$("#clearTopic").onclick=()=>{deckTopic=null;renderDeck()};
-$("#btns").style.visibility=q.length?"visible":"hidden";
+$("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
-stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'"><span class="kind">'+esc(top?label:"")+'</span><div class="stmt">'+esc(c.text)+'</div>'+(top?teachHTML():"")+SWY+'</div>'}).join("");
+stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS:"")+'<span class="kind">'+esc(top?label:"")+'</span><div class="stmt">'+esc(c.text)+'</div>'+(top?teachHTML():"")+SWY+'</div>'}).join("");
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- intro topic ----------
 the game starts with one act, picked at random among acts with survey numbers; afterwards free swiping.
@@ -336,9 +339,11 @@ return pool.length?{act:pool[Math.floor(Math.random()*pool.length)],step:0,end:f
 let SP=newSpot();
 const saveSpot=()=>{try{localStorage.setItem("wv_intro",JSON.stringify(SP))}catch(e){}};
 const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
-function spotReasons(){return [...DATA.cards.filter(c=>c.type==="tradeoff"&&c.p.act===SP.act&&askable(c)),...flow(SP.act)]}
+function spotReasons(){return flow(SP.act)}
 /* progress dots: one per card of an act (verdict + asked reasons) */
 function reasonsDone(act){const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>a.premises.forEach(id=>{if(!CARDS[id].trivial&&id in A)ids.add(id)}));return ids.size}
+/* progress dots sit at the top of the card */
+let DOTS="";
 const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
 /* steps: 0 intro, 1 verdict, 2 percentage, 3 reasons intro, 4 reasons, 5 done */
 function spotCard(){const v=SP.act+"_is_right";
@@ -358,7 +363,7 @@ function snap(){HIST.push({A:JSON.stringify(A),SP:JSON.stringify(SP)});if(HIST.l
 function undo(){const h=HIST.pop();if(!h||busy)return;A=JSON.parse(h.A);save();SP=JSON.parse(h.SP);saveSpot();
 document.body.classList.toggle("lean",!SP.end&&SP.step<5);document.body.classList.remove("guide");seenT.clear();tensions().forEach(t=>seenT.add(tkey(t)));
 $("#coach").hidden=true;refresh();layout(false);renderDeck();topbar()}
-function topbar(){document.body.classList.toggle("undoable",mode==="swipe"&&HIST.length>0)}
+function topbar(){$("#undo").disabled=!HIST.length}
 /* first-run hints: tap a cloud to explore, then tap Swipe to go back to other topics */
 let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
@@ -391,15 +396,14 @@ return '<div class="stmt">Thanks for sharing your worldview.</div>'+(CO.cloud?hi
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
-$("#dprog").style.flex="1";
-$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'</div>';
+$("#dprog").innerHTML="";DOTS=dotsHTML(5+nr,pos);
 
-if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
+if(!c.s){curId=c.id;$("#btns").classList.toggle("noans",("visible")!=="visible");
 if(c.type==="tradeoff"){renderMismatch(c);return}
-stage.innerHTML='<div class="card top'+teachCls()+'"><span class="kind"></span><div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY+'</div>';
+stage.innerHTML='<div class="card top'+teachCls()+'">'+DOTS+'<span class="kind"></span><div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY+'</div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
-curId=null;$("#btns").style.visibility="hidden";
-stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
+curId=null;$("#btns").classList.toggle("noans",("hidden")!=="visible");
+stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+DOTS+spotBody(c)+'</div>';
 const el=stage.querySelector(".card.top");
 el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
 if(a==="explore")spotEnd();else if(a==="sky"){spotEnd();setMode("sky")}}});
@@ -428,11 +432,11 @@ for(const x of mine)if(x.active)for(const y of theirs)if(y.active){const c=DATA.
 if(c&&(A[c.id]==="yes"||A[c.id]==="no")){const want=c.p.a===x.f?"yes":"no";if(A[c.id]!==want)explore.push({id:c.id,v:want,text:"“"+featText(t.act,x.f)+"” weighs more than “"+featText(t.act,y.f)+"”"})}}
 const uniq=l=>l.filter((o,i)=>l.findIndex(p=>p.id===o.id)===i);return{change:uniq(change),explore:uniq(explore)}}
 function showGotcha(t,view){
-$("#btns").style.visibility="hidden";
+$("#btns").classList.toggle("noans",("hidden")!=="visible");
 const o=gotchaOptions(t),txt=x=>x.text||CARDS[x.id].text;
 let body;
 if(view==="change")body='<p class="gsub">Tap the answer you want to change.</p>'+o.change.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(x.label||(x.v==="yes"?"Now I agree":"I no longer agree"))+'</small>'+esc(txt(x))+'</button>').join("")+'<button class="ghost" data-back="1">Back</button>';
-else if(view==="explore")body=(o.explore.length?'<p class="gsub">Reasons for your view you haven’t accepted yet. Tap one if you agree.</p>'+o.explore.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(CARDS[x.id].type==="tradeoff"?"Weigh again":KIND[CARDS[x.id].type])+'</small>'+esc(txt(x))+'</button>').join(""):'<p class="gsub">We don’t have another reason for this view yet. New cards are on their way.</p>')+'<button class="ghost" data-back="1">Back</button>';
+else if(view==="explore")body=(o.explore.length?'<p class="gsub">Reasons for your view you haven’t accepted yet. Tap one if you agree.</p>'+o.explore.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(CARDS[x.id].type==="tradeoff"?"Weigh again":"Reason")+'</small>'+esc(txt(x))+'</button>').join(""):'<p class="gsub">We don’t have another reason for this view yet. New cards are on their way.</p>')+'<button class="ghost" data-back="1">Back</button>';
 else body='<button data-view="change">Change your mind</button>'+(t.act?'<button data-view="explore">Find a reason that supports your view</button>':'')+'<button class="main" data-keep="1">I can live with that</button>';
 stage.innerHTML='<div class="card top gc'+(view?"":" pop")+'" role="alertdialog" aria-label="Mismatch"><h2>It’s a mismatch!</h2><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+body+'</div></div>';
 stage.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showGotcha(t,b.dataset.view));
@@ -443,7 +447,7 @@ function featText(act,f){const c=DATA.cards.find(c=>c.p.k==="has"&&c.p.act===act
 function renderMismatch(c){
 const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
 const pick=f=>c.p.a===f?"yes":"no";
-$("#btns").style.visibility="hidden";
+$("#btns").classList.toggle("noans",("hidden")!=="visible");
 stage.innerHTML='<div class="card top mm" role="group" aria-label="Weighing"><h2>Which weighs more?</h2><p class="mmsub">Two of your reasons pull in opposite directions on '+esc(ACTS[act].title.toLowerCase())+'. Tap or swipe towards the one that weighs more for you.</p><div class="mmopts"><button class="opt" data-f="'+L+'"><small>\u2190 '+esc(cap(words(L)))+'</small><p>'+esc(featText(act,L))+'</p></button><button class="opt" data-f="'+R+'"><small>'+esc(cap(words(R)))+' \u2192</small><p>'+esc(featText(act,R))+'</p></button></div><div class="mmfoot"><span>Which matters more to you?</span><button class="ghost" id="mmskip">Can\u2019t decide</button></div></div>';
 const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
 opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
@@ -531,10 +535,10 @@ const st=a=>a==="yes"?"":a==="no"?"no":"open";
 const node=(id,label,cls,extra)=>'<button class="agn '+cls+(id===focus?" focus":"")+'" data-go="card:'+id+'"><small>'+label+(extra||"")+'</small>'+esc(CARDS[id].text)+'</button>';
 let h='<div class="ag" data-act="'+act+'"><svg></svg>';
 rows.forEach(({x,st:side},i)=>{const vid=x.vo.inherited?x.val.id:(x.vo.via||x.val.id),vst=x.vo.v===true?"":x.vo.v===false?"no":"open";
-h+='<div class="agp" style="grid-row:'+(i+1)+'" data-row="'+i+'">'+node(x.has.id,KIND.claim,st(x.hasAns))+'<span style="font-size:11px;color:rgba(22,22,26,.5);padding-left:10px">and</span>'+node(vid,KIND.value,vst,x.vo.inherited?" · follows from “"+esc(CARDS[x.vo.via].text)+"”":"")+'</div>';
+h+='<div class="agp" style="grid-row:'+(i+1)+'" data-row="'+i+'">'+node(x.has.id,"Reason",st(x.hasAns))+'<span style="font-size:11px;color:rgba(22,22,26,.5);padding-left:10px">and</span>'+node(vid,"",vst,x.vo.inherited?" · follows from “"+esc(CARDS[x.vo.via].text)+"”":"")+'</div>';
 h+='<span class="agd'+(x.active?" on":"")+'" style="grid-row:'+(i+1)+'" data-row="'+i+'" data-side="'+side+'" title="'+(x.active?"This argument holds for you":"Not all premises accepted")+'"></span>'});
 const concl=(v,from,span)=>{const id=act+"_is_"+v;if(!CARDS[id]||!span)return"";const cls=s.verdict===v?"win":s.verdict!=="open"?"lose":"";
-return '<button class="agn agc '+cls+(id===focus?" focus":"")+'" style="grid-row:'+from+' / span '+span+'" data-go="card:'+id+'" data-c="'+(v==="right"?"pro":"con")+'"><small>'+(s.verdict===v?"Follows for you":KIND.should)+'</small>'+esc(CARDS[id].text)+'</button>'};
+return '<button class="agn agc '+cls+(id===focus?" focus":"")+'" style="grid-row:'+from+' / span '+span+'" data-go="card:'+id+'" data-c="'+(v==="right"?"pro":"con")+'"><small>'+(s.verdict===v?"Follows for you":"Conclusion")+'</small>'+esc(CARDS[id].text)+'</button>'};
 h+=concl("right",1,np)+concl("wrong",np+1,nc)+'</div><p class="aglegend">Each dot is one argument: its two premises together support the conclusion. Filled means you accept both. Which side wins is decided by your trade-offs.</p>';
 return h}
 function drawAG(root){(root||document).querySelectorAll(".ag").forEach(ag=>{
@@ -547,7 +551,7 @@ if(c){const [x3,y3]=pt(d,"r"),[x4,y4]=pt(c,"l");h+='<path d="M'+x3+' '+y3+' C'+(
 sv.innerHTML=h})}
 /* ---------- levels inside a cloud ---------- */
 const ansTag=id=>{const a=ans(id);if(a!=="yes"&&a!=="no")return"";return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
-const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="values"?"Values":KIND[CARDS[s.k].type];
+const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="values"?"Good and bad":"Card";
 function renderInner(swap){
 const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
 let h='<div class="crumbs"><nav>'+'<button data-back="1" aria-label="Back">←</button>'+nav.map((s,i)=>i<nav.length-1?'<button data-jump="'+i+'">'+esc(crumbName(s))+'</button><span>›</span>':'<span>'+esc(crumbName(s))+'</span>').join("")+'</nav><button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
@@ -567,7 +571,7 @@ const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filt
 let h='<h3>'+esc(TOPICS[k])+'</h3><p class="sub">'+(acts.length?acts.length+' question'+(acts.length===1?'':'s')+' to weigh':'Basic values')+'</p><div class="bubbles">';
 for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
 h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(sub||s.mismatch?'<span>'+esc(sub)+(s.mismatch?' · <span class="tension">mismatch</span>':'')+'</span>':'')+'</button>'}
-if(vals.length)h+='<button class="bub" data-go="values:'+k+'"><b>Values</b><span>What you find good or bad</span></button>';
+if(vals.length)h+='<button class="bub" data-go="values:'+k+'"><b>Good and bad</b><span>What you find good or bad</span></button>';
 h+='</div><button class="ink" data-deck="'+k+'" style="margin-bottom:6px">Swipe cards about '+esc(TOPICS[k].toLowerCase())+'</button>';
 const pick=T[0]?{id:T[0].ids[0],note:T[0].text,tense:true}:(()=>{const c=DATA.cards.find(c=>c.topic===k&&A[c.id]==="yes");return c?{id:c.id,note:"You said yes to this."}:null})();
 h+='<div class="label">'+(pick&&pick.tense?"Worth a second look":"Highlight")+'</div>';
@@ -597,13 +601,13 @@ function lvValues(k){
 const vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"&&(A[c.id]==="yes"||A[c.id]==="no")),T=tensions();
 const depth=c=>ancestors(c.p.f).length;
 const sorted=[...vals].sort((a,b)=>(ancestors(a.p.f).concat(a.p.f).join("/")).localeCompare(ancestors(b.p.f).concat(b.p.f).join("/")));
-let h='<h3>Values</h3>';
+let h='<h3>Good and bad</h3>';
 if(sorted.length)h+='<div class="rows">'+sorted.map(c=>{const d=Math.min(2,depth(c)),t=T.some(x=>x.ids.includes(c.id));return '<button class="row'+(d===1?" ind":d===2?" ind2":"")+(t?" tense":"")+'" data-go="card:'+c.id+'"><span>'+esc(c.text)+'</span>'+ansTag(c.id)+'</button>'}).join("")+'</div>';
 else h+='<p class="sub">You haven’t weighed in on any values here yet.</p>';
 return h+'<button class="ink" data-deck="'+k+'" style="margin-top:18px">Explore values</button>'}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
-let h='<span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div>';
+let h='<span class="kind">'+esc(TOPICS[c.topic]||"")+'</span><div class="stmt">'+esc(c.text)+'</div>';
 if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
 const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
 const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
@@ -623,7 +627,7 @@ const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(e.k
 if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
 addEventListener("resize",()=>{layout(false);drawAG();coach()});
 if(!SP.end)document.body.classList.add("lean");
-tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();
+tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();topbar();
 }
 </script>
 </body>

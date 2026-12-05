@@ -14,7 +14,7 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 - English, analytic, plain ("dummy-proof"), no LLM-style phrasing.
 - Every card must be self-contained: no "this", "it", or "the X" pointing to something outside the card.
 - Politically balanced: playable for left and right; the strongest reasons on both sides.
-- Every card is a "Claim" or a "Value" in the data (logically important). The swipe card itself shows the act or topic it belongs to instead (none during the intro topic); "Claim"/"Value" appear only in the worldview view.
+- Every card is a "Claim" or a "Value" in the data (logically important), but players never see these words anywhere. The swipe card shows the act or topic it belongs to instead (nothing during the intro topic).
 
 ## Survey numbers
 - Only real opinion surveys (e.g. Sotomo, Gallup, Pew, YouGov, Ipsos, WVS, ESS) that ask the act's question or a closely related one.
@@ -26,5 +26,5 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 
 ## Game UX
 - Less is more: no logic notation, no graphs, no "not yet" lists in the UI. The argument graph is the backbone, not the showroom.
-- Starts with swiping; clouds grow with every answer; there is one kind of conflict, called "It's a mismatch!": the verdict is answered, every asked reason is judged, and the accepted reasons all point against the verdict. Reasons on both sides are not a mismatch; the player weighs them ("Which weighs more?").
+- Starts with swiping; clouds grow with every answer; there is one kind of conflict, called "It's a mismatch!": the verdict is answered, every asked reason is judged, and the accepted reasons all point against the verdict. Reasons on both sides are not a mismatch. Players are never asked to weigh two reasons against each other: `Outweighs` stays in the logic but is not asked.
 - Test changes in a headless browser (phone and desktop width) before saying they work.
