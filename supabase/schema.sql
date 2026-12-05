@@ -49,3 +49,10 @@ create policy "post own comments" on public.comments
   for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "delete own comments" on public.comments
   for delete to authenticated using (user_id = (select auth.uid()));
+
+-- Table access for the API roles (newer Supabase projects do not grant this automatically).
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.answers to authenticated;
+grant select on public.latest_answers to authenticated;
+grant select on public.comments to anon, authenticated;
+grant insert, delete on public.comments to authenticated;
