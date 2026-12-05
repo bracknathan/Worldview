@@ -29,7 +29,8 @@ Open ideas and next steps.
 - [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
 - [ ] Drop trade-off cards as swipe cards; `Outweighs` stays in the logic and is set implicitly from the verdict
 
-## Daily spotlight
+## Daily spotlight (later)
+- [x] For now no spotlight framing: the game starts with one intro topic ("Share your worldview", verdict, survey number, its reasons), then free swiping. The daily spotlight stays an idea for later
 - [ ] Each day has a spotlight topic, the same for everyone
   - Start screen: "What do you think about the death penalty?" and "Press any button to start, or swipe left or right"
   - Main question first (e.g. "Allow the death penalty"), the player swipes
