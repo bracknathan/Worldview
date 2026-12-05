@@ -8,6 +8,7 @@ How the data, the logic checker and the game fit together.
   - `human_reviewed` is false until Nathan has approved the card.
   - `trivial: true` marks a premise almost everyone accepts. The game does not ask it and treats it as accepted.
   - `evidence`: info texts shown on tap as "What scientists say" (claims) or "What philosophers say" (values): `[{summary, reference, kind}]`, short plain text with inline citations like "Kant 1785"; `reference` holds the full sources. Never invent sources.
+  - `teaser`: one short English sentence (about 10 words) that sums up the info text and makes players want to read it. Shown above the collapsed info text.
 - `arguments/*.json`: premises (a claim AND a value) lead to a conclusion of the form `<act>_is_right`.
 - `axioms.json`: game rules that hold for every player and are not cards (e.g. nothing is both right and wrong).
 - `taxonomy.json`: kind-of hierarchy (`Includes`). A value of a general kind carries over to every special kind.
