@@ -118,6 +118,10 @@ Open ideas and next steps.
 - [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
 - [x] Create a git repository
 - [ ] Set up web hosting: first Firebase for a test with friends, later Infomaniak and an own domain (see [setup.md](setup.md))
+- [ ] Bot protection once Firebase is live (not needed for the friends test, the link stays private). No captcha, it bothers real players:
+  - Firebase App Check: checks invisibly that a real browser is playing (free)
+  - Plausibility filter: answers faster than half a second or hundreds of swipes in a row don't count for the percentages
+  - Write limits per anonymous ID in the Firebase rules
 
 ## Deeper layers per card (later)
 - [ ] Tap a reason to "explore" or "challenge" it: claims show a summary of the literature review, values show background from philosophy or political science (e.g. typical left or right core values)
