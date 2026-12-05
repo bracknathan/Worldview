@@ -96,7 +96,7 @@ body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
-.ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
+.ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}.sec{margin-top:18px}.sech{display:grid;grid-template-columns:1fr auto;column-gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.55);border:0;border-radius:14px;padding:12px 14px;color:#16161a;min-height:auto}.sech .sect{grid-column:1;font-size:12px;font-weight:600;color:rgba(22,22,26,.55)}.sech .tz{grid-column:1;font:400 17px/1.3 'Instrument Serif',serif;margin-top:3px}.sech .tz b{font-weight:400;font-size:20px}.sech i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:rgba(22,22,26,.4);transition:transform .25s}.sech[aria-expanded=true] i{transform:rotate(90deg)}.secb{padding:10px 2px 0}
 #deck{position:fixed;left:0;right:0;top:calc(var(--strip) + 14px);bottom:0;z-index:5;transform-origin:50% calc(100% - 45px);display:flex;flex-direction:column;align-items:center;padding:6px 18px 26px;transition:top .7s cubic-bezier(.65,0,.25,1),transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
 body.sky #deck{transform:scale(.12);opacity:0;pointer-events:none}
 .dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:center;gap:8px;align-items:center}
@@ -616,6 +616,7 @@ inner.querySelector(".x").onclick=e=>{e.stopPropagation();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
+inner.querySelectorAll(".sech").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
 inner.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();refresh();layout(false)})}
@@ -633,9 +634,6 @@ const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
 /* only the user's stance, not the act title they just tapped; with no answer yet, the title */
 let h=view==="open"?'<h3>'+esc(ACTS[act].title)+'</h3>':'<div class="view">'+esc(view==="right"?vc.text:vc.no_text)+'</div>';
-const sv=(DATA.surveys||{})[act];
-if(sv&&view!=="open"){const pc=Math.round(view==="right"?sv.yes:sv.no);
-h+='<button class="poll" data-poll="1" aria-expanded="false">'+(sv.kind==="vote"?'<b>'+pc+'%</b> voted this way':'<b>'+pc+'%</b> agree')+' <i>›</i></button><div class="psrc" hidden>'+(()=>{const o=svN(sv);return 'Yes '+o.y+'%'+(o.u?' · Undecided '+o.u+'%':'')+' · No '+o.n+'%<br>'+svSrc(sv)})()+'</div>'}
 if(view==="open"&&!P.length&&!C.length){h+='<p class="sub">You haven’t found any reasons here yet.</p>'}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 h+='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
@@ -644,7 +642,7 @@ const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-
+h+=othersSec((DATA.surveys||{})[act],gut)+evSec(vc);
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
@@ -654,12 +652,16 @@ const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act
 const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
 const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
 h+='<div class="yn">'+[["yes","Yes"],["no","No"],["skip","Undecided"]].map(([v,l])=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+l+'</button>').join("")+'</div>';
-const sv=c.type==="should"&&(DATA.surveys||{})[c.p.act];
-h+='<div class="label">What others think</div>'+(sv?(()=>{const {y,n,u}=svN(sv);return '<div class="obar"><b style="width:'+y+'%"></b><i style="width:'+u+'%"></i><s style="width:'+n+'%"></s></div><div class="olg"><span>Yes '+y+'%</span>'+(u?'<span>Undecided '+u+'%</span>':'')+'<span>No '+n+'%</span></div><div class="osrc">'+svSrc(sv)+'</div>'})():'<div class="empty">No survey on this question yet.</div>');
-if(c.type!=="should"){h+='<div class="label">'+(c.type==="claim"?"What scientists say":"What philosophers say")+'</div>'+(c.evidence&&c.evidence.length?c.evidence.map(e=>'<div class="ev">'+esc(e.summary||"")+' <span class="kind">'+esc(e.stance||"")+'</span><br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""):'<div class="empty">Nothing collected yet.</div>')}
-const links=(c.bears_on||[]).map(b=>({id:b.card,rel:b.relation==='supports'?'speaks for':'speaks against'})).concat(DATA.cards.flatMap(o=>(o.bears_on||[]).filter(b=>b.card===id).map(b=>({id:o.id,rel:b.relation==='supports'?'speaks for this':'speaks against this'}))));
-if(links.length)h+='<div class="label">Evidence links (not a proof)</div><div class="rows">'+links.map(l=>'<button class="row" data-go="card:'+l.id+'"><span>'+esc(CARDS[l.id].text)+'</span><span class="kind">'+esc(l.rel)+'</span></button>').join('')+'</div>';
+h+=othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a)+evSec(c);
 return h}
+/* info sections: a title and a short teaser; a tap opens the details. Empty sections are left out */
+function secHTML(title,teaser,body){return '<div class="sec"><button class="sech" aria-expanded="false"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="secb" hidden>'+body+'</div></div>'}
+function othersSec(sv,gut){if(!sv)return "";const o=svN(sv),f=gut==="no",mine=gut==="yes"||gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];
+const tz=mine?'<b>'+A1[1]+'%</b> see it like you':'<b>'+o.y+'%</b> say yes';
+return secHTML("What others think",tz,'<div class="obar"><b style="width:'+A1[1]+'%"></b><i style="width:'+o.u+'%"></i><s style="width:'+A2[1]+'%"></s></div><div class="olg"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="osrc">'+svSrc(sv)+'</div>')}
+function evSec(c){const ev=(c&&c.evidence)||[];if(!ev.length)return "";
+const sm=(ev[0].summary||"").replace(/\s*\([^)]*\)/g,""),tz=c.teaser||((sm.match(/^.*?[.!?](\s|$)/)||[sm])[0].trim()); /* fallback: first sentence without citations */
+return secHTML(c.type==="claim"?"What scientists say":"What philosophers say",esc(tz),ev.map(e=>'<div class="ev">'+esc(e.summary||"")+'<br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""))}
 document.addEventListener("keydown",e=>{
 if(mode==="swipe"){if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
