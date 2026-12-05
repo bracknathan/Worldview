@@ -49,7 +49,7 @@ body.swipe #sky .cloud{pointer-events:auto}
 body.sky .cloud:not(.sel):hover .drift{scale:1.05}
 .cin{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center;color:#16161a;font:400 clamp(17px,2.2vw,22px)/1.1 'Instrument Serif',serif;transition:opacity .3s;text-wrap:balance}
 body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
-body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,22,26,.3);opacity:1;filter:none}.cloud.sel{cursor:default;z-index:2}.cloud.sel .drift{animation:none}
+body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,22,26,.3);opacity:1;filter:none}.cloud.sel{cursor:default;z-index:2}.cloud.sel .inner{padding-bottom:104px}.cloud.sel .drift{animation:none}
 .cloud.sel .blob{border-radius:56px 64px 52px 60px/60px 52px 64px 56px;opacity:.97}
 .cloud.pulse .blob{animation:pulse .6s ease-out}
 @keyframes pulse{40%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -404,6 +404,7 @@ function renderDeck(){
 $("#btns").classList.remove("first");
 if(SP.end&&lean())unlean(!CO.cloud); /* intro left early (Not interested, Skip intro): still show the worldview onboarding once */
 if(spotOn()){renderSpot();return}
+if(why&&mode==="swipe"){renderWhy();return}
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
@@ -450,7 +451,7 @@ $("#skipIntro").onclick=()=>{if(mode!=="swipe")setMode("swipe");spotEnd()};
 /* undo: go back one card */
 const HIST=[];
 function snap(){HIST.push({A:JSON.stringify(A),SP:JSON.stringify(SP)});if(HIST.length>60)HIST.shift();topbar()}
-function undo(){if(busy)return;const h=HIST.pop();if(!h)return;if(h.back){goBack(h.back);return}A=JSON.parse(h.A);save();SP=JSON.parse(h.SP);saveSpot();
+function undo(){if(busy)return;why=null;const h=HIST.pop();if(!h)return;if(h.back){goBack(h.back);return}A=JSON.parse(h.A);save();SP=JSON.parse(h.SP);saveSpot();
 document.body.classList.toggle("lean",!SP.end&&SP.step<5);document.body.classList.remove("guide");seenT.clear();tensions().forEach(t=>seenT.add(tkey(t)));
 $("#coach").hidden=true;refresh();layout(false);renderDeck();topbar()}
 function topbar(){$("#undo").disabled=!HIST.length}
@@ -570,6 +571,17 @@ el.addEventListener("pointerdown",e=>{el.classList.remove("wiggle");if(busy||e.t
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!grabbed){if(Math.abs(dx)<8)return;grabbed=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";tilt(dx);if(onMove)onMove(dx)});
 const up=e=>{if(x0===null)return;const tap=Math.hypot(e.clientX-x0,e.clientY-y0)<10;x0=null;if(!grabbed){dx=0;if(tap&&e.type==="pointerup"&&!choose&&SP.end&&!lean()&&CARDS[id]&&!e.target.closest("button,[data-sw]"))openCard(id);return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";tilt(0);if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+/* after a main question, outside the intro: a short card "Why do you think so?" before its reasons, like in the intro */
+let why=null;
+const setWhy=(id,v)=>{const c=CARDS[id];if(c&&c.type==="should"&&(v==="yes"||v==="no")&&SP.end&&!(deckTopic||"").startsWith("one:")&&flow(c.p.act).length)why=c.p.act};
+function whyNext(d){const el=stage.querySelector(".card.top");why=null;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+(d<0?-440:440)+"px) rotate("+(d<0?-18:18)+"deg)";el.style.opacity=0}setTimeout(renderDeck,280)}
+function renderWhy(){$("#btns").classList.add("noans");curId=null;
+stage.innerHTML='<div class="card top sl" style="--sc:'+((PAL[ACTS[why].topic]||PAL.core)[1])+'"><div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p><div class="shint"><span>Tap to continue</span></div></div>';
+const el=stage.querySelector(".card.top");let x0=null,dx=0;
+el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
+const up=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>6&&Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";return}whyNext(dx||1)};
+el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 function answer(id,v,forceDir){
 if(busy)return;snap();busy=true;if(!CO.taught&&(v==='yes'||v==='no')){CO.taught=1;saveCO()}const el=stage.querySelector(".card.top"),dir=(v==="skip"||v==="pass")?0:(forceDir||(v==="yes"?1:-1));
 const cloud=sky.querySelector('.cloud[data-k="'+CARDS[id].topic+'"]');
@@ -577,21 +589,21 @@ if(el&&dir&&cloud&&!reduced()&&!lean()){const r=el.getBoundingClientRect(),t=clo
 f.classList.add("fly");Object.assign(f.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto",transform:"rotate("+dir*6+"deg)"});
 document.body.appendChild(f);el.style.visibility="hidden";f.offsetWidth;
 f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.05)";f.style.opacity=".15";
-setTimeout(()=>{f.remove();A[id]=v;save();layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
+setTimeout(()=>{f.remove();A[id]=v;save();setWhy(id,v);layout(true);cloud.classList.remove("pulse");cloud.offsetWidth;cloud.classList.add("pulse");busy=false;afterAnswer();refresh()},600)}
 else{if(el){el.style.transition="transform .28s ease-in,opacity .28s";el.style.transform="translateY(-30px) scale(.94)";el.style.opacity=0}
-setTimeout(()=>{A[id]=v;save();busy=false;afterAnswer();refresh();layout(true)},260)}}
+setTimeout(()=>{A[id]=v;save();setWhy(id,v);busy=false;afterAnswer();refresh();layout(true)},260)}}
 document.querySelectorAll("#btns button[data-v]").forEach(b=>b.onclick=()=>{if(curId)answer(curId,b.dataset.v)});
 /* ---------- modes ---------- */
 let mode="swipe";
 let returnTo=null;
-function setMode(m,topic){
-const back=m==="sky"&&mode==="swipe"?returnTo:null; /* the cloud remembers where you started swiping */
+function setMode(m,topic,to){
+const back=to||(m==="sky"&&mode==="swipe"?returnTo:null); /* the cloud remembers where you started swiping */
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null}
 if(m==="sky"){returnTo=null;for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
 if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList.remove("guide");if(!SP.end){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}}
 if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
-$("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh();coachSoon();topbar();homeCloud();
-if(back)setTimeout(()=>{if(mode==="sky"&&!sel){select(back.sel);nav=back.nav;renderInner(true);pullLabel()}},450)}
+$("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");if(m==="sky"&&back){select(back.sel,true);nav=back.nav;renderInner(false);pullLabel()} /* straight to the remembered view, no overview in between */
+layout(true);refresh();coachSoon();topbar();homeCloud()}
 /* while swiping inside a topic, its cloud in the strip is gently marked */
 function homeCloud(){sky.querySelectorAll(".cloud").forEach(c=>c.classList.toggle("home",mode==="swipe"&&!!returnTo&&c.dataset.k===returnTo.sel))}
 const openDeck=t=>{setMode("swipe",t);if(returnTo){HIST.push({back:returnTo});topbar()}};
@@ -601,7 +613,7 @@ const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopi
 const curAct=()=>{const c=sel&&nav[nav.length-1];return c&&c.t==="act"?c.k:null};
 function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":ca&&hasCards("act:"+ca)?"Swipe reasons":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic";$("#pull").classList.toggle("hot",t.textContent==="Swipe reasons")}
 function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
-function openCard(id){const k=CARDS[id].topic,d=deckTopic;setMode("sky");setTimeout(()=>{select(k);fromCard={k,deck:d};nav=[{t:"topic",k},{t:"card",k:id}];renderInner(true);pullLabel()},450)}
+function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
 function goBack(r){returnTo=r;setMode("sky")}
 $("#privacyBtn").onclick=()=>{$("#privacy").hidden=false};$("#privacy").onclick=()=>{$("#privacy").hidden=true};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
@@ -609,7 +621,7 @@ A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!S
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
 if(mode!=="sky"){setMode("sky");setTimeout(go2,500)}else if(sel!==t.topic){if(sel)select(null);setTimeout(go2,sel?500:0)}else{nav=[{t:"topic",k:t.topic}];go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]})}};
 $("#undo").onclick=undo;
-$("#home").onclick=()=>{if(!lean())setMode(mode==="swipe"?"sky":"swipe")};
+$("#home").onclick=()=>{if(lean())return;/* the title always opens the cloud overview */if(mode==="swipe"){returnTo=null;fromCard=null;setMode("sky")}else if(sel)select(null)};
 /* vertical swipes switch views: down opens the clouds, up goes back to swiping */
 {let g=null;/* vertical swipes switch views. Touch events, because iOS cancels pointer events once it starts scrolling */
 const start=(x,y,t)=>{const sc=t&&t.closest&&t.closest(".cloud.sel .inner");g={x,y,end:!sc||sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4}};
@@ -640,7 +652,7 @@ const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyVal
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
 if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()&&!filling?12+14*Math.sqrt(n):7)}
-else if(sel&&k===sel){const m=Math.min(28,W*.035),B=92;/* leave room below for the Swipe button on the page background */x=W/2;w=W-2*m;h=H-60-B;y=60+h/2}
+else if(sel&&k===sel){const m=Math.min(28,W*.035);/* the Swipe button sits inside the open cloud, at the same spot as in the overview */x=W/2;w=W-2*m;h=H-60-6;y=60+h/2}
 else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
 else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
 c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
@@ -738,7 +750,7 @@ function evSec(c){const ev=(c&&c.evidence)||[];if(!ev.length)return "";
 const sm=(ev[0].summary||"").replace(/\s*\([^)]*\)/g,""),tz=c.teaser||((sm.match(/^.*?[.!?](\s|$)/)||[sm])[0].trim()); /* fallback: first sentence without citations */
 return secHTML(c.type==="claim"?"What scientists say":"What philosophers say",esc(tz),ev.map(e=>'<div class="ev">'+esc(e.summary||"")+'<br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""))}
 document.addEventListener("keydown",e=>{
-if(mode==="swipe"){if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext(e.key==="ArrowLeft"?-1:1)}return}
+if(mode==="swipe"){if(why){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();whyNext(e.key==="ArrowLeft"?-1:1)}return}if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
 const q=queue();if(!q.length)return;
 if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}
