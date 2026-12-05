@@ -49,7 +49,7 @@ body.swipe #sky .cloud{pointer-events:auto}
 body.sky .cloud:not(.sel):hover .drift{scale:1.05}
 .cin{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center;color:#16161a;font:400 clamp(17px,2.2vw,22px)/1.1 'Instrument Serif',serif;transition:opacity .3s;text-wrap:balance}
 body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
-.cloud.sel{cursor:default;z-index:2}.cloud.sel .drift{animation:none}
+body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,22,26,.3);opacity:1;filter:none}.cloud.sel{cursor:default;z-index:2}.cloud.sel .drift{animation:none}
 .cloud.sel .blob{border-radius:56px 64px 52px 60px/60px 52px 64px 56px;opacity:.97}
 .cloud.pulse .blob{animation:pulse .6s ease-out}
 @keyframes pulse{40%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -521,18 +521,23 @@ document.querySelectorAll("#btns button[data-v]").forEach(b=>b.onclick=()=>{if(c
 let mode="swipe";
 let returnTo=null;
 function setMode(m,topic){
-if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null;renderDeck()}
-if(m==="sky"){for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
+const back=m==="sky"&&mode==="swipe"?returnTo:null; /* the cloud remembers where you started swiping */
+if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null}
+if(m==="sky"){returnTo=null;for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
 if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList.remove("guide");if(!SP.end){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}}
 if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
-$("#coach").hidden=true;mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh();coachSoon();topbar()}
+$("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh();coachSoon();topbar();homeCloud();
+if(back)setTimeout(()=>{if(mode==="sky"&&!sel){select(back.sel);nav=back.nav;renderInner(true);pullLabel()}},450)}
+/* while swiping inside a topic, its cloud in the strip is gently marked */
+function homeCloud(){sky.querySelectorAll(".cloud").forEach(c=>c.classList.toggle("home",mode==="swipe"&&!!returnTo&&c.dataset.k===returnTo.sel))}
 const openDeck=t=>{setMode("swipe",t);if(returnTo){HIST.push({back:returnTo});topbar()}};
 /* the Swipe button is a constant in the cloud view; what it does depends on where you are */
 let fromCard=null;
-function pullLabel(){const t=$("#pullt");if(!t)return;t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":sel?"Swipe this topic":"Swipe new topic"}
-function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null}else if(sel)openDeck(sel);else setMode("swipe")}
+const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopic=d;return n>0};
+function pullLabel(){const t=$("#pullt");if(!t)return;t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic"}
+function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;setMode("sky");setTimeout(()=>{select(k);fromCard={k,deck:d};nav=[{t:"topic",k},{t:"card",k:id}];renderInner(true);pullLabel()},450)}
-function goBack(r){returnTo=null;setMode("sky");setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}
+function goBack(r){returnTo=r;setMode("sky")}
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");HIST.length=0;topbar();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
