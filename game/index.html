@@ -132,7 +132,7 @@ body.sky #deck{transform:scale(.12);opacity:0;pointer-events:none}
 #pull{position:fixed;left:50%;bottom:18px;transform:translate(-50%,0);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(180deg,#2a2a31,#121216);color:#f6f4ef;border:0;border-radius:99px;padding:10px 34px 15px;font:500 16px/1 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -14px rgba(22,22,26,.55);touch-action:none;min-height:auto;transition:transform .6s cubic-bezier(.65,0,.25,1),opacity .45s}
 #pull:active{transform:translate(-50%,0) scale(.97)}
 #pull i{width:28px;height:3px;border-radius:3px;background:currentColor;opacity:.4}
-body.zoomed #pull{transform:translate(-50%,140%);opacity:0;pointer-events:none}body.swipe #pull{transform:translate(-50%,-30%) scale(1.8);opacity:0;pointer-events:none}
+body.zoomed #pull{z-index:6}.cloud.sel .inner{padding-bottom:96px}body.swipe #pull{transform:translate(-50%,-30%) scale(1.8);opacity:0;pointer-events:none}
 .ag{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) 36px minmax(0,1fr);column-gap:10px;row-gap:12px;align-items:center;margin-top:6px}
 .ag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .agp{grid-column:1;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;z-index:1}
@@ -239,7 +239,7 @@ body.guide #deck{pointer-events:none}
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button class="rb" id="undo" aria-label="Back one card"><svg viewBox="0 0 24 24"><path d="M4.5 5.5v4.8h4.8"/><path d="M5.2 14.6a7.6 7.6 0 1 0 1.6-7.6L4.5 10.3"/></svg><small>Back</small></button><button class="rb" data-v="skip" aria-label="Undecided"><svg viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 18h.01"/></svg><small>Undecided</small></button><button class="rb" data-v="pass" aria-label="Not interested"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6.8 17.2 17.2 6.8"/></svg><small>Not interested</small></button></div>
 </div>
-<button id="pull" aria-label="Swipe new topic"><i></i>Swipe new topic</button>
+<button id="pull" aria-label="Swipe new topic"><i></i><span id="pullt">Swipe new topic</span></button>
 <div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
 <script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */
 (function(){var B="__BUILD__";if(B.indexOf("BUILD")>0||location.protocol==="file:")return;fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('var B="'+B+'"')<0){var k="wv_reload";if(sessionStorage.getItem(k)!==B){sessionStorage.setItem(k,B);location.reload()}}}).catch(function(){})})();</script>
@@ -504,7 +504,7 @@ const tilt=dx=>{if(!yb)return;const k=Math.min(1,Math.abs(dx)/70),[a,o]=dx>0?[yb
 let grabbed=false;
 el.addEventListener("pointerdown",e=>{el.classList.remove("wiggle");if(busy||e.target.closest("#mmskip"))return;x0=e.clientX;y0=e.clientY;dx=0;grabbed=false;el.style.transition="none"});
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!grabbed){if(Math.abs(dx)<8)return;grabbed=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";tilt(dx);if(onMove)onMove(dx)});
-const up=e=>{if(x0===null)return;x0=null;if(!grabbed){dx=0;return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";tilt(0);if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
+const up=e=>{if(x0===null)return;const tap=Math.hypot(e.clientX-x0,e.clientY-y0)<10;x0=null;if(!grabbed){dx=0;if(tap&&e.type==="pointerup"&&!choose&&SP.end&&!lean()&&CARDS[id]&&!e.target.closest("button,[data-sw]"))openCard(id);return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";tilt(0);if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 function answer(id,v,forceDir){
 if(busy)return;snap();busy=true;if(!CO.taught&&(v==='yes'||v==='no')){CO.taught=1;saveCO()}const el=stage.querySelector(".card.top"),dir=(v==="skip"||v==="pass")?0:(forceDir||(v==="yes"?1:-1));
@@ -527,6 +527,11 @@ if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList
 if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
 $("#coach").hidden=true;mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh();coachSoon();topbar()}
 const openDeck=t=>{setMode("swipe",t);if(returnTo){HIST.push({back:returnTo});topbar()}};
+/* the Swipe button is a constant in the cloud view; what it does depends on where you are */
+let fromCard=null;
+function pullLabel(){const t=$("#pullt");if(!t)return;t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":sel?"Swipe this topic":"Swipe new topic"}
+function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null}else if(sel)openDeck(sel);else setMode("swipe")}
+function openCard(id){const k=CARDS[id].topic,d=deckTopic;setMode("sky");setTimeout(()=>{select(k);fromCard={k,deck:d};nav=[{t:"topic",k},{t:"card",k:id}];renderInner(true);pullLabel()},450)}
 function goBack(r){returnTo=null;setMode("sky");setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(armed){CO={};saveCO()}if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();if(!SP.end)document.body.classList.add("lean");HIST.length=0;topbar();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
@@ -539,8 +544,8 @@ $("#home").onclick=()=>{if(!lean())setMode(mode==="swipe"?"sky":"swipe")};
 document.addEventListener("pointerup",e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;g=null;if(Math.abs(dy)<80||Math.abs(dy)<1.5*Math.abs(dx))return;
 if(dy>0&&mode==="swipe"&&!lean()&&!busy)setMode("sky")
 else if(dy<0&&mode==="sky"&&!sel)setMode("swipe")},true);
-let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;setMode("swipe")}});
-pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;setMode("swipe")}})}
+let p0=null;const pl=$("#pull");pl.addEventListener("pointerdown",e=>{p0=e.clientY});pl.addEventListener("pointerup",()=>{if(p0!==null){p0=null;pullGo()}});
+pl.addEventListener("pointermove",e=>{if(p0!==null&&p0-e.clientY>30){p0=null;pullGo()}})}
 /* ---------- sky ---------- */
 const sky=$("#sky");let sel=null,nav=[];
 const answered=k=>DATA.cards.filter(c=>c.topic===k&&(A[c.id]==="yes"||A[c.id]==="no")).length;
@@ -568,7 +573,7 @@ if(!animate||reduced())return;
 cl.forEach((c,i)=>{const a=before[i],b=c.getBoundingClientRect();if(!a.width||!b.width)return;
 c.style.transform="translate(calc(-50% + "+((a.left+a.width/2)-(b.left+b.width/2))+"px),calc(-50% + "+((a.top+a.height/2)-(b.top+b.height/2))+"px)) scale("+(a.width/b.width)+","+(a.height/b.height)+")"});
 sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
-function select(k,quiet){const prev=sel;sel=k;$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
+function select(k,quiet){const prev=sel;sel=k;if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
 const go=step=>{const rk={topic:0,values:1,act:1,card:2};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);renderInner(true)},back=()=>{if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
@@ -614,7 +619,7 @@ const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filt
 let h='<div class="bubbles">';
 for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
 h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(s.mismatch?'<span><span class="tension">mismatch</span></span>':'')+'</button>'}
-h+='</div><button class="ink" data-deck="'+k+'" style="margin-bottom:6px">Swipe cards about '+esc(TOPICS[k].toLowerCase())+'</button>';
+h+='</div>';
 return h}
 function lvAct(act){
 const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
@@ -634,7 +639,7 @@ const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-h+='<button class="ink" data-deck="act:'+act+'" style="margin-top:18px">Explore reasons</button>';
+
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
