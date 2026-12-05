@@ -110,18 +110,18 @@ Open ideas and next steps.
 
 ## Review
 - [ ] Every card has a field `human_reviewed` (currently false everywhere). Go through all cards and set it to true once approved
-- [ ] Hidden review mode via `?review` in the URL: every card (statement and info text) gets Approve, Reject and a comment field. Stored in Firebase (comes anyway for the friends test). Can later become player feedback. Until then: screenshots with short notes
+- [ ] Hidden review mode via `?review` in the URL: every card (statement and info text) gets Approve, Reject and a comment field. Stored in Supabase (comes anyway for the friends test). Can later become player feedback. Until then: screenshots with short notes
 - [ ] Maybe start versioning cards, and record for each version who human-verified it (e.g. reviewer and date instead of the bare `human_reviewed` flag)
 - [ ] Players can give feedback on single cards
 
 ## Platform
 - [ ] Swiping only really makes sense on a phone. Think about mobile vs desktop: what does the desktop version look like?
 - [x] Create a git repository
-- [ ] Set up web hosting: first Firebase for a test with friends, later Infomaniak and an own domain (see [setup.md](setup.md))
-- [ ] Bot protection once Firebase is live (not needed for the friends test, the link stays private). No captcha, it bothers real players:
-  - Firebase App Check: checks invisibly that a real browser is playing (free)
+- [ ] Set up web hosting: first Supabase (EU region, Frankfurt) for a test with friends, chosen because it moves easily to Infomaniak later; then Infomaniak and an own domain (see [setup.md](setup.md))
+- [ ] Bot protection once Supabase is live (not needed for the friends test, the link stays private). No captcha, it bothers real players:
+  - Invisible bot check that a real browser is playing (e.g. Cloudflare Turnstile, free, works with Supabase)
   - Plausibility filter: answers faster than half a second or hundreds of swipes in a row don't count for the percentages
-  - Write limits per anonymous ID in the Firebase rules
+  - Write limits per anonymous ID (Supabase row level security and rate limits)
 
 ## Deeper layers per card (later)
 - [ ] Tap a reason to "explore" or "challenge" it: claims show a summary of the literature review, values show background from philosophy or political science (e.g. typical left or right core values)
@@ -150,6 +150,7 @@ Open ideas and next steps.
 
 
 ## Comments (later)
+- [ ] Later: show on each card how others voted, as a playful thumbs up / thumbs down display instead of another bar chart
 - [ ] Comment function: logged-in players can comment on single cards, and others see the comments
   - Login via Google (or Apple) sign-in to make it faster. Note: Google is a US company, mention it in the privacy policy (see [setup.md](setup.md))
   - Annina helps Nathan with login security
