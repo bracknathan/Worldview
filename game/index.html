@@ -251,7 +251,7 @@ body.sky:not(.zoomed) #privacyBtn{opacity:.8;pointer-events:auto}
 </head>
 <body class="swipe">
 <div id="top"><h1 id="home" title="Explore your worldview">Worldview</h1><span style="display:flex;gap:14px;align-items:baseline;pointer-events:auto"><button id="stats" type="button"></button><button class="ghost" id="skipIntro" style="min-height:30px;padding:2px 8px;font-size:13px">Skip intro</button><button class="ghost" id="reset" style="min-height:30px;padding:2px 8px;font-size:13px">Start over</button></span></div>
-<div id="privacy" role="dialog" aria-label="Privacy" hidden><div><h2>Privacy</h2><p>Your answers are kept in this browser. They are also saved, without your name, in a database in Frankfurt (Supabase), so that we can see how people answer.</p><p>What is stored: a random ID for this browser, each card, your answer and the time. No name, no email, no login.</p><p>Comments you write are shown to all players, without your name.</p><p>To have your answers deleted, send this ID to the person who shared the game with you:<br><code id="pid">not saved yet</code></p><p class="pclose">Tap anywhere to close</p></div></div>
+<div id="privacy" role="dialog" aria-label="Privacy" hidden><div><h2>Privacy</h2><p>Your answers are kept in this browser. They are also saved, without your name, in a database in Frankfurt (Supabase), so that we can see how people answer.</p><p>What is stored: a random ID for this browser, each card, your answer and the time. No name, no email, no login.</p><p>Comments you write are shown to all players, without your name.</p><p>To have your answers deleted, send this ID to the person who shared the game with you:<br><code id="pid">not saved yet</code></p><p class="pclose" id="psync">Sync: not started</p><p class="pclose">Tap anywhere to close</p></div></div>
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
 <div id="deck" role="region" aria-label="Card deck">
@@ -318,12 +318,13 @@ if(!session){const r=await db.auth.signInAnonymously();if(r.error)throw r.error;
 showId(session.user.id);return session}
 async function flush(){if(!db||busy||!out.length)return;busy=true;
 try{await session();
-while(out.length){const b=out.slice(0,200),{error}=await db.from("answers").insert(b);if(error)throw error;out=out.slice(b.length);put("wv_outbox",out)}}
-catch(e){console.warn("sync later:",e&&e.message||e)}finally{busy=false}}
+while(out.length){const b=out.slice(0,200),{error}=await db.from("answers").insert(b);if(error)throw error;out=out.slice(b.length);put("wv_outbox",out)}status("ok, all answers saved")}
+catch(e){status("error: "+(e&&(e.message||e.code)||e));console.warn("sync later:",e&&e.message||e)}finally{busy=false}}
+function status(t){const el=document.getElementById("psync");if(el)el.textContent="Sync: "+t+(out.length?" ("+out.length+" waiting)":"")}
 function showId(id){const el=document.getElementById("pid");if(el&&id)el.textContent=id}
-function start(){if(window.supabase)return ready();const s=document.createElement("script");s.src="vendor/supabase.js?v=__BUILD__";s.async=true;s.onload=ready;s.onerror=()=>{dead=true;comments.mount(document)};document.head.appendChild(s)}
+function start(){if(window.supabase)return ready();const s=document.createElement("script");s.src="vendor/supabase.js?v=__BUILD__";s.async=true;s.onload=ready;s.onerror=()=>{dead=true;status("could not load the database script");comments.mount(document)};document.head.appendChild(s)}
 async function ready(){try{db=window.supabase.createClient(URL_,KEY,{auth:{storageKey:"wv_auth",persistSession:true,autoRefreshToken:true}});
-const{data:{session:se}}=await db.auth.getSession();if(se)showId(se.user.id);queue();flush();comments.mount(document)}catch(e){console.warn("sync off:",e&&e.message||e)}}
+const{data:{session:se}}=await db.auth.getSession();if(se)showId(se.user.id);status("connected");queue();flush();comments.mount(document)}catch(e){status("off: "+(e&&e.message||e));console.warn("sync off:",e&&e.message||e)}}
 addEventListener("online",flush);addEventListener("load",()=>setTimeout(start,800));
 return{queue,flush,session,db:()=>db,dead:()=>dead}})();
 /* ---------- comments: per card a list of threads, each with replies (table "comments") ---------- */
