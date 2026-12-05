@@ -88,7 +88,7 @@ body.swipe .cin,#sky.zoom .cloud:not(.sel) .cin,.cloud.sel .cin{opacity:0}
 .ev{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:14px}
 #deck{position:fixed;left:0;right:0;top:var(--top);bottom:var(--strip);z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 18px 4px;transition:transform .7s cubic-bezier(.65,0,.25,1),opacity .5s;touch-action:none}
 body.sky #deck{transform:translateY(-105%);opacity:0;pointer-events:none}
-.dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:space-between;align-items:center}
+.dtop{width:100%;max-width:520px;min-height:30px;display:flex;justify-content:center;gap:8px;align-items:center}
 .chipf{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px}
 .chipf button{min-height:24px;width:24px;padding:0;border:0;background:transparent}
 .stage{position:relative;width:100%;max-width:520px;flex:1;max-height:460px;min-height:240px;margin:8px 0 16px}
@@ -156,22 +156,24 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;poi
 .card.sl .stmt{margin:0}
 .card.sl .ssub{margin:0;font-size:16px}
 .card.sl .kind{position:absolute;top:24px;left:26px}
+.card.sl .shead{font:400 24px/1.1 'Instrument Serif',serif;color:#fff}
 .card.sl .sbig{font:400 clamp(64px,19vw,100px)/1 'Instrument Serif',serif;letter-spacing:-.03em}
 .card.sl .ssplit{height:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;display:flex}
 .card.sl .ssplit b{background:#fff;width:0;transition:width 1.1s cubic-bezier(.3,0,.2,1)}
 .card.sl .slegend{display:flex;justify-content:space-between;font-size:13px}
 .card.sl .ssrc{font-size:12px}
-.card.sl .shint{position:absolute;bottom:22px;left:26px;right:26px;font-size:13px;display:flex;justify-content:space-between}
+.card.sl .shint{position:absolute;bottom:22px;left:26px;right:26px;font-size:13px;display:flex;justify-content:space-between;gap:8px;text-align:center}
 .card.sl .sacts{display:grid;gap:10px}
 .card.sl .sacts button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .card.sl .sacts button.main{background:#fff;color:#241d5c;border-color:#fff}
 .card.sl .slinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 .card.sl .slinks button{min-height:30px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .spbar{display:flex;align-items:center;gap:10px;width:100%}
-.spdots{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center;justify-content:center}
-.spdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut);opacity:.6}
+.spdots{display:flex;gap:6px;flex:1 0 auto;flex-wrap:nowrap;align-items:center;justify-content:center}
+.spdots i{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut);opacity:.6}
 .spdots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
 .spdots i.cur{transform:scale(1.3)}
+.spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
 #spskip{min-height:30px;padding:2px 8px;font-size:13px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
 @keyframes float{0%,100%{translate:0 0}50%{translate:var(--fx) var(--fy)}}
@@ -184,7 +186,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,-160%);opacity:0;poi
 <div id="sky"></div>
 <p id="hint">Your worldview grows with every card. Tap it to explore.</p>
 <div id="deck" role="region" aria-label="Card deck">
-<div class="dtop"><button class="ghost" id="deckBack" style="min-height:30px;padding:2px 10px;font-size:14px;visibility:hidden">← Back</button><span id="dprog"></span><span style="width:70px"></span></div>
+<div class="dtop"><button class="ghost" id="deckBack" style="min-height:30px;padding:2px 10px;font-size:14px;display:none">← Back</button><span id="dprog"></span></div>
 <div class="stage" id="stage"></div>
 <div class="btns" id="btns"><button data-v="no">No</button><button class="ink" data-v="yes">Yes</button><div class="sub"><button class="ghost" data-v="skip">Undecided</button><button class="ghost" data-v="pass">Not interested</button></div></div>
 </div>
@@ -295,7 +297,7 @@ const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
 function spotReasons(){return [...DATA.cards.filter(c=>c.type==="tradeoff"&&c.p.act===SP.act&&askable(c)),...flow(SP.act)]}
 /* progress dots: one per card of an act (verdict + asked reasons) */
 function reasonsDone(act){const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>a.premises.forEach(id=>{if(!CARDS[id].trivial&&id in A)ids.add(id)}));return ids.size}
-const dotsHTML=(n,pos)=>'<div class="spdots">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
+const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
 /* steps: 0 intro, 1 verdict, 2 percentage, 3 reasons intro, 4 reasons, 5 done */
 function spotCard(){const v=SP.act+"_is_right";
 if(SP.step===1&&v in A)SP.step=A[v]==="pass"?6:2;
@@ -308,7 +310,7 @@ return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
 function spotNext(dir){if(busy)return;SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){SP.end=true;saveSpot();renderDeck()}
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>←</span><span>Swipe either way or tap to continue</span><span>→</span></div>';
-if(c.s==="intro")return '<span class="kind">'+esc(TOPICS[ACTS[act].topic])+'</span><div class="stmt">Share your worldview.</div><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
+if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
 +'<div class="ssplit"><b data-w="'+yes+'"></b></div><div class="slegend"><span>For '+yes+'%</span><span>Against '+(100-yes)+'%</span></div><div class="ssrc">'+esc(sv.question)+'. '+esc(sv.country)+', '+sv.year+'.</div>'+hint}
@@ -318,11 +320,11 @@ function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
 $("#dprog").style.flex="1";
-$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip intro</button></div>';
+$("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'<button class="ghost" id="spskip">Skip this topic</button></div>';
 $("#spskip").onclick=spotEnd;
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
-stage.innerHTML='<div class="card top"><span class="kind">'+(SP.step===1?esc(TOPICS[ACTS[SP.act].topic]):KIND[c.type])+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
+stage.innerHTML='<div class="card top"><span class="kind">'+KIND[c.type]+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
 curId=null;$("#btns").style.visibility="hidden";
 stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
@@ -399,8 +401,8 @@ let returnTo=null;
 function setMode(m,topic){
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null;renderDeck()}
 mode=m;document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");layout(true);refresh()}
-const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.visibility=returnTo?"visible":"hidden"};
-$("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.visibility="hidden";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
+const openDeck=t=>{setMode("swipe",t);$("#deckBack").style.display=returnTo?"":"none"};
+$("#deckBack").onclick=()=>{const r=returnTo;returnTo=null;$("#deckBack").style.display="none";setMode("sky");if(r){setTimeout(()=>{select(r.sel);nav=r.nav;renderInner(true)},450)}};
 {let armed=0;const r=$("#reset");r.onclick=()=>{if(!armed){armed=1;r.textContent="Tap again to erase all answers";setTimeout(()=>{armed=0;r.textContent="Start over"},3000);return}
 A={};save();try{localStorage.removeItem("wv_intro")}catch(e){}SP=newSpot();armed=0;r.textContent="Start over";if(sel)select(null,true);setMode("swipe");refresh();renderDeck()}}
 $("#stats").onclick=()=>{const t=tensions()[0];if(!t)return;const go2=()=>{select(t.topic);setTimeout(()=>go(t.act?{t:"act",k:t.act}:{t:"card",k:t.ids[0]}),700)};
