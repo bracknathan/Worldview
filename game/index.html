@@ -57,7 +57,7 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .cloud.sel .inner{opacity:1;pointer-events:auto;transition-delay:.5s}
 .inner.swap{animation:fade .35s}
 @keyframes fade{from{opacity:0;translate:0 8px}}
-.crumbs .ctitle{flex:1;text-align:center;font-size:14px;font-weight:600;color:#16161a}.crumbs>button{min-height:32px;padding:2px 10px;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.crumbs .ctitle{flex:1;text-align:center;font-size:14px;font-weight:600;color:#16161a}.crumbs>button{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .crumbs nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;color:rgba(22,22,26,.6)}
 .crumbs nav button{min-height:32px;padding:2px 10px;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}
 .x{min-height:40px;width:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.1);color:#16161a;font-size:18px;flex:none}
@@ -598,11 +598,13 @@ if(c.type==="should"){if((v==="yes"||v==="no")&&flow(c.p.act).length){why=c.p.ac
 /* after the last reason of a question: a short card that mirrors your view (a mismatch card takes its place) */
 const fa=focusAct(),g=fa&&A[fa+"_is_right"];
 if(fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!(()=>{const n=queue()[0];return n&&flow(fa).includes(n)})()&&!actState(fa).mismatch){why=fa;whyK="view"}};
-function viewText(act){const s=actState(act),vc=CARDS[act+"_is_right"],no=A[vc.id]==="no",b=(no?s.cons:s.pros).filter(x=>x.active)[0];
-const v=(no?vc.no_text:vc.text).replace(/\.$/,"");return b?v+", mainly because "+b.has.text[0].toLowerCase()+b.has.text.slice(1):v+"."}
+/* neutral count, no weighting: "3 reasons for, 1 against" */
+function countText(f,a){return f?f+(f===1?" reason":" reasons")+" for"+(a?", "+a+" against":""):a?a+(a===1?" reason":" reasons")+" against":""}
+function viewText(act){const s=actState(act),vc=CARDS[act+"_is_right"],no=A[vc.id]==="no",P=s.pros.filter(x=>x.active).length,C=s.cons.filter(x=>x.active).length;
+return [no?vc.no_text:vc.text,no?countText(C,P):countText(P,C)]}
 function whyNext(d){const el=stage.querySelector(".card.top");why=null;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+(d<0?-440:440)+"px) rotate("+(d<0?-18:18)+"deg)";el.style.opacity=0}setTimeout(renderDeck,280)}
 function renderWhy(){$("#btns").classList.add("noans");curId=null;
-stage.innerHTML='<div class="card top sl" style="--sc:'+((PAL[ACTS[why].topic]||PAL.core)[1])+'">'+(whyK==="view"?'<span class="kind shead">Your view</span><div class="stmt">'+esc(viewText(why))+'</div>':'<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>')+'<div class="shint"><span>Tap to continue</span></div></div>';
+stage.innerHTML='<div class="card top sl" style="--sc:'+((PAL[ACTS[why].topic]||PAL.core)[1])+'">'+(whyK==="view"?'<span class="kind shead">Your view</span><div class="stmt">'+esc(viewText(why)[0])+'</div><p class="ssub">'+esc(viewText(why)[1])+'</p>':'<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>')+'<div class="shint"><span>Tap to continue</span></div></div>';
 const el=stage.querySelector(".card.top");let x0=null,dx=0;
 el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
@@ -750,8 +752,7 @@ if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */
-const f=view==="open"?(P[0]?["For:",P[0]]:["Against:",C[0]]):(because[0]?["Mainly because",because[0]]:["Even though",though[0]]);
-h+=secHTML("Your reasons",esc(f[0]+" "+lc(f[1].has.text)),body);
+h+=secHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
