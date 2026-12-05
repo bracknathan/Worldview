@@ -396,7 +396,7 @@ return [...new Set(out)]}
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
 const score=c=>order[c.id]*interest(c.topic)*afterIntro(c.topic)*(early&&EASY.has(c.topic)?3:1);
-const trade=pool.filter(c=>c.type==="tradeoff"),fl=flow(focusAct()).filter(c=>pool.includes(c)),seen=new Set([...trade,...fl]);
+const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fl=[...(fv&&pool.includes(fv)?[fv]:[]),...flow(fa)].filter(c=>pool.includes(c)), /* the question itself comes before its reasons */seen=new Set([...trade,...fl]);
 const rest=pool.filter(c=>!seen.has(c)).sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
 return [...trade,...fl,...rest]}
 const stage=$("#stage");let busy=false;
