@@ -205,6 +205,17 @@
       "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Morality.pdf",
       "kind": "survey",
       "intro": true
+    },
+    "having_children": {
+      "yes": 83.5,
+      "no": 16.4,
+      "question": "How many children would you like to have? Women aged 20 to 29 (Yes = one or more: 5.0% one, 55.0% two, 23.5% three or more; No = none). Men: 82.4% one or more, 17.6% none.",
+      "country": "Switzerland",
+      "year": 2023,
+      "source": "Federal Statistical Office (BFS), Families and Generations Survey 2023: first results (2024), chart G4",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/32646267/master",
+      "kind": "survey",
+      "intro": true
     }
   }
 }
