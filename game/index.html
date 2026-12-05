@@ -185,7 +185,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .card.sl .shead{font:400 24px/1.1 'Instrument Serif',serif;color:#fff}
 .card.sl .sbig{font:400 clamp(64px,19vw,100px)/1 'Instrument Serif',serif;letter-spacing:-.03em}
 .card.sl .ssplit{height:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;display:flex}
-.card.sl .ssplit b{background:#fff;width:0;transition:width 1.1s cubic-bezier(.3,0,.2,1)}
+.card.sl .ssplit>*{width:0;transition:width 1.1s cubic-bezier(.3,0,.2,1)}.card.sl .ssplit b{background:#fff}.card.sl .ssplit i{background:rgba(255,255,255,.5)}.card.sl .ssplit s{background:transparent}.card.sl .ssrc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.sl .ssrc a{color:inherit;text-decoration:none}.osrc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.osrc a{color:inherit}
 .card.sl .slegend{display:flex;justify-content:space-between;font-size:13px}
 .card.sl .ssrc{font-size:12px}
 .card.sl .shint{position:absolute;bottom:22px;left:26px;right:26px;font-size:13px;display:flex;justify-content:center;gap:8px;text-align:center}
@@ -201,7 +201,7 @@ body.swipe #pull,body.zoomed #pull{transform:translate(-50%,140%);opacity:0;poin
 .spdots i.cur{transform:scale(1.3)}
 .card .spdots{position:absolute;top:13px;left:0;right:0;gap:5px;pointer-events:none}.card .spdots i{width:6px;height:6px;border-width:1.2px}.card.sl .spdots i{border-color:rgba(255,255,255,.7)}.card.sl .spdots i.on{background:#fff;border-color:#fff}
 .spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
-@media(prefers-reduced-motion:reduce){.card.sl .ssplit b{transition:none}}
+@media(prefers-reduced-motion:reduce){.card.sl .ssplit>*{transition:none}}
 /* first-run guidance: a small card plus the same fine curved arrow as on the swipe card */
 #coach{position:fixed;z-index:8;width:max-content;max-width:min(340px,calc(100vw - 24px));display:flex;flex-direction:column-reverse;align-items:center;gap:6px;pointer-events:none;transform:translateX(-50%);animation:coachin .5s ease-out}
 #coach[hidden]{display:none}
@@ -406,12 +406,16 @@ filling=true;layout(false);
 setTimeout(()=>document.body.classList.remove("lean"),900); /* 1. the clouds fade in, all still empty */
 setTimeout(()=>{filling=false;layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},2100); /* 2. the intro topic's cloud fills */
 setTimeout(()=>{if(!CO.cloud)document.body.classList.add("guide");coach()},3900)} /* 3. the arrow: tap here to explore your worldview */
+/* survey numbers: three categories over 100%, source in one short line */
+const svN=sv=>{const y=Math.round(sv.yes),n=Math.round(sv.no);return{y,n,u:Math.max(0,100-y-n)}};
+const svSrc=sv=>'<a href="'+esc(sv.url)+'" target="_blank" rel="noopener">'+esc(sv.source.split(",")[0])+', '+esc(sv.country)+', '+sv.year+'</a>';
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>Tap to continue</span></div>';
 if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
-+'<div class="ssplit"><b data-w="'+yes+'"></b></div><div class="slegend"><span>For '+yes+'%</span><span>Against '+(100-yes)+'%</span></div><div class="ssrc">'+esc(sv.question)+'. '+esc(sv.country)+', '+sv.year+'.</div>'+hint}
-if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give. Swipe right if you agree, left if you don’t.</p>'+hint;
++(()=>{const o=svN(sv),f=gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];/* the user's side comes first and bright, so it matches the big number */
+return '<div class="ssplit"><b data-w="'+A1[1]+'"></b><i data-w="'+o.u+'"></i><s data-w="'+A2[1]+'"></s></div><div class="slegend"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="ssrc">'+svSrc(sv)+'</div>'})()+hint}
+if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>'+hint;
 return '<div class="stmt">Thanks for sharing your worldview.</div>'+(CO.cloud?hint:'')}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
@@ -429,7 +433,7 @@ const el=stage.querySelector(".card.top");
 el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();const a=b.dataset.a;
 if(a==="explore")spotEnd();else if(a==="sky"){spotEnd();setMode("sky")}}});
 const big=el.querySelector(".sbig");if(big){const to=+big.dataset.n,t0=performance.now(),d=reduced()?0:900;const f=t=>{const k=d?1:Math.min(1,(t-t0)/d);big.textContent=Math.round(to*(1-(1-k)**3))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const w=el.querySelector(".ssplit b");if(w)requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.width=w.dataset.w+"%"));
+const ws=el.querySelectorAll(".ssplit [data-w]");if(ws.length)requestAnimationFrame(()=>requestAnimationFrame(()=>ws.forEach(w=>w.style.width=w.dataset.w+"%")));
 if(c.s==="done"){unlean(true);if(!CO.cloud)return}
 let x0=null,dx=0,moved=false;
 el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;moved=false;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
@@ -607,7 +611,7 @@ let h='<h3>'+esc(ACTS[act].title)+'</h3>';
 h+='<div class="view">'+(view==="open"?'<span class="noview">No view yet</span>':esc(view==="right"?vc.text:vc.no_text))+'</div>';
 const sv=(DATA.surveys||{})[act];
 if(sv&&view!=="open"){const pc=Math.round(view==="right"?sv.yes:sv.no);
-h+='<button class="poll" data-poll="1" aria-expanded="false">'+(sv.kind==="vote"?'<b>'+pc+'%</b> voted this way':'<b>'+pc+'%</b> agree')+' <i>›</i></button><div class="psrc" hidden>“'+esc(sv.question)+'”<br>'+Math.round(sv.yes)+'% for, '+Math.round(sv.no)+'% against. '+esc(sv.country)+', '+sv.year+'.<br>Source: <a href="'+esc(sv.url)+'" target="_blank" rel="noopener">'+esc(sv.source)+'</a></div>'}
+h+='<button class="poll" data-poll="1" aria-expanded="false">'+(sv.kind==="vote"?'<b>'+pc+'%</b> voted this way':'<b>'+pc+'%</b> agree')+' <i>›</i></button><div class="psrc" hidden>'+(()=>{const o=svN(sv);return 'Yes '+o.y+'%'+(o.u?' · Undecided '+o.u+'%':'')+' · No '+o.n+'%<br>'+svSrc(sv)})()+'</div>'}
 if(view==="open"&&!P.length&&!C.length){h+='<p class="sub">You haven’t found any reasons here yet.</p>'}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 h+='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
@@ -627,7 +631,7 @@ const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q
 const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
 h+='<div class="yn">'+[["yes","Yes"],["no","No"],["skip","Undecided"]].map(([v,l])=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+l+'</button>').join("")+'</div>';
 const sv=c.type==="should"&&(DATA.surveys||{})[c.p.act];
-h+='<div class="label">What others think</div>'+(sv?(()=>{const y=Math.round(sv.yes),n=Math.round(sv.no),u=Math.max(0,100-y-n);return '<div class="obar"><b style="width:'+y+'%"></b><i style="width:'+u+'%"></i><s style="width:'+n+'%"></s></div><div class="olg"><span>Yes '+y+'%</span>'+(u?'<span>Undecided '+u+'%</span>':'')+'<span>No '+n+'%</span></div><div class="osrc">“'+esc(sv.question)+'” '+esc(sv.country)+', '+sv.year+'. <a href="'+esc(sv.url)+'" target="_blank" rel="noopener">'+esc(sv.source)+'</a></div>'})():'<div class="empty">No survey on this question yet.</div>');
+h+='<div class="label">What others think</div>'+(sv?(()=>{const {y,n,u}=svN(sv);return '<div class="obar"><b style="width:'+y+'%"></b><i style="width:'+u+'%"></i><s style="width:'+n+'%"></s></div><div class="olg"><span>Yes '+y+'%</span>'+(u?'<span>Undecided '+u+'%</span>':'')+'<span>No '+n+'%</span></div><div class="osrc">'+svSrc(sv)+'</div>'})():'<div class="empty">No survey on this question yet.</div>');
 if(c.type!=="should"){h+='<div class="label">'+(c.type==="claim"?"What scientists say":"What philosophers say")+'</div>'+(c.evidence&&c.evidence.length?c.evidence.map(e=>'<div class="ev">'+esc(e.summary||"")+' <span class="kind">'+esc(e.stance||"")+'</span><br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""):'<div class="empty">Nothing collected yet.</div>')}
 const links=(c.bears_on||[]).map(b=>({id:b.card,rel:b.relation==='supports'?'speaks for':'speaks against'})).concat(DATA.cards.flatMap(o=>(o.bears_on||[]).filter(b=>b.card===id).map(b=>({id:o.id,rel:b.relation==='supports'?'speaks for this':'speaks against this'}))));
 if(links.length)h+='<div class="label">Evidence links (not a proof)</div><div class="rows">'+links.map(l=>'<button class="row" data-go="card:'+l.id+'"><span>'+esc(CARDS[l.id].text)+'</span><span class="kind">'+esc(l.rel)+'</span></button>').join('')+'</div>';
