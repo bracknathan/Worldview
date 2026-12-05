@@ -92,7 +92,7 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .ans{flex:none;font-size:12px;font-weight:600;border:1px solid #16161a;border-radius:99px;padding:2px 10px}
 .ans.y{background:#16161a;color:#fff}.ans.n{background:transparent}.ans.u{opacity:.4;border-style:dashed}
 .lvl .stmt{font:400 clamp(30px,5vw,42px)/1.08 'Instrument Serif',serif;margin:8px 0 16px;text-wrap:balance}
-.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
@@ -409,7 +409,7 @@ $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
-DOTS=act?dotsHTML(1+reasonsDone(act)+flow(act).length,c.type==="should"?0:1+reasonsDone(act)):"";$("#dprog").innerHTML=""}
+DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+flow(act).length,reasonsDone(act)):""; /* dots count only the reasons */$("#dprog").innerHTML=""}
 $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
@@ -498,8 +498,8 @@ if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class=
 return '<div class="stmt">Thanks for sharing your worldview.</div>'+(CO.cloud?hint:'')}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
-const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length,pos=SP.step<4?SP.step:SP.step===4?4+rd:4+nr;
-$("#dprog").innerHTML="";DOTS=SP.step===0?"":dotsHTML(5+nr,pos); /* the very first card: no dots, no back button */
+const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length;
+$("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):""; /* dots only on reason cards, counting only the reasons */
 $("#btns").classList.toggle("first",SP.step===0);
 
 if(!c.s){curId=c.id;$("#btns").classList.toggle("noans",("visible")!=="visible");
@@ -610,7 +610,7 @@ const openDeck=t=>{setMode("swipe",t);if(returnTo){HIST.push({back:returnTo});to
 /* the Swipe button is a constant in the cloud view; what it does depends on where you are */
 let fromCard=null;
 const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopic=d;return n>0};
-const curAct=()=>{const c=sel&&nav[nav.length-1];return c&&c.t==="act"?c.k:null};
+const curAct=()=>{let c=sel&&nav[nav.length-1];if(c&&c.t==="sec")c=nav[nav.length-2];return c&&c.t==="act"?c.k:null};
 function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":ca&&hasCards("act:"+ca)?"Swipe reasons":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic";$("#pull").classList.toggle("hot",t.textContent==="Swipe reasons")}
 function pullGo(){if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
@@ -663,7 +663,7 @@ c.style.transform="translate(calc(-50% + "+((a.left+a.width/2)-(b.left+b.width/2
 sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
 function select(k,quiet){const prev=sel;sel=k;if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
-const go=step=>{const rk={topic:0,values:1,act:1,card:2};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);
+const go=step=>{const rk={topic:0,values:1,act:1,card:2,sec:3};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);
 renderInner(true)},back=()=>{if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
 function graphHTML(act,focus){
@@ -692,7 +692,7 @@ const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:"Card";
 function renderInner(swap){
 const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
 let h='<div class="crumbs"><button data-back="1" aria-label="Back">←</button><span class="ctitle">'+esc(TOPICS[sel]||"")+'</span><button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
-if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else h+=lvCard(cur.k);pullLabel();
+SECS=[];if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else if(cur.t==="sec")h+=lvSec(cur.i);else h+=lvCard(cur.k);pullLabel();
 inner.innerHTML=h+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
@@ -701,7 +701,7 @@ inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
-inner.querySelectorAll(".sech").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
+inner.querySelectorAll(".sech").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
 inner.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();refresh();layout(false);renderInner(false)})}
@@ -721,7 +721,10 @@ const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" da
 let h='<span class="kind">'+esc(ACTS[act].title)+'</span><div class="view">'+esc(gut==="no"?vc.no_text:vc.text)+'</div>'+ynHTML(vc.id,gut);
 if(view==="open"&&!P.length&&!C.length){}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
-h+='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
+const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
+/* collapsed like the other sections: one short line, all reasons on tap */
+const f=view==="open"?(P[0]?["For:",P[0]]:["Against:",C[0]]):(because[0]?["Mainly because",because[0]]:["Even though",though[0]]);
+h+=secHTML("Your reasons",esc(f[0]+" "+lc(f[1].has.text)),body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
@@ -741,7 +744,11 @@ h+=(a==="yes"||a==="no"||a==="skip"?othersSec(c.type==="should"&&(DATA.surveys||
 return h}
 const ynHTML=(id,a)=>'<div class="yn">'+[["yes","Yes"],["skip","Undecided"],["no","No"]].map(([v,l])=>'<button class="'+(a===v?"on":"")+'" data-set="'+id+':'+v+'">'+l+'</button>').join("")+'</div>';
 /* info sections: a title and a short teaser; a tap opens the details. Empty sections are left out */
-function secHTML(title,teaser,body){return '<div class="sec"><button class="sech" aria-expanded="false"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="secb" hidden>'+body+'</div></div>'}
+/* a tap opens the section as its own view, so the card stays clean */
+let SECS=[];
+function secHTML(title,teaser,body){SECS.push({title,body});return '<div class="sec"><button class="sech" data-sec="'+(SECS.length-1)+'"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button></div>'}
+function lvSec(i){const par=nav[nav.length-2];SECS=[];par.t==="act"?lvAct(par.k):lvCard(par.k);const x=SECS[i];
+return x?(par.t==="act"?'<span class="kind">'+esc(ACTS[par.k].title)+'</span>':'')+'<div class="view">'+x.title+'</div><div class="subv">'+x.body+'</div>':""}
 function othersSec(sv,gut,cid){const disc='<div class="disc" data-cid="'+esc(cid)+'"></div>';
 if(!sv)return secHTML("What others think",'<span class="ccount" data-solo="1">Comments</span>',disc);const o=svN(sv),f=gut==="no",mine=gut==="yes"||gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];
 const tz=(mine?'<b>'+A1[1]+'%</b> see it like you':'<b>'+o.y+'%</b> say yes')+'<span class="ccount"></span>';
