@@ -1,0 +1,10 @@
+{
+  "id": "important_nutrients_are_good",
+  "text": "Getting important nutrients is good.",
+  "type": "value",
+  "topic": "animals",
+  "form": "Good(important_nutrients)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

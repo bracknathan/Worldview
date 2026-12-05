@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_state_killing_vs_fewer_murders",
+  "text": "For death penalty, state killing weighs more than fewer murders.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, state_killing, fewer_murders)",
+  "no_form": "Outweighs(death_penalty, fewer_murders, state_killing)",
+  "evidence": [],
+  "human_reviewed": false
+}

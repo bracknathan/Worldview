@@ -1,0 +1,10 @@
+{
+  "id": "duel_assisted_dying_pressure_on_vulnerable_people_vs_dying_with_dignity",
+  "text": "For assisted dying, pressure on vulnerable people weighs more than dying with dignity.",
+  "type": "tradeoff",
+  "topic": "life",
+  "form": "Outweighs(assisted_dying, pressure_on_vulnerable_people, dying_with_dignity)",
+  "no_form": "Outweighs(assisted_dying, dying_with_dignity, pressure_on_vulnerable_people)",
+  "evidence": [],
+  "human_reviewed": false
+}

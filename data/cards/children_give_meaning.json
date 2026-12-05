@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(having_children, meaningful_life)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Parents report more meaning in life than people without children (Nelson et al. 2013). Whether they are also happier depends on the country: where there is paid parental leave and cheap childcare, the happiness gap disappears (Glass, Simon & Andersson 2016).",
+      "reference": "Nelson, Kushlev, English, Dunn & Lyubomirsky (2013), Psychological Science 24(1); Glass, Simon & Andersson (2016), American Journal of Sociology 122(3)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

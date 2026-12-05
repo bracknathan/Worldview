@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_cuts_bureaucracy",
+  "stance": "pro",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_cuts_bureaucracy",
+    "less_welfare_bureaucracy_is_good"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "yes"
+}

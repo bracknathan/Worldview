@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_unequal_treatment_by_race_vs_fewer_murders",
+  "text": "For death penalty, unequal treatment by race weighs more than fewer murders.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, unequal_treatment_by_race, fewer_murders)",
+  "no_form": "Outweighs(death_penalty, fewer_murders, unequal_treatment_by_race)",
+  "evidence": [],
+  "human_reviewed": false
+}

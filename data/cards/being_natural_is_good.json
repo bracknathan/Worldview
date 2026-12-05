@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "nature",
   "form": "Good(natural)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Hume (1739): from what is, you can't conclude what ought to be. Mill (1874) adds that nature also brings disease and cruelty, so “natural” can't simply mean good. Defenders reply that our nature tells us what makes a human life go well.",
+      "reference": "Hume (1739), A Treatise of Human Nature; Mill (1874), Nature",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

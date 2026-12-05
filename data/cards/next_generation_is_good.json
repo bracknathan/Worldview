@@ -1,0 +1,10 @@
+{
+  "id": "next_generation_is_good",
+  "text": "Society having a next generation is good.",
+  "type": "value",
+  "topic": "life",
+  "form": "Good(next_generation)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

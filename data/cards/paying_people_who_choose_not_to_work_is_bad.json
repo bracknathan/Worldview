@@ -1,0 +1,15 @@
+{
+  "id": "paying_people_who_choose_not_to_work_is_bad",
+  "text": "Paying people who could work but choose not to is bad.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Bad(paying_people_who_choose_not_to_work)",
+  "evidence": [
+    {
+      "summary": "Rawls (1988): people who surf all day off Malibu shouldn't be supported by public money. Van Parijs (1991) replied that good jobs are scarce, so whoever has one enjoys a privilege, and the others deserve a share.",
+      "reference": "Rawls (1988), The Priority of Right and Ideas of the Good, Philosophy & Public Affairs 17(4); Van Parijs (1991), Why Surfers Should Be Fed, Philosophy & Public Affairs 20(2)",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

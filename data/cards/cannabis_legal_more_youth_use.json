@@ -1,0 +1,15 @@
+{
+  "id": "cannabis_legal_more_youth_use",
+  "text": "Legalising cannabis leads more young people to use cannabis.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, more_youth_cannabis_use)",
+  "evidence": [
+    {
+      "summary": "Results differ. A large US study found 8% less teen use after legalisation, maybe because shops check age (Anderson et al. 2019). In Washington, teens saw cannabis as less harmful afterwards and their use rose slightly (Cerdá et al. 2017).",
+      "reference": "Anderson, Hansen, Rees & Sabia (2019), JAMA Pediatrics 173(9); Cerdá et al. (2017), JAMA Pediatrics 171(2)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

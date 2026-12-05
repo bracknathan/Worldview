@@ -1,0 +1,10 @@
+{
+  "id": "assisted_dying_ends_human_life",
+  "text": "Assisted dying means deliberately ending a human life.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(assisted_dying, deliberately_ending_a_human_life)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

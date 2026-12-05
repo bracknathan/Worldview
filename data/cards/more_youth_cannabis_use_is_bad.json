@@ -1,0 +1,10 @@
+{
+  "id": "more_youth_cannabis_use_is_bad",
+  "text": "More young people using cannabis is bad.",
+  "type": "value",
+  "topic": "health",
+  "form": "Bad(more_youth_cannabis_use)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

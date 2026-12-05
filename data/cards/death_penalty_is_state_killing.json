@@ -1,0 +1,10 @@
+{
+  "id": "death_penalty_is_state_killing",
+  "text": "The death penalty means the state kills a person.",
+  "type": "claim",
+  "topic": "justice",
+  "form": "Has(death_penalty, state_killing)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

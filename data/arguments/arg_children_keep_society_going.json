@@ -1,0 +1,12 @@
+{
+  "id": "arg_children_keep_society_going",
+  "stance": "pro",
+  "act": "having_children",
+  "premises": [
+    "children_keep_society_going",
+    "next_generation_is_good"
+  ],
+  "link": "and",
+  "supports": "having_children_is_right",
+  "supports_answer": "yes"
+}

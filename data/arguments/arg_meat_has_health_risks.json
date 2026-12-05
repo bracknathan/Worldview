@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_has_health_risks",
+  "stance": "con",
+  "act": "eating_meat",
+  "premises": [
+    "meat_has_health_risks",
+    "health_risks_are_bad"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "no"
+}

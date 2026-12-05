@@ -1,0 +1,10 @@
+{
+  "id": "unequal_treatment_by_race_is_bad",
+  "text": "Courts treating people unequally because of race is bad.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Bad(unequal_treatment_by_race)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

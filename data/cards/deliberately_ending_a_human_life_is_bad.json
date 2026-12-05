@@ -1,0 +1,15 @@
+{
+  "id": "deliberately_ending_a_human_life_is_bad",
+  "text": "Deliberately ending a human life is bad, even when the person asks for it.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(deliberately_ending_a_human_life)",
+  "evidence": [
+    {
+      "summary": "Many religions and Kant (1785) hold that a human life may not be ended on purpose, even by one's own choice. Velleman (1999) argues that dignity can forbid giving up one's life. Rachels (1975) replies: if letting a patient die is allowed, actively helping can't be worse.",
+      "reference": "Kant (1785), Groundwork of the Metaphysics of Morals; Velleman (1999), A Right of Self-Termination?, Ethics 109(3); Rachels (1975), Active and Passive Euthanasia, NEJM 292",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

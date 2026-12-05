@@ -1,0 +1,15 @@
+{
+  "id": "meat_provides_nutrients",
+  "text": "Eating meat provides important nutrients such as protein, iron and vitamin B12.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, important_nutrients)",
+  "evidence": [
+    {
+      "summary": "Meat is a rich source of protein, iron and vitamin B12. Nutrition experts say well-planned vegetarian and vegan diets also cover all needs at every age, with vitamin B12 taken as a supplement (Melina, Craig & Levin 2016).",
+      "reference": "Melina, Craig & Levin (2016), Journal of the Academy of Nutrition and Dietetics 116(12)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

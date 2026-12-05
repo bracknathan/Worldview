@@ -1,0 +1,10 @@
+{
+  "id": "duel_legalising_cannabis_more_hard_drug_use_vs_no_criminal_records_for_cannabis_users",
+  "text": "For legalising cannabis, more hard drug use weighs more than no criminal records for cannabis users.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(legalising_cannabis, more_hard_drug_use, no_criminal_records_for_cannabis_users)",
+  "no_form": "Outweighs(legalising_cannabis, no_criminal_records_for_cannabis_users, more_hard_drug_use)",
+  "evidence": [],
+  "human_reviewed": false
+}

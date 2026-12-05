@@ -1,0 +1,12 @@
+{
+  "id": "arg_cannabis_legal_leads_to_harder_drugs",
+  "stance": "con",
+  "act": "legalising_cannabis",
+  "premises": [
+    "cannabis_legal_leads_to_harder_drugs",
+    "more_hard_drug_use_is_bad"
+  ],
+  "link": "and",
+  "supports": "legalising_cannabis_is_right",
+  "supports_answer": "no"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "duel_legalising_cannabis_more_youth_cannabis_use_vs_less_crime",
+  "text": "For legalising cannabis, more youth cannabis use weighs more than less crime.",
+  "type": "tradeoff",
+  "topic": "health",
+  "form": "Outweighs(legalising_cannabis, more_youth_cannabis_use, less_crime)",
+  "no_form": "Outweighs(legalising_cannabis, less_crime, more_youth_cannabis_use)",
+  "evidence": [],
+  "human_reviewed": false
+}

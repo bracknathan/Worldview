@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(having_children, exposing_new_person_to_suffering)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Benatar (2006) argues that people overrate how good their lives are. Psychologists do find that people remember the good more than the bad (Matlin & Stang 1978). Others reply that a life a person judges as good is good for that person.",
+      "reference": "Benatar (2006), Better Never to Have Been; Matlin & Stang (1978), The Pollyanna Principle",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

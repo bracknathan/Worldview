@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "health",
   "form": "Has(legalising_cannabis, self_determination)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "About 1 in 11 cannabis users becomes dependent at some point; for alcohol it is about 1 in 4 (Lopez-Quintero et al. 2011). Most users stay in control of their use, a minority doesn't.",
+      "reference": "Lopez-Quintero et al. (2011), Drug and Alcohol Dependence 115(1-2)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

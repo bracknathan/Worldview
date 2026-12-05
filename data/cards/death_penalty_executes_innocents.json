@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "justice",
   "form": "Has(death_penalty, executing_innocents)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "At least 4% of people sentenced to death in the US are probably innocent (Gross et al. 2014). Many were freed in time; how many were executed is unknown. Supporters reply that DNA tests make such errors rarer.",
+      "reference": "Gross, O'Brien, Hu & Kennedy (2014), PNAS 111(20)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

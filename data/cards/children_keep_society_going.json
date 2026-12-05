@@ -1,0 +1,15 @@
+{
+  "id": "children_keep_society_going",
+  "text": "Having children makes sure that society has a next generation.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, next_generation)",
+  "evidence": [
+    {
+      "summary": "In more than half of all countries, women now have fewer than 2.1 children on average, too few to keep the population stable without migration (UN 2024). Pensions and care for the old depend on younger people working.",
+      "reference": "United Nations (2024), World Population Prospects 2024: Summary of Results",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

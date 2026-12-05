@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "animals",
   "form": "Has(eating_meat, pleasure)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Taste is one of the main reasons people give for eating meat, next to it being natural, normal and necessary (Piazza et al. 2015). Taste is also learned: food preferences change with habit and culture.",
+      "reference": "Piazza et al. (2015), Rationalizing meat consumption. The 4Ns, Appetite 91",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

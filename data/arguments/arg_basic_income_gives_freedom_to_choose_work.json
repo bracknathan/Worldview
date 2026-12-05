@@ -1,0 +1,12 @@
+{
+  "id": "arg_basic_income_gives_freedom_to_choose_work",
+  "stance": "pro",
+  "act": "basic_income",
+  "premises": [
+    "basic_income_gives_freedom_to_choose_work",
+    "freedom_to_choose_work_is_good"
+  ],
+  "link": "and",
+  "supports": "basic_income_is_right",
+  "supports_answer": "yes"
+}

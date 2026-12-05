@@ -1,0 +1,10 @@
+{
+  "id": "duel_eating_meat_health_risks_vs_natural",
+  "text": "For eating meat, health risks weighs more than natural.",
+  "type": "tradeoff",
+  "topic": "animals",
+  "form": "Outweighs(eating_meat, health_risks, natural)",
+  "no_form": "Outweighs(eating_meat, natural, health_risks)",
+  "evidence": [],
+  "human_reviewed": false
+}

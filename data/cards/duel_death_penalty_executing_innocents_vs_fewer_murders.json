@@ -1,0 +1,10 @@
+{
+  "id": "duel_death_penalty_executing_innocents_vs_fewer_murders",
+  "text": "For death penalty, executing innocents weighs more than fewer murders.",
+  "type": "tradeoff",
+  "topic": "justice",
+  "form": "Outweighs(death_penalty, executing_innocents, fewer_murders)",
+  "no_form": "Outweighs(death_penalty, fewer_murders, executing_innocents)",
+  "evidence": [],
+  "human_reviewed": false
+}

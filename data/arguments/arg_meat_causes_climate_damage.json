@@ -1,0 +1,12 @@
+{
+  "id": "arg_meat_causes_climate_damage",
+  "stance": "con",
+  "act": "eating_meat",
+  "premises": [
+    "meat_causes_climate_damage",
+    "climate_damage_is_bad"
+  ],
+  "link": "and",
+  "supports": "eating_meat_is_right",
+  "supports_answer": "no"
+}

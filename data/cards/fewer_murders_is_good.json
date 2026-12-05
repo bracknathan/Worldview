@@ -1,0 +1,10 @@
+{
+  "id": "fewer_murders_is_good",
+  "text": "Fewer murders is good.",
+  "type": "value",
+  "topic": "justice",
+  "form": "Good(fewer_murders)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

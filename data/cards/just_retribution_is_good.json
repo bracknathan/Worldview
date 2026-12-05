@@ -4,6 +4,12 @@
   "type": "value",
   "topic": "justice",
   "form": "Good(just_retribution)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Kant (1797): punishment is owed because of the crime itself, so a murderer must die. Bentham (1789) disagrees: punishment adds suffering and is only justified if it prevents more harm.",
+      "reference": "Kant (1797), The Metaphysics of Morals; Bentham (1789), An Introduction to the Principles of Morals and Legislation",
+      "kind": "philosophy"
+    }
+  ],
   "human_reviewed": false
 }

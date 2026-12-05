@@ -1,0 +1,15 @@
+{
+  "id": "meat_causes_climate_damage",
+  "text": "Eating meat causes much more climate damage than eating plants.",
+  "type": "claim",
+  "topic": "animals",
+  "form": "Has(eating_meat, climate_damage)",
+  "evidence": [
+    {
+      "summary": "On average, 100 g of protein from beef causes about 25 kg of greenhouse gas, from tofu 1.6 kg, from peas 0.4 kg (Poore & Nemecek 2018). Chicken and pork cause much less than beef, and the same food varies a lot between farms.",
+      "reference": "Poore & Nemecek (2018), Science 360(6392), via Our World in Data",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

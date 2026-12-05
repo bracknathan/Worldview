@@ -1,0 +1,15 @@
+{
+  "id": "children_cost_parents_freedom",
+  "text": "Having children costs parents much of their free time and money.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, loss_of_parents_freedom)",
+  "evidence": [
+    {
+      "summary": "A middle-income US family spends about $233,000 to raise a child to age 18 (Lino et al. 2017). Parents also have less free time, but many say children give their life more meaning (Nelson et al. 2013).",
+      "reference": "Lino et al. (2017), Expenditures on Children by Families, 2015, USDA; Nelson et al. (2013), Psychological Science 24(1)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

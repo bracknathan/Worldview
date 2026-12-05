@@ -1,0 +1,15 @@
+{
+  "id": "loss_of_parents_freedom_is_bad",
+  "text": "Parents giving up much of their freedom is bad.",
+  "type": "value",
+  "topic": "life",
+  "form": "Bad(loss_of_parents_freedom)",
+  "evidence": [
+    {
+      "summary": "Mill (1859) sees freedom to shape your own life as central to wellbeing. Kittay (1999) replies that caring for others is not a loss of freedom but part of every human life: we all start out dependent.",
+      "reference": "Mill (1859), On Liberty; Kittay (1999), Love's Labor",
+      "kind": "philosophy"
+    }
+  ],
+  "human_reviewed": false
+}

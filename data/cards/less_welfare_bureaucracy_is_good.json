@@ -1,0 +1,10 @@
+{
+  "id": "less_welfare_bureaucracy_is_good",
+  "text": "Less welfare bureaucracy is good.",
+  "type": "value",
+  "topic": "econ",
+  "form": "Good(less_welfare_bureaucracy)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

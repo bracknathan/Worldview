@@ -1,0 +1,15 @@
+{
+  "id": "cannabis_legal_spares_criminal_records",
+  "text": "Legalising cannabis spares users a criminal record.",
+  "type": "claim",
+  "topic": "health",
+  "form": "Has(legalising_cannabis, no_criminal_records_for_cannabis_users)",
+  "evidence": [
+    {
+      "summary": "A criminal record roughly halves the chance of being called back after a job application (Pager 2003).",
+      "reference": "Pager (2003), The Mark of a Criminal Record, American Journal of Sociology 108(5)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

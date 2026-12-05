@@ -1,0 +1,15 @@
+{
+  "id": "basic_income_cuts_bureaucracy",
+  "text": "An unconditional basic income replaces complicated welfare bureaucracy.",
+  "type": "claim",
+  "topic": "econ",
+  "form": "Has(basic_income, less_welfare_bureaucracy)",
+  "evidence": [
+    {
+      "summary": "In Finland's trial, recipients no longer had to report income or join job programmes (Kangas et al. 2020). But to be affordable, a basic income must replace existing aid, and then some people in need lose out (Hoynes & Rothstein 2019).",
+      "reference": "Kangas, Jauhiainen, Simanainen & Ylikännö (2020), Ministry of Social Affairs and Health, Finland; Hoynes & Rothstein (2019), Annual Review of Economics 11",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

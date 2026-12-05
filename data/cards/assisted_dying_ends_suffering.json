@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "life",
   "form": "Has(assisted_dying, ending_unbearable_suffering)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In Oregon, people who chose assisted dying most often named losing autonomy (90%) and losing joy in life (89%). Pain or fear of pain came far lower (30%) (Oregon Health Authority 2025). The suffering is often less about pain than about losing control.",
+      "reference": "Oregon Health Authority (2025), Oregon Death with Dignity Act: 2024 Data Summary",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

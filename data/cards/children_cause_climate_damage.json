@@ -1,0 +1,15 @@
+{
+  "id": "children_cause_climate_damage",
+  "text": "Having a child adds a lot of greenhouse gas emissions.",
+  "type": "claim",
+  "topic": "life",
+  "form": "Has(having_children, climate_damage)",
+  "evidence": [
+    {
+      "summary": "One study counts about 58 tonnes of CO2 a year for one extra child in a rich country, far more than any other personal choice (Wynes & Nicholas 2017). Critics say the number counts all future descendants and ignores that energy will get cleaner.",
+      "reference": "Wynes & Nicholas (2017), Environmental Research Letters 12(7)",
+      "kind": "science"
+    }
+  ],
+  "human_reviewed": false
+}

@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "animals",
   "form": "Has(eating_meat, animal_suffering)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "Mammals and birds clearly feel pain. Fish have pain receptors and change their behaviour after injury (Sneddon et al. 2003), and many scientists signed a declaration that fish and other animals likely have conscious experience (New York Declaration 2024). Some argue fish brains are too simple to feel pain (Key 2016).",
+      "reference": "Sneddon, Braithwaite & Gentle (2003), Proceedings of the Royal Society B 270; New York Declaration on Animal Consciousness (2024); Key (2016), Why fish do not feel pain, Animal Sentience 3",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

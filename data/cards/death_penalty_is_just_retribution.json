@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "justice",
   "form": "Has(death_penalty, just_retribution)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "When people pick a punishment, they mostly go by what the offender deserves, not by what prevents future crime (Carlsmith, Darley & Robinson 2002). Whether death is ever deserved can't be measured. It's a moral question.",
+      "reference": "Carlsmith, Darley & Robinson (2002), Journal of Personality and Social Psychology 83(2)",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }

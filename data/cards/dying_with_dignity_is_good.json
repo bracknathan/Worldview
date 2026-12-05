@@ -1,0 +1,10 @@
+{
+  "id": "dying_with_dignity_is_good",
+  "text": "Dying with dignity is good.",
+  "type": "value",
+  "topic": "life",
+  "form": "Good(dying_with_dignity)",
+  "evidence": [],
+  "human_reviewed": false,
+  "trivial": true
+}

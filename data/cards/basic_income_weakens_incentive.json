@@ -4,6 +4,12 @@
   "type": "claim",
   "topic": "econ",
   "form": "Has(basic_income, weaker_incentive_to_work)",
-  "evidence": [],
+  "evidence": [
+    {
+      "summary": "In a US trial with $1,000 a month, people worked 1 to 2 hours less per week and earned about $1,900 less a year (Vivalt et al. 2024). In Finland, recipients worked slightly more, about 6 days over a year (Kangas et al. 2020).",
+      "reference": "Vivalt, Rhodes, Bartik, Broockman & Miller (2024), NBER Working Paper 32719; Kangas, Jauhiainen, Simanainen & Ylikännö (2020), Ministry of Social Affairs and Health, Finland",
+      "kind": "science"
+    }
+  ],
   "human_reviewed": false
 }
