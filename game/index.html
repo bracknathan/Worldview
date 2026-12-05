@@ -337,7 +337,7 @@ if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerH
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
-stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS:"")+'<div class="stmt">'+esc(c.text)+'</div>'+(top?teachHTML():"")+SWY+'</div>'}).join("");
+stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS+'<div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY:'')+'</div>'}).join(""); /* the card underneath stays blank: the real next card is only known after this answer */
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- intro topic ----------
 the game starts with one act, picked at random among acts that have a survey number AND an info text on every asked reason; afterwards free swiping.
