@@ -105,10 +105,15 @@ body.sky #deck{transform:translateY(105%);opacity:0;pointer-events:none}
 .card.back{transform:translateY(12px) scale(.955);opacity:.6}
 .card.top{cursor:grab}
 .card .stmt{font:400 clamp(30px,7vw,42px)/1.08 'Instrument Serif',serif;margin:auto 0;text-wrap:balance}
-.meter{position:absolute;top:24px;right:26px;font-weight:600;font-size:15px;opacity:0}
+.card .stmt{padding-bottom:30px}
+/* swipe direction: always visible, grows on the side you drag towards */
+.swy{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;pointer-events:none}
+.swy button{pointer-events:auto;background:transparent;border:0;min-height:40px;padding:4px 10px;font:500 16px Inter,sans-serif;color:var(--mut);transition:transform .15s,opacity .15s,color .15s}
+.swy b{font-weight:400;font-size:19px}
+.swy .no b{margin-right:6px}.swy .yes b{margin-left:6px}
+.swy .no{transform-origin:left center}.swy .yes{transform-origin:right center}
 .btns{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btns .sub{grid-column:1/-1;display:flex;justify-content:center;gap:6px}
-.btns .sub button{min-height:36px;font-size:14px;padding:4px 14px}
+.btns button{min-height:42px;font-size:14px;color:var(--mut)}
 .done{margin:auto 0;text-align:center;max-width:380px}
 .done h2{font:400 32px/1.1 'Instrument Serif',serif;margin:0 0 10px}
 .fly{position:fixed;z-index:20;pointer-events:none;transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
@@ -206,7 +211,7 @@ body.coaching #hint,body.coaching #dprog{opacity:0}
 <div id="deck" role="region" aria-label="Card deck">
 <div class="dtop"><button class="ghost" id="deckBack" style="min-height:30px;padding:2px 10px;font-size:14px;display:none">← Back</button><span id="dprog"></span></div>
 <div class="stage" id="stage"></div>
-<div class="btns" id="btns"><button data-v="no">No</button><button class="ink" data-v="yes">Yes</button><div class="sub"><button class="ghost" data-v="skip">Undecided</button><button class="ghost" data-v="pass">Not interested</button></div></div>
+<div class="btns" id="btns"><button data-v="skip">Undecided</button><button data-v="pass">Not interested</button></div>
 </div>
 <button id="pull" aria-label="Back to swiping"><i></i>Swipe</button>
 <div id="coach" aria-live="polite" hidden><span class="ctext"></span><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 64 C 10 50, 46 34, 28 8"/><path d="M19 17 L28 7 L36 18"/></svg></div>
@@ -304,7 +309,7 @@ $("#btns").style.visibility=q.length?"visible":"hidden";
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
 const show=q.slice(0,2).reverse();
-stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+esc(i===show.length-1?label:"")+'</span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>').join("");
+stage.innerHTML=show.map((c,i)=>'<div class="card '+(i===show.length-1?"top":"back")+'"><span class="kind">'+esc(i===show.length-1?label:"")+'</span><div class="stmt">'+esc(c.text)+'</div>'+SWY+'</div>').join("");
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
 /* ---------- intro topic ----------
 the game starts with one act, picked at random among acts with survey numbers; afterwards free swiping.
@@ -366,7 +371,7 @@ $("#dprog").innerHTML='<div class="spbar">'+dotsHTML(5+nr,pos)+'</div>';
 
 if(!c.s){curId=c.id;$("#btns").style.visibility="visible";
 if(c.type==="tradeoff"){renderMismatch(c);return}
-stage.innerHTML='<div class="card top"><span class="kind"></span><div class="stmt">'+esc(c.text)+'</div><div class="meter"></div></div>';
+stage.innerHTML='<div class="card top"><span class="kind"></span><div class="stmt">'+esc(c.text)+'</div>'+SWY+'</div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
 curId=null;$("#btns").style.visibility="hidden";
 stage.innerHTML='<div class="card top sl" style="--sc:'+col+'" tabindex="0" role="group" aria-label="Intro topic">'+spotBody(c)+'</div>';
@@ -419,12 +424,15 @@ const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
 opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
 $("#mmskip").onclick=e=>{e.stopPropagation();answer(c.id,"skip")};
 bindDrag(el,c.id,right=>pick(right?R:L),dx=>{opts[0].classList.toggle("lean",dx<-30);opts[1].classList.toggle("lean",dx>30);opts[0].classList.toggle("fade",dx>30);opts[1].classList.toggle("fade",dx<-30)})}
+const SWY='<div class="swy"><button class="no" data-sw="no"><b>←</b>No</button><button class="yes" data-sw="yes">Yes<b>→</b></button></div>';
 function bindDrag(el,id,choose,onMove){
-let x0=null,y0=0,dx=0;const m=el.querySelector(".meter");
+let x0=null,y0=0,dx=0;const yb=el.querySelector(".swy .yes"),nb=el.querySelector(".swy .no");
+el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=e=>{e.stopPropagation();answer(id,b.dataset.sw)});
+const tilt=dx=>{if(!yb)return;const k=Math.min(1,Math.abs(dx)/70),[a,o]=dx>0?[yb,nb]:[nb,yb];a.style.transform="scale("+(1+.3*k)+")";a.style.color=k>.05?"var(--ink)":"";a.style.opacity=1;o.style.transform="";o.style.color="";o.style.opacity=1-.75*k};
 let grabbed=false;
 el.addEventListener("pointerdown",e=>{if(busy||e.target.closest("#mmskip"))return;x0=e.clientX;y0=e.clientY;dx=0;grabbed=false;el.style.transition="none"});
-el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!grabbed){if(Math.abs(dx)<8)return;grabbed=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";if(m){m.textContent=dx>0?"Yes":"No";m.style.opacity=Math.min(1,Math.abs(dx)/60)}if(onMove)onMove(dx)});
-const up=e=>{if(x0===null)return;x0=null;if(!grabbed){dx=0;return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";if(m)m.style.opacity=0;if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
+el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!grabbed){if(Math.abs(dx)<8)return;grabbed=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)";tilt(dx);if(onMove)onMove(dx)});
+const up=e=>{if(x0===null)return;x0=null;if(!grabbed){dx=0;return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";tilt(0);if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 function answer(id,v,forceDir){
 if(busy)return;busy=true;const el=stage.querySelector(".card.top"),dir=(v==="skip"||v==="pass")?0:(forceDir||(v==="yes"?1:-1));
