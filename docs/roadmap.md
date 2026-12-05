@@ -110,6 +110,7 @@ Open ideas and next steps.
 
 ## Review
 - [ ] Every card has a field `human_reviewed` (currently false everywhere). Go through all cards and set it to true once approved
+- [ ] Hidden review mode via `?review` in the URL: every card (statement and info text) gets Approve, Reject and a comment field. Stored in Firebase (comes anyway for the friends test). Can later become player feedback. Until then: screenshots with short notes
 - [ ] Maybe start versioning cards, and record for each version who human-verified it (e.g. reviewer and date instead of the bare `human_reviewed` flag)
 - [ ] Players can give feedback on single cards
 
