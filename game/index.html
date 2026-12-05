@@ -170,8 +170,9 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 .view{font:400 clamp(28px,6vw,38px)/1.1 'Instrument Serif',serif;margin:2px 0 14px}
 .view .noview{color:rgba(22,22,26,.45)}
 .reasons{display:flex;flex-direction:column;gap:8px}
-.reason,.issue{display:block;width:100%;text-align:left;min-height:auto;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;color:#16161a;font:400 15px/1.4 Inter,sans-serif}
-.reason b{font-weight:600}.issue b{font-weight:600;color:#6a5acd}
+.reasons{gap:10px}.reasons .sech .tz{-webkit-line-clamp:unset;display:block}
+.issue{display:block;width:100%;text-align:left;min-height:auto;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;color:#16161a;font:400 15px/1.4 Inter,sans-serif}
+.issue b{font-weight:600;color:#6a5acd}
 .poll{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin:-6px 0 14px;padding:3px 12px;background:rgba(255,255,255,.6);border:1px solid rgba(22,22,26,.12);color:#16161a;font:500 13px Inter,sans-serif}
 .obar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(22,22,26,.08);margin:4px 0 6px}.obar b{background:#16161a}.obar i{background:rgba(22,22,26,.25)}.obar s{background:rgba(22,22,26,.08)}.olg{display:flex;justify-content:space-between;font-size:13px;color:rgba(22,22,26,.7)}.osrc{font-size:12px;color:rgba(22,22,26,.55);margin:4px 0 10px}
 .poll b{font-weight:600}.poll i{font-style:normal;color:rgba(22,22,26,.5)}
@@ -730,7 +731,7 @@ inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
-inner.querySelectorAll(".sech").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
+inner.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
 inner.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();refresh();layout(false);renderInner(false)})}
@@ -745,7 +746,7 @@ function lvAct(act){
 const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
 const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
-const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="reason" data-go="card:'+x.has.id+'"><b>'+w+'</b> '+esc(lc(x.has.text))+'</button>';
+const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<span class="kind">'+esc(ACTS[act].title)+'</span><div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
 if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
