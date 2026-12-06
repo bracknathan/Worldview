@@ -127,7 +127,7 @@ async function main() {
     }));
 
     // ---------- 3. progress dots in a reasons stack ----------
-    test("dots = cards in the reasons stack (every act; exact with all yes, never growing)", await run(() => {
+    test("dots = cards in the reasons stack (every act; last card full, exact from the start with all yes, never growing)", await run(() => {
       const T = window.__T, p = [];
       const dots = () => { const d = document.querySelector("#stage .card.top .spdots"); if (!d) return null; const i = [...d.querySelectorAll("i")]; return { n: i.length, cur: i.findIndex(x => x.classList.contains("cur")) }; };
       const patterns = { "all yes": () => "yes", "all no": () => "no", "mixed": k => ["yes", "no", "skip"][k % 3] };
@@ -142,9 +142,8 @@ async function main() {
           window.__wv("why=null;renderDeck()");
         }
         if (!k) { if (window.__wv(`flow(${JSON.stringify(act)}).length`)) p.push(`${act} ${pname}: reasons stack without dots`); continue; }
-        // a No can make a follow-up value card unnecessary, so the total may drop by the value cards skipped; with all yes it must be exact
-        const skippable = window.__wv(`ARGS.filter(a=>a.act===${JSON.stringify(act)}&&!CARDS[a.premises[1]].trivial).length`);
-        if (seen[seen.length - 1] < k || seen[seen.length - 1] > k + (pname === "all yes" ? 0 : skippable)) p.push(`${act} ${pname}: ${k} cards, last card shows ${seen[seen.length - 1]} dots`);
+        // the last card always shows the full dots (a No may drop a follow-up value card mid-stack, never at the end)
+        if (seen[seen.length - 1] !== k) p.push(`${act} ${pname}: ${k} cards, last card shows ${seen[seen.length - 1]} dots`);
         if (seen.some((n, i) => i && n > seen[i - 1])) p.push(`${act} ${pname}: dot count grows during the stack (${seen.join(",")})`);
         if (pname === "all yes" && seen.some(n => n !== k)) p.push(`${act} all yes: dot count changes during the stack (${seen.join(",")}), expected ${k} from the start`);
       }
