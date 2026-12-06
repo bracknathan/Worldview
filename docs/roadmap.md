@@ -167,3 +167,7 @@ Open ideas and next steps.
 ## Tech stack
 - [ ] Decide when to switch the game UI from plain HTML/JS to React. Data (JSON cards) and logic (actState, mismatch detection, Python checker) stay; only the UI (~400 lines) is rewritten, roughly 1 to 3 days. Switch at the latest when login, multiplayer or several developers come in; the later, the more expensive
 - [ ] App: first as a Progressive Web App (install from the browser onto the home screen, no store); later wrap it with Capacitor for the App Store and Google Play. React Native only if a truly native app is wanted
+
+## Info page
+- [ ] Nathan may later write a section on the three ways to test a view (correspondence, coherence and pragmatist ideas of truth). Removed from the Info page on 2026-12-06; the old text for reference:
+  > **Three ways to test a view.** Does it match the facts? *What scientists say* shows the current research. Does it fit with your other views? Mismatches show where your answers pull against each other. Does it hold up with other people? *What others think* and the discussions let you compare and argue. Philosophers call these the correspondence, coherence and pragmatist ideas of truth.
