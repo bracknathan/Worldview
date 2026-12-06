@@ -52,6 +52,7 @@ async function main() {
 
     // ---------- intro ----------
     check((await topText()).startsWith("What do you think about"), "intro card missing");
+    check(await top().locator(".shead").count() === 0, "first card must not have the Share your worldview line");
     log("intro card shown"); await shot("01-intro");
     await tapCard();
     const vText = await ev(`CARDS[SP.act+"_is_right"].text`);
@@ -61,7 +62,8 @@ async function main() {
     const introBox = await top().boundingBox();
     await tapYes();
     check(await top().locator(".sbig").count() === 1, "percentage card missing after the main card");
-    log("percentage card"); await tapCard();
+    check(await top().locator(".ssplit").count() === 0 && await top().locator(".slegend").count() === 1, "intro percentage card: no bar chart, legend stays");
+    log("percentage card (no bar chart)"); await shot("02b-percentage"); await tapCard();
     check((await topText()) === "Why do you think so?", "'Why do you think so?' card missing");
     await tapCard();
     let n = 0, k = 0;
@@ -225,10 +227,16 @@ const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons
 const h=lvAct(a);ARGS.filter(x=>x.act===a&&x.premises[0] in A).forEach(x=>{if(!h.includes('data-go="card:'+x.premises[0]+'"'))bad.push(a+"/"+pat+": "+x.premises[0])})}}A=JSON.parse(keep);return bad})()`);
     check(!miss.length, "reasons asked but not listed: " + miss.slice(0, 5).join(" | "));
     log("every asked reason is listed under Your reasons");
-    // every premise of a reason is reachable from the reason's card ("Assumes: ..."), also the trivial ones that are never asked
-    const unreach = await ev(`(()=>{const bad=[];for(const x of ARGS){const h=lvCard(x.premises[0]);x.premises.slice(1).forEach(q=>{if(!h.includes('data-go="card:'+q+'"'))bad.push(x.premises[0]+" → "+q)})}return bad})()`);
-    check(!unreach.length, "premises not reachable from their reason: " + unreach.slice(0, 5).join(" | "));
-    log("every premise is reachable from its reason (Assumes line)");
+    // a reason's card shows its second premise as "Assumes: ..." only when it is contested; trivial premises are shown nowhere
+    const asmBad = await ev(`(()=>{const bad=[];for(const x of ARGS){const m=mainOf(x),h=lvCard(m);x.premises.filter(q=>q!==m).forEach(q=>{const on=h.includes('data-go="card:'+q+'"');if(CARDS[q].trivial&&on)bad.push("trivial shown: "+q);if(!CARDS[q].trivial&&!on)bad.push("contested missing: "+m+" → "+q)})}return bad})()`);
+    check(!asmBad.length, "Assumes line wrong: " + asmBad.slice(0, 5).join(" | "));
+    log("Assumes shows contested second premises only, trivial ones nowhere");
+    // per reason exactly one card is asked, its main premise; no follow-up cards, trivial premises never
+    const asked = await ev(`(()=>{const keep=JSON.stringify(A),bad=new Set();for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1]){A={};A[a+"_is_right"]="yes";const seen=[];for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;seen.push(f[0].id);A[f[0].id]=pat?"no":"yes"}
+const mains=new Set(ARGS.filter(x=>x.act===a).map(mainOf));seen.forEach(id=>{if(!mains.has(id))bad.add("not a main premise: "+id);if(CARDS[id].trivial)bad.add("trivial: "+id)});mains.forEach(m=>{if(!seen.includes(m))bad.add("main not asked: "+m)})}}
+A={};for(let i=0;i<400;i++){const q=queue();if(!q.length)break;if(q[0].trivial||ASSUMED.has(q[0].id))bad.add("in deck: "+q[0].id);A[q[0].id]=i%3?"yes":"no"}A=JSON.parse(keep);return [...bad]})()`);
+    check(!asked.length, "reason cards asked wrongly: " + asked.slice(0, 6).join(" | "));
+    log("one card per reason (its main premise), no follow-ups, trivial never asked");
     // progress dots: in every reasons stack the dot count known at the first card is never exceeded (value cards that only appear after a Yes are counted up front)
     const dotBad = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";const tot=reasonsDone(a)+reasonsLeft(a);let n=0;
 for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;n++;const t=reasonsDone(a)+reasonsLeft(a);if(t>tot||reasonsDone(a)>=t)bad.push(a+"/"+pat+" step "+n+": "+reasonsDone(a)+"/"+t+" of "+tot);A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}
@@ -248,6 +256,8 @@ if(pat===0&&n!==tot)bad.push(a+": "+n+" cards but "+tot+" dots")}}A=JSON.parse(k
     check(await page.locator(".card.gc .gmiss textarea").isVisible(), "I'm missing a reason must open a comment box");
     await shot("11-missing-reason");
     log("mismatch: Rethink my answer, I'm missing a reason (comment box), I can live with that");
+    check(await ev(`!document.querySelector("#stage a[href^=http], #sky a[href^=http]") && !svSrc({url:"https://x",source:"S",country:"C",year:1}).includes("<a")`), "survey sources must be text, not links");
+    log("sources are plain text, no links out of the game");
     check(!errors.length, "page errors: " + errors.join(" | "));
     console.log("SWIPE FLOW OK");
   } catch (e) {

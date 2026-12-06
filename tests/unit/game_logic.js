@@ -80,7 +80,7 @@ async function main() {
         // Yes to the question, all pros accepted, one con accepted, the other cons rejected
         T.reset({ [act + "_is_right"]: "yes" });
         s0.pros.forEach(T.accept); s0.cons.forEach((x, i) => i ? T.reject(x) : T.accept(x));
-        const off = n => n ? " · " + n + " didn’t convince you" : ""; // turned-down reasons are listed too
+        const off = n => ""; // turned-down reasons are listed in the dropdown, not counted in the summary
         let got = T.yourReasons(act).teaser, want = expect(s0.pros.length, Math.min(1, s0.cons.length)) + off(Math.max(0, s0.cons.length - 1));
         if (got !== want) p.push(`${act} (yes): "${got}", expected "${want}"`);
         // No to the question: the cons are the reasons for your view

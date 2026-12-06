@@ -374,7 +374,10 @@ async function count1(el){const db=sync.db();if(!db)return;try{const{count,error
 function mount(root){(root||document).querySelectorAll(".disc[data-cid]").forEach(load);(root||document).querySelectorAll(".ccount[data-cid]").forEach(count1)}
 async function post(cid,body){if(!sync.db())throw new Error("offline");await sync.session();const{error}=await sync.db().from("comments").insert({card_id:cid,parent_id:null,body});if(error)throw error}
 return{mount,post}})();
-const ans=id=>id in A?A[id]:(CARDS[id]&&CARDS[id].trivial?"yes":undefined); /* trivial premises count as accepted unless answered */
+/* the card that stands for a reason: its contested premise (the fact, or the value when the fact is trivial); the other one shows as "Assumes: ..." */
+const mainOf=x=>DATA.cards.find(c=>c.id===x.premises[0]).trivial?x.premises[1]:x.premises[0];
+const MAINS=new Set(ARGS.map(mainOf)),ASSUMED=new Set(ARGS.flatMap(x=>x.premises).filter(id=>!MAINS.has(id))),assumed=id=>ASSUMED.has(id); /* second premises are never asked: accepted unless you say No on their card */
+const ans=id=>id in A?A[id]:(CARDS[id]&&(CARDS[id].trivial||assumed(id))?"yes":undefined); /* trivial premises count as accepted unless answered */
 /* ---------- logic (mirrors worldview_logic.py) ---------- */
 function valueOf(f,pol){
 const direct=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===f&&c.p.pol===pol);
@@ -414,12 +417,9 @@ function focusAct(){if(deckTopic&&deckTopic.startsWith("act:"))return deckTopic.
 const k=Object.keys(A).filter(k=>CARDS[k]&&CARDS[k].type==="should").pop();return k&&A[k]!=="pass"&&!(SP.end&&CARDS[k].p.act===SP.act)?CARDS[k].p.act:null}
 /* right after the intro topic, other topics come first */
 const afterIntro=t=>SP.end&&SP.act&&ACTS[SP.act]&&t===ACTS[SP.act].topic&&Object.keys(A).length-(SP.n0||0)<15?.1:1;
-function flow(act){const out=[];if(!act||A[act+"_is_right"]==="pass"||ARGS.some(a=>a.act===act&&A[a.premises[0]]==="pass"))return out;
-/* claims that may bring a follow-up value card come first: a No to them drops that card mid-stack, so the last card always shows the full dots */
-const follow=a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];if(!askable(has))return 1;const vo=valueOf(has.p.f,val.p.pol);return vo.v===undefined&&vo.via&&askable(CARDS[vo.via])?0:1};
-ARGS.filter(a=>a.act===act).sort((x,y)=>follow(x)-follow(y)||order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
-if(askable(has))out.push(has);else if(ans(has.id)==="yes"){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.push(CARDS[vo.via])}});
-return [...new Set(out)]}
+function flow(act){if(!act||A[act+"_is_right"]==="pass"||ARGS.some(a=>a.act===act&&A[mainOf(a)]==="pass"))return [];
+/* one card per reason: its main (contested) premise; the other premise is never asked, it is assumed ("Assumes: ..." on the reason's card) */
+return [...new Set(ARGS.filter(a=>a.act===act).map(a=>CARDS[mainOf(a)]).filter(askable).sort((x,y)=>order[x.id]-order[y.id]))]}
 const QS=new Set(); /* questions shown in this session: when you come back, reasons start again with their question */
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
@@ -465,9 +465,8 @@ const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
 function spotReasons(){return flow(SP.act)}
 /* progress dots: one per card of an act (verdict + asked reasons) */
 /* cards still to come in a reasons stack, including value cards that only appear after a Yes to their claim */
-function reasonsLeft(act){const out=new Set(flow(act));ARGS.filter(a=>a.act===act).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
-if(out.has(has)){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.add(CARDS[vo.via])}});return out.size}
-function reasonsDone(act){const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>a.premises.forEach(id=>{if(!CARDS[id].trivial&&id in A)ids.add(id)}));return ids.size}
+function reasonsLeft(act){return flow(act).length}
+function reasonsDone(act){return new Set(ARGS.filter(a=>a.act===act).map(mainOf).filter(id=>id in A)).size}
 /* progress dots sit at the top of the card */
 let DOTS="";
 const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
@@ -570,13 +569,13 @@ setTimeout(()=>{filling=false;layout(true);if(cl&&!reduced()){cl.classList.add("
 setTimeout(()=>{if(!CO.cloud)document.body.classList.add("guide");coach()},3900)} /* 3. the arrow: tap here to explore your worldview */
 /* survey numbers: three categories over 100%, source in one short line */
 const svN=sv=>{const y=Math.round(sv.yes),n=Math.round(sv.no);return{y,n,u:Math.max(0,100-y-n)}};
-const svSrc=sv=>'<a href="'+esc(sv.url)+'" target="_blank" rel="noopener">'+esc(sv.source.split(",")[0])+', '+esc(sv.country)+', '+sv.year+'</a>';
+const svSrc=sv=>'<span class="src">'+esc(sv.source.split(",")[0])+', '+esc(sv.country)+', '+sv.year+'</span>'; /* source as text only: the URL stays in the data, no link out of the game */
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>Tap to continue</span></div>';
-if(c.s==="intro")return '<span class="kind shead">Share your worldview</span><div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
+if(c.s==="intro")return '<div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><div class="stmt">'+(mine<40?"Only that many ":"That many ")+(sv.kind==="vote"?"voted like you.":"see it like you.")+'</div>':'<div class="stmt">Here is how others '+(sv.kind==="vote"?"voted":"see it")+'.</div>')
 +(()=>{const o=svN(sv),f=gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];/* the user's side comes first and bright, so it matches the big number */
-return '<div class="ssplit"><b data-w="'+A1[1]+'"></b><i data-w="'+o.u+'"></i><s data-w="'+A2[1]+'"></s></div><div class="slegend"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="ssrc">'+svSrc(sv)+'</div>'})()+hint}
+return '<div class="slegend"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="ssrc">'+svSrc(sv)+'</div>'})()+hint}
 if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>'+hint;
 return '<div class="stmt">Thanks for sharing your worldview.</div>'+hint}
 function renderSpot(){
@@ -820,7 +819,7 @@ function lvAct(act){
 const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
 const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const acc=x=>x.active||(x.hasAns==="yes"&&x.vo.v!==false),P=s.pros.filter(acc),C=s.cons.filter(acc); /* a reason counts once you said yes to it, unless you turned down the value behind it */
-const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
+const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+mainOf(x.arg)+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
 if(!P.length&&!C.length){const seen=[...s.pros.map(x=>["For",x]),...s.cons.map(x=>["Against",x])].filter(([,x])=>x.has.id in A),
@@ -831,7 +830,7 @@ else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const off=[...s.pros,...s.cons].filter(x=>!acc(x)&&(x.has.id in A||x.vo.v===false)); /* judged but turned down: listed too, so every reason you were asked shows up */
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+off.map(x=>sent("Didn’t convince you",x).replace('sech reason"','sech reason off"')).join("")+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */
-h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length)+(off.length?" · "+off.length+" didn’t convince you":""),body);
+h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>It’s a mismatch!</b> Your reasons swipe the other way.</button>');
@@ -843,7 +842,7 @@ function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
 let h='<div class="stmt">'+esc(c.text)+'</div>';
 /* premises that are never asked (trivial) stay visible: a faded line under the reason, a tap opens their own card */
-const asm=[...new Set(used.filter(x=>x.premises[0]===id).flatMap(x=>x.premises).filter(p=>p!==id&&CARDS[p]))];
+const asm=[...new Set(used.filter(x=>mainOf(x)===id).flatMap(x=>x.premises).filter(p=>p!==id&&CARDS[p]&&!CARDS[p].trivial))]; /* trivial premises are not shown at all */
 if(asm.length)h+='<div class="assumes">'+asm.map(p=>'<button data-go="card:'+p+'">Assumes: '+esc(CARDS[p].text.replace(/\.$/,""))+(A[p]==="no"?" (you said no)":"")+' ›</button>').join("")+'</div>';
 if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
 const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
