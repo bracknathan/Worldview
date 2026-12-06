@@ -3,7 +3,7 @@
   "text": "It's okay to keep pets.",
   "type": "should",
   "topic": "animals",
-  "form": "Right(keeping_pets)",
+  "form": "~Wrong(keeping_pets)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(keeping_pets)",

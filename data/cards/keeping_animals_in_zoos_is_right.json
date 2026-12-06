@@ -6,6 +6,6 @@
   "form": "Right(keeping_animals_in_zoos)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(keeping_animals_in_zoos)",
+  "no_form": "~Right(keeping_animals_in_zoos)",
   "no_text": "Don't keep animals in zoos."
 }

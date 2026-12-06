@@ -3,7 +3,7 @@
   "text": "It's okay to train your body to look good.",
   "type": "should",
   "topic": "health",
-  "form": "Right(training_for_looks)",
+  "form": "~Wrong(training_for_looks)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(training_for_looks)",

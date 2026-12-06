@@ -6,6 +6,6 @@
   "form": "Right(donating_ten_percent)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(donating_ten_percent)",
+  "no_form": "~Right(donating_ten_percent)",
   "no_text": "You don't have to donate 10% of your income."
 }

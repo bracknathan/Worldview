@@ -6,6 +6,6 @@
   "form": "Right(legalising_sex_work)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(legalising_sex_work)",
+  "no_form": "~Right(legalising_sex_work)",
   "no_text": "Don't legalise sex work."
 }

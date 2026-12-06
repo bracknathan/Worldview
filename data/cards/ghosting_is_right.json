@@ -3,7 +3,7 @@
   "text": "It's okay to ghost people.",
   "type": "should",
   "topic": "everyday",
-  "form": "Right(ghosting)",
+  "form": "~Wrong(ghosting)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(ghosting)",

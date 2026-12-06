@@ -3,7 +3,7 @@
   "text": "It's okay to have an open relationship.",
   "type": "should",
   "topic": "sex",
-  "form": "Right(open_relationship)",
+  "form": "~Wrong(open_relationship)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(open_relationship)",

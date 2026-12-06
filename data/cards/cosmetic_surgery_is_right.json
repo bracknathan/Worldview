@@ -3,7 +3,7 @@
   "text": "It's okay to have cosmetic surgery if you want it.",
   "type": "should",
   "topic": "health",
-  "form": "Right(cosmetic_surgery)",
+  "form": "~Wrong(cosmetic_surgery)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(cosmetic_surgery)",

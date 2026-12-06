@@ -3,7 +3,7 @@
   "text": "It's okay to download films illegally.",
   "type": "should",
   "topic": "everyday",
-  "form": "Right(downloading_illegally)",
+  "form": "~Wrong(downloading_illegally)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(downloading_illegally)",

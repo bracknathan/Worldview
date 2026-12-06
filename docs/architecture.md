@@ -4,7 +4,7 @@ How the data, the logic checker and the game fit together.
 
 ## Data (`data/`)
 - `cards/*.json`: one card per file. Fields: `id`, `text`, `type`, `topic`, `form`, `no_form`, `no_text`, `evidence`, `bears_on`, `human_reviewed`, `trivial` (optional).
-  - `form` is the card's formula when the player says Yes; `no_form` (optional) is the formula for No, otherwise No means the negation of `form`.
+  - `form` is the card's formula when the player says Yes; `no_form` (optional) is the formula for No, otherwise No means the negation of `form`. Verdict cards come in two kinds: "good" (`Right(x)` / `~Right(x)`) and "okay" (`~Wrong(x)` / `Wrong(x)`); `check` rejects any other pair.
   - `human_reviewed` is false until Nathan has approved the card.
   - `trivial: true` marks a premise almost everyone accepts. The game does not ask it and treats it as accepted.
   - `evidence`: info texts shown on tap as "What scientists say" (claims) or "What philosophers say" (values): `[{summary, reference, kind}]`, short plain text with inline citations like "Kant 1785"; `reference` holds the full sources. Never invent sources.

@@ -6,6 +6,6 @@
   "form": "Right(editing_embryos)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(editing_embryos)",
+  "no_form": "~Right(editing_embryos)",
   "no_text": "Don't allow editing the genes of embryos."
 }

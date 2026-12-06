@@ -6,6 +6,6 @@
   "form": "Right(compulsory_voting)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(compulsory_voting)",
+  "no_form": "~Right(compulsory_voting)",
   "no_text": "Don't make voting compulsory."
 }

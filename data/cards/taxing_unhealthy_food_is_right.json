@@ -6,6 +6,6 @@
   "form": "Right(taxing_unhealthy_food)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(taxing_unhealthy_food)",
+  "no_form": "~Right(taxing_unhealthy_food)",
   "no_text": "Don't tax unhealthy food."
 }

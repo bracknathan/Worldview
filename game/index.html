@@ -335,7 +335,7 @@ for(const c of DATA.cards){let m;const f=c.form||"";
 if(m=f.match(/^Has\((\w+), (\w+)\)$/))c.p={k:"has",act:m[1],f:m[2]};
 else if(m=f.match(/^(Good|Bad)\((\w+)\)$/))c.p={k:"val",pol:m[1],f:m[2]};
 else if(m=f.match(/^Outweighs\((\w+), (\w+), (\w+)\)$/))c.p={k:"ow",act:m[1],a:m[2],b:m[3]};
-else if(m=f.match(/^(Right|Wrong)\((\w+)\)$/))c.p={k:"verdict",v:m[1],act:m[2]};
+else if(m=f.match(/^(~?)(Right|Wrong)\((\w+)\)$/))c.p={k:"verdict",v:(m[1]?"not ":"")+m[2],act:m[3],q:m[1]?"okay":"good"};/* good question: Yes = Right, No = not Right; okay question: Yes = not Wrong, No = Wrong */
 else c.p={k:"other"}}
 const cnl=c=>{const p=c.p;return p.k==="has"?cap(words(p.act))+" has the feature "+words(p.f)+".":p.k==="val"?cap(words(p.f))+" is "+p.pol.toLowerCase()+".":p.k==="ow"?"For "+words(p.act)+", "+words(p.a)+" outweighs "+words(p.b)+".":p.k==="verdict"?cap(words(p.act))+" is "+p.v.toLowerCase()+".":c.form};
 const topicOf=c=>c.topic;

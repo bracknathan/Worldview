@@ -6,6 +6,6 @@
   "form": "Right(voting_at_16)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(voting_at_16)",
+  "no_form": "~Right(voting_at_16)",
   "no_text": "Don't let 16-year-olds vote."
 }

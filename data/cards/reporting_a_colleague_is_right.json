@@ -6,6 +6,6 @@
   "form": "Right(reporting_a_colleague)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(reporting_a_colleague)",
+  "no_form": "~Right(reporting_a_colleague)",
   "no_text": "Don't report a colleague who cheats a little on expenses."
 }

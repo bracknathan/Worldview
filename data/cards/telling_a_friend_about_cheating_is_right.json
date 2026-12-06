@@ -6,6 +6,6 @@
   "form": "Right(telling_a_friend_about_cheating)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(telling_a_friend_about_cheating)",
+  "no_form": "~Right(telling_a_friend_about_cheating)",
   "no_text": "Don't tell your friend their partner is cheating."
 }

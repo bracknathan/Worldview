@@ -6,6 +6,6 @@
   "form": "Right(developing_advanced_ai)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(developing_advanced_ai)",
+  "no_form": "~Right(developing_advanced_ai)",
   "no_text": "Stop developing advanced AI."
 }

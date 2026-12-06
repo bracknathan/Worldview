@@ -6,6 +6,6 @@
   "form": "Right(mandatory_vaccination)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(mandatory_vaccination)",
+  "no_form": "~Right(mandatory_vaccination)",
   "no_text": "Don't make vaccination mandatory."
 }

@@ -6,6 +6,6 @@
   "form": "Right(basic_income)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(basic_income)",
+  "no_form": "~Right(basic_income)",
   "no_text": "Don't introduce an unconditional basic income."
 }

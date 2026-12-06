@@ -6,6 +6,6 @@
   "form": "Right(banning_hate_speech)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(banning_hate_speech)",
+  "no_form": "~Right(banning_hate_speech)",
   "no_text": "Don't ban hate speech."
 }

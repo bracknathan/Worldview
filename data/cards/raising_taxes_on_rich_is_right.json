@@ -6,6 +6,6 @@
   "form": "Right(raising_taxes_on_rich)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(raising_taxes_on_rich)",
+  "no_form": "~Right(raising_taxes_on_rich)",
   "no_text": "Don't raise taxes on the rich."
 }

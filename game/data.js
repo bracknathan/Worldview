@@ -122,7 +122,7 @@ window.WV_DATA = {
    "form": "Right(ai_deciding_about_people)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(ai_deciding_about_people)",
+   "no_form": "~Right(ai_deciding_about_people)",
    "no_text": "Don't let AI make decisions about people, such as hiring."
   },
   {
@@ -188,7 +188,7 @@ window.WV_DATA = {
    "form": "Right(animal_testing_for_medicine)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(animal_testing_for_medicine)",
+   "no_form": "~Right(animal_testing_for_medicine)",
    "no_text": "Don't allow animal testing for medicine."
   },
   {
@@ -267,7 +267,7 @@ window.WV_DATA = {
    "form": "Right(assisted_dying)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(assisted_dying)",
+   "no_form": "~Right(assisted_dying)",
    "no_text": "Don't legalise assisted dying."
   },
   {
@@ -330,7 +330,7 @@ window.WV_DATA = {
    "form": "Right(banning_hate_speech)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(banning_hate_speech)",
+   "no_form": "~Right(banning_hate_speech)",
    "no_text": "Don't ban hate speech."
   },
   {
@@ -341,7 +341,7 @@ window.WV_DATA = {
    "form": "Right(banning_social_media_under_16)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(banning_social_media_under_16)",
+   "no_form": "~Right(banning_social_media_under_16)",
    "no_text": "Don't ban social media for under-16s."
   },
   {
@@ -384,7 +384,7 @@ window.WV_DATA = {
    "form": "Right(basic_income)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(basic_income)",
+   "no_form": "~Right(basic_income)",
    "no_text": "Don't introduce an unconditional basic income."
   },
   {
@@ -741,7 +741,7 @@ window.WV_DATA = {
    "text": "Cheating on a partner can be okay.",
    "type": "should",
    "topic": "sex",
-   "form": "Right(cheating_on_a_partner)",
+   "form": "~Wrong(cheating_on_a_partner)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(cheating_on_a_partner)",
@@ -866,7 +866,7 @@ window.WV_DATA = {
    "text": "Blocking roads for climate protest is justified.",
    "type": "should",
    "topic": "justice",
-   "form": "Right(civil_disobedience_for_climate)",
+   "form": "~Wrong(civil_disobedience_for_climate)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(civil_disobedience_for_climate)",
@@ -890,7 +890,7 @@ window.WV_DATA = {
    "form": "Right(colonising_mars)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(colonising_mars)",
+   "no_form": "~Right(colonising_mars)",
    "no_text": "Don't colonise Mars."
   },
   {
@@ -959,7 +959,7 @@ window.WV_DATA = {
    "form": "Right(compulsory_service)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(compulsory_service)",
+   "no_form": "~Right(compulsory_service)",
    "no_text": "Don't make military or civil service compulsory."
   },
   {
@@ -1021,7 +1021,7 @@ window.WV_DATA = {
    "form": "Right(compulsory_voting)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(compulsory_voting)",
+   "no_form": "~Right(compulsory_voting)",
    "no_text": "Don't make voting compulsory."
   },
   {
@@ -1047,7 +1047,7 @@ window.WV_DATA = {
    "text": "It's okay to have cosmetic surgery if you want it.",
    "type": "should",
    "topic": "health",
-   "form": "Right(cosmetic_surgery)",
+   "form": "~Wrong(cosmetic_surgery)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(cosmetic_surgery)",
@@ -1143,7 +1143,7 @@ window.WV_DATA = {
    "form": "Right(death_penalty)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(death_penalty)",
+   "no_form": "~Right(death_penalty)",
    "no_text": "Don't allow the death penalty."
   },
   {
@@ -1225,7 +1225,7 @@ window.WV_DATA = {
    "form": "Right(developing_advanced_ai)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(developing_advanced_ai)",
+   "no_form": "~Right(developing_advanced_ai)",
    "no_text": "Stop developing advanced AI."
   },
   {
@@ -1303,7 +1303,7 @@ window.WV_DATA = {
    "form": "Right(donating_ten_percent)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(donating_ten_percent)",
+   "no_form": "~Right(donating_ten_percent)",
    "no_text": "You don't have to donate 10% of your income."
   },
   {
@@ -1337,7 +1337,7 @@ window.WV_DATA = {
    "text": "It's okay to download films illegally.",
    "type": "should",
    "topic": "everyday",
-   "form": "Right(downloading_illegally)",
+   "form": "~Wrong(downloading_illegally)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(downloading_illegally)",
@@ -3028,7 +3028,7 @@ window.WV_DATA = {
    "text": "It's okay to eat meat.",
    "type": "should",
    "topic": "animals",
-   "form": "Right(eating_meat)",
+   "form": "~Wrong(eating_meat)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(eating_meat)",
@@ -3042,7 +3042,7 @@ window.WV_DATA = {
    "form": "Right(editing_embryos)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(editing_embryos)",
+   "no_form": "~Right(editing_embryos)",
    "no_text": "Don't allow editing the genes of embryos."
   },
   {
@@ -3142,7 +3142,7 @@ window.WV_DATA = {
    "form": "Right(expanding_welfare_state)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(expanding_welfare_state)",
+   "no_form": "~Right(expanding_welfare_state)",
    "no_text": "Don't expand the welfare state."
   },
   {
@@ -3262,7 +3262,7 @@ window.WV_DATA = {
    "text": "It's okay to fly.",
    "type": "should",
    "topic": "climate",
-   "form": "Right(flying)",
+   "form": "~Wrong(flying)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(flying)",
@@ -3356,7 +3356,7 @@ window.WV_DATA = {
    "form": "Right(gender_quotas)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(gender_quotas)",
+   "no_form": "~Right(gender_quotas)",
    "no_text": "Don't introduce gender quotas for leading positions."
   },
   {
@@ -3391,7 +3391,7 @@ window.WV_DATA = {
    "text": "It's okay to ghost people.",
    "type": "should",
    "topic": "everyday",
-   "form": "Right(ghosting)",
+   "form": "~Wrong(ghosting)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(ghosting)",
@@ -3441,7 +3441,7 @@ window.WV_DATA = {
    "form": "Right(giving_to_beggars)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(giving_to_beggars)",
+   "no_form": "~Right(giving_to_beggars)",
    "no_text": "Don't give money to people who beg."
   },
   {
@@ -3514,7 +3514,7 @@ window.WV_DATA = {
    "text": "It's okay to have casual sex.",
    "type": "should",
    "topic": "sex",
-   "form": "Right(having_casual_sex)",
+   "form": "~Wrong(having_casual_sex)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(having_casual_sex)",
@@ -3522,21 +3522,21 @@ window.WV_DATA = {
   },
   {
    "id": "having_children_is_right",
-   "text": "It's okay to have children.",
+   "text": "It's good to have children.",
    "type": "should",
    "topic": "life",
    "form": "Right(having_children)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(having_children)",
-   "no_text": "Don't have children."
+   "no_form": "~Right(having_children)",
+   "no_text": "Having children is not especially good."
   },
   {
    "id": "having_sex_is_right",
    "text": "It's okay to have sex.",
    "type": "should",
    "topic": "sex",
-   "form": "Right(having_sex)",
+   "form": "~Wrong(having_sex)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(having_sex)",
@@ -3580,7 +3580,7 @@ window.WV_DATA = {
    "form": "Right(high_inheritance_tax)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(high_inheritance_tax)",
+   "no_form": "~Right(high_inheritance_tax)",
    "no_text": "Don't tax inheritances heavily."
   },
   {
@@ -3644,7 +3644,7 @@ window.WV_DATA = {
    "form": "Right(hunting)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(hunting)",
+   "no_form": "~Right(hunting)",
    "no_text": "Don't allow hunting."
   },
   {
@@ -3778,7 +3778,7 @@ window.WV_DATA = {
    "form": "Right(keeping_animals_in_zoos)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(keeping_animals_in_zoos)",
+   "no_form": "~Right(keeping_animals_in_zoos)",
    "no_text": "Don't keep animals in zoos."
   },
   {
@@ -3786,7 +3786,7 @@ window.WV_DATA = {
    "text": "It's okay to keep pets.",
    "type": "should",
    "topic": "animals",
-   "form": "Right(keeping_pets)",
+   "form": "~Wrong(keeping_pets)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(keeping_pets)",
@@ -3830,7 +3830,7 @@ window.WV_DATA = {
    "form": "Right(legal_abortion)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(legal_abortion)",
+   "no_form": "~Right(legal_abortion)",
    "no_text": "Don't allow abortion."
   },
   {
@@ -3931,7 +3931,7 @@ window.WV_DATA = {
    "form": "Right(legalising_cannabis)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(legalising_cannabis)",
+   "no_form": "~Right(legalising_cannabis)",
    "no_text": "Don't legalise cannabis."
   },
   {
@@ -3942,7 +3942,7 @@ window.WV_DATA = {
    "form": "Right(legalising_sex_work)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(legalising_sex_work)",
+   "no_form": "~Right(legalising_sex_work)",
    "no_text": "Don't legalise sex work."
   },
   {
@@ -4100,7 +4100,7 @@ window.WV_DATA = {
    "form": "Right(limiting_immigration)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(limiting_immigration)",
+   "no_form": "~Right(limiting_immigration)",
    "no_text": "Don't limit immigration."
   },
   {
@@ -4226,7 +4226,7 @@ window.WV_DATA = {
    "text": "It's okay to say you love the gift.",
    "type": "should",
    "topic": "everyday",
-   "form": "Right(lying_about_a_gift)",
+   "form": "~Wrong(lying_about_a_gift)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(lying_about_a_gift)",
@@ -4249,7 +4249,7 @@ window.WV_DATA = {
    "form": "Right(mandatory_vaccination)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(mandatory_vaccination)",
+   "no_form": "~Right(mandatory_vaccination)",
    "no_text": "Don't make vaccination mandatory."
   },
   {
@@ -4278,7 +4278,7 @@ window.WV_DATA = {
    "form": "Right(mass_surveillance)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(mass_surveillance)",
+   "no_form": "~Right(mass_surveillance)",
    "no_text": "Don't allow more surveillance for security."
   },
   {
@@ -4615,7 +4615,7 @@ window.WV_DATA = {
    "text": "It's okay to have an open relationship.",
    "type": "should",
    "topic": "sex",
-   "form": "Right(open_relationship)",
+   "form": "~Wrong(open_relationship)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(open_relationship)",
@@ -4629,7 +4629,7 @@ window.WV_DATA = {
    "form": "Right(opening_borders)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(opening_borders)",
+   "no_form": "~Right(opening_borders)",
    "no_text": "Rich countries shouldn't open their borders more."
   },
   {
@@ -4692,7 +4692,7 @@ window.WV_DATA = {
    "form": "Right(opt_out_organ_donation)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(opt_out_organ_donation)",
+   "no_form": "~Right(opt_out_organ_donation)",
    "no_text": "Don't make everyone an organ donor by default."
   },
   {
@@ -4855,7 +4855,7 @@ window.WV_DATA = {
    "form": "Right(prioritising_own_citizens)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(prioritising_own_citizens)",
+   "no_form": "~Right(prioritising_own_citizens)",
    "no_text": "A state shouldn't put its own citizens first."
   },
   {
@@ -4924,7 +4924,7 @@ window.WV_DATA = {
    "form": "Right(raising_taxes_on_rich)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(raising_taxes_on_rich)",
+   "no_form": "~Right(raising_taxes_on_rich)",
    "no_text": "Don't raise taxes on the rich."
   },
   {
@@ -4969,7 +4969,7 @@ window.WV_DATA = {
    "form": "Right(rehabilitation_over_punishment)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(rehabilitation_over_punishment)",
+   "no_form": "~Right(rehabilitation_over_punishment)",
    "no_text": "Don't focus prisons on rehabilitation rather than punishment."
   },
   {
@@ -4989,7 +4989,7 @@ window.WV_DATA = {
    "form": "Right(reporting_a_colleague)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(reporting_a_colleague)",
+   "no_form": "~Right(reporting_a_colleague)",
    "no_text": "Don't report a colleague who cheats a little on expenses."
   },
   {
@@ -5273,7 +5273,7 @@ window.WV_DATA = {
    "text": "Spanking children is okay.",
    "type": "should",
    "topic": "sex",
-   "form": "Right(spanking_children)",
+   "form": "~Wrong(spanking_children)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(spanking_children)",
@@ -5560,7 +5560,7 @@ window.WV_DATA = {
    "form": "Right(taxing_unhealthy_food)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(taxing_unhealthy_food)",
+   "no_form": "~Right(taxing_unhealthy_food)",
    "no_text": "Don't tax unhealthy food."
   },
   {
@@ -5581,7 +5581,7 @@ window.WV_DATA = {
    "form": "Right(telling_a_friend_about_cheating)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(telling_a_friend_about_cheating)",
+   "no_form": "~Right(telling_a_friend_about_cheating)",
    "no_text": "Don't tell your friend their partner is cheating."
   },
   {
@@ -5634,7 +5634,7 @@ window.WV_DATA = {
    "text": "It's okay to train your body to look good.",
    "type": "should",
    "topic": "health",
-   "form": "Right(training_for_looks)",
+   "form": "~Wrong(training_for_looks)",
    "evidence": [],
    "human_reviewed": false,
    "no_form": "Wrong(training_for_looks)",
@@ -5740,7 +5740,7 @@ window.WV_DATA = {
    "form": "Right(voting_at_16)",
    "evidence": [],
    "human_reviewed": false,
-   "no_form": "Wrong(voting_at_16)",
+   "no_form": "~Right(voting_at_16)",
    "no_text": "Don't let 16-year-olds vote."
   },
   {

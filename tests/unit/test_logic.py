@@ -37,5 +37,20 @@ class Logic(unittest.TestCase):
         # design rule: every argument keeps at least one premise that is asked
         self.assertEqual([a["id"] for a in args if all(cards[p].get("trivial") for p in a["premises"])], [])
 
+    def test_two_question_kinds(self):
+        # "good" questions: Yes = Right(x), No = ~Right(x). "okay" questions: Yes = ~Wrong(x), No = Wrong(x).
+        # For both kinds, Yes and No exclude each other, and "okay but not good" (neither right nor wrong) stays possible.
+        bad = []
+        for c in cards.values():
+            if c["type"] != "should": continue
+            yes, no = wl.parse(c["form"]), wl.parse(c["no_form"])
+            act = c["form"].split("(")[1][:-1]
+            if wl.consistent(bg + [yes, no]): bad.append(c["id"] + " (Yes and No compatible)")
+            if not wl.consistent(bg + [yes]) or not wl.consistent(bg + [no]): bad.append(c["id"] + " (an answer is impossible)")
+            if wl.question_kind(c) == "okay" and not wl.consistent(bg + [yes, wl.parse(f"~Right({act})")]): bad.append(c["id"] + " (okay forces right)")
+        self.assertEqual(bad, [])
+        self.assertEqual(wl.question_kind(cards["having_children_is_right"]), "good")
+        self.assertEqual(wl.question_kind(cards["eating_meat_is_right"]), "okay")
+
 if __name__ == "__main__":
     unittest.main()

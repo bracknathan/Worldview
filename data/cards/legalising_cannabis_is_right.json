@@ -6,6 +6,6 @@
   "form": "Right(legalising_cannabis)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(legalising_cannabis)",
+  "no_form": "~Right(legalising_cannabis)",
   "no_text": "Don't legalise cannabis."
 }

@@ -6,6 +6,6 @@
   "form": "Right(ai_deciding_about_people)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(ai_deciding_about_people)",
+  "no_form": "~Right(ai_deciding_about_people)",
   "no_text": "Don't let AI make decisions about people, such as hiring."
 }

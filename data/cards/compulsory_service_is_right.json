@@ -6,6 +6,6 @@
   "form": "Right(compulsory_service)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(compulsory_service)",
+  "no_form": "~Right(compulsory_service)",
   "no_text": "Don't make military or civil service compulsory."
 }

@@ -6,6 +6,6 @@
   "form": "Right(high_inheritance_tax)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(high_inheritance_tax)",
+  "no_form": "~Right(high_inheritance_tax)",
   "no_text": "Don't tax inheritances heavily."
 }

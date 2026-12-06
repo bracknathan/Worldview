@@ -6,6 +6,6 @@
   "form": "Right(prioritising_own_citizens)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(prioritising_own_citizens)",
+  "no_form": "~Right(prioritising_own_citizens)",
   "no_text": "A state shouldn't put its own citizens first."
 }

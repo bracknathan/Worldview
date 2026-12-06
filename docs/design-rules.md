@@ -7,7 +7,10 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 - Every argument must be deductively valid: run `python3 worldview_logic.py check` after every change; it must say ALL OK.
 - Hidden premises become their own cards. Correlation is never treated as causation; evidence goes into `bears_on` or `evidence`, not into deductions.
 - Trivial premises (near-universal agreement, e.g. "Pleasure is good.") get `"trivial": true`: they stay in the logic but are not asked; the game treats them as accepted unless the player says No in the worldview view. Every argument keeps at least one premise that is asked.
-- One verdict card per act: Yes = `Right(x)`, No = `Wrong(x)` (`no_form`), Skip = neutral.
+- One verdict card per act, of one of two kinds (Skip = neutral for both):
+  - "good" questions ("It's good to have children.", "Ban hate speech."): Yes = `Right(x)`, No = `~Right(x)` (not necessarily wrong).
+  - "okay" questions ("It's okay to eat meat."): Yes = `~Wrong(x)` (permitted, not necessarily good), No = `Wrong(x)`.
+  - Pick per question the wording that sounds natural; the `no_text` must match the No formula.
 - Meta-ethical cards (realism, free will, etc.) are standalone with `form: null`.
 
 ## Cards

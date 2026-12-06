@@ -6,6 +6,6 @@
   "form": "Right(opt_out_organ_donation)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(opt_out_organ_donation)",
+  "no_form": "~Right(opt_out_organ_donation)",
   "no_text": "Don't make everyone an organ donor by default."
 }

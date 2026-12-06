@@ -6,6 +6,6 @@
   "form": "Right(colonising_mars)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(colonising_mars)",
+  "no_form": "~Right(colonising_mars)",
   "no_text": "Don't colonise Mars."
 }

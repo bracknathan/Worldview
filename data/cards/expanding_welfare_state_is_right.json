@@ -6,6 +6,6 @@
   "form": "Right(expanding_welfare_state)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(expanding_welfare_state)",
+  "no_form": "~Right(expanding_welfare_state)",
   "no_text": "Don't expand the welfare state."
 }

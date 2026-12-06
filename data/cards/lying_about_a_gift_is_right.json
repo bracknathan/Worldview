@@ -3,7 +3,7 @@
   "text": "It's okay to say you love the gift.",
   "type": "should",
   "topic": "everyday",
-  "form": "Right(lying_about_a_gift)",
+  "form": "~Wrong(lying_about_a_gift)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(lying_about_a_gift)",

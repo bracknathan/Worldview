@@ -6,6 +6,6 @@
   "form": "Right(gender_quotas)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(gender_quotas)",
+  "no_form": "~Right(gender_quotas)",
   "no_text": "Don't introduce gender quotas for leading positions."
 }

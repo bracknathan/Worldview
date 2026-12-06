@@ -6,6 +6,6 @@
   "form": "Right(opening_borders)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(opening_borders)",
+  "no_form": "~Right(opening_borders)",
   "no_text": "Rich countries shouldn't open their borders more."
 }

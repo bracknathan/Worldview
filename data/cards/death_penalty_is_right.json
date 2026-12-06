@@ -6,6 +6,6 @@
   "form": "Right(death_penalty)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(death_penalty)",
+  "no_form": "~Right(death_penalty)",
   "no_text": "Don't allow the death penalty."
 }

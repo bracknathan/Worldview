@@ -153,13 +153,19 @@ def cnl(form):
             (r"Outweighs\((\w+), (\w+), (\w+)\)", lambda m: f"For {words(m[1])}, {words(m[2])} outweighs {words(m[3])}."),
             (r"Includes\((\w+), (\w+)\)", lambda m: f"{words(m[2]).capitalize()} is a kind of {words(m[1])}."),
             (r"Right\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is right."),
-            (r"Wrong\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is wrong.")]
+            (r"Wrong\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is wrong."),
+            (r"~Wrong\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is not wrong."),
+            (r"~Right\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is not right.")]
     for p, f in pats:
         m = re.fullmatch(p, form)
         if m: return f(m)
     return "(no template) " + form
 
 # ---------- commands ----------
+def question_kind(c):
+    """'good': Yes = Right(x), No = ~Right(x). 'okay' (permission): Yes = ~Wrong(x), No = Wrong(x)."""
+    return "okay" if (c.get("form") or "").startswith("~Wrong(") else "good"
+
 def check():
     cards, args, rules = load()
     bg, feats = background(cards, rules)
@@ -181,6 +187,12 @@ def check():
                 fp = re.search(r"Has\(\w+, (\w+)\)", cards[b["premises"][0]]["form"])[1]
                 if not ({(a["act"], fc, fp), (a["act"], fp, fc)} & duels):
                     print("MISSING DUEL", a["act"], fc, "vs", fp); ok = False
+    # two kinds of verdict card: "good" questions (Yes = Right(x), No = ~Right(x)) and "okay" questions (Yes = ~Wrong(x), No = Wrong(x))
+    for c in cards.values():
+        if c["type"] != "should": continue
+        m = re.fullmatch(r"(~Wrong|Right)\((\w+)\)", c.get("form") or "")
+        if not m or c.get("no_form") != (f"~Right({m[2]})" if m[1] == "Right" else f"Wrong({m[2]})"):
+            print("BAD VERDICT CARD", c["id"], c.get("form"), c.get("no_form")); ok = False
     # evidential links (not deductive): only check that they point to existing fact cards
     for c in cards.values():
         for b in c.get("bears_on", []):
@@ -211,8 +223,10 @@ def evaluate(path):
         print("Your answers contradict each other:"); [print("  -", cards[c]["text"], f"({ans[c]})") for c in core]; return
     for act in sorted({re.search(r'\((\w+)\)', c['form'])[1] for c in cards.values() if c['type'] == 'should' and c.get('form')}):
         r = "right" if holds(th, atom_var("Right", [act])) else "wrong" if holds(th, atom_var("Wrong", [act])) else "open"
-        said = {"yes": ["right"], "no": ["wrong"]}.get(ans.get(f"{act}_is_right"), [])
-        note = "" if not said or r == "open" or said[0] == r else f"   <- you said {said[0]}"
+        a, okay = ans.get(f"{act}_is_right"), question_kind(cards[f"{act}_is_right"]) == "okay"
+        said = {"yes": "not wrong" if okay else "right", "no": "wrong" if okay else "not right"}.get(a)
+        clash = said and r != "open" and r == {"right": "wrong", "not wrong": "wrong", "wrong": "right", "not right": "right"}[said]
+        note = f"   <- you said {said}" if clash else ""
         print(f"{words(act):24s} follows: {r}{note}")
 
 if __name__ == "__main__":

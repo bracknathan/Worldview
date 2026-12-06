@@ -3,7 +3,7 @@
   "text": "It's okay to eat meat.",
   "type": "should",
   "topic": "animals",
-  "form": "Right(eating_meat)",
+  "form": "~Wrong(eating_meat)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(eating_meat)",

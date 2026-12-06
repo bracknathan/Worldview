@@ -1,11 +1,11 @@
 {
   "id": "having_children_is_right",
-  "text": "It's okay to have children.",
+  "text": "It's good to have children.",
   "type": "should",
   "topic": "life",
   "form": "Right(having_children)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(having_children)",
-  "no_text": "Don't have children."
+  "no_form": "~Right(having_children)",
+  "no_text": "Having children is not especially good."
 }

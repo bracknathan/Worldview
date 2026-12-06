@@ -6,6 +6,6 @@
   "form": "Right(legal_abortion)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(legal_abortion)",
+  "no_form": "~Right(legal_abortion)",
   "no_text": "Don't allow abortion."
 }

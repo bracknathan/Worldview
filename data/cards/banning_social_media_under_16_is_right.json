@@ -6,6 +6,6 @@
   "form": "Right(banning_social_media_under_16)",
   "evidence": [],
   "human_reviewed": false,
-  "no_form": "Wrong(banning_social_media_under_16)",
+  "no_form": "~Right(banning_social_media_under_16)",
   "no_text": "Don't ban social media for under-16s."
 }

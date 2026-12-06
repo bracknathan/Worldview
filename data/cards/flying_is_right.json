@@ -3,7 +3,7 @@
   "text": "It's okay to fly.",
   "type": "should",
   "topic": "climate",
-  "form": "Right(flying)",
+  "form": "~Wrong(flying)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(flying)",

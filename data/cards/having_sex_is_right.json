@@ -3,7 +3,7 @@
   "text": "It's okay to have sex.",
   "type": "should",
   "topic": "sex",
-  "form": "Right(having_sex)",
+  "form": "~Wrong(having_sex)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(having_sex)",

@@ -3,7 +3,7 @@
   "text": "Spanking children is okay.",
   "type": "should",
   "topic": "sex",
-  "form": "Right(spanking_children)",
+  "form": "~Wrong(spanking_children)",
   "evidence": [],
   "human_reviewed": false,
   "no_form": "Wrong(spanking_children)",
