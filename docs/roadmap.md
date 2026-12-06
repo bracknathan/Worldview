@@ -87,6 +87,7 @@ Open ideas and next steps.
 - [ ] Work out a few topics really deeply
 - [ ] Quality review of all cards: they should be truly legitimate positions and not seem very trivial
   - Trivial cards stay in the game, since they play an important role in the background logic, but they should not bother players (see "Don't ask trivial premises" below)
+- [ ] Phrase normative premises as general principles plus their application, instead of clunky topic-specific values. Example: "People who would accept an organ also being willing to give one is good" becomes the principle "What you are willing to take, you should be willing to give" applied to organ donation. Logic: the principle is a general value card in `taxonomy.json` (`Includes(take_and_give_alike, organ_reciprocity)`), and the existing rule "a value of a general kind carries over to every special kind" derives the topic premise; z3 stays finite. Effort: small per card (taxonomy entry + rewording), the work is finding good principles
 
 ## Card selection while swiping
 - [ ] Do we really want to sample cards at random? Probably better: ask more where the user is interested
