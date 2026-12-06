@@ -69,7 +69,13 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .lvl h3{font:400 clamp(30px,5vw,44px)/1.02 'Instrument Serif',serif;margin:0 0 6px}
 .lvl .sub{margin:0 0 18px;font-size:14px;color:rgba(22,22,26,.65)}
 .bubbles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
-.bub{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);color:#16161a;border-radius:24px;padding:14px 18px;min-height:auto;text-align:left;font-weight:400;box-shadow:0 10px 30px -16px rgba(20,20,40,.35)}
+.cloud.sel.lvtopic .blob{inset:-7%;border-radius:50%;opacity:.95;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.cloud.sel.lvtopic .inner{padding:15% 14% 16%;display:flex;flex-direction:column}.cloud.sel.lvtopic .lvl{margin:auto 0}.cloud.sel.lvtopic .bubbles{justify-content:center;margin:0}
+.cloud.sel.lvtopic .crumbs{margin-bottom:0}
+.bub.open{background:transparent;border:1px solid rgba(22,22,26,.2);box-shadow:none;color:rgba(22,22,26,.5)}
+.bub.lit{animation:bublit 2.2s ease-in-out}@keyframes bublit{35%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 34px 8px color-mix(in srgb,var(--c2) 80%,transparent)}}
+.x.soft{animation:xsoft 2.8s ease-in-out infinite}@keyframes xsoft{50%{box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 18px 4px color-mix(in srgb,var(--c2) 70%,transparent)}}
+.bub{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);color:#16161a;border-radius:16px;padding:14px 18px;min-height:auto;text-align:left;font-weight:400;box-shadow:0 10px 30px -16px rgba(20,20,40,.35)}
 .bub b{display:block;font:400 22px/1.1 'Instrument Serif',serif}
 .bub span{font-size:13px;color:rgba(22,22,26,.6)}
 .label{font-size:12px;font-weight:600;color:rgba(22,22,26,.55);margin:18px 0 8px}
@@ -490,30 +496,32 @@ function spotEnd(){snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();ren
 /* after the intro topic, learning by doing, one hint at a time (dimmed screen, only the target bright, one line next to it):
 "Thanks for sharing" unfolds in place into its question; 1 "Your reasons", 2 "What others think", 3 the ×: the question flies into its cloud
 and the whole worldview shows; 4 the Swipe button; 5 once on the next card, the title; 6 done. Nothing moves on by itself. */
-let outro=null,outroAt=0; /* no hint while the question is still unfolding */
-/* the tap on the thanks card must not land on what unfolds under the finger */
-document.addEventListener("click",e=>{if(outro&&Date.now()<outroAt){e.stopPropagation();e.preventDefault()}},true);
+/* after the intro: one camera move, no hints. The stack flies into its topic in the big worldview, the camera zooms into
+that topic (its questions: the answered one glows, the others are faint outlines) and on into the question, which opens as a card.
+Any tap jumps straight to the card. There you explore freely; × only glows softly. × travels the same way back out. */
+let outro=null,camT=[],cam=false,landAt=0;
+const setOt=n=>{CO.ot=n;if(n===5)CO.n5=Object.keys(A).length;saveCO()};
+const later=(f,d)=>camT.push(setTimeout(f,reduced()?0:d));
+function camAt(act){const k=ACTS[act].topic;camT.forEach(clearTimeout);camT=[];cam=false;document.querySelectorAll(".flystack").forEach(f=>f.remove());
+if(mode!=="sky")setMode("sky");if(sel!==k)select(k,true);nav=[{t:"topic",k},{t:"act",k:act}];renderInner(false);layout(false)}
+/* a tap during the camera move skips to the card */
+let skipAt=0;["pointerdown","pointerup","click"].forEach(n=>addEventListener(n,e=>{if(!(outro&&cam)&&Date.now()-skipAt>600)return;e.stopPropagation();e.preventDefault();if(n==="pointerdown"&&cam){skipAt=Date.now();camAt(outro)}},true));
 /* while a hint shows, only the bright target can be tapped */
 ["pointerdown","pointerup","mousedown","mouseup","click","touchstart","touchend"].forEach(n=>addEventListener(n,e=>{const h=$("#hole");
-if(!((CO.ot===3&&outro)||CO.ot===4)||!document.body.classList.contains("coaching")||h.hidden)return;
+if(CO.ot!==4||!document.body.classList.contains("coaching")||h.hidden)return;
 const p=e.changedTouches?e.changedTouches[0]:e,r=h.getBoundingClientRect();
 if(p.clientX<r.left||p.clientX>r.right||p.clientY<r.top||p.clientY>r.bottom){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false}));
-const setOt=n=>{CO.ot=n;if(n===5)CO.n5=Object.keys(A).length;saveCO()};
-/* step 1, no dimming: Your reasons and What others think glow softly once, with one quiet line. Then the × hint comes
-when you come back to the question from a reason or from What others think, or after a few quiet seconds */
-let invited=false,outroAway=false,xT=0;
-function invite(inn){if(!invited){invited=true;inn.querySelectorAll(".sec>.sech").forEach(b=>{if(/^(Your reasons|What others think)/.test(b.textContent))b.classList.add("glow")});
-const last=[...inn.querySelectorAll(".lvl>.sec")].pop();if(last&&!inn.querySelector(".olead"))last.insertAdjacentHTML("afterend",'<p class="olead">Explore your reasons and see what others think.</p>')}
-idleX()}
-function idleX(){clearTimeout(xT);xT=setTimeout(()=>{const c=nav[nav.length-1];if(outro&&CO.ot===1&&mode==="sky"&&c&&c.t==="act"&&c.k===outro){setOt(3);coach()}},reduced()?3000:6500)}
-function startOutro(){const act=SP.act,k=ACTS[act].topic;
-snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);invited=outroAway=false;outro=act;outroAt=Date.now()+1e6;fromCard={k,deck:null};
-stage.innerHTML='<div class="card top" style="visibility:hidden"></div>';document.body.classList.remove("lean");layout(true);
-/* the stack of answered cards flies into its small cloud, then that cloud opens on the question */
-setTimeout(()=>stackFly(k,()=>{stage.innerHTML="";outroAt=Date.now()+(reduced()?0:2300); /* open, then 1.5 s to take the question in */
-document.body.classList.add("outro");setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]});setTimeout(coach,reduced()?50:2350)}),reduced()?0:420)}
+function startOutro(){const act=SP.act,k=ACTS[act].topic,from=(stage.querySelector(".card.top")||stage).getBoundingClientRect();
+snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);outro=act;cam=true;fromCard={k,deck:null};stage.innerHTML="";
+document.body.classList.remove("lean");setMode("sky"); /* 1. the big worldview */
+later(()=>stackFly(k,()=>{ /* 2. the stack flies into its topic */
+later(()=>{select(k);later(()=>{go({t:"act",k:act});later(()=>{cam=false;renderInner(false)},900)},1500)},350)},from),800)} /* 3. into the topic, 4. into the question */
+function endOutro(){const act=outro,k=ACTS[act].topic;outro=null;cam=false;camT.forEach(clearTimeout);camT=[];fromCard=null;setOt(4);landAt=Date.now()+(reduced()?0:4000);
+nav=[{t:"topic",k}];renderInner(true); /* back out: the question folds into its topic ... */
+setTimeout(()=>{select(null);const cl=sky.querySelector('.cloud[data-k="'+k+'"]'); /* ... and the topic into the worldview */
+setTimeout(()=>{if(cl){cl.classList.remove("land");cl.offsetWidth;cl.classList.add("land")}setTimeout(coach,reduced()?0:2000)},reduced()?0:750)},reduced()?0:1300)}
 /* end of a stack of cards: a small pile flies into its cloud in the strip, which swells a little */
-function stackFly(k,cb){const cl=sky.querySelector('.cloud[data-k="'+k+'"]'),src=(stage.querySelector(".card.top")||stage).getBoundingClientRect();
+function stackFly(k,cb,from){const cl=sky.querySelector('.cloud[data-k="'+k+'"]'),src=from||(stage.querySelector(".card.top")||stage).getBoundingClientRect();
 if(reduced()||!cl||!src.width){cb();return}
 const t=cl.getBoundingClientRect(),dx=t.left+t.width/2-(src.left+src.width/2),dy=t.top+t.height/2-(src.top+src.height/2),fs=[];
 for(let i=0;i<3;i++){const f=document.createElement("div");f.className="flystack";Object.assign(f.style,{left:src.left+"px",top:src.top+"px",width:src.width+"px",height:src.height+"px"});document.body.appendChild(f);fs.push(f);
@@ -521,28 +529,6 @@ const r0=(i-1)*5;f.animate([{transform:"translate("+(i-1)*6+"px,"+i*5+"px) rotat
 {transform:"translate("+(dx*.45+(i-1)*14)+"px,"+(dy*.45-30)+"px) rotate("+(r0+6)+"deg) scale(.3)",opacity:1,offset:.6},{transform:"translate("+dx+"px,"+dy+"px) rotate("+(r0+12)+"deg) scale(.02)",opacity:.3}],
 {duration:900,delay:i*90,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"})}
 setTimeout(()=>{fs.forEach(f=>f.remove());cl.classList.remove("swell");cl.offsetWidth;cl.classList.add("swell");setTimeout(cb,320)},900+2*90)}
-/* × on the question: it folds into a card and glides along a curve into its own cloud, which glows softly on arrival */
-function endOutro(){const act=outro,k=ACTS[act].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]'),r0=cl.getBoundingClientRect();
-outro=null;fromCard=null;setOt(4);$("#coach").hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;
-const done=()=>{document.body.classList.remove("outro");cl.classList.remove("land");cl.offsetWidth;cl.classList.add("land");setTimeout(coach,reduced()?0:2000)}; /* the whole worldview stays undimmed for a moment */
-if(reduced()){select(null);done();return}
-const f=document.createElement("div"),cs=getComputedStyle(cl);f.className="flyq";
-["--c1","--c2","--c3"].forEach(v=>f.style.setProperty(v,cs.getPropertyValue(v)));
-f.innerHTML='<div class="view">'+esc(CARDS[act+"_is_right"].text)+'</div>';
-Object.assign(f.style,{left:r0.left+"px",top:r0.top+"px",width:r0.width+"px",height:r0.height+"px"});
-document.body.appendChild(f);cl.classList.add("await");select(null,true);layout(false);document.body.classList.remove("outro"); /* the other clouds fade in while it flies */
-const r1=cl.getBoundingClientRect(),W=innerWidth,H=innerHeight,cx=r0.left+r0.width/2,cy=r0.top+r0.height/2,tx=r1.left+r1.width/2-cx,ty=r1.top+r1.height/2-cy,
-mx=W/2-cx,my=H*.45-cy,s1=Math.min(.62,300/r0.width),bend=(tx>=0?-1:1)*Math.min(90,W*.18);
-document.body.classList.add("landing");
-const a=f.animate([{transform:"translate(0,0) scale(1)",borderRadius:"56px",opacity:1},
-{transform:"translate("+mx+"px,"+my+"px) scale("+s1+") rotate(-2deg)",borderRadius:"34px",opacity:1,offset:.3},
-{transform:"translate("+mx+"px,"+(my-6)+"px) scale("+s1*1.03+") rotate(-3deg)",borderRadius:"34px",opacity:1,offset:.42}, /* a short hold: you see the card before it goes */
-{transform:"translate("+(mx+(tx-mx)*.45+bend)+"px,"+(my+(ty-my)*.45-50)+"px) scale("+s1*.5+") rotate(5deg)",opacity:1,offset:.66},
-{transform:"translate("+(mx+(tx-mx)*.8+bend*.5)+"px,"+(my+(ty-my)*.8-24)+"px) scale("+s1*.22+") rotate(8deg)",opacity:.9,offset:.86},
-{transform:"translate("+tx+"px,"+ty+"px) scale("+Math.max(.02,r1.width*.5/r0.width)+") rotate(8deg)",opacity:0}],
-{duration:1800,easing:"cubic-bezier(.4,0,.3,1)",fill:"forwards"});
-setTimeout(()=>{cl.classList.remove("await");document.body.classList.remove("landing")},1500);
-a.onfinish=()=>{f.remove();done()}}
 /* Skip intro: straight to the clouds, no hints and no animation */
 $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();document.body.classList.remove("lean","guide","coaching");layout(false);setMode("sky")};
 /* undo: go back one card */
@@ -558,10 +544,8 @@ const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(
 function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
 if(document.querySelector(".flyq")){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return} /* no hint while the question flies */
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
-if(outro&&mode==="sky"&&sel===ACTS[outro].topic){const c=nav[nav.length-1],inn=sky.querySelector(".cloud.sel .inner"),atQ=c&&c.t==="act"&&c.k===outro&&inn;
-if(Date.now()<outroAt||!atQ||CO.ot!==3){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;if(atQ&&CO.ot===1&&Date.now()>=outroAt)invite(inn);return}
-t=inn.querySelector(".x");txt="Tap to see your whole worldview";kind="hole"}
-else if(mode==="sky"&&!sel&&CO.ot===4){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
+if(outro){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return}
+else if(mode==="sky"&&!sel&&CO.ot===4&&Date.now()>=landAt){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
 else if(mode==="swipe"&&CO.ot===5&&!lean()&&Object.keys(A).length-(CO.n5||0)>=5&&!busy&&!why&&curId){const cs=[...sky.querySelectorAll(".cloud")].map(c=>c.getBoundingClientRect()).filter(r=>r.width),u={left:Math.min(...cs.map(r=>r.left)),top:Math.min(...cs.map(r=>r.top)),right:Math.max(...cs.map(r=>r.right)),bottom:Math.max(...cs.map(r=>r.bottom))};
 u.width=u.right-u.left;u.height=u.bottom-u.top;t={strip:1,getBoundingClientRect:()=>u};txt="Tap the cloud anytime to see your worldview";kind="hole"} /* the whole small worldview cloud */
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
@@ -729,7 +713,7 @@ let fromCard=null;
 const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopic=d;return n>0};
 const curAct=()=>{let c=sel&&nav[nav.length-1];if(c&&c.t==="sec")c=nav[nav.length-2];return c&&c.t==="act"?c.k:null};
 function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":ca&&hasCards("act:"+ca)?"Swipe reasons":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic";$("#pull").classList.toggle("hot",t.textContent==="Swipe reasons")}
-function pullGo(){if(outro)return;if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
+function pullGo(){if(outro){if(!cam)endOutro();return}if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
 function goBack(r){returnTo=r;setMode("sky")}
 $("#infoBtn").onclick=()=>{$("#info").hidden=false;$("#info").scrollTop=0};$("#info").onclick=()=>{$("#info").hidden=true};
@@ -770,8 +754,9 @@ const strip=parseFloat(getComputedStyle(document.documentElement).getPropertyVal
 sky.classList.toggle("zoom",!!sel);document.body.classList.toggle("zoomed",!!sel);
 cl.forEach((c,i)=>{const k=c.dataset.k,n=answered(k);let x,y,w,h;
 if(mode==="swipe"){const span=Math.min(W-40,560),x0=(W-span)/2;x=x0+span*(i+.5)/cl.length;y=62+(i%2?28:0)+(strip-62-28)/2;w=h=Math.min(span/cl.length*1.6,n&&!lean()&&!filling?12+14*Math.sqrt(n):7)}
+else if(sel&&k===sel&&c.classList.contains("lvtopic")){w=Math.min(W*.92,640);h=Math.min(H*.68,w*1.25,H-150);x=W/2;y=56+(H-56)/2-10} /* topic level: a round cloud, its neighbours peek in at the edges */
 else if(sel&&k===sel){const m=Math.min(28,W*.035);/* the Swipe button sits inside the open cloud, at the same spot as in the overview */x=W/2;w=W-2*m;h=H-60-6;y=60+h/2}
-else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2);x=W/2+Math.cos(g)*(W/2+14);y=(H+60)/2+Math.sin(g)*((H-60)/2+14);w=h=Math.min(110,W*.22)}
+else if(sel){const [px,py]=SLOT[k]||[50,50],ax=W*px/100,ay=56+(H-56)*py/100,g=Math.atan2(ay-(H+56)/2,ax-W/2),pk=sky.querySelector('.cloud.lvtopic[data-k="'+sel+'"]')?-22:14;x=W/2+Math.cos(g)*(W/2+pk);y=(H+60)/2+Math.sin(g)*((H-60)/2+pk);w=h=Math.min(110,W*.22)}
 else{const [px,py]=SLOT[k]||[50,50];x=Math.min(Math.max(W*px/100,80),W-80);y=96+(H-200)*py/100;w=h=Math.min(W*.22,n?64+24*Math.sqrt(n):56,180)}
 c.classList.remove("anim");c.style.transform="";c.style.left=x+"px";c.style.top=y+"px";c.style.width=w+"px";c.style.height=h+"px";
 c.classList.toggle("sel",k===sel);c.tabIndex=k===sel?-1:0});
@@ -821,8 +806,8 @@ let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>
 inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
-if(outro&&CO.ot===1){if(cur.t==="sec"||cur.t==="card")outroAway=true;else if(outroAway){outroAway=false;clearTimeout(xT);setTimeout(()=>{const c=nav[nav.length-1];if(outro&&CO.ot===1&&c&&c.t==="act"){setOt(3);coach()}},reduced()?0:1200)}else if(invited)idleX()}
-if(outro){inner.onscroll=()=>{if(CO.ot===1&&invited)idleX();else coach()};inner.onpointerdown=()=>{if(CO.ot===1&&invited)idleX()};setTimeout(coach,swap?380:60)}else inner.onscroll=inner.onpointerdown=null;
+{const lv=cur.t==="topic",cl=inner.parentElement;if(cl.classList.contains("lvtopic")!==lv){cl.classList.toggle("lvtopic",lv);if(swap)layout(true)}} /* topic level is a cloud, deeper levels are cards */
+inner.querySelector(".x").classList.toggle("soft",!!outro&&!cam&&cur.t!=="topic");
 inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();else select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro)return;nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
@@ -837,7 +822,7 @@ function lvTopic(k){
 const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"),T=tensions().filter(t=>t.topic===k);
 let h='<div class="bubbles">';
 for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
-h+='<button class="bub" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(s.mismatch?'<span><span class="tension">mismatch</span></span>':'')+'</button>'}
+const done=A[vc.id]==="yes"||A[vc.id]==="no"||A[vc.id]==="skip";h+='<button class="bub'+(done?"":" open")+(outro===id?" lit":"")+'" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(s.mismatch?'<span><span class="tension">mismatch</span></span>':'')+'</button>'}
 h+='</div>';
 return h}
 function lvAct(act){
@@ -860,7 +845,6 @@ if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mis
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
 h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
-if(outro===act&&invited&&CO.ot===1)h+='<p class="olead">Explore your reasons and see what others think.</p>';
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));

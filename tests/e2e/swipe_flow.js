@@ -75,48 +75,42 @@ async function main() {
     check(k === n, `answered ${k} reasons, expected ${n}`);
     log(`${n} reasons, dots 1..${n} correct`);
     const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
-    // ---------- after the intro: the stack flies into its small cloud, then that cloud opens on the question ----------
-    await page.waitForFunction(() => document.querySelectorAll(".flystack").length > 0, null, { timeout: 4000 });
-    await settle(350); await shot("04a-stack-flies");
-    log("the stack of cards flies into its small cloud");
-    await page.waitForFunction(() => window.__wv(`mode==="sky"&&!!sel&&nav.length===2`), null, { timeout: 8000 });
-    await settle(1000);
-    check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its cloud should open on its question");
-    check(await coachText() === null, "the question must stand alone for a moment before the first hint");
-    await shot("04-question-alone"); await settle(1700);
-    log("its cloud opens on the question");
-
-    // ---------- learning by doing: dimmed screen, one bright target, one line ----------
+    // ---------- after the intro: one camera move, no hints ----------
     const inner = page.locator("#sky .cloud.sel .inner");
     const lit = sel => ev(`(()=>{const h=document.getElementById("hole"),t=${sel};if(h.hidden||!t)return false;const a=h.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<=b.left+1&&a.top<=b.top+1&&a.right>=b.right-1&&a.bottom>=b.bottom-1})()`);
     const state = () => ev(`JSON.stringify({mode,sel,nav,ot:CO.ot,A})`);
     const tapAt = async sel => { const b = await page.locator(sel).first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await settle(500); };
-    // step 1, no dimming: both sections glow once, one quiet line; everything stays tappable
-    check(await coachText() === null && await ev(`document.getElementById("hole").hidden`), "step 1 must not dim the screen: " + await coachText() + " " + await ev(`CO.ot+" "+outro+" "+JSON.stringify(nav)`));
-    check(await ev(`document.querySelectorAll("#sky .cloud.sel .sech.glow").length`) === 2, "Your reasons and What others think must glow");
-    check((await inner.locator(".olead").innerText()).trim() === "Explore your reasons and see what others think.", "quiet line missing");
-    log("step 1: reasons and What others think glow, one quiet line, no dimming"); await shot("05-invite");
+    await page.waitForFunction(() => document.querySelectorAll(".flystack").length > 0, null, { timeout: 4000 });
+    check(await ev(`mode==="sky"&&sel===null`), "the stack must fly into the big worldview");
+    await settle(350); await shot("04a-stack-into-worldview");
+    log("1. the stack flies into its topic in the big worldview");
+    await page.waitForFunction(() => window.__wv(`mode==="sky"&&sel!==null&&nav.length===1`), null, { timeout: 5000 });
+    await settle(900);
+    check(await ev(`sel`) === topic && await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`), "the camera must zoom into the topic cloud");
+    check(await inner.locator(`.bub.lit[data-go="act:${act}"]`).count() === 1, "the answered question must glow in its topic");
+    log("2. zoom into the topic cloud, the answered question glows"); await shot("04b-topic");
+    await page.waitForFunction(() => window.__wv(`nav.length===2&&!cam`), null, { timeout: 5000 });
+    await settle(300);
+    check(await ev(`nav[1].k`) === act && !(await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`)), "the camera must end on the question card");
+    check(await coachText() === null && await ev(`document.getElementById("hole").hidden`), "no hints, no dimming on the card");
+    check(await ev(`document.querySelector("#sky .cloud.sel .x").classList.contains("soft")`), "× must glow softly");
+    log("3. into the question: a card, × glows softly, no hints"); await shot("05-card");
+    // free exploring: everything works, nothing moves on by itself
     await inner.locator("[data-acc]").click(); await settle(400);
-    check(await inner.locator(".sech.reason").first().isVisible(), "Your reasons must open normally");
-    log("Your reasons opens normally"); await shot("06-reasons-open");
+    check(await inner.locator(".sech.reason").first().isVisible(), "Your reasons must open");
     await inner.locator(".sech[data-sec]").filter({ hasText: "What others think" }).click(); await settle(700);
     check(await ev(`nav[nav.length-1].t`) === "sec", "What others think did not open");
-    check(await coachText() === null, "no hint inside What others think");
-    log("What others think opens, no hint"); await shot("07-others");
-    await inner.locator("[data-back]").click(); await settle(2000);
-    check(await coachText() === "Tap to see your whole worldview", `× hint after coming back: "${await coachText()}"`);
-    check(await lit(`document.querySelector("#sky .cloud.sel .x")`), "× must be the bright spot");
-    const s1 = await state(); await tapAt('#sky .cloud.sel .sech[data-sec]'); check(await state() === s1, "only × may react during its hint");
-    log("back on the question: × bright, nothing else reacts"); await shot("08-hint-x");
-    await inner.locator(".x").click(); await settle(350);
-    check(await page.locator(".flyq").count() === 1, "× must start the flight of the question into its cloud");
-    await shot("08b-flying"); await settle(400); await shot("08c-flying"); await settle(1400);
-    check(await page.locator(".flyq").count() === 0, "the flying question must be gone after landing");
-    check(await coachText() === null, "the whole worldview must show undimmed for a moment"); await shot("08d-worldview-alone"); await settle(2000);
-    check(await ev(`mode==="sky"&&sel===null`), "× must show the whole worldview");
-    check(await coachText() === "Tap to keep swiping", `hint 4: "${await coachText()}"`);
-    check(await lit(`document.getElementById("pull")`), "hint 4: Swipe button must be the bright spot");
-    log("× → the question flies into its cloud, whole worldview, Swipe button bright"); await shot("09-hint-swipe");
+    await inner.locator("[data-back]").click(); await settle(3000);
+    check(await ev(`!!outro&&nav[nav.length-1].t==="act"`) && await coachText() === null, "nothing may move on by itself");
+    log("free exploring, nothing moves on by itself");
+    await inner.locator(".x").click(); await settle(500);
+    check(await ev(`sel`) === topic && await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`), "× must first go back to the topic cloud");
+    await shot("08a-back-to-topic"); await settle(1300);
+    check(await ev(`mode==="sky"&&sel===null`), "× must end in the whole worldview");
+    check(await coachText() === null, "the whole worldview must show undimmed for a moment"); await shot("08b-worldview-alone"); await settle(2000);
+    check(await coachText() === "Tap to keep swiping", `swipe hint: "${await coachText()}"`);
+    check(await lit(`document.getElementById("pull")`), "Swipe button must be the bright spot");
+    log("× → back through the topic to the whole worldview, then Swipe button bright"); await shot("09-hint-swipe");
     const s3 = await state(); await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true }); await settle(600);
     check(await state() === s3, "clouds must not react during hint 4");
     await page.locator("#pull").tap(); await settle(1300);
