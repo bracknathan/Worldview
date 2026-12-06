@@ -190,6 +190,9 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 .gacts button{background:transparent;border-color:var(--line);color:var(--ink);min-height:44px;font-size:14px;font-weight:400;text-align:left;border-radius:14px;padding:8px 14px}
 .gacts button small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .gacts button.main{background:var(--ink);color:var(--bg);text-align:center;border-radius:99px;font-weight:500}
+.grethink{display:flex;gap:8px}.grethink button{flex:1;text-align:center;border-radius:99px}.grethink button.on{background:var(--ink);color:var(--bg);opacity:1}
+.gmiss{display:flex;flex-direction:column;gap:8px}.gmiss textarea:focus{outline:none;border-color:#b9aef0}.gmiss textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.7);resize:none;color:var(--ink)}
+.card.gc .gthx{font:400 20px/1.3 'Instrument Serif',serif;color:var(--ink);text-align:center;margin:auto 0}
 .gacts button.ghost{border-color:transparent;text-align:center;color:var(--mut)}
 .view{font:400 clamp(28px,6vw,38px)/1.1 'Instrument Serif',serif;margin:2px 0 14px}
 .view .noview{color:rgba(22,22,26,.45)}
@@ -384,7 +387,8 @@ try{await sync.session();const{error}=await sync.db().from("comments").insert({c
 catch(err){b.disabled=false;b.textContent="Try again";console.warn("comment:",err&&err.message||err)}})}
 async function count1(el){const db=sync.db();if(!db)return;try{const{count,error}=await db.from("comments").select("id",{count:"exact",head:true}).eq("card_id",el.dataset.cid);if(!error&&count)el.textContent=" · "+count+(count===1?" comment":" comments")}catch(e){}}
 function mount(root){(root||document).querySelectorAll(".disc[data-cid]").forEach(load);(root||document).querySelectorAll(".ccount[data-cid]").forEach(count1)}
-return{mount}})();
+async function post(cid,body){if(!sync.db())throw new Error("offline");await sync.session();const{error}=await sync.db().from("comments").insert({card_id:cid,parent_id:null,body});if(error)throw error}
+return{mount,post}})();
 const ans=id=>id in A?A[id]:(CARDS[id]&&CARDS[id].trivial?"yes":undefined); /* trivial premises count as accepted unless answered */
 /* ---------- logic (mirrors worldview_logic.py) ---------- */
 function valueOf(f,pol){
@@ -454,7 +458,7 @@ $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
-DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+flow(act).length,reasonsDone(act)):""; /* dots count only the reasons */$("#dprog").innerHTML=""}
+DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+reasonsLeft(act),reasonsDone(act)):""; /* dots count only the reasons */$("#dprog").innerHTML=""}
 $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
@@ -477,6 +481,9 @@ const saveSpot=()=>{try{localStorage.setItem("wv_intro",JSON.stringify(SP))}catc
 const spotOn=()=>!SP.end&&!deckTopic&&mode==="swipe";
 function spotReasons(){return flow(SP.act)}
 /* progress dots: one per card of an act (verdict + asked reasons) */
+/* cards still to come in a reasons stack, including value cards that only appear after a Yes to their claim */
+function reasonsLeft(act){const out=new Set(flow(act));ARGS.filter(a=>a.act===act).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
+if(out.has(has)){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.add(CARDS[vo.via])}});return out.size}
 function reasonsDone(act){const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>a.premises.forEach(id=>{if(!CARDS[id].trivial&&id in A)ids.add(id)}));return ids.size}
 /* progress dots sit at the top of the card */
 let DOTS="";
@@ -583,7 +590,7 @@ return '<div class="stmt">Thanks for sharing your worldview.</div>'+hint}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 if(c.s==="done"){startOutro();return} /* no thanks card: the question unfolds right away */
-const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length;
+const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+reasonsLeft(SP.act);
 $("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):""; /* dots only on reason cards, counting only the reasons */
 $("#btns").classList.toggle("first",SP.step===0);
 
@@ -624,14 +631,20 @@ function showGotcha(t,view){
 $("#btns").classList.toggle("noans",("hidden")!=="visible");
 const o=gotchaOptions(t),txt=x=>x.text||CARDS[x.id].text;
 let body;
-if(view==="change")body='<p class="gsub">Tap the answer you want to change.</p>'+o.change.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(x.label||(x.v==="yes"?"Now I agree":"I no longer agree"))+'</small>'+esc(txt(x))+'</button>').join("")+'<button class="ghost" data-back="1">Back</button>';
+const gut=t.act&&t.act+"_is_right";
+if(view==="rethink"&&gut){const now=A[gut];body='<p class="gsub">Your answer to “'+esc(CARDS[gut].text)+'”</p><div class="grethink">'+[["yes","Yes"],["skip","Undecided"],["no","No"]].map(([v,l])=>'<button class="'+(now===v?"on":"")+'" '+(now===v?"disabled":'data-set="'+gut+':'+v+'"')+'>'+l+'</button>').join("")+'</div><button class="ghost" data-back="1">Back</button>'}
+else if(view==="missing")body='<p class="gsub">Which reason for your view is missing? Others will see it in the discussion.</p><form class="gmiss"><textarea rows="3" maxlength="2000" placeholder="The missing reason is …"></textarea><button class="main" type="submit">Send</button></form><button class="ghost" data-back="1">Back</button>';
+else if(view==="thanks")body='<p class="gsub gthx">Thanks! Your reason is now part of the discussion.</p><button class="main" data-keep="1">Back to swiping</button>';
+else if(view==="change")body='<p class="gsub">Tap the answer you want to change.</p>'+o.change.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(x.label||(x.v==="yes"?"Now I agree":"I no longer agree"))+'</small>'+esc(txt(x))+'</button>').join("")+'<button class="ghost" data-back="1">Back</button>';
 else if(view==="explore")body=(o.explore.length?'<p class="gsub">Reasons for your view you haven’t accepted yet. Tap one if you agree.</p>'+o.explore.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(CARDS[x.id].type==="tradeoff"?"Weigh again":"Reason")+'</small>'+esc(txt(x))+'</button>').join(""):'<p class="gsub">We don’t have another reason for this view yet. New cards are on their way.</p>')+'<button class="ghost" data-back="1">Back</button>';
-else body='<button data-view="change">Change your mind</button>'+(t.act?'<button data-view="explore">Find a reason that supports your view</button>':'')+'<button class="main" data-keep="1">I can live with that</button>';
+else body='<button data-view="'+(gut?"rethink":"change")+'">Rethink my answer</button><button data-view="missing">I’m missing a reason</button><button class="main" data-keep="1">I can live with that</button>';
 stage.innerHTML='<div class="card top gc'+(view?"":" pop")+'" role="alertdialog" aria-label="Mismatch"><h2>It’s a mismatch!</h2><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+body+'</div></div>';
 stage.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showGotcha(t,b.dataset.view));
 stage.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>showGotcha(t));
 stage.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.set.split(":");A[id]=v;save();seenT.clear();tensions().forEach(x=>seenT.add(tkey(x)));refresh();layout(true);renderDeck()});
-const k=stage.querySelector("[data-keep]");if(k)k.onclick=()=>renderDeck()}
+const k=stage.querySelector("[data-keep]");if(k)k.onclick=()=>renderDeck();
+const fm=stage.querySelector(".gmiss");if(fm){const ta=fm.querySelector("textarea"),sb=fm.querySelector("button");ta.focus();fm.onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;sb.disabled=true;
+try{await comments.post(gut||t.ids[0],body);showGotcha(t,"thanks")}catch(err){sb.disabled=false;sb.textContent=sync.db()?"Try again":"Not available offline";console.warn("comment:",err&&err.message||err)}}}}
 function featText(act,f){const c=DATA.cards.find(c=>c.p.k==="has"&&c.p.act===act&&c.p.f===f);return c?c.text:words(f)}
 function renderMismatch(c){
 const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
@@ -836,7 +849,7 @@ const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join(
 h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
 }
 const issues=[];
-if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
+if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>It’s a mismatch!</b> Your reasons swipe the other way.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
 h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");

@@ -203,6 +203,25 @@ const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons
     // a question whose reasons were all turned down must still show "Your reasons" (it used to go missing)
     check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>A[x.premises[0]]="no");const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&/None convinced you yet/.test(h)})()`), "Your reasons missing when no reason was accepted");
     log("Your reasons shows even when no reason was accepted");
+    // progress dots: in every reasons stack the dot count known at the first card is never exceeded (value cards that only appear after a Yes are counted up front)
+    const dotBad = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";const tot=reasonsDone(a)+reasonsLeft(a);let n=0;
+for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;n++;const t=reasonsDone(a)+reasonsLeft(a);if(t>tot||reasonsDone(a)>=t)bad.push(a+"/"+pat+" step "+n+": "+reasonsDone(a)+"/"+t+" of "+tot);A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}
+if(pat===0&&n!==tot)bad.push(a+": "+n+" cards but "+tot+" dots")}}A=JSON.parse(keep);return bad})()`);
+    check(!dotBad.length, "dots do not match the stack: " + dotBad.slice(0, 5).join(" | "));
+    log("dots match the reasons stack in every topic");
+    // mismatch card: three light options; Rethink shows the answer buttons, Missing a reason opens a comment box
+    await ev(`(()=>{const a=SP.act;ARGS.filter(x=>x.act===a).forEach(x=>{A[x.premises[0]]=x.stance==="pro"?"no":"yes";A[x.premises[1]]=x.stance==="pro"?"no":"yes"});A[a+"_is_right"]="yes";mode="swipe";why=null;const t=tensions().find(t=>t.act===a);if(t)showGotcha(t);return !!t})()`);
+    await settle(400);
+    const gbtn = await page.locator(".card.gc .gacts button").allInnerTexts();
+    check(JSON.stringify(gbtn) === JSON.stringify(["Rethink my answer", "I’m missing a reason", "I can live with that"]), "mismatch options wrong: " + JSON.stringify(gbtn));
+    await shot("10-mismatch");
+    await page.locator(".card.gc [data-view=rethink]").click(); await settle(300);
+    check(await page.locator(".card.gc .grethink button").count() === 3, "Rethink my answer must show Yes / Undecided / No");
+    await page.locator(".card.gc [data-back]").click(); await settle(300);
+    await page.locator(".card.gc [data-view=missing]").click(); await settle(300);
+    check(await page.locator(".card.gc .gmiss textarea").isVisible(), "I'm missing a reason must open a comment box");
+    await shot("11-missing-reason");
+    log("mismatch: Rethink my answer, I'm missing a reason (comment box), I can live with that");
     check(!errors.length, "page errors: " + errors.join(" | "));
     console.log("SWIPE FLOW OK");
   } catch (e) {
