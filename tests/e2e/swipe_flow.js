@@ -37,6 +37,8 @@ async function main() {
   const ev = expr => page.evaluate(e => window.__wv(e), expr);
   const top = () => page.locator("#stage .card.top");
   const settle = (ms = 450) => page.waitForTimeout(ms);
+  // until finite CSS animations are done: CI machines are slower, and a tap during a fade can miss its target
+  const idle = () => page.waitForFunction(() => !document.getAnimations().some(a => a.playState === "running" && a.effect && a.effect.getTiming().iterations !== Infinity), null, { timeout: 3000, polling: 50 }).catch(() => {});
   const topText = async () => ((await top().locator(".stmt").first().textContent({ timeout: 4000 })) || "").trim();
   const dots = async () => ev(`(()=>{const d=document.querySelector("#stage .card.top .spdots");if(!d)return null;const i=[...d.querySelectorAll("i")];return{n:i.length,cur:i.findIndex(x=>x.classList.contains("cur"))}})()`);
   const tapYes = async () => { await top().locator(".swy .yes").tap(); await settle(900); };
@@ -136,14 +138,14 @@ async function main() {
     check(await crumbs() === `${tName} › ${title}`, `question path: "${await crumbs()}"`);
     log(`path on question: "${await crumbs()}"`); await shot("10-path-act");
     if (await inner.locator(".sech.reason").first().isHidden()) { await inner.locator("[data-acc]").click(); await settle(200); }
-    await inner.locator(".sech.reason").first().click(); await settle();
+    await idle(); await inner.locator(".sech.reason").first().click(); await settle();
     check(await ev(`nav[nav.length-1].t`) === "card", "reason card did not open");
     check(await crumbs() === `${tName} › ${title}`, `card path: "${await crumbs()}"`);
     log(`path on a reason card: "${await crumbs()}"`);
-    await inner.locator("[data-back]").click(); await settle();
+    await idle(); await inner.locator("[data-back]").click(); await settle(); await idle();
     check(await ev(`nav[nav.length-1].t`) === "act", "← on a card must go back to the question");
     log("← goes one level back (card → question)");
-    await inner.locator(".bc [data-jump='0']").click(); await settle();
+    await inner.locator(".bc [data-jump='0']").click(); await settle(); await idle();
     check(await ev(`nav.length===1&&nav[0].t==="topic"`), "tapping the topic in the path must go to the topic");
     check(await crumbs() === tName, `topic path: "${await crumbs()}"`);
     check((await inner.locator("[data-back].hide").count()) === 1, "← must be hidden on the topic level");
