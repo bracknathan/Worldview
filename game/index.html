@@ -97,7 +97,12 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .ans{flex:none;font-size:12px;font-weight:600;border:1px solid #16161a;border-radius:99px;padding:2px 10px}
 .ans.y{background:#16161a;color:#fff}.ans.n{background:transparent}.ans.u{opacity:.4;border-style:dashed}
 .lvl .stmt{font:400 clamp(30px,5vw,42px)/1.08 'Instrument Serif',serif;margin:8px 0 16px;text-wrap:balance}
-.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}#hole{position:fixed;z-index:7;pointer-events:none;box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 86%,transparent);transition:left .3s,top .3s,width .3s,height .3s;animation:holein .5s}@keyframes holein{from{opacity:0}}
+.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}.flyq{position:fixed;z-index:9;pointer-events:none;transform-origin:50% 50%;display:flex;align-items:center;padding:0 9%;background:radial-gradient(120% 90% at 25% 20%,var(--c1),transparent 60%),radial-gradient(100% 100% at 80% 85%,var(--c2),transparent 65%),radial-gradient(80% 80% at 70% 25%,var(--c3),transparent 70%),var(--c1);box-shadow:0 30px 70px -24px rgba(20,20,40,.28);will-change:transform,opacity}
+.flyq .view{margin:0;color:#16161a;font-size:clamp(34px,7vw,52px)}
+.cloud.await .blob{opacity:.35}body.landing #pull{opacity:0}
+.cloud.land .blob{animation:land 1.1s cubic-bezier(.3,0,.2,1)}
+@keyframes land{0%{transform:scale(1)}35%{transform:scale(1.28);box-shadow:0 0 0 7px rgba(255,255,255,.75),0 0 46px 14px color-mix(in srgb,var(--c2) 75%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 0 0 transparent}}
+#hole{position:fixed;z-index:7;pointer-events:none;box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 86%,transparent);transition:left .3s,top .3s,width .3s,height .3s;animation:holein .5s}@keyframes holein{from{opacity:0}}
 #hole.soft{box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 62%,transparent)}#scrim.hole{background:none}
 body.outro #sky .cloud:not(.sel),body.outro #pull{opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
@@ -480,14 +485,37 @@ and the whole worldview shows; 4 the Swipe button; 5 once on the next card, the 
 let outro=null,outroAt=0; /* no hint while the question is still unfolding */
 /* the tap on the thanks card must not land on what unfolds under the finger */
 document.addEventListener("click",e=>{if(outro&&Date.now()<outroAt){e.stopPropagation();e.preventDefault()}},true);
+/* while a hint shows, only the bright target can be tapped */
+["pointerdown","pointerup","mousedown","mouseup","click","touchstart","touchend"].forEach(n=>addEventListener(n,e=>{const h=$("#hole");
+if(!(CO.ot>=1&&CO.ot<=4)||(!outro&&CO.ot<4)||!document.body.classList.contains("coaching")||h.hidden)return;
+const p=e.changedTouches?e.changedTouches[0]:e,r=h.getBoundingClientRect();
+if(p.clientX<r.left||p.clientX>r.right||p.clientY<r.top||p.clientY>r.bottom){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false}));
 const setOt=n=>{CO.ot=n;saveCO()};
-function startOutro(){const act=SP.act,k=ACTS[act].topic,card=stage.querySelector(".card.top"),cl=sky.querySelector('.cloud[data-k="'+k+'"]');
+function startOutro(){const act=SP.act,k=ACTS[act].topic,card=stage.querySelector(".card.top")||stage,cl=sky.querySelector('.cloud[data-k="'+k+'"]');
 snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);outro=act;outroAt=Date.now()+(reduced()?0:1050);fromCard={k,deck:null};
 document.body.classList.add("outro");document.body.classList.remove("lean");
 if(card&&cl){const r=card.getBoundingClientRect();Object.assign(cl.style,{left:r.left+r.width/2+"px",top:r.top+r.height/2+"px",width:r.width+"px",height:r.height+"px"})} /* the question grows out of the card, not out of the cloud strip */
 setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]});stage.innerHTML="";setTimeout(coach,reduced()?50:1100)}
-function endOutro(){const k=ACTS[outro].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]');outro=null;fromCard=null;setOt(4);document.body.classList.remove("outro");$("#coach").hidden=true;
-select(null);setTimeout(()=>{if(cl){cl.classList.remove("pulse");cl.offsetWidth;cl.classList.add("pulse")}},reduced()?0:800)}
+/* × on the question: it folds into a card and glides along a curve into its own cloud, which glows softly on arrival */
+function endOutro(){const act=outro,k=ACTS[act].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]'),r0=cl.getBoundingClientRect();
+outro=null;fromCard=null;setOt(4);$("#coach").hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;
+const done=()=>{document.body.classList.remove("outro");cl.classList.remove("land");cl.offsetWidth;cl.classList.add("land");setTimeout(coach,reduced()?0:950)};
+if(reduced()){select(null);done();return}
+const f=document.createElement("div"),cs=getComputedStyle(cl);f.className="flyq";
+["--c1","--c2","--c3"].forEach(v=>f.style.setProperty(v,cs.getPropertyValue(v)));
+f.innerHTML='<div class="view">'+esc(CARDS[act+"_is_right"].text)+'</div>';
+Object.assign(f.style,{left:r0.left+"px",top:r0.top+"px",width:r0.width+"px",height:r0.height+"px"});
+document.body.appendChild(f);cl.classList.add("await");select(null,true);layout(false);document.body.classList.remove("outro"); /* the other clouds fade in while it flies */
+const r1=cl.getBoundingClientRect(),W=innerWidth,H=innerHeight,cx=r0.left+r0.width/2,cy=r0.top+r0.height/2,tx=r1.left+r1.width/2-cx,ty=r1.top+r1.height/2-cy,
+mx=W/2-cx,my=H*.45-cy,s1=Math.min(.62,300/r0.width),bend=(tx>=0?-1:1)*Math.min(90,W*.18);
+document.body.classList.add("landing");
+const a=f.animate([{transform:"translate(0,0) scale(1)",borderRadius:"56px",opacity:1},
+{transform:"translate("+mx+"px,"+my+"px) scale("+s1+") rotate(-2deg)",borderRadius:"34px",opacity:1,offset:.38},
+{transform:"translate("+(mx+(tx-mx)*.55+bend)+"px,"+(my+(ty-my)*.55-40)+"px) scale("+s1*.38+") rotate(5deg)",opacity:.95,offset:.72},
+{transform:"translate("+tx+"px,"+ty+"px) scale("+Math.max(.02,r1.width*.5/r0.width)+") rotate(8deg)",opacity:0}],
+{duration:1250,easing:"cubic-bezier(.45,0,.25,1)",fill:"forwards"});
+setTimeout(()=>{cl.classList.remove("await");document.body.classList.remove("landing")},1000);
+a.onfinish=()=>{f.remove();done()}}
 /* Skip intro: straight to the clouds, no hints and no animation */
 $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();document.body.classList.remove("lean","guide","coaching");layout(false);setMode("sky")};
 /* undo: go back one card */
@@ -501,22 +529,24 @@ function topbar(){$("#undo").disabled=!HIST.length}
 let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
 function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
+if(document.querySelector(".flyq")){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return} /* no hint while the question flies */
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
 if(outro&&mode==="sky"&&sel===ACTS[outro].topic){if(Date.now()<outroAt){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return}const c=nav[nav.length-1],inn=sky.querySelector(".cloud.sel .inner");
 if(c&&c.t==="act"&&c.k===outro&&inn){const others=[...inn.querySelectorAll(".sech[data-sec]")].find(b=>/^What others think/.test(b.textContent));
 if(CO.ot===1&&!inn.querySelector(".sech[data-acc]"))setOt(2);if(CO.ot===2&&!others)setOt(3);
 if(CO.ot===1){t=inn.querySelector(".sech[data-acc]");txt="Tap to explore your reasons"}
 else if(CO.ot===2){t=others;txt="Tap to see what others think"}
-else{t=inn.querySelector(".x");txt="Tap to see your whole worldview"}kind="hole"}}
+else{t=inn.querySelector(".x");txt="Tap to see your whole worldview"}kind="hole"}
+else if(c&&c.t==="sec"&&inn){t=inn.querySelector("[data-back]");txt="Tap to go back";kind="hole"}}
 else if(mode==="sky"&&!sel&&CO.ot===4){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
-else if(mode==="swipe"&&CO.ot===5&&!lean()){t=$("#home");txt="Tap here anytime to see your worldview";sub="Tap anywhere to continue";kind="hole"}
+else if(mode==="swipe"&&CO.ot===5&&!lean()){t=sky.querySelector('.cloud[data-k="'+mine()+'"]');txt="Tap the cloud anytime to see your worldview";sub="Tap anywhere to continue";kind="hole"}
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
 document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil"||(kind==="hole"&&CO.ot===5));sm.classList.toggle("hole",kind==="hole");
-{const ho=$("#hole");if(kind==="hole"&&t){const r=t.getBoundingClientRect(),pd=t.id==="home"?8:4,rd=getComputedStyle(t).borderRadius;
-Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:t.id==="home"?"14px":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
+{const ho=$("#hole");if(kind==="hole"&&t){const isC=t.classList.contains("cloud"),r=t.getBoundingClientRect(),pd=isC?14:4,rd=getComputedStyle(t).borderRadius;
+Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:isC?"50%":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
 if(!t){el.hidden=true;return}
 const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||((kind==="spot"||kind==="hole")&&cy>innerHeight*.55);
 el.querySelector(".ct").textContent=txt;el.querySelector(".cs").textContent=sub;el.classList.toggle("down",down);el.hidden=false;
@@ -525,7 +555,7 @@ sm.classList.toggle("down",kind==="veil");
 if(kind==="strip"){sc.setProperty("--sx",innerWidth/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",Math.min(innerWidth*.75,520)+"px");sc.setProperty("--ry","125px");sc.setProperty("--sa","92%")}
 if(kind==="spot"){const rr=Math.max(r.width,r.height)*1.25+30;sc.setProperty("--sx",r.left+r.width/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",rr+"px");sc.setProperty("--ry",rr+"px");sc.setProperty("--sa","90%")}
 el.style.left=cx+"px";{const dx=Math.max(-el.offsetWidth/2+16,Math.min(el.offsetWidth/2-16,r.left+r.width/2-cx)),sv=el.querySelector("svg");if(sv)sv.style.transform="translateX("+dx+"px)"+(down?" scaleY(-1)":"")}if(down){el.style.top="";el.style.bottom=(innerHeight-r.top+6)+"px"}else{el.style.bottom="";el.style.top=(r.bottom+6)+"px"}}
-$("#scrim").onclick=()=>{if(CO.ot===5&&mode==="swipe"){setOt(6);coach();return}if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
+$("#scrim").onclick=e=>{if(CO.ot===5&&mode==="swipe"){const r=$("#hole").getBoundingClientRect(),inC=!$("#hole").hidden&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;setOt(6);coach();if(inC)setMode("sky");return}if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
 const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
@@ -550,6 +580,7 @@ if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class=
 return '<div class="stmt">Thanks for sharing your worldview.</div>'+hint}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
+if(c.s==="done"){startOutro();return} /* no thanks card: the question unfolds right away */
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length;
 $("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):""; /* dots only on reason cards, counting only the reasons */
 $("#btns").classList.toggle("first",SP.step===0);
@@ -773,9 +804,8 @@ inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro)return;nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
-inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o);if(o&&outro&&CO.ot===1){setOt(2);coach();
-/* the next hint sits below the open reasons: bring it gently into view, above the Swipe button */
-const r=[...inner.querySelectorAll(".sech[data-sec]")].find(b=>/^What others think/.test(b.textContent));if(r)setTimeout(()=>{const y=r.offsetTop+r.offsetHeight-inner.clientHeight+120;if(y>inner.scrollTop)inner.scrollTo({top:y,behavior:reduced()?"auto":"smooth"})},1200)}});
+inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{if(outro){if(CO.ot===1){setOt(2);coach()}return} /* during the intro hints the reasons stay closed */
+const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
