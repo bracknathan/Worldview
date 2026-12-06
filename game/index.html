@@ -84,12 +84,6 @@ body.outro #pull{opacity:0;pointer-events:none}
 .hl p{font:400 22px/1.15 'Instrument Serif',serif;margin:4px 0 0}
 .kind{font-size:12px;color:rgba(22,22,26,.55);font-weight:500}
 .tension{color:#6a5acd}
-.scale{position:relative;margin:18px auto 10px;max-width:640px;height:96px}
-.beam{position:absolute;left:6%;right:6%;top:48px;height:3px;border-radius:3px;background:#16161a;transform:rotate(var(--t));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
-.pivot{position:absolute;left:50%;top:48px;width:0;height:0;border:9px solid transparent;border-bottom:16px solid #16161a;transform:translate(-50%,-6px)}
-.pans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:640px;margin:0 auto}
-.pan{display:flex;flex-direction:column;gap:8px;transform:translateY(var(--dy));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
-.pan h4{margin:0;font-size:12px;font-weight:600;color:rgba(22,22,26,.6);text-align:center}
 .chip{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:14px;padding:10px 12px;text-align:left;min-height:auto;color:#16161a;font-weight:400;transition:opacity .4s}
 .chip p{margin:0;font:400 17px/1.2 'Instrument Serif',serif}
 .chip small{display:block;color:rgba(22,22,26,.55);font-size:12px;margin-top:3px}
@@ -171,16 +165,6 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 .agc.win{box-shadow:0 0 0 2px #16161a;background:#fff}
 .agc.lose{opacity:.5}
 .aglegend{font-size:12px;color:rgba(22,22,26,.55);margin-top:8px}
-.card.mm{background:#16161a;color:#f5f4f1;border-color:#16161a;padding:24px 20px;gap:14px;justify-content:space-between}
-.card.mm h2{font:400 clamp(34px,8vw,46px)/1 'Instrument Serif',serif;margin:6px 0 0;text-align:center;animation:mmpop .5s cubic-bezier(.3,1.6,.5,1)}
-.card.mm .mmsub{text-align:center;font-size:14px;color:rgba(245,244,241,.7);margin:0}
-.mmopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.opt{min-height:auto;border-radius:18px;padding:14px 12px;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#f5f4f1;font-weight:400;transition:transform .2s,background .2s,opacity .2s}
-.opt small{display:block;font-size:11px;font-weight:600;color:rgba(245,244,241,.55);margin-bottom:6px}
-.opt p{margin:0;font:400 clamp(17px,4vw,21px)/1.2 'Instrument Serif',serif}
-.opt.lean{background:rgba(255,255,255,.22);transform:scale(1.03)}.opt.fade{opacity:.4}
-.mmfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(245,244,241,.55)}
-.mmfoot button{min-height:34px;color:rgba(245,244,241,.75);font-size:13px;padding:2px 10px}
 @keyframes mmpop{from{transform:scale(.6);opacity:0}}
 .card.gc{background:var(--card);color:var(--ink);background:linear-gradient(160deg,#fff 0%,#f4f1ff 100%);border:1px solid rgba(106,90,205,.18);padding:24px 22px;gap:12px;overflow:auto}
 .card.gc h2{font:400 clamp(36px,9vw,48px)/1 'Instrument Serif',serif;margin:4px 0 0;text-align:center;color:var(--ink)}
@@ -316,13 +300,12 @@ const DATA=window.WV_DATA,CARDS={},ARGS=DATA.arguments,TAX=DATA.taxonomy,TOPICS=
 const core=new Set(Object.keys(DATA.surveys||{}).filter(a=>{const as=DATA.arguments.filter(x=>x.act===a);return ACTS[a]&&byId[a+"_is_right"]&&as.length&&as.every(x=>x.premises.every(id=>byId[id]&&(byId[id].trivial||(byId[id].evidence||[]).length)))}));
 const keep=new Set([...core].map(a=>a+"_is_right"));
 DATA.arguments.forEach(x=>{if(core.has(x.act))x.premises.forEach(id=>keep.add(id))});
-DATA.cards.forEach(c=>{const m=(c.form||"").match(/^Outweighs\((\w+),/);if(m&&core.has(m[1]))keep.add(c.id)});
 for(let i=DATA.arguments.length-1;i>=0;i--)if(!core.has(DATA.arguments[i].act))DATA.arguments.splice(i,1);
 for(let i=DATA.cards.length-1;i>=0;i--)if(!keep.has(DATA.cards[i].id))DATA.cards.splice(i,1);
 Object.keys(ACTS).forEach(a=>{if(!core.has(a))delete ACTS[a]});
 /* a shared card (e.g. a value) moves to the cloud of the first act it belongs to, so only clouds of worked-out acts remain */
 const home={};core.forEach(a=>home[a+"_is_right"]=ACTS[a].topic);DATA.arguments.forEach(x=>x.premises.forEach(id=>{if(!home[id])home[id]=ACTS[x.act].topic}));
-DATA.cards.forEach(c=>{const m=(c.form||"").match(/^Outweighs\((\w+),/);const t=m?ACTS[m[1]].topic:home[c.id];if(t)c.topic=t});
+DATA.cards.forEach(c=>{const t=home[c.id];if(t)c.topic=t});
 const used=new Set([...core].map(a=>ACTS[a].topic));Object.keys(TOPICS).forEach(t=>{if(!used.has(t))delete TOPICS[t]})}
 DATA.cards.forEach(c=>CARDS[c.id]=c);
 /* "Claim"/"Value" (card.type) is only in the data, never shown to players */
@@ -335,10 +318,9 @@ const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 for(const c of DATA.cards){let m;const f=c.form||"";
 if(m=f.match(/^Has\((\w+), (\w+)\)$/))c.p={k:"has",act:m[1],f:m[2]};
 else if(m=f.match(/^(Good|Bad)\((\w+)\)$/))c.p={k:"val",pol:m[1],f:m[2]};
-else if(m=f.match(/^Outweighs\((\w+), (\w+), (\w+)\)$/))c.p={k:"ow",act:m[1],a:m[2],b:m[3]};
 else if(m=f.match(/^(~?)(Right|Wrong)\((\w+)\)$/))c.p={k:"verdict",v:(m[1]?"not ":"")+m[2],act:m[3],q:m[1]?"okay":"good"};/* good question: Yes = Right, No = not Right; okay question: Yes = not Wrong, No = Wrong */
 else c.p={k:"other"}}
-const cnl=c=>{const p=c.p;return p.k==="has"?cap(words(p.act))+" has the feature "+words(p.f)+".":p.k==="val"?cap(words(p.f))+" is "+p.pol.toLowerCase()+".":p.k==="ow"?"For "+words(p.act)+", "+words(p.a)+" outweighs "+words(p.b)+".":p.k==="verdict"?cap(words(p.act))+" is "+p.v.toLowerCase()+".":c.form};
+const cnl=c=>{const p=c.p;return p.k==="has"?cap(words(p.act))+" has the feature "+words(p.f)+".":p.k==="val"?cap(words(p.f))+" is "+p.pol.toLowerCase()+".":p.k==="verdict"?cap(words(p.act))+" is "+p.v.toLowerCase()+".":c.form};
 const topicOf=c=>c.topic;
 const PARENT={};for(const [g,subs] of Object.entries(TAX))subs.forEach(s=>PARENT[s]=g);
 const ancestors=f=>{const r=[];while(PARENT[f]){f=PARENT[f];r.push(f)}return r};
@@ -403,17 +385,14 @@ function actState(act){
 const side=st=>ARGS.filter(a=>a.act===act&&a.stance===st).map(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]],vo=valueOf(has.p.f,val.p.pol);
 return{arg:a,f:has.p.f,has,val,hasAns:ans(has.id),vo,active:ans(has.id)==="yes"&&vo.v===true}});
 const pros=side("pro"),cons=side("con");
-const ow=(x,y)=>{for(const c of DATA.cards)if(c.p.k==="ow"&&c.p.act===act){const a=ans(c.id);if(a!=="yes"&&a!=="no")continue;
-if(c.p.a===x&&c.p.b===y)return a==="yes";if(c.p.a===y&&c.p.b===x)return a==="no"}return undefined};
 const P=pros.filter(x=>x.active),Cn=cons.filter(x=>x.active);
 const complete=[...pros,...cons].every(x=>x.hasAns==="no"||(x.hasAns==="yes"&&x.vo.v!==undefined));
 let verdict="open",winners=[];
 if(complete&&(P.length||Cn.length)){
-const wc=Cn.filter(c=>P.every(p=>ow(c.f,p.f)===true)),wp=P.filter(p=>Cn.every(c=>ow(p.f,c.f)===true));
-if(wc.length&&!wp.length){verdict="wrong";winners=wc}else if(wp.length&&!wc.length){verdict="right";winners=wp}}
+/* same rule as the logic: reasons on one side only decide; reasons on both sides leave it open */
+if(Cn.length&&!P.length){verdict="wrong";winners=Cn}else if(P.length&&!Cn.length){verdict="right";winners=P}}
 const gut=ans(act+"_is_right"),said=gut==="yes"?"right":gut==="no"?"wrong":undefined,missing=[];
 for(const x of [...pros,...cons]){if(x.hasAns!=="yes"&&x.hasAns!=="no")missing.push(x.has.id);else if(x.hasAns==="yes"&&x.vo.v===undefined&&x.vo.via)missing.push(x.vo.via)}
-if(complete)for(const c of Cn)for(const p of P)if(ow(c.f,p.f)===undefined){const d=DATA.cards.find(d=>d.p.k==="ow"&&d.p.act===act&&((d.p.a===c.f&&d.p.b===p.f)||(d.p.a===p.f&&d.p.b===c.f)));if(d)missing.push(d.id)}
 return{pros,cons,verdict,winners,said,missing:[...new Set(missing)],mismatch:!!(said&&complete&&(said==="right"?!P.length&&Cn.length:!Cn.length&&P.length))}}
 function tensions(){
 const out=[];
@@ -421,9 +400,8 @@ for(const act of Object.keys(ACTS)){const s=actState(act);if(s.mismatch)out.push
 return out}
 /* ---------- deck ---------- */
 const order={};DATA.cards.forEach(c=>order[c.id]=Math.random());
-const tier=c=>c.type==="tradeoff"?0:(c.type==="claim"||c.type==="should")?1:2;
-function askable(c){if(c.id in A||c.trivial||c.type==="tradeoff")return false;return true;
-const s=actState(c.p.act),f=x=>[...s.pros,...s.cons].find(y=>y.f===x);const a=f(c.p.a),b=f(c.p.b);return !!(a&&b&&a.active&&b.active)}
+const tier=c=>(c.type==="claim"||c.type==="should")?1:2;
+function askable(c){return !(c.id in A||c.trivial)}
 let deckTopic=null;
 const actCards=act=>{const ids=new Set();ARGS.filter(a=>a.act===act).forEach(a=>{ids.add(a.premises[0]);const v=CARDS[a.premises[1]];ids.add(v.id);if(!v.trivial)ancestors(v.p.f).forEach(g=>{const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===v.p.pol);if(c)ids.add(c.id)})});DATA.cards.forEach(c=>{if(c.p.act===act)ids.add(c.id)});return ids};
 const inDeck=c=>{if(!deckTopic)return true;if(deckTopic.startsWith("one:"))return c.id===deckTopic.slice(4);if(deckTopic.startsWith("act:"))return actCards(deckTopic.slice(4)).has(c.id);return c.topic===deckTopic};
@@ -445,13 +423,13 @@ const QS=new Set(); /* questions shown in this session: when you come back, reas
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
 const score=c=>order[c.id]*interest(c.topic)*afterIntro(c.topic)*(early&&EASY.has(c.topic)?3:1);
-const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fr=flow(fa).filter(c=>pool.includes(c)),fl=[...(fv&&(pool.includes(fv)||(fr.length&&!QS.has(fa)&&inDeck(fv)&&!(deckTopic==="act:"+fa&&fv.id in A)))?[fv]:[]),...fr], /* the question itself comes before its reasons, unless you open its reasons after answering it */seen=new Set([...trade,...fl]);
+const fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fr=flow(fa).filter(c=>pool.includes(c)),fl=[...(fv&&(pool.includes(fv)||(fr.length&&!QS.has(fa)&&inDeck(fv)&&!(deckTopic==="act:"+fa&&fv.id in A)))?[fv]:[]),...fr], /* the question itself comes before its reasons, unless you open its reasons after answering it */seen=new Set(fl);
 /* reasons never come alone: an act with open reasons is represented by its question, which comes first (again, if already answered) */
 const isR=c=>c.type!=="should"&&ARGS.some(a=>a.premises.includes(c.id)),back=[];
 for(const c of pool)if(!seen.has(c)&&isR(c))for(const a of ARGS)if(a.premises.includes(c.id)&&a.act!==fa){const v=CARDS[a.act+"_is_right"];
 if(v&&!back.includes(v)&&inDeck(v)&&(A[v.id]==="yes"||A[v.id]==="no"||A[v.id]==="skip")&&flow(a.act).some(x=>pool.includes(x)))back.push(v)}
 const rest=[...pool.filter(c=>!seen.has(c)&&!isR(c)),...back].sort((x,y)=>(x.type==="should"?0:tier(x))-(y.type==="should"?0:tier(y))||score(y)-score(x));
-return [...trade,...fl,...rest]}
+return [...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
 $("#btns").classList.remove("first");
@@ -460,13 +438,13 @@ if(spotOn()){renderSpot();return}
 if(why&&mode==="swipe"){renderWhy();return}
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
-let label="";{const c=q[0],fa=focusAct(),act=c&&c.type!=="tradeoff"?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
+let label="";{const c=q[0],fa=focusAct(),act=c?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
 DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+reasonsLeft(act),reasonsDone(act)):""; /* dots count only the reasons */$("#dprog").innerHTML=""}
 $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
-if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
+
 const show=q.slice(0,2).reverse();
 stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS+'<div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY:'')+'</div>'}).join(""); /* the card underneath stays blank: the real next card is only known after this answer */
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
@@ -608,7 +586,7 @@ $("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):""; /* dots only o
 $("#btns").classList.toggle("first",SP.step===0);
 
 if(!c.s){curId=c.id;$("#btns").classList.toggle("noans",("visible")!=="visible");
-if(c.type==="tradeoff"){renderMismatch(c);return}
+
 stage.innerHTML='<div class="card top'+teachCls()+'">'+DOTS+'<span class="kind"></span><div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY+'</div>';
 bindDrag(stage.querySelector(".card.top"),c.id);return}
 curId=null;$("#btns").classList.toggle("noans",("hidden")!=="visible");
@@ -637,8 +615,6 @@ const s=actState(t.act),gut=t.act+"_is_right";
 for(const x of s.winners){change.push({id:x.has.id,v:"no"});if(x.vo.via)change.push({id:x.vo.via,v:"no"})}
 const mine=s.said==="right"?s.pros:s.cons,theirs=s.said==="right"?s.cons:s.pros;
 for(const x of mine)if(!x.active){if(x.hasAns!=="yes")explore.push({id:x.has.id,v:"yes"});else if(x.vo.v!==true)explore.push({id:x.vo.via||x.val.id,v:"yes"})}
-for(const x of mine)if(x.active)for(const y of theirs)if(y.active){const c=DATA.cards.find(c=>c.p.k==="ow"&&c.p.act===t.act&&((c.p.a===x.f&&c.p.b===y.f)||(c.p.a===y.f&&c.p.b===x.f)));
-if(c&&(A[c.id]==="yes"||A[c.id]==="no")){const want=c.p.a===x.f?"yes":"no";if(A[c.id]!==want)explore.push({id:c.id,v:want,text:"“"+featText(t.act,x.f)+"” weighs more than “"+featText(t.act,y.f)+"”"})}}
 const uniq=l=>l.filter((o,i)=>l.findIndex(p=>p.id===o.id)===i);return{change:uniq(change),explore:uniq(explore)}}
 function showGotcha(t,view){
 $("#btns").classList.toggle("noans",("hidden")!=="visible");
@@ -659,15 +635,6 @@ const k=stage.querySelector("[data-keep]");if(k)k.onclick=()=>renderDeck();
 const fm=stage.querySelector(".gmiss");if(fm){const ta=fm.querySelector("textarea"),sb=fm.querySelector("button");ta.focus();fm.onsubmit=async e=>{e.preventDefault();const body=ta.value.trim();if(!body)return;sb.disabled=true;
 try{await comments.post(gut||t.ids[0],body);showGotcha(t,"thanks")}catch(err){sb.disabled=false;sb.textContent=sync.db()?"Try again":"Not available offline";console.warn("comment:",err&&err.message||err)}}}}
 function featText(act,f){const c=DATA.cards.find(c=>c.p.k==="has"&&c.p.act===act&&c.p.f===f);return c?c.text:words(f)}
-function renderMismatch(c){
-const {act,a,b}=c.p,s=actState(act),isPro=f=>s.pros.some(x=>x.f===f),L=isPro(a)?a:b,R=L===a?b:a;
-const pick=f=>c.p.a===f?"yes":"no";
-$("#btns").classList.toggle("noans",("hidden")!=="visible");
-stage.innerHTML='<div class="card top mm" role="group" aria-label="Weighing"><h2>Which weighs more?</h2><p class="mmsub">Two of your reasons pull in opposite directions on '+esc(ACTS[act].title.toLowerCase())+'. Tap or swipe towards the one that weighs more for you.</p><div class="mmopts"><button class="opt" data-f="'+L+'"><small>\u2190 '+esc(cap(words(L)))+'</small><p>'+esc(featText(act,L))+'</p></button><button class="opt" data-f="'+R+'"><small>'+esc(cap(words(R)))+' \u2192</small><p>'+esc(featText(act,R))+'</p></button></div><div class="mmfoot"><span>Which matters more to you?</span><button class="ghost" id="mmskip">Can\u2019t decide</button></div></div>';
-const el=stage.querySelector(".mm"),opts=[...el.querySelectorAll(".opt")];
-opts.forEach(o=>o.onclick=e=>{e.stopPropagation();answer(c.id,pick(o.dataset.f),o.dataset.f===L?-1:1)});
-$("#mmskip").onclick=e=>{e.stopPropagation();answer(c.id,"skip")};
-bindDrag(el,c.id,right=>pick(right?R:L),dx=>{opts[0].classList.toggle("lean",dx<-30);opts[1].classList.toggle("lean",dx>30);opts[0].classList.toggle("fade",dx>30);opts[1].classList.toggle("fade",dx<-30)})}
 const ARW='<svg viewBox="0 0 46 16" aria-hidden="true"><path d="M1.5 11.5 C 11 4.5, 26 3.2, 43.5 7.6"/><path d="M37.2 3.4 C 39.6 5.1, 41.6 6.4, 43.5 7.6 C 41.1 8.4, 38.9 9.6, 36.6 11.3"/></svg>';
 /* the very first swipe card explains swiping once */
 const teachHTML=()=>CO.taught?"":'<p class="teach">Swipe right to say yes, left to say no.</p>';
@@ -802,7 +769,7 @@ h+='<div class="agp" style="grid-row:'+(i+1)+'" data-row="'+i+'">'+node(x.has.id
 h+='<span class="agd'+(x.active?" on":"")+'" style="grid-row:'+(i+1)+'" data-row="'+i+'" data-side="'+side+'" title="'+(x.active?"This argument holds for you":"Not all premises accepted")+'"></span>'});
 const concl=(v,from,span)=>{const id=act+"_is_"+v;if(!CARDS[id]||!span)return"";const cls=s.verdict===v?"win":s.verdict!=="open"?"lose":"";
 return '<button class="agn agc '+cls+(id===focus?" focus":"")+'" style="grid-row:'+from+' / span '+span+'" data-go="card:'+id+'" data-c="'+(v==="right"?"pro":"con")+'"><small>'+(s.verdict===v?"Follows for you":"Conclusion")+'</small>'+esc(CARDS[id].text)+'</button>'};
-h+=concl("right",1,np)+concl("wrong",np+1,nc)+'</div><p class="aglegend">Each dot is one argument: its two premises together support the conclusion. Filled means you accept both. Which side wins is decided by your trade-offs.</p>';
+h+=concl("right",1,np)+concl("wrong",np+1,nc)+'</div><p class="aglegend">Each dot is one argument: its two premises together support the conclusion. Filled means you accept both. A conclusion follows when all the reasons you accept are on its side.</p>';
 return h}
 function drawAG(root){(root||document).querySelectorAll(".ag").forEach(ag=>{
 const b=ag.getBoundingClientRect(),sv=ag.querySelector("svg");let h="";
@@ -901,7 +868,7 @@ document.addEventListener("keydown",e=>{
 if(mode==="swipe"){if(why){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();whyNext(e.key==="ArrowLeft"?-1:1)}return}if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
 const q=queue();if(!q.length)return;
-if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}
+
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(e.key in m)answer(q[0].id,m[e.key]);return}
 if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
 addEventListener("resize",()=>{layout(false);drawAG();coach()});

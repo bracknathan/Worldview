@@ -10,7 +10,7 @@ import json, glob, os, re, sys
 import z3
 
 D = os.path.dirname(os.path.abspath(__file__))
-VOCAB = {("Includes", 2), ("Has", 2), ("Good", 1), ("Bad", 1), ("Outweighs", 3), ("Right", 1), ("Wrong", 1)}
+VOCAB = {("Includes", 2), ("Has", 2), ("Good", 1), ("Bad", 1), ("Right", 1), ("Wrong", 1)}
 KEYWORDS = {"forall", "exists"}
 DOMAIN = []  # every named thing in the cards; names are distinct and nothing else exists
 SUBJ, FEAT = [], []  # two sorts: things that have features (acts, groups) and features/values
@@ -33,7 +33,7 @@ def load():
     subj = set()
     for c in cards.values():
         for k in ("form", "no_form"):
-            if c.get(k): subj |= set(re.findall(r"(?:Has|Right|Wrong|Outweighs)\((\w+)", c[k]))
+            if c.get(k): subj |= set(re.findall(r"(?:Has|Right|Wrong)\((\w+)", c[k]))
     SUBJ[:] = sorted(subj); FEAT[:] = sorted(names - subj)
     FEAT_OF.clear()
     for c in cards.values():
@@ -150,7 +150,6 @@ def cnl(form):
     pats = [(r"Has\((\w+), (\w+)\)", lambda m: f"{words(m[1]).capitalize()} has the feature {words(m[2])}."),
             (r"Good\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is good."),
             (r"Bad\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is bad."),
-            (r"Outweighs\((\w+), (\w+), (\w+)\)", lambda m: f"For {words(m[1])}, {words(m[2])} outweighs {words(m[3])}."),
             (r"Includes\((\w+), (\w+)\)", lambda m: f"{words(m[2]).capitalize()} is a kind of {words(m[1])}."),
             (r"Right\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is right."),
             (r"Wrong\((\w+)\)", lambda m: f"{words(m[1]).capitalize()} is wrong."),
@@ -178,15 +177,6 @@ def check():
         v, c = holds(bg + ps, reason), consistent(bg + ps)
         print(("OK     " if v and c else "PROBLEM"), a["id"], f"({a['stance']} {a['act']})")
         ok &= v and c
-    # every pro/con pair of an act needs a duel card
-    duels = {re.fullmatch(r"Outweighs\((\w+), (\w+), (\w+)\)", c["form"]).groups() for c in cards.values() if (c.get("form") or "").startswith("Outweighs")}
-    for a in args:
-        for b in args:
-            if a["act"] == b["act"] and a["stance"] == "con" and b["stance"] == "pro":
-                fc = re.search(r"Has\(\w+, (\w+)\)", cards[a["premises"][0]]["form"])[1]
-                fp = re.search(r"Has\(\w+, (\w+)\)", cards[b["premises"][0]]["form"])[1]
-                if not ({(a["act"], fc, fp), (a["act"], fp, fc)} & duels):
-                    print("MISSING DUEL", a["act"], fc, "vs", fp); ok = False
     # two kinds of verdict card: "good" questions (Yes = Right(x), No = ~Right(x)) and "okay" questions (Yes = ~Wrong(x), No = Wrong(x))
     for c in cards.values():
         if c["type"] != "should": continue

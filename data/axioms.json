@@ -1,11 +1,10 @@
 {
-  "note": "Game rules. These hold for every player and are not cards. The checker adds more automatically: all named things are distinct, an act has only the features that appear as Has-cards (closed world), and the kind-of relations from taxonomy.json. A value of a general kind carries over to every special kind.",
+  "note": "Game rules. An act is right if it has a good feature and no bad one, and wrong if it has a bad feature and no good one; with reasons on both sides the rules leave it open (the player's own answer decides). These hold for every player and are not cards. The checker adds more automatically: all named things are distinct, an act has only the features that appear as Has-cards (closed world), and the kind-of relations from taxonomy.json. A value of a general kind carries over to every special kind.",
   "axioms": [
     "forall x. (~(Right(x) & Wrong(x)))",
     "forall f. (~(Good(f) & Bad(f)))",
-    "forall x a b. (Outweighs(x, a, b) -> ~Outweighs(x, b, a))",
-    "forall x. (Wrong(x) <-> (exists c. (Has(x, c) & Bad(c) & (forall p. ((Has(x, p) & Good(p)) -> Outweighs(x, c, p))))))",
-    "forall x. (Right(x) <-> (exists p. (Has(x, p) & Good(p) & (forall c. ((Has(x, c) & Bad(c)) -> Outweighs(x, p, c))))))",
+    "forall x. (((exists p. (Has(x, p) & Good(p))) & ~(exists c. (Has(x, c) & Bad(c)))) -> Right(x))",
+    "forall x. (((exists c. (Has(x, c) & Bad(c))) & ~(exists p. (Has(x, p) & Good(p)))) -> Wrong(x))",
     "forall g s. ((Includes(g, s) & Bad(g)) -> Bad(s))",
     "forall g s. ((Includes(g, s) & Good(g)) -> Good(s))"
   ]

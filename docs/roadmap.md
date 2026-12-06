@@ -30,8 +30,7 @@ Open ideas and next steps.
 - [x] Only one kind of mismatch. It is triggered when all of these hold: (1) the player answered the verdict card of an act; (2) the player has judged every reason (claim and value) of that act; (3) at least one accepted reason points against the verdict and no accepted reason points for it. Reasons on both sides are not a mismatch: the verdict already shows how the player weighs them
 - [ ] Mismatch screen, light and funny (no red). A mismatch only appears once every reason is judged, so the options are: change an answer (the verdict or a reason); "I have a reason you don't have" (free text, also shows gaps in the argument tree)
 - [ ] Show the implicit weighing as text, e.g. "You weigh the freedom to fly more than the damage to nature"
-- [x] Drop trade-off cards as swipe cards (no "Which weighs more?"); `Outweighs` stays in the logic
-- [ ] Set `Outweighs` implicitly from the verdict
+- [x] Drop trade-off cards and `Outweighs` entirely (2026-12-06): right = good features only, wrong = bad features only, both sides = open
 
 ## Daily spotlight (later)
 - [x] For now no spotlight framing: the game starts with one intro topic ("Share your worldview", verdict, survey number, its reasons), then free swiping. The daily spotlight stays an idea for later
