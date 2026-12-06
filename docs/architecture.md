@@ -30,6 +30,8 @@ Besides `axioms.json`, the checker adds: all named things are distinct, an act h
 Example answer sets for `evaluate`. Each maps card ids to `"yes"`, `"no"` or `"skip"`:
 `answers_example.json`, `answers_left_leaning.json`, `answers_right_leaning.json`, `answers_scope_conflict.json`.
 
+`tests/e2e/swipe_flow.js` plays the game on a phone-sized headless Chromium (Playwright): intro (main card first, reasons with dots), worldview, breadcrumb with ← and ×, the "Swipe reasons" button (must not answer the card underneath), reasons with dots, "Your view". `--shots DIR` saves screenshots. It runs in the Pages workflow before deploy and in `.githooks/pre-push`. The game exposes `window.__wv(expr)` only for this test.
+
 ## Game (`game/`)
 Plain HTML/JS, no build tool and no dependencies.
 - `index.html`: the whole game (UI and game logic). For now it shows only worked-out acts (a survey entry and an info text on every asked reason); all other cards stay in `data/` but are hidden, and shared cards move to the cloud of the first worked-out act they belong to.

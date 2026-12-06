@@ -57,9 +57,14 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .cloud.sel .inner{opacity:1;pointer-events:auto;transition-delay:.5s}
 .inner.swap{animation:fade .35s}
 @keyframes fade{from{opacity:0;translate:0 8px}}
-.crumbs .ctitle{flex:1;text-align:center;font-size:14px;font-weight:600;color:#16161a}.crumbs>button{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.crumbs nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14px;color:rgba(22,22,26,.6)}
-.crumbs nav button{min-height:32px;padding:2px 10px;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}
+.crumbs>button{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);border-color:transparent;color:#16161a;font-size:13px}.crumbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+/* breadcrumb: quiet path, plain text, no boxes */
+.crumbs>button.hide{visibility:hidden}
+.bc{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 12.5px/1.45 Inter,sans-serif;letter-spacing:.01em;color:rgba(22,22,26,.48);text-wrap:pretty}
+.bc a{color:inherit;text-decoration:none;padding:8px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bc a:hover{color:rgba(22,22,26,.8)}
+.bc .cur{color:rgba(22,22,26,.78)}
+.bc i{font-style:normal;opacity:.55;white-space:pre}
 .x{min-height:40px;width:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.1);color:#16161a;font-size:18px;flex:none}
 .lvl h3{font:400 clamp(30px,5vw,44px)/1.02 'Instrument Serif',serif;margin:0 0 6px}
 .lvl .sub{margin:0 0 18px;font-size:14px;color:rgba(22,22,26,.65)}
@@ -719,17 +724,24 @@ if(c){const [x3,y3]=pt(d,"r"),[x4,y4]=pt(c,"l");h+='<path d="M'+x3+' '+y3+' C'+(
 sv.innerHTML=h})}
 /* ---------- levels inside a cloud ---------- */
 const ansTag=id=>{const a=ans(id);if(a!=="yes"&&a!=="no")return"";return '<span class="ans '+(a==="yes"?"y":a==="no"?"n":"u")+'">'+(a==="yes"?"Yes":a==="no"?"No":a==="skip"?"Skipped":"Not yet")+'</span>'};
-const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:"Card";
+/* the act a card belongs to: the question itself, or the first question it is a reason for */
+const actOf=id=>{const c=CARDS[id];if(!c)return null;if(c.type==="should"&&ACTS[c.p.act])return c.p.act;const a=ARGS.find(x=>x.premises.includes(id)&&ACTS[x.act]);return a?a.act:c.p.act&&ACTS[c.p.act]?c.p.act:null};
+/* a card opened straight from the topic still sits below its question: topic > act > card, so ← and the path agree */
+function fixNav(){for(let i=1;i<nav.length;i++)if(nav[i].t==="card"&&nav[i-1].t==="topic"){const a=actOf(nav[i].k);if(a&&ACTS[a].topic===nav[0].k)nav.splice(i,0,{t:"act",k:a})}}
+const crumbName=s=>s.t==="topic"?TOPICS[s.k]:s.t==="act"?ACTS[s.k].title:s.t==="sec"?(SECS[s.i]||{}).title||"":CARDS[s.k].text;
+/* path at the top, e.g. Animal ethics > Eating meat; every segment above the current view jumps back there. A card or section is not named: its own heading says it */
+function crumbsHTML(){const last=nav.length-1,parts=[];nav.forEach((s,i)=>{if(i===last&&(s.t==="card"||s.t==="sec"))return;const t=esc(crumbName(s));parts.push(i===last?'<span class="cur">'+t+'</span>':'<a href="#" role="button" data-jump="'+i+'">'+t+'</a>')});
+return '<nav class="bc" aria-label="Path">'+parts.join('<i aria-hidden="true">  ›  </i>')+'</nav>'}
 function renderInner(swap){
-const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
-let h='<div class="crumbs"><button data-back="1" aria-label="Back">←</button><span class="ctitle">'+esc(TOPICS[sel]||"")+'</span><button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
-SECS=[];if(cur.t==="topic")h+=lvTopic(cur.k);else if(cur.t==="act")h+=lvAct(cur.k);else if(cur.t==="sec")h+=lvSec(cur.i);else h+=lvCard(cur.k);pullLabel();
-inner.innerHTML=h+'</div>';
+fixNav();const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
+SECS=[];let body="";if(cur.t==="topic")body=lvTopic(cur.k);else if(cur.t==="act")body=lvAct(cur.k);else if(cur.t==="sec")body=lvSec(cur.i);else body=lvCard(cur.k);pullLabel();
+let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>1?'':' class="hide" tabindex="-1"')+'>←</button>'+crumbsHTML()+'<button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
+inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
 inner.querySelector(".x").onclick=e=>{e.stopPropagation();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
-inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
+inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
 inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
@@ -750,7 +762,7 @@ const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
-let h='<span class="kind">'+esc(ACTS[act].title)+'</span><div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
+let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
 if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
@@ -781,7 +793,7 @@ function secHTML(title,teaser,body){SECS.push({title,body});return '<div class="
 /* Your reasons opens right below (short list); the other sections open their own view */
 function accHTML(title,teaser,body){return '<div class="sec"><button class="sech" data-acc="1" aria-expanded="false"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="accb" hidden>'+body+'</div></div>'}
 function lvSec(i){const par=nav[nav.length-2];SECS=[];par.t==="act"?lvAct(par.k):lvCard(par.k);const x=SECS[i];
-return x?(par.t==="act"?'<span class="kind">'+esc(ACTS[par.k].title)+'</span>':'')+'<div class="view">'+x.title+'</div><div class="subv">'+x.body+'</div>':""}
+return x?'<div class="view">'+x.title+'</div><div class="subv">'+x.body+'</div>':""}
 function othersSec(sv,gut,cid){const disc='<div class="disc" data-cid="'+esc(cid)+'"></div>';
 if(!sv)return secHTML("What others think",'<span class="ccount" data-solo="1">Comments</span>',disc);const o=svN(sv),f=gut==="no",mine=gut==="yes"||gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];
 const tz=(mine?'<b>'+A1[1]+'%</b> see it like you':'<b>'+o.y+'%</b> say yes')+'<span class="ccount"></span>';
@@ -799,6 +811,8 @@ if(e.key==="Escape"){if(sel)back();else setMode("swipe")}});
 addEventListener("resize",()=>{layout(false);drawAG();coach()});
 if(!SP.end)document.body.classList.add("lean");
 tensions().forEach(t=>seenT.add(tkey(t)));refresh();renderDeck();topbar();
+/* read-only hook for the automated flow test (tests/e2e/swipe_flow.js) */
+window.__wv=expr=>eval(expr);
 }
 </script>
 </body>

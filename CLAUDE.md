@@ -16,6 +16,7 @@ The design rules apply to every change:
 ## Always
 - After any change in `data/`: `python3 worldview_logic.py check` (must say ALL OK), then `python3 game/build_data.py`.
 - After any change in `game/`: test in a headless browser (phone and desktop width).
+- Before every push: `node tests/e2e/swipe_flow.js` must say SWIPE FLOW OK (the pre-push hook runs it after `git config core.hooksPath .githooks`; GitHub Pages only deploys if it passes). Extend the test when the swipe flow changes.
 
 ## Working with Nathan
 - Reply in Swiss Standard German (no ß), short (1 to 5 sentences unless asked). Cards and code stay in English.
