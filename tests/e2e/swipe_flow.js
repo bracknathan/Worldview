@@ -106,6 +106,8 @@ async function main() {
     // the one-time hint on the title is tapped away; then swiping goes on
     if (await page.locator("#scrim.tapaway").count()) await page.locator("#scrim").click({ force: true });
     await page.waitForFunction(() => window.__wv(`mode==="swipe"`), null, { timeout: 8000 });
+    await settle(900);
+    const ub = await page.locator('#btns [data-v="skip"]').boundingBox(); // where Undecided sits while swiping
     await page.locator("#home").click(); await settle(1000);
     check(await ev(`mode==="sky"&&sel===null`), "the title must open the whole worldview");
     log("title opens the whole worldview");
@@ -118,7 +120,11 @@ async function main() {
     await inner.locator(`.bub[data-go="act:${other.a}"]`).click(); await settle();
     check((await page.locator("#pullt").textContent()) === "Swipe reasons", `Swipe button says "${await page.locator("#pullt").textContent()}"`);
     log(`"Swipe reasons" on ${other.a}`);
-    await page.locator("#pull").tap(); await settle(900);
+    const before = await ev(`JSON.stringify(A)`);
+    // on a phone the finger is wider than the gap between the Swipe button and the Undecided button that appears above it,
+    // so the late click of the same tap can land there. Emulate it: tap Swipe, then click right away where Undecided appears.
+    await page.locator("#pull").tap(); await settle(450); await page.mouse.click(ub.x + ub.width / 2, ub.y + ub.height / 2); await settle(900);
+    check(await ev(`JSON.stringify(A)`) === before, "tapping Swipe reasons changed an answer (tap went through to a button underneath)");
     const q = other.a + "_is_right";
     check(await ev(`mode`) === "swipe", "Swipe reasons did not open the deck");
     check(!(await ev(`${JSON.stringify(q)} in A`)), "tapping Swipe reasons answered the question underneath");
@@ -128,7 +134,8 @@ async function main() {
     await tapYes();
     check((await topText()) === "Why do you think so?", "'Why do you think so?' missing after the main card");
     await tapCard();
-    n = await ev(`flow(${JSON.stringify(other.a)}).length`); k = 0;
+    // reasons shared with questions answered before already count as done, so the first dot may not be the first
+    const k0 = await ev(`reasonsDone(${JSON.stringify(other.a)})`); k = k0;
     let lastDots = null;
     while (await dots()) {
       const d = await dots();
@@ -136,8 +143,8 @@ async function main() {
       lastDots = d; await tapYes(); k++;
       if (await top().locator("[data-keep]").count()) await top().locator("[data-keep]").tap(), await settle();
     }
-    check(k > 0 && lastDots && lastDots.n === k, `answered ${k} reasons, dots said ${lastDots && lastDots.n}`);
-    log(`${k} reasons with dots`);
+    check(k > k0 && lastDots && lastDots.n === k, `ended at dot ${k}, dots said ${lastDots && lastDots.n}`);
+    log(`${k - k0} reasons with dots (${k} of ${k} done)`);
     check((await top().locator(".shead").textContent()) === "Your view", "'Your view' card missing after the last reason");
     log("'Your view' card"); await shot("08-your-view");
     await tapCard(); await settle(900);
