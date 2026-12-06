@@ -93,7 +93,11 @@ async function main() {
     log("right after the stack the question opens as a card, × glows, no Swipe button, no hints");
     await ev(`document.querySelector("#sky .cloud.sel .x").getAnimations().forEach(a=>{a.currentTime=900;a.pause()})`); await shot("05-card"); await ev(`document.querySelector("#sky .cloud.sel .x").getAnimations().forEach(a=>a.play())`);
     // free exploring: everything works, nothing moves on by itself
+    const rot = sel => ev(`getComputedStyle(document.querySelector(${JSON.stringify(sel)})).transform`);
+    check(/^matrix\(0(\.0+)?(e-\d+)?, 1/.test(await rot("#sky .cloud.sel .inner [data-acc] i")) || (await rot("#sky .cloud.sel .inner [data-acc] i")).startsWith("matrix(6.1"), "Your reasons (dropdown) must show ⌄: " + await rot("#sky .cloud.sel .inner [data-acc] i"));
+    check(await rot("#sky .cloud.sel .inner .sech[data-sec] i") === "none", "sections that open a new view must show ›");
     await inner.locator("[data-acc]").click(); await settle(400);
+    check(/, -1, /.test(await rot("#sky .cloud.sel .inner [data-acc] i")), "open dropdown must show ⌃: " + await rot("#sky .cloud.sel .inner [data-acc] i"));
     check(await inner.locator(".sech.reason").first().isVisible(), "Your reasons must open");
     await inner.locator(".sech[data-sec]").filter({ hasText: "What others think" }).click(); await settle(700);
     check(await ev(`nav[nav.length-1].t`) === "sec", "What others think did not open");
