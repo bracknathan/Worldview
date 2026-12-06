@@ -108,6 +108,9 @@ async function main() {
     check(await ev(`mode==="sky"&&sel===null&&!outro`), "× must close to the whole worldview and end the intro");
     await settle(2500);
     check(await coachText() === null, "no hint after the intro"); await shot("08-worldview-no-hint");
+    { const g = await ev(`(()=>{const cs=[...document.querySelectorAll("#sky .cloud")].map(c=>c.getBoundingClientRect());return [Math.min(...cs.map(r=>r.top))-document.getElementById("home").getBoundingClientRect().bottom,document.getElementById("pull").getBoundingClientRect().top-Math.max(...cs.map(r=>r.bottom))]})()`);
+      check(Math.abs(g[0] - g[1]) < 24, `the worldview must sit in the middle between title and Swipe button (gaps ${g.map(Math.round)})`); }
+    log("the worldview sits in the middle");
     log("× closes to the whole worldview, no hints");
     await page.locator("#pull").tap(); await settle(1300);
     check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "the Swipe button must go on with a question");
@@ -211,6 +214,11 @@ const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons
     // a question whose reasons were all turned down must still show "Your reasons" (it used to go missing)
     check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>A[x.premises[0]]="no");const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&/None convinced you yet/.test(h)})()`), "Your reasons missing when no reason was accepted");
     log("Your reasons shows even when no reason was accepted");
+    // every reason asked in a stack is listed under Your reasons, also the ones that did not convince you
+    const miss = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}
+const h=lvAct(a);ARGS.filter(x=>x.act===a&&x.premises[0] in A).forEach(x=>{if(!h.includes('data-go="card:'+x.premises[0]+'"'))bad.push(a+"/"+pat+": "+x.premises[0])})}}A=JSON.parse(keep);return bad})()`);
+    check(!miss.length, "reasons asked but not listed: " + miss.slice(0, 5).join(" | "));
+    log("every asked reason is listed under Your reasons");
     // progress dots: in every reasons stack the dot count known at the first card is never exceeded (value cards that only appear after a Yes are counted up front)
     const dotBad = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";const tot=reasonsDone(a)+reasonsLeft(a);let n=0;
 for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;n++;const t=reasonsDone(a)+reasonsLeft(a);if(t>tot||reasonsDone(a)>=t)bad.push(a+"/"+pat+" step "+n+": "+reasonsDone(a)+"/"+t+" of "+tot);A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}

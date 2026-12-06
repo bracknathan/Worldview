@@ -80,12 +80,13 @@ async function main() {
         // Yes to the question, all pros accepted, one con accepted, the other cons rejected
         T.reset({ [act + "_is_right"]: "yes" });
         s0.pros.forEach(T.accept); s0.cons.forEach((x, i) => i ? T.reject(x) : T.accept(x));
-        let got = T.yourReasons(act).teaser, want = expect(s0.pros.length, Math.min(1, s0.cons.length));
+        const off = n => n ? " · " + n + " didn’t convince you" : ""; // turned-down reasons are listed too
+        let got = T.yourReasons(act).teaser, want = expect(s0.pros.length, Math.min(1, s0.cons.length)) + off(Math.max(0, s0.cons.length - 1));
         if (got !== want) p.push(`${act} (yes): "${got}", expected "${want}"`);
         // No to the question: the cons are the reasons for your view
         T.reset({ [act + "_is_right"]: "no" });
         s0.cons.forEach(T.accept); s0.pros.forEach(T.reject);
-        got = T.yourReasons(act).teaser; want = expect(s0.cons.length, 0);
+        got = T.yourReasons(act).teaser; want = expect(s0.cons.length, 0) + off(s0.pros.length);
         if (got !== want) p.push(`${act} (no): "${got}", expected "${want}"`);
         // every reason turned down
         T.reset({ [act + "_is_right"]: "yes" });
