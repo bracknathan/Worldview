@@ -1,0 +1,10 @@
+{
+  "id": "unequal_treatment_for_unchosen_traits_is_bad",
+  "text": "Treating people unequally because of something they did not choose is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(unequal_treatment_for_unchosen_traits)",
+  "evidence": [],
+  "human_reviewed": false,
+  "principle": true
+}

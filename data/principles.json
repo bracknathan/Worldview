@@ -1,0 +1,21 @@
+{
+  "note": "General principles and their applications (human-verified before use). A principle is a default, not a strict rule: if you accept the principle, each application follows unless you said No to that application directly. Unlike taxonomy.json (strict kinds), a direct No to an application wins and is no contradiction. Logic: Includes(principle, application) as a default (Reiter): Good/Bad(application) is added only when it is consistent with your answers.",
+  "applies": {
+    "giving_what_you_would_take": [
+      "reciprocity_in_organ_donation"
+    ],
+    "ending_a_human_life": [
+      "ending_unborn_life",
+      "state_killing",
+      "deliberately_ending_a_human_life"
+    ],
+    "unequal_treatment_for_unchosen_traits": [
+      "unequal_treatment_by_origin",
+      "unequal_treatment_by_race"
+    ],
+    "state_deciding_for_people": [
+      "state_paternalism",
+      "overriding_parents"
+    ]
+  }
+}

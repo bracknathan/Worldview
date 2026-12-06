@@ -51,6 +51,27 @@ def load():
     rules += [f"~Includes({a}, {b})" for a in FEAT for b in FEAT if (a, b) not in known]
     return cards, args, rules
 
+def principles():
+    """General principles (data/principles.json): {principle feature: [application features]}. Defaults, not strict rules."""
+    return json.load(open(os.path.join(D, "data", "principles.json")))["applies"]
+
+def value_card(cards, f):
+    return next((c for c in cards.values() if re.fullmatch(rf"(Good|Bad)\({f}\)", c.get("form") or "")), None)
+
+def apply_principles(cards, th):
+    """Default reasoning (Reiter): if your answers entail Good(p) (or Bad(p)) for a principle p, its application
+    Good(a) is added as long as it is consistent with everything else. A direct No to the application blocks it."""
+    th, changed = list(th), True
+    while changed:
+        changed = False
+        for p, apps in principles().items():
+            pol = value_card(cards, p)["form"].split("(")[0]
+            if not holds(th, atom_var(pol, [p])): continue
+            for a in apps:
+                g = atom_var(pol, [a])
+                if not holds(th, g) and consistent(th + [g]): th.append(g); changed = True
+    return th
+
 def atom_var(pred, args): return z3.Bool(f"{pred}({','.join(args)})")
 
 # ---------- parser: forall/exists, ~, &, |, ->, <->, =, != ----------
@@ -183,6 +204,22 @@ def check():
         m = re.fullmatch(r"(~Wrong|Right)\((\w+)\)", c.get("form") or "")
         if not m or c.get("no_form") != (f"~Right({m[2]})" if m[1] == "Right" else f"Wrong({m[2]})"):
             print("BAD VERDICT CARD", c["id"], c.get("form"), c.get("no_form")); ok = False
+    # principles: principle and applications are value cards of the same kind (Good/Bad); a direct No to an application
+    # stays consistent with a Yes to the principle (default, not strict); every argument with an application as its value
+    # premise also follows from the principle alone
+    for p, apps in principles().items():
+        pc = value_card(cards, p)
+        if not pc: print("PRINCIPLE WITHOUT CARD", p); ok = False; continue
+        pol = pc["form"].split("(")[0]
+        for a in apps:
+            ac = value_card(cards, a)
+            if not ac or not ac["form"].startswith(pol + "("): print("BAD PRINCIPLE APPLICATION", p, a); ok = False; continue
+            if not consistent(bg + [atom_var(pol, [p]), z3.Not(atom_var(pol, [a]))]): print("PRINCIPLE IS STRICT", p, a); ok = False
+            for x in args:
+                if x["premises"][1] != ac["id"]: continue
+                th = apply_principles(cards, bg + [parse(cards[x["premises"][0]]["form"]), atom_var(pol, [p])])
+                r = parse(f"exists f. (Has({x['act']}, f) & {'Good' if x['stance'] == 'pro' else 'Bad'}(f))")
+                print(("OK     " if holds(th, r) else "PROBLEM"), x["id"], f"via principle {p}"); ok &= holds(th, r)
     # evidential links (not deductive): only check that they point to existing fact cards
     for c in cards.values():
         for b in c.get("bears_on", []):
@@ -211,6 +248,7 @@ def evaluate(path):
     if not consistent(th):
         core = find_conflict(bg, ans, cards)
         print("Your answers contradict each other:"); [print("  -", cards[c]["text"], f"({ans[c]})") for c in core]; return
+    th = apply_principles(cards, th)
     for act in sorted({re.search(r'\((\w+)\)', c['form'])[1] for c in cards.values() if c['type'] == 'should' and c.get('form')}):
         r = "right" if holds(th, atom_var("Right", [act])) else "wrong" if holds(th, atom_var("Wrong", [act])) else "open"
         a, okay = ans.get(f"{act}_is_right"), question_kind(cards[f"{act}_is_right"]) == "okay"

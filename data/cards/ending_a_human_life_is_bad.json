@@ -1,0 +1,10 @@
+{
+  "id": "ending_a_human_life_is_bad",
+  "text": "Ending a human life is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(ending_a_human_life)",
+  "evidence": [],
+  "human_reviewed": false,
+  "principle": true
+}

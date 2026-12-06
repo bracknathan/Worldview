@@ -71,5 +71,21 @@ class Logic(unittest.TestCase):
             if wl.holds(bg + P + C, R) or wl.holds(bg + P + C, W): bad.append(act + " (both sides, but decided)")
         self.assertEqual(bad, [])
 
+    def test_principles_are_defaults(self):
+        # a principle carries over to each application unless the player says No to that application directly
+        bad = []
+        for p, apps in wl.principles().items():
+            pol = wl.value_card(cards, p)["form"].split("(")[0]
+            P = wl.atom_var(pol, [p])
+            th = wl.apply_principles(cards, bg + [P])
+            for a in apps:
+                A = wl.atom_var(pol, [a])
+                if not wl.holds(th, A): bad.append(f"{p} -> {a} (not derived)")
+                no = bg + [P, z3.Not(A)]
+                if not wl.consistent(no): bad.append(f"{p} -> {a} (direct No contradicts the principle)")
+                elif wl.holds(wl.apply_principles(cards, no), A): bad.append(f"{p} -> {a} (direct No overruled)")
+            if wl.holds(wl.apply_principles(cards, bg + [z3.Not(P)]), wl.atom_var(pol, [apps[0]])): bad.append(f"{p} (No to the principle still derives)")
+        self.assertEqual(bad, [])
+
 if __name__ == "__main__":
     unittest.main()

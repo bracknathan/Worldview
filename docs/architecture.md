@@ -12,6 +12,7 @@ How the data, the logic checker and the game fit together.
 - `arguments/*.json`: premises (a claim AND a value) lead to a conclusion of the form `<act>_is_right`.
 - `axioms.json`: game rules that hold for every player and are not cards (e.g. nothing is both right and wrong).
 - `taxonomy.json`: kind-of hierarchy (`Includes`). A value of a general kind carries over to every special kind.
+- `principles.json`: general principles and their applications (`{principle feature: [application features]}`), e.g. "If you would accept help from others, you should be willing to give the same help." applied to organ donation. Unlike `taxonomy.json` these are defaults, not strict: a Yes to the principle carries over to each application unless the player says No to that application directly (no contradiction, no mismatch). In z3 this is default reasoning (`apply_principles`): the application is added only if it is consistent with the answers. Principle cards have `"principle": true` and are asked like other value cards.
 - `topics.json`: the clouds (topics) and the acts inside them.
 - `surveys.json`: real opinion survey results per act (no popular votes) (yes %, no %, question, country, year, source, url). Shown in the act view as "x% agree"; tapping it shows the source. Only checked figures, never invented ones. The intro topic is sampled only from acts that have a survey entry and an info text (`evidence`) on every asked reason.
 

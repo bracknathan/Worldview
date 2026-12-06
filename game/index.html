@@ -302,10 +302,14 @@ const core=new Set(Object.keys(DATA.surveys||{}).filter(a=>{const as=DATA.argume
 const keep=new Set([...core].map(a=>a+"_is_right"));
 DATA.arguments.forEach(x=>{if(core.has(x.act))x.premises.forEach(id=>keep.add(id))});
 for(let i=DATA.arguments.length-1;i>=0;i--)if(!core.has(DATA.arguments[i].act))DATA.arguments.splice(i,1);
+/* a general principle stays when one of its applications stays; it lives in the cloud of that application */
+const valCard=f=>DATA.cards.find(c=>/^(Good|Bad)\((\w+)\)$/.test(c.form||"")&&c.form.slice(c.form.indexOf("(")+1,-1)===f),pHome={};
+Object.entries(DATA.principles||{}).forEach(([p,apps])=>{const pc=valCard(p),ac=apps.map(valCard).find(c=>c&&keep.has(c.id));if(pc&&ac){keep.add(pc.id);pHome[pc.id]=ac.id}});
 for(let i=DATA.cards.length-1;i>=0;i--)if(!keep.has(DATA.cards[i].id))DATA.cards.splice(i,1);
 Object.keys(ACTS).forEach(a=>{if(!core.has(a))delete ACTS[a]});
 /* a shared card (e.g. a value) moves to the cloud of the first act it belongs to, so only clouds of worked-out acts remain */
 const home={};core.forEach(a=>home[a+"_is_right"]=ACTS[a].topic);DATA.arguments.forEach(x=>x.premises.forEach(id=>{if(!home[id])home[id]=ACTS[x.act].topic}));
+Object.entries(pHome).forEach(([p,a])=>{if(!home[p])home[p]=home[a]});
 DATA.cards.forEach(c=>{const t=home[c.id];if(t)c.topic=t});
 const used=new Set([...core].map(a=>ACTS[a].topic));Object.keys(TOPICS).forEach(t=>{if(!used.has(t))delete TOPICS[t]})}
 DATA.cards.forEach(c=>CARDS[c.id]=c);
@@ -325,6 +329,8 @@ const cnl=c=>{const p=c.p;return p.k==="has"?cap(words(p.act))+" has the feature
 const topicOf=c=>c.topic;
 const PARENT={};for(const [g,subs] of Object.entries(TAX))subs.forEach(s=>PARENT[s]=g);
 const ancestors=f=>{const r=[];while(PARENT[f]){f=PARENT[f];r.push(f)}return r};
+/* general principles (data/principles.json): defaults, not strict kinds. A direct answer to the application wins */
+const PRINC={};for(const [p,apps] of Object.entries(DATA.principles||{}))apps.forEach(a=>(PRINC[a]=PRINC[a]||[]).push(p));
 /* ---------- state ---------- */
 let A={};try{A=JSON.parse(localStorage.getItem("wv_answers")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("wv_answers",JSON.stringify(A))}catch(e){}sync.queue()};
@@ -384,6 +390,7 @@ const direct=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===f&&c.p.pol===pol);
 if(direct&&ans(direct.id)==="yes")return{v:true,via:direct.id};
 for(const g of ancestors(f)){const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===pol);if(c&&ans(c.id)==="yes")return{v:true,via:c.id,inherited:true}}
 if(direct&&ans(direct.id)==="no")return{v:false,via:direct.id};
+for(const g of PRINC[f]||[]){const c=DATA.cards.find(c=>c.p.k==="val"&&c.p.f===g&&c.p.pol===pol);if(c&&ans(c.id)==="yes")return{v:true,via:c.id,inherited:true}}
 return{v:undefined,via:direct&&direct.id}}
 function actState(act){
 const side=st=>ARGS.filter(a=>a.act===act&&a.stance===st).map(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]],vo=valueOf(has.p.f,val.p.pol);
@@ -820,7 +827,7 @@ const asm=[...new Set(used.filter(x=>mainOf(x)===id).flatMap(x=>x.premises).filt
 if(asm.length)h+='<div class="assumes">'+asm.map(p=>'<button data-go="card:'+p+'">Assumes: '+esc(CARDS[p].text.replace(/\.$/,""))+(A[p]==="no"?" (you said no)":"")+' ›</button>').join("")+'</div>';
 if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
 const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
-const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
+const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&[...ancestors(q.p.f),...(PRINC[q.p.f]||[])].includes(c.p.f)})).map(x=>x.act))].slice(0,2);
 const graphs=rel2.map(a=>'<div class="label">Argument graph: '+esc(ACTS[a].title)+'</div>'+graphHTML(a,id)).join("");
 h+=ynHTML(id,a);
 h+=(a==="yes"||a==="no"||a==="skip"?othersSec(c.type==="should"&&(DATA.surveys||{})[c.p.act],a,c.id)+evSec(c):""); /* no info before your own answer */

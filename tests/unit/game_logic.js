@@ -126,6 +126,26 @@ async function main() {
       return p;
     }));
 
+    // ---------- 2b. general principles are defaults: a direct No to an application wins, no mismatch ----------
+    test("principles: Yes to a principle carries over to its applications, a direct No wins (data/principles.json)", await run(() => {
+      const T = window.__T, p = [], P = window.__wv("DATA.principles||{}");
+      const card = f => window.__wv(`(DATA.cards.find(c=>c.p.k==="val"&&c.p.f===${JSON.stringify(f)})||{}).id`);
+      const vo = (f, pc) => window.__wv(`valueOf(${JSON.stringify(f)},CARDS[${JSON.stringify(pc)}].p.pol)`);
+      let n = 0;
+      for (const [pr, apps] of Object.entries(P)) {
+        const pc = card(pr); if (!pc) continue;
+        for (const a of apps) {
+          const ac = card(a); if (!ac || window.__wv(`!!CARDS[${JSON.stringify(ac)}].trivial`)) continue; n++;
+          T.reset({ [pc]: "yes" }); if (vo(a, pc).v !== true) p.push(`${pr} -> ${a}: Yes to the principle does not carry over`);
+          T.reset({ [pc]: "yes", [ac]: "no" }); if (vo(a, pc).v !== false) p.push(`${pr} -> ${a}: a direct No does not win`);
+          if (window.__wv(`ASSUMED.has(${JSON.stringify(ac)})`)) continue;
+          T.reset({ [pc]: "no" }); if (vo(a, pc).v !== undefined) p.push(`${pr} -> ${a}: No to the principle still decides`);
+        }
+      }
+      if (!n) p.push("no principle with an application in the game");
+      return p;
+    }));
+
     // ---------- 3. progress dots in a reasons stack ----------
     test("dots = cards in the reasons stack (every act; last card full, exact from the start with all yes, never growing)", await run(() => {
       const T = window.__T, p = [];

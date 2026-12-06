@@ -1,0 +1,10 @@
+{
+  "id": "giving_what_you_would_take_is_good",
+  "text": "If you would accept help from others, you should be willing to give the same help.",
+  "type": "value",
+  "topic": "core",
+  "form": "Good(giving_what_you_would_take)",
+  "evidence": [],
+  "human_reviewed": false,
+  "principle": true
+}

@@ -1413,6 +1413,16 @@ window.WV_DATA = {
    "human_reviewed": false
   },
   {
+   "id": "ending_a_human_life_is_bad",
+   "text": "Ending a human life is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(ending_a_human_life)",
+   "evidence": [],
+   "human_reviewed": false,
+   "principle": true
+  },
+  {
    "id": "ending_pregnancies_because_of_disability_is_bad",
    "text": "Ending a pregnancy because the child would have a disability is bad.",
    "type": "value",
@@ -1773,6 +1783,16 @@ window.WV_DATA = {
    "human_reviewed": false,
    "no_form": "~Right(giving_to_beggars)",
    "no_text": "Don't give money to people who beg."
+  },
+  {
+   "id": "giving_what_you_would_take_is_good",
+   "text": "If you would accept help from others, you should be willing to give the same help.",
+   "type": "value",
+   "topic": "core",
+   "form": "Good(giving_what_you_would_take)",
+   "evidence": [],
+   "human_reviewed": false,
+   "principle": true
   },
   {
    "id": "god_exists",
@@ -3268,7 +3288,7 @@ window.WV_DATA = {
   },
   {
    "id": "reciprocity_in_organ_donation_is_good",
-   "text": "People who would accept an organ also being willing to give one is good.",
+   "text": "People who would accept a donated organ should also be willing to donate one.",
    "type": "value",
    "topic": "health",
    "form": "Good(reciprocity_in_organ_donation)",
@@ -3646,6 +3666,16 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "state_deciding_for_people_is_bad",
+   "text": "The state making decisions that people can make for themselves is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(state_deciding_for_people)",
+   "evidence": [],
+   "human_reviewed": false,
+   "principle": true
   },
   {
    "id": "state_killing_is_bad",
@@ -4034,6 +4064,16 @@ window.WV_DATA = {
    "evidence": [],
    "human_reviewed": false,
    "trivial": true
+  },
+  {
+   "id": "unequal_treatment_for_unchosen_traits_is_bad",
+   "text": "Treating people unequally because of something they did not choose is bad.",
+   "type": "value",
+   "topic": "core",
+   "form": "Bad(unequal_treatment_for_unchosen_traits)",
+   "evidence": [],
+   "human_reviewed": false,
+   "principle": true
   },
   {
    "id": "vaccination_improves_health",
@@ -6165,6 +6205,24 @@ window.WV_DATA = {
   "restricted_freedom": [
    "restricted_animal_freedom",
    "restricted_free_speech"
+  ]
+ },
+ "principles": {
+  "giving_what_you_would_take": [
+   "reciprocity_in_organ_donation"
+  ],
+  "ending_a_human_life": [
+   "ending_unborn_life",
+   "state_killing",
+   "deliberately_ending_a_human_life"
+  ],
+  "unequal_treatment_for_unchosen_traits": [
+   "unequal_treatment_by_origin",
+   "unequal_treatment_by_race"
+  ],
+  "state_deciding_for_people": [
+   "state_paternalism",
+   "overriding_parents"
   ]
  },
  "topics": {

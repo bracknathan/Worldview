@@ -1,0 +1,10 @@
+{
+  "id": "state_deciding_for_people_is_bad",
+  "text": "The state making decisions that people can make for themselves is bad.",
+  "type": "value",
+  "topic": "core",
+  "form": "Bad(state_deciding_for_people)",
+  "evidence": [],
+  "human_reviewed": false,
+  "principle": true
+}
