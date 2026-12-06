@@ -74,41 +74,53 @@ async function main() {
     }
     check(k === n, `answered ${k} reasons, expected ${n}`);
     log(`${n} reasons, dots 1..${n} correct`);
-    // ---------- after the intro: its question opens in its cloud ----------
+    // ---------- after the intro: thanks card, then the question unfolds in place ----------
+    check((await topText()) === "Thanks for sharing your worldview.", `thanks card missing, got "${await topText()}"`);
+    log("thanks card"); await shot("04-thanks");
+    await tapCard(); await settle(250);
+    check(await ev(`[...document.querySelectorAll("#sky .cloud:not(.sel)")].every(c=>getComputedStyle(c).opacity==="0")`), "other clouds must stay hidden while the question unfolds");
     await page.waitForFunction(() => window.__wv(`mode==="sky"&&!!sel&&nav.length===2`), null, { timeout: 8000 });
-    await settle(900);
-    check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its question should open in its cloud");
-    log("intro question opens in its cloud");
+    await settle(1300);
+    check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its question should open");
+    log("question unfolds in place, no other clouds");
 
-    // ---------- after the intro: learning by doing, one hint at a time ----------
+    // ---------- learning by doing: dimmed screen, one bright target, one line ----------
     const inner = page.locator("#sky .cloud.sel .inner");
-    const hint = async () => { const h = inner.locator(".olead:not([hidden])"); return (await h.count()) ? (await h.innerText()).trim() : null; };
     const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
-    check(await hint() === "Tap to explore your reasons", `hint 1: "${await hint()}"`);
-    log("hint 1: Tap to explore your reasons"); await shot("04-hint-reasons");
-    await inner.locator("[data-acc]").click(); await settle(300);
+    const lit = sel => ev(`(()=>{const h=document.getElementById("hole"),t=${sel};if(h.hidden||!t)return false;const a=h.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<=b.left+1&&a.top<=b.top+1&&a.right>=b.right-1&&a.bottom>=b.bottom-1})()`);
+    check(await coachText() === "Tap to explore your reasons", `hint 1: "${await coachText()}"`);
+    check(await lit(`document.querySelector("#sky .cloud.sel .sech[data-acc]")`), "hint 1: Your reasons must be the bright spot");
+    log("hint 1: Your reasons bright"); await shot("05-hint-reasons");
+    await inner.locator("[data-acc]").click(); await settle(1900);
     check(await inner.locator(".sech.reason").first().isVisible(), "reasons did not open");
-    check(await hint() === "Tap to see what others think", `hint 2: "${await hint()}"`);
-    await settle(1600);
-    check(await ev(`(()=>{const h=document.querySelector('#sky .cloud.sel [data-ot="2"]').getBoundingClientRect();return h.top>0&&h.bottom<innerHeight-90})()`), "hint 2 must scroll into view, above the Swipe button");
-    log("hint 2: Tap to see what others think, scrolled into view"); await shot("05-hint-others");
+    const othersRow = `[...document.querySelectorAll("#sky .cloud.sel .sech[data-sec]")].find(b=>/^What others think/.test(b.textContent))`;
+    check(await coachText() === "Tap to see what others think", `hint 2: "${await coachText()}"`);
+    check(await lit(othersRow), "hint 2: What others think must be the bright spot");
+    check(await ev(`(()=>{const b=${othersRow}.getBoundingClientRect();return b.top>0&&b.bottom<innerHeight})()`), "What others think must be in view");
+    log("hint 2: What others think bright, in view"); await shot("06-hint-others");
     await inner.locator(".sech[data-sec]").filter({ hasText: "What others think" }).click(); await settle();
     check(await ev(`nav[nav.length-1].t`) === "sec", "What others think did not open");
-    log("What others think opens"); await shot("06-others");
-    await inner.locator("[data-back]").click();
-    await page.waitForFunction(() => window.__wv(`mode==="swipe"`), null, { timeout: 5000 });
-    await settle(1300);
-    check(await coachText() === "Tap the cloud to see your whole worldview", `hint 3: "${await coachText()}"`);
-    check(await ev(`getComputedStyle(document.getElementById("deck")).opacity`) === "0", "the next card must wait until the cloud hint is done");
-    log("← back from the section: the question goes into its cloud, hint 3 on the cloud"); await shot("07-hint-cloud");
-    await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true }); await settle(1300);
-    check(await ev(`mode==="sky"&&sel===null`), "tapping the cloud must open the whole worldview");
-    check(await coachText() === "Tap here to keep swiping", `hint 4: "${await coachText()}"`);
-    log("cloud opens the whole worldview, hint 4 on the Swipe button"); await shot("08-hint-swipe");
+    check(await coachText() === null, "no hint inside What others think");
+    log("What others think opens, no hint"); await shot("07-others");
+    await inner.locator("[data-back]").click(); await settle(900);
+    check(await ev(`mode==="sky"&&nav[nav.length-1].t==="act"`), "← must go back to the question, nothing else");
+    check(await coachText() === "Tap to see your whole worldview", `hint 3: "${await coachText()}"`);
+    check(await lit(`document.querySelector("#sky .cloud.sel .x")`), "hint 3: × must be the bright spot");
+    log("back on the question: × bright"); await shot("08-hint-x");
+    await inner.locator(".x").click(); await settle(1500);
+    check(await ev(`mode==="sky"&&sel===null`), "× must show the whole worldview");
+    check(await coachText() === "Tap to keep swiping", `hint 4: "${await coachText()}"`);
+    check(await lit(`document.getElementById("pull")`), "hint 4: Swipe button must be the bright spot");
+    log("× → whole worldview, Swipe button bright"); await shot("09-hint-swipe");
     await page.locator("#pull").tap(); await settle(1300);
     check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "no swipe question after the hints");
-    check(await coachText() === null, "a hint is still showing while swiping");
-    log(`guidance ends with a swipe question: "${await topText()}"`); await shot("09-next-question");
+    check(await coachText() === "Tap here anytime to see your worldview", `hint 5: "${await coachText()}"`);
+    check(await lit(`document.getElementById("home")`), "hint 5: the title must be the bright spot");
+    log(`next card "${await topText()}", title bright once`); await shot("10-hint-title");
+    await page.mouse.click(200, 500); await settle(600);
+    check(await coachText() === null, "hint 5 must go away on a tap");
+    check(await ev(`CO.ot`) === 6, "intro hints must be done");
+    log("a tap ends the hints, swiping goes on"); await shot("11-swiping");
     const ub = await page.locator('#btns [data-v="skip"]').boundingBox(); // where Undecided sits while swiping
 
     // ---------- breadcrumb and navigation ----------
@@ -120,7 +132,6 @@ async function main() {
     const crumbs = async () => (await inner.locator(".bc").innerText()).replace(/\s+/g, " ").trim();
     const tName = await ev(`TOPICS[${JSON.stringify(topic)}]`);
     check(await crumbs() === `${tName} › ${title}`, `question path: "${await crumbs()}"`);
-    check(await hint() === null, "intro hints must not come back");
     log(`path on question: "${await crumbs()}"`); await shot("10-path-act");
     if (await inner.locator(".sech.reason").first().isHidden()) { await inner.locator("[data-acc]").click(); await settle(200); }
     await inner.locator(".sech.reason").first().click(); await settle();

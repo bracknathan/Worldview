@@ -97,8 +97,9 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .ans{flex:none;font-size:12px;font-weight:600;border:1px solid #16161a;border-radius:99px;padding:2px 10px}
 .ans.y{background:#16161a;color:#fff}.ans.n{background:transparent}.ans.u{opacity:.4;border-style:dashed}
 .lvl .stmt{font:400 clamp(30px,5vw,42px)/1.08 'Instrument Serif',serif;margin:8px 0 16px;text-wrap:balance}
-.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}.olead{margin:30px 0 -8px 4px;font:italic 400 19px/1.3 'Instrument Serif',serif;color:rgba(22,22,26,.66)}.olead svg{width:11px;height:19px;margin-left:7px;vertical-align:-7px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}.sec+.olead{margin-top:26px}
-body.ot4 #deck{opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}#hole{position:fixed;z-index:7;pointer-events:none;box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 86%,transparent);transition:left .3s,top .3s,width .3s,height .3s;animation:holein .5s}@keyframes holein{from{opacity:0}}
+#hole.soft{box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 62%,transparent)}#scrim.hole{background:none}
+body.outro #sky .cloud:not(.sel),body.outro #pull{opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
@@ -222,7 +223,7 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 #scrim.down{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 96%,transparent) 0,color-mix(in srgb,var(--bg) 90%,transparent) 26%,transparent 50%)}
 #coach .ct,#coach .cs{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 body.coaching #scrim{opacity:1}
-body.coaching.swipe #deck{opacity:0;pointer-events:none}body.coaching.sky #pull{z-index:9}
+body.coaching.swipe:not(:has(#hole:not([hidden]))) #deck{opacity:0;pointer-events:none}body.coaching.sky #pull{z-index:9}
 #scrim.clear{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 0,color-mix(in srgb,var(--bg) 85%,transparent) 140px,transparent 230px)}
 #scrim.tapaway{pointer-events:auto;cursor:pointer}
 #coach svg{width:14px;height:36px;overflow:visible;color:var(--ink)}
@@ -281,7 +282,7 @@ body.sky:not(.zoomed) #infoBtn{opacity:.8;pointer-events:auto}
 <h3>How to play</h3><p>Swipe a card right for yes or left for no, or tap Undecided. Every answer adds to your clouds, one for each topic. Tap a cloud to see your views and the reasons behind them.</p><p>If your reasons point against your own answer, you'll see a mismatch. That isn't a mistake, just something to think about.</p>
 <h3>Three ways to test a view</h3><p>Does it match the facts? <i>What scientists say</i> shows the current research.</p><p>Does it fit with your other views? Mismatches show where your answers pull against each other.</p><p>Does it hold up with other people? <i>What others think</i> and the discussions let you compare and argue.</p><p>Philosophers call these the correspondence, coherence and pragmatist ideas of truth.</p><p class="pclose">Tap anywhere to close</p></div></div>
 <button id="pull" aria-label="Swipe new topic"><i></i><span id="pullt">Swipe new topic</span></button>
-<div id="scrim"></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
+<div id="scrim"></div><div id="hole" hidden></div><div id="coach" aria-live="polite" hidden><div class="cbox"><span class="ct"></span><span class="cs"></span></div><svg viewBox="0 0 16 46" aria-hidden="true"><path d="M8 44.5 C 2.5 35, 3.6 19, 8.4 2.5"/><path d="M3.9 8.9 C 5.6 6.5, 6.9 4.5, 8.4 2.5 C 9.3 4.9, 10.5 7.1, 12.2 9.4"/></svg></div>
 <script>/* GitHub Pages caches index.html for 10 min: if a newer build is live, load it */
 (function(){var B="__BUILD__";if(B.indexOf("BUILD")>0||location.protocol==="file:")return;fetch(location.pathname,{cache:"reload"}).then(function(r){return r.text()}).then(function(t){if(t.indexOf('var B="'+B+'"')<0){var k="wv_reload";if(sessionStorage.getItem(k)!==B){sessionStorage.setItem(k,B);location.reload()}}}).catch(function(){})})();</script>
 <script src="data.js?v=__BUILD__"></script>
@@ -471,18 +472,22 @@ saveSpot();
 if(SP.step===1)return CARDS[v];
 if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
-function spotNext(dir){if(busy)return;snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
+function spotNext(dir){if(busy)return;if(SP.step===5){startOutro();return}snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
-/* after the intro topic, learning by doing, one hint at a time, each next to what to tap:
-1 "Tap to explore your reasons", 2 "Tap to see what others think" (inside the question's cloud),
-leaving the question (← or ×) sends it into its small cloud: 4 "Tap the cloud to see your whole worldview", 5 "Tap here to keep swiping", 6 done */
-let outro=null;
-const setOt=n=>{CO.ot=n;saveCO();document.body.classList.toggle("ot4",n===4)};
-function startOutro(){const act=SP.act,k=ACTS[act].topic;SP.end=true;SP.n0=Object.keys(A).length;saveSpot();stage.innerHTML="";
-CO.cloud=CO.skyA=CO.skyB=1;setOt(1);document.body.classList.remove("lean");layout(true);
-setTimeout(()=>{outro=act;fromCard={k,deck:null};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]})},reduced()?0:900)}
-function endOutro(){const k=ACTS[outro].topic;outro=null;fromCard=null;setOt(4);setMode("swipe");
-const cl=sky.querySelector('.cloud[data-k="'+k+'"]');setTimeout(()=>{if(cl){cl.classList.remove("pulse");cl.offsetWidth;cl.classList.add("pulse")}coach()},reduced()?0:850)}
+/* after the intro topic, learning by doing, one hint at a time (dimmed screen, only the target bright, one line next to it):
+"Thanks for sharing" unfolds in place into its question; 1 "Your reasons", 2 "What others think", 3 the ×: the question flies into its cloud
+and the whole worldview shows; 4 the Swipe button; 5 once on the next card, the title; 6 done. Nothing moves on by itself. */
+let outro=null,outroAt=0; /* no hint while the question is still unfolding */
+/* the tap on the thanks card must not land on what unfolds under the finger */
+document.addEventListener("click",e=>{if(outro&&Date.now()<outroAt){e.stopPropagation();e.preventDefault()}},true);
+const setOt=n=>{CO.ot=n;saveCO()};
+function startOutro(){const act=SP.act,k=ACTS[act].topic,card=stage.querySelector(".card.top"),cl=sky.querySelector('.cloud[data-k="'+k+'"]');
+snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);outro=act;outroAt=Date.now()+(reduced()?0:1050);fromCard={k,deck:null};
+document.body.classList.add("outro");document.body.classList.remove("lean");
+if(card&&cl){const r=card.getBoundingClientRect();Object.assign(cl.style,{left:r.left+r.width/2+"px",top:r.top+r.height/2+"px",width:r.width+"px",height:r.height+"px"})} /* the question grows out of the card, not out of the cloud strip */
+setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]});stage.innerHTML="";setTimeout(coach,reduced()?50:1100)}
+function endOutro(){const k=ACTS[outro].topic,cl=sky.querySelector('.cloud[data-k="'+k+'"]');outro=null;fromCard=null;setOt(4);document.body.classList.remove("outro");$("#coach").hidden=true;
+select(null);setTimeout(()=>{if(cl){cl.classList.remove("pulse");cl.offsetWidth;cl.classList.add("pulse")}},reduced()?0:800)}
 /* Skip intro: straight to the clouds, no hints and no animation */
 $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();document.body.classList.remove("lean","guide","coaching");layout(false);setMode("sky")};
 /* undo: go back one card */
@@ -497,22 +502,30 @@ let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
 function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
-if(mode==="swipe"&&CO.ot===4&&!lean()){const k=mine();t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap the cloud to see your whole worldview";kind="strip"}
-else if(mode==="sky"&&!sel&&CO.ot===5){t=$("#pull");txt="Tap here to keep swiping";kind="veil"}
+if(outro&&mode==="sky"&&sel===ACTS[outro].topic){if(Date.now()<outroAt){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return}const c=nav[nav.length-1],inn=sky.querySelector(".cloud.sel .inner");
+if(c&&c.t==="act"&&c.k===outro&&inn){const others=[...inn.querySelectorAll(".sech[data-sec]")].find(b=>/^What others think/.test(b.textContent));
+if(CO.ot===1&&!inn.querySelector(".sech[data-acc]"))setOt(2);if(CO.ot===2&&!others)setOt(3);
+if(CO.ot===1){t=inn.querySelector(".sech[data-acc]");txt="Tap to explore your reasons"}
+else if(CO.ot===2){t=others;txt="Tap to see what others think"}
+else{t=inn.querySelector(".x");txt="Tap to see your whole worldview"}kind="hole"}}
+else if(mode==="sky"&&!sel&&CO.ot===4){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
+else if(mode==="swipe"&&CO.ot===5&&!lean()){t=$("#home");txt="Tap here anytime to see your worldview";sub="Tap anywhere to continue";kind="hole"}
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
-document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||(kind==="veil"&&CO.ot!==5));sm.classList.toggle("clear",kind==="veil"&&CO.ot===5); /* the whole worldview stays visible */
+document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil"||(kind==="hole"&&CO.ot===5));sm.classList.toggle("hole",kind==="hole");
+{const ho=$("#hole");if(kind==="hole"&&t){const r=t.getBoundingClientRect(),pd=t.id==="home"?8:4,rd=getComputedStyle(t).borderRadius;
+Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:t.id==="home"?"14px":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
 if(!t){el.hidden=true;return}
-const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||(kind==="spot"&&cy>innerHeight*.55);
+const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||((kind==="spot"||kind==="hole")&&cy>innerHeight*.55);
 el.querySelector(".ct").textContent=txt;el.querySelector(".cs").textContent=sub;el.classList.toggle("down",down);el.hidden=false;
 const hw=el.offsetWidth/2+8,cx=Math.min(Math.max(r.left+r.width/2,hw),innerWidth-hw),sc=sm.style;
 sm.classList.toggle("down",kind==="veil");
 if(kind==="strip"){sc.setProperty("--sx",innerWidth/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",Math.min(innerWidth*.75,520)+"px");sc.setProperty("--ry","125px");sc.setProperty("--sa","92%")}
 if(kind==="spot"){const rr=Math.max(r.width,r.height)*1.25+30;sc.setProperty("--sx",r.left+r.width/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",rr+"px");sc.setProperty("--ry",rr+"px");sc.setProperty("--sa","90%")}
 el.style.left=cx+"px";{const dx=Math.max(-el.offsetWidth/2+16,Math.min(el.offsetWidth/2-16,r.left+r.width/2-cx)),sv=el.querySelector("svg");if(sv)sv.style.transform="translateX("+dx+"px)"+(down?" scaleY(-1)":"")}if(down){el.style.top="";el.style.bottom=(innerHeight-r.top+6)+"px"}else{el.style.bottom="";el.style.top=(r.bottom+6)+"px"}}
-$("#scrim").onclick=()=>{if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
+$("#scrim").onclick=()=>{if(CO.ot===5&&mode==="swipe"){setOt(6);coach();return}if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
 const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
@@ -534,7 +547,7 @@ return (mine!==null?'<div class="sbig" data-n="'+Math.round(mine)+'">0%</div><di
 +(()=>{const o=svN(sv),f=gut==="no",A1=f?["No",o.n]:["Yes",o.y],A2=f?["Yes",o.y]:["No",o.n];/* the user's side comes first and bright, so it matches the big number */
 return '<div class="ssplit"><b data-w="'+A1[1]+'"></b><i data-w="'+o.u+'"></i><s data-w="'+A2[1]+'"></s></div><div class="slegend"><span>'+A1[0]+' '+A1[1]+'%</span>'+(o.u?'<span>Undecided '+o.u+'%</span>':'')+'<span>'+A2[0]+' '+A2[1]+'%</span></div><div class="ssrc">'+svSrc(sv)+'</div>'})()+hint}
 if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>'+hint;
-return '<div class="stmt">Thanks for sharing your worldview.</div>'+(CO.cloud?hint:'')}
+return '<div class="stmt">Thanks for sharing your worldview.</div>'+hint}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+spotReasons().length;
@@ -552,7 +565,7 @@ el.querySelectorAll("[data-a]").forEach(b=>{b.addEventListener("pointerdown",e=>
 if(a==="explore")spotEnd();else if(a==="sky"){spotEnd();setMode("sky")}}});
 const big=el.querySelector(".sbig");if(big){const to=+big.dataset.n,t0=performance.now(),d=reduced()?0:900;const f=t=>{const k=d?1:Math.min(1,(t-t0)/d);big.textContent=Math.round(to*(1-(1-k)**3))+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const ws=el.querySelectorAll(".ssplit [data-w]");if(ws.length)requestAnimationFrame(()=>requestAnimationFrame(()=>ws.forEach(w=>w.style.width=w.dataset.w+"%")));
-if(c.s==="done"){startOutro();return}
+
 let x0=null,dx=0,moved=false;
 el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;moved=false;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
 el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
@@ -650,7 +663,7 @@ const back=to||(m==="sky"&&mode==="swipe"?returnTo:null); /* the cloud remembers
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null}
 if(m==="sky"){returnTo=null;for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
 if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList.remove("guide");if(!SP.end){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}}
-if(m==="sky"&&CO.ot===4)setOt(5);if(m==="swipe"&&CO.ot===5)setOt(6);if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
+if(m==="swipe"&&CO.ot===4)setOt(5);if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
 $("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");if(m==="sky"&&back){select(back.sel,true);nav=back.nav;renderInner(false);pullLabel()} /* straight to the remembered view, no overview in between */
 layout(true);refresh();coachSoon();topbar();homeCloud()}
 /* while swiping inside a topic, its cloud in the strip is gently marked */
@@ -661,7 +674,7 @@ let fromCard=null;
 const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopic=d;return n>0};
 const curAct=()=>{let c=sel&&nav[nav.length-1];if(c&&c.t==="sec")c=nav[nav.length-2];return c&&c.t==="act"?c.k:null};
 function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":ca&&hasCards("act:"+ca)?"Swipe reasons":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic";$("#pull").classList.toggle("hot",t.textContent==="Swipe reasons")}
-function pullGo(){if(outro){endOutro();return}if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
+function pullGo(){if(outro)return;if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
 function goBack(r){returnTo=r;setMode("sky")}
 $("#infoBtn").onclick=()=>{$("#info").hidden=false;$("#info").scrollTop=0};$("#info").onclick=()=>{$("#info").hidden=true};
@@ -714,7 +727,7 @@ sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
 function select(k,quiet){const prev=sel;sel=k;if(outro&&k!==ACTS[outro].topic)outro=null;if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
 const go=step=>{const rk={topic:0,values:1,act:1,card:2,sec:3};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);
-renderInner(true)},back=()=>{const c=nav[nav.length-1];if(outro&&c.t==="act"&&c.k===outro){endOutro();return}if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
+renderInner(true)},back=()=>{const c=nav[nav.length-1];if(outro&&c.t==="act"&&c.k===outro){endOutro();return} /* Escape */if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
 function graphHTML(act,focus){
 const s=actState(act),rows=[...s.pros.map(x=>({x,st:"pro"})),...s.cons.map(x=>({x,st:"con"}))],np=s.pros.length,nc=s.cons.length;
@@ -749,20 +762,20 @@ return '<nav class="bc" aria-label="Path">'+parts.join('<i aria-hidden="true">  
 function renderInner(swap){
 fixNav();const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
 SECS=[];let body="";if(cur.t==="topic")body=lvTopic(cur.k);else if(cur.t==="act")body=lvAct(cur.k);else if(cur.t==="sec")body=lvSec(cur.i);else body=lvCard(cur.k);pullLabel();
-let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>1?'':' class="hide" tabindex="-1"')+'>←</button>'+crumbsHTML()+'<button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
+let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>1&&!(outro&&cur.t==="act")?'':' class="hide" tabindex="-1"')+'>←</button>'+crumbsHTML()+'<button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
 inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
 if(outro&&cur.t==="sec"&&nav[nav.length-2].k===outro&&/^What others think/.test((SECS[cur.i]||{}).title||""))setOt(3);
-if(outro&&cur.t==="act"&&cur.k===outro&&CO.ot===3)setTimeout(()=>{const c=nav[nav.length-1];if(outro&&mode==="sky"&&c&&c.t==="act"&&c.k===outro)endOutro()},reduced()?0:650);
+if(outro){inner.onscroll=coach;setTimeout(coach,swap?380:60)}else inner.onscroll=null;
 inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();else select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
-inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro){endOutro();return}nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
+inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro)return;nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
-inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o);if(o&&outro&&CO.ot===1){setOt(2);inner.querySelectorAll("[data-ot]").forEach(p=>p.hidden=+p.dataset.ot!==2);
+inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o);if(o&&outro&&CO.ot===1){setOt(2);coach();
 /* the next hint sits below the open reasons: bring it gently into view, above the Swipe button */
-const h=inner.querySelector('[data-ot="2"]'),r=h&&h.nextElementSibling;if(r)setTimeout(()=>{const y=r.offsetTop+r.offsetHeight-inner.clientHeight+120;if(y>inner.scrollTop)inner.scrollTo({top:y,behavior:reduced()?"auto":"smooth"})},1200)}});
+const r=[...inner.querySelectorAll(".sech[data-sec]")].find(b=>/^What others think/.test(b.textContent));if(r)setTimeout(()=>{const y=r.offsetTop+r.offsetHeight-inner.clientHeight+120;if(y>inner.scrollTop)inner.scrollTo({top:y,behavior:reduced()?"auto":"smooth"})},1200)}});
 inner.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
@@ -781,18 +794,17 @@ const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
-const oh=(n,t)=>outro===act?'<p class="olead" data-ot="'+n+'"'+(CO.ot===n?'':' hidden')+'>'+t+'<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M6 1.5C4.3 7 4.3 12 6 18.5"/><path d="M2.6 14.2C4 15.8 5.1 17.1 6 18.5c.9-1.5 1.9-2.8 3.4-4.4"/></svg></p>':'';
 if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */
-h+=oh(1,"Tap to explore your reasons")+accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
+h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-h+=(gut==="yes"||gut==="no"||gut==="skip"?oh(2,"Tap to see what others think")+othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
+h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
@@ -821,7 +833,7 @@ function evSec(c){const ev=(c&&c.evidence)||[];if(!ev.length)return "";
 const sm=(ev[0].summary||"").replace(/\s*\([^)]*\)/g,""),tz=c.teaser||((sm.match(/^.*?[.!?](\s|$)/)||[sm])[0].trim()); /* fallback: first sentence without citations */
 return secHTML(c.type==="claim"?"What scientists say":"What philosophers say",esc(tz),ev.map(e=>'<div class="ev">'+esc(e.summary||"")+'<br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""))}
 document.addEventListener("keydown",e=>{
-if(mode==="swipe"){if(why){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();whyNext(e.key==="ArrowLeft"?-1:1)}return}if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();if(c.s!=="done")spotNext(e.key==="ArrowLeft"?-1:1)}return}
+if(mode==="swipe"){if(why){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();whyNext(e.key==="ArrowLeft"?-1:1)}return}if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
 const q=queue();if(!q.length)return;
 if(q[0].type==="tradeoff"){const o=[...stage.querySelectorAll(".opt")];if(e.key==="ArrowLeft"&&o[0])o[0].click();if(e.key==="ArrowRight"&&o[1])o[1].click();if(e.key==="ArrowDown")answer(q[0].id,"skip");return}
