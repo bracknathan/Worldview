@@ -56,6 +56,7 @@ async function main() {
     check(await topText() === vText, `main card should come first, got "${await topText()}"`);
     check(await dots() === null, "main card must not show reason dots");
     log("main card first, without dots"); await shot("02-main-card");
+    const introBox = await top().boundingBox();
     await tapYes();
     check(await top().locator(".sbig").count() === 1, "percentage card missing after the main card");
     log("percentage card"); await tapCard();
@@ -88,7 +89,9 @@ async function main() {
     check(!(await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`)), "the question must open as a card");
     check(await coachText() === null && await ev(`document.getElementById("hole").hidden`), "no hints, no dimming on the card");
     check(await ev(`document.querySelector("#sky .cloud.sel .x").classList.contains("soft")`), "× must glow softly");
-    log("right after the stack the question opens as a card, × glows softly, no hints"); await shot("05-card");
+    check(await ev(`getComputedStyle(document.getElementById("pull")).opacity==="0"&&getComputedStyle(document.getElementById("pull")).pointerEvents==="none"`), "no Swipe button on the intro card, only ×");
+    log("right after the stack the question opens as a card, × glows, no Swipe button, no hints");
+    await ev(`document.querySelector("#sky .cloud.sel .x").getAnimations().forEach(a=>{a.currentTime=900;a.pause()})`); await shot("05-card"); await ev(`document.querySelector("#sky .cloud.sel .x").getAnimations().forEach(a=>a.play())`);
     // free exploring: everything works, nothing moves on by itself
     await inner.locator("[data-acc]").click(); await settle(400);
     check(await inner.locator(".sech.reason").first().isVisible(), "Your reasons must open");
@@ -98,13 +101,18 @@ async function main() {
     check(await ev(`!!outro&&nav[nav.length-1].t==="act"`) && await coachText() === null, "nothing may move on by itself");
     log("free exploring, nothing moves on by itself");
     // the intro ends here: × just closes to the clouds, no more hints anywhere
-    await inner.locator(".x").click(); await settle(1300);
+    await inner.locator(".x").click({ force: true }); await settle(350);
+    check(await page.locator(".flycard").count() === 1, "× on the intro card: the card must fly into its cloud"); await shot("07-card-flies-home");
+    await settle(1000);
+    check(await page.locator(".flycard").count() === 0 && await ev(`getComputedStyle(document.querySelector('#sky .cloud[data-k="'+${JSON.stringify(topic)}+'"]')).opacity==="1"`), "after the fly the cloud must be visible");
     check(await ev(`mode==="sky"&&sel===null&&!outro`), "× must close to the whole worldview and end the intro");
     await settle(2500);
     check(await coachText() === null, "no hint after the intro"); await shot("08-worldview-no-hint");
     log("× closes to the whole worldview, no hints");
     await page.locator("#pull").tap(); await settle(1300);
     check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "the Swipe button must go on with a question");
+    { const b = await top().boundingBox(); check(Math.abs(b.width - introBox.width) < 2 && Math.abs(b.height - introBox.height) < 2, `swipe cards must keep the intro size: intro ${Math.round(introBox.width)}×${Math.round(introBox.height)}, later ${Math.round(b.width)}×${Math.round(b.height)}`); }
+    log("swipe cards are as big as in the intro");
     for (let i = 0; i < 7; i++) { if (await top().locator(".swy .yes").count()) await tapYes(); else await tapCard(); await settle(300);
       check(await coachText() === null, "no hint while swiping after the intro"); }
     log("swiping goes on, no hints");

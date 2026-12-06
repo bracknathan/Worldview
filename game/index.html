@@ -33,7 +33,6 @@ body.sky #hint{opacity:0}
 body.lean #sky,body.lean #hint,body.lean #stats{opacity:0;pointer-events:none!important}
 body.lean #reset,body:not(.lean) #skipIntro{display:none}
 body.lean #sky .cloud{pointer-events:none}
-body.lean #deck{top:var(--top)}
 #sky{transition:opacity .8s}
 .cloud.reveal .blob{animation:reveal 1.6s ease-in-out 2}
 @keyframes reveal{50%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(255,255,255,.7),0 0 40px 10px color-mix(in srgb,var(--c2) 70%,transparent)}}
@@ -74,7 +73,9 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .cloud.sel.lvtopic .crumbs{margin-bottom:0}
 .bub.open{background:transparent;border:1px solid rgba(22,22,26,.2);box-shadow:none;color:rgba(22,22,26,.5)}
 .bub.lit{animation:bublit 2.2s ease-in-out}@keyframes bublit{35%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 34px 8px color-mix(in srgb,var(--c2) 80%,transparent)}}
-.x.soft{animation:xsoft 2.8s ease-in-out infinite}@keyframes xsoft{50%{box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 18px 4px color-mix(in srgb,var(--c2) 70%,transparent)}}
+.x.soft{animation:xsoft 2s ease-in-out infinite}@keyframes xsoft{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 0 0 transparent}45%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(255,255,255,.95),0 0 0 9px rgba(106,90,205,.28),0 0 28px 12px rgba(106,90,205,.22)}}
+.flycard{border:0;z-index:12;box-shadow:0 24px 50px -20px rgba(20,20,40,.35)}
+body.outro #pull{opacity:0;pointer-events:none}
 .bub{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);color:#16161a;border-radius:16px;padding:14px 18px;min-height:auto;text-align:left;font-weight:400;box-shadow:0 10px 30px -16px rgba(20,20,40,.35)}
 .bub b{display:block;font:400 22px/1.1 'Instrument Serif',serif}
 .bub span{font-size:13px;color:rgba(22,22,26,.6)}
@@ -533,6 +534,15 @@ const r0=(i-1)*5;f.animate([{transform:"translate("+(i-1)*6+"px,"+i*5+"px) rotat
 {transform:"translate("+(dx*.45+(i-1)*14)+"px,"+(dy*.45-30)+"px) rotate("+(r0+6)+"deg) scale(.3)",opacity:1,offset:.6},{transform:"translate("+dx+"px,"+dy+"px) rotate("+(r0+12)+"deg) scale(.02)",opacity:.3}],
 {duration:900,delay:i*90,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"})}
 setTimeout(()=>{fs.forEach(f=>f.remove());cl.classList.remove("swell");cl.offsetWidth;cl.classList.add("swell");setTimeout(cb,320)},900+2*90)}
+/* end of the intro: × sends the question card into its cloud in the whole worldview */
+function cardHome(k){const cl=sky.querySelector('.cloud[data-k="'+k+'"]'),from=cl&&cl.getBoundingClientRect();endOutro();
+if(!cl||reduced()){select(null);return}
+cl.style.transition="none";cl.style.opacity="0";select(null);
+const w=parseFloat(cl.style.width),h=parseFloat(cl.style.height),tx=parseFloat(cl.style.left),ty=parseFloat(cl.style.top);cl.classList.remove("anim");cl.style.transform="";
+const f=document.createElement("div");f.className="flystack flycard";{const P=PAL[k]||PAL.core;f.style.background="linear-gradient(160deg,"+P[0]+","+P[1]+" 60%,"+P[2]+")"}Object.assign(f.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px"});document.body.appendChild(f);
+const dx=tx-(from.left+from.width/2),dy=ty-(from.top+from.height/2),sc=Math.max(w,h)/from.width;
+f.animate([{transform:"none",borderRadius:"28px"},{transform:"translate("+dx*.35+"px,"+(dy*.35-24)+"px) rotate(-4deg) scale(.55)",borderRadius:"40px",offset:.45},{transform:"translate("+dx+"px,"+dy+"px) rotate(-8deg) scale("+sc+")",borderRadius:"50%",opacity:1}],{duration:850,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"});
+setTimeout(()=>{f.remove();cl.style.opacity="";cl.offsetWidth;cl.style.transition="";cl.classList.remove("swell");cl.offsetWidth;cl.classList.add("swell")},850)}
 /* Skip intro: straight to the clouds, no hints and no animation */
 $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();document.body.classList.remove("lean","guide","coaching");layout(false);setMode("sky")};
 /* undo: go back one card */
@@ -815,7 +825,7 @@ if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("s
 setTimeout(()=>drawAG(inner),swap?60:620);
 {const lv=cur.t==="topic",cl=inner.parentElement;if(cl.classList.contains("lvtopic")!==lv){cl.classList.toggle("lvtopic",lv);if(swap)layout(true)}} /* topic level is a cloud, deeper levels are cards */
 inner.querySelector(".x").classList.toggle("soft",!!outro&&!cam&&cur.t!=="topic");
-inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();select(null)};
+inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro&&cur.t!=="topic"){cardHome(ACTS[outro].topic);return}if(outro)endOutro();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
 inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&+b.dataset.jump<1)endOutro();nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
