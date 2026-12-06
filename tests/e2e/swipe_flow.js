@@ -1,7 +1,7 @@
 // Plays through the swipe flow on a phone-sized screen and fails on the first step that breaks.
 // Run: node tests/e2e/swipe_flow.js            (needs Playwright with Chromium)
 //      node tests/e2e/swipe_flow.js --shots DIR (also saves screenshots of each step)
-// Covered: intro (main card first, reasons with dots), the intro question opening in its cloud, breadcrumb and ← / × navigation,
+// Covered: intro (main card first, reasons with dots), the intro question opening in its cloud with the learn-by-doing hints (reasons, what others think, the cloud, keep swiping), breadcrumb and ← / × navigation,
 // the "Swipe reasons" button (must not answer the question underneath), reasons with dots, "Your view".
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -80,17 +80,53 @@ async function main() {
     check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its question should open in its cloud");
     log("intro question opens in its cloud");
 
-    // ---------- breadcrumb and navigation ----------
+    // ---------- after the intro: learning by doing, one hint at a time ----------
     const inner = page.locator("#sky .cloud.sel .inner");
+    const hint = async () => { const h = inner.locator(".olead:not([hidden])"); return (await h.count()) ? (await h.innerText()).trim() : null; };
+    const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
+    check(await hint() === "Tap to explore your reasons", `hint 1: "${await hint()}"`);
+    log("hint 1: Tap to explore your reasons"); await shot("04-hint-reasons");
+    await inner.locator("[data-acc]").click(); await settle(300);
+    check(await inner.locator(".sech.reason").first().isVisible(), "reasons did not open");
+    check(await hint() === "Tap to see what others think", `hint 2: "${await hint()}"`);
+    await settle(1600);
+    check(await ev(`(()=>{const h=document.querySelector('#sky .cloud.sel [data-ot="2"]').getBoundingClientRect();return h.top>0&&h.bottom<innerHeight-90})()`), "hint 2 must scroll into view, above the Swipe button");
+    log("hint 2: Tap to see what others think, scrolled into view"); await shot("05-hint-others");
+    await inner.locator(".sech[data-sec]").filter({ hasText: "What others think" }).click(); await settle();
+    check(await ev(`nav[nav.length-1].t`) === "sec", "What others think did not open");
+    log("What others think opens"); await shot("06-others");
+    await inner.locator("[data-back]").click();
+    await page.waitForFunction(() => window.__wv(`mode==="swipe"`), null, { timeout: 5000 });
+    await settle(1300);
+    check(await coachText() === "Tap the cloud to see your whole worldview", `hint 3: "${await coachText()}"`);
+    check(await ev(`getComputedStyle(document.getElementById("deck")).opacity`) === "0", "the next card must wait until the cloud hint is done");
+    log("← back from the section: the question goes into its cloud, hint 3 on the cloud"); await shot("07-hint-cloud");
+    await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true }); await settle(1300);
+    check(await ev(`mode==="sky"&&sel===null`), "tapping the cloud must open the whole worldview");
+    check(await coachText() === "Tap here to keep swiping", `hint 4: "${await coachText()}"`);
+    log("cloud opens the whole worldview, hint 4 on the Swipe button"); await shot("08-hint-swipe");
+    await page.locator("#pull").tap(); await settle(1300);
+    check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "no swipe question after the hints");
+    check(await coachText() === null, "a hint is still showing while swiping");
+    log(`guidance ends with a swipe question: "${await topText()}"`); await shot("09-next-question");
+    const ub = await page.locator('#btns [data-v="skip"]').boundingBox(); // where Undecided sits while swiping
+
+    // ---------- breadcrumb and navigation ----------
+    await page.locator("#home").click(); await settle(1000);
+    check(await ev(`mode==="sky"&&sel===null`), "the title must open the whole worldview");
+    log("title opens the whole worldview");
+    await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true }); await settle(1100);
+    await inner.locator(`.bub[data-go="act:${act}"]`).click(); await settle();
     const crumbs = async () => (await inner.locator(".bc").innerText()).replace(/\s+/g, " ").trim();
     const tName = await ev(`TOPICS[${JSON.stringify(topic)}]`);
     check(await crumbs() === `${tName} › ${title}`, `question path: "${await crumbs()}"`);
-    log(`path on question: "${await crumbs()}"`); await shot("04-path-act");
+    check(await hint() === null, "intro hints must not come back");
+    log(`path on question: "${await crumbs()}"`); await shot("10-path-act");
     if (await inner.locator(".sech.reason").first().isHidden()) { await inner.locator("[data-acc]").click(); await settle(200); }
     await inner.locator(".sech.reason").first().click(); await settle();
     check(await ev(`nav[nav.length-1].t`) === "card", "reason card did not open");
     check(await crumbs() === `${tName} › ${title}`, `card path: "${await crumbs()}"`);
-    log(`path on a reason card: "${await crumbs()}"`); await shot("05-path-card");
+    log(`path on a reason card: "${await crumbs()}"`);
     await inner.locator("[data-back]").click(); await settle();
     check(await ev(`nav[nav.length-1].t`) === "act", "← on a card must go back to the question");
     log("← goes one level back (card → question)");
@@ -98,19 +134,10 @@ async function main() {
     check(await ev(`nav.length===1&&nav[0].t==="topic"`), "tapping the topic in the path must go to the topic");
     check(await crumbs() === tName, `topic path: "${await crumbs()}"`);
     check((await inner.locator("[data-back].hide").count()) === 1, "← must be hidden on the topic level");
-    log(`tapping the topic in the path jumps there ("${tName}", no ←)`); await shot("06-path-topic");
-    await inner.locator(`.bub[data-go="act:${act}"]`).click(); await settle();
+    log(`tapping the topic in the path jumps there ("${tName}", no ←)`);
     await inner.locator(".x").click(); await settle(900);
     check(await ev(`sel===null`), "× must close to the cloud overview");
     log("× closes to the clouds");
-    // the one-time hint on the title is tapped away; then swiping goes on
-    if (await page.locator("#scrim.tapaway").count()) await page.locator("#scrim").click({ force: true });
-    await page.waitForFunction(() => window.__wv(`mode==="swipe"`), null, { timeout: 8000 });
-    await settle(900);
-    const ub = await page.locator('#btns [data-v="skip"]').boundingBox(); // where Undecided sits while swiping
-    await page.locator("#home").click(); await settle(1000);
-    check(await ev(`mode==="sky"&&sel===null`), "the title must open the whole worldview");
-    log("title opens the whole worldview");
 
     // ---------- Swipe reasons → main card first, dots, Your view ----------
     const other = await ev(`(()=>{const a=Object.keys(ACTS).find(a=>a!==SP.act&&!((a+"_is_right") in A)&&inDeck(CARDS[a+"_is_right"]||{})&&flow(a).length>0);return a?{a,t:ACTS[a].topic}:null})()`);

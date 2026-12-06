@@ -97,7 +97,8 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .ans{flex:none;font-size:12px;font-weight:600;border:1px solid #16161a;border-radius:99px;padding:2px 10px}
 .ans.y{background:#16161a;color:#fff}.ans.n{background:transparent}.ans.u{opacity:.4;border-style:dashed}
 .lvl .stmt{font:400 clamp(30px,5vw,42px)/1.08 'Instrument Serif',serif;margin:8px 0 16px;text-wrap:balance}
-.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}.olead{margin:34px 0 -6px;font:italic 400 19px/1.3 'Instrument Serif',serif;color:rgba(22,22,26,.62)}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yn{display:flex;gap:8px;flex-wrap:wrap}.lvl .yn+.sec{margin-top:36px}.olead{margin:30px 0 -8px 4px;font:italic 400 19px/1.3 'Instrument Serif',serif;color:rgba(22,22,26,.66)}.olead svg{width:11px;height:19px;margin-left:7px;vertical-align:-7px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}.sec+.olead{margin-top:26px}
+body.ot4 #deck{opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
@@ -222,7 +223,7 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 #coach .ct,#coach .cs{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
 body.coaching #scrim{opacity:1}
 body.coaching.swipe #deck{opacity:0;pointer-events:none}body.coaching.sky #pull{z-index:9}
-#scrim.clear{background:none}
+#scrim.clear{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 0,color-mix(in srgb,var(--bg) 85%,transparent) 140px,transparent 230px)}
 #scrim.tapaway{pointer-events:auto;cursor:pointer}
 #coach svg{width:14px;height:36px;overflow:visible;color:var(--ink)}
 #coach.down svg{transform:scaleY(-1)}
@@ -472,18 +473,16 @@ if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
 function spotNext(dir){if(busy)return;snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
-/* after the intro topic: its question opens once in its cloud with one quiet line; closing it sends it back into the cloud,
-a short hint shows where the whole worldview is, and swiping goes on with a new question */
+/* after the intro topic, learning by doing, one hint at a time, each next to what to tap:
+1 "Tap to explore your reasons", 2 "Tap to see what others think" (inside the question's cloud),
+leaving the question (← or ×) sends it into its small cloud: 4 "Tap the cloud to see your whole worldview", 5 "Tap here to keep swiping", 6 done */
 let outro=null;
+const setOt=n=>{CO.ot=n;saveCO();document.body.classList.toggle("ot4",n===4)};
 function startOutro(){const act=SP.act,k=ACTS[act].topic;SP.end=true;SP.n0=Object.keys(A).length;saveSpot();stage.innerHTML="";
-document.body.classList.remove("lean");layout(true);
+CO.cloud=CO.skyA=CO.skyB=1;setOt(1);document.body.classList.remove("lean");layout(true);
 setTimeout(()=>{outro=act;fromCard={k,deck:null};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]})},reduced()?0:900)}
-/* closing zooms out to the whole worldview: the card shrinks into its cloud, the title gets one hint, then the next question comes */
-let landT=0;
-function endOutro(){const k=ACTS[outro].topic;outro=null;fromCard=null;CO.land=1;CO.skyA=CO.skyB=1;saveCO();select(null);
-const cl=sky.querySelector('.cloud[data-k="'+k+'"]');setTimeout(()=>{if(cl){cl.classList.remove("pulse");cl.offsetWidth;cl.classList.add("pulse")}coach()},reduced()?0:800);
-clearTimeout(landT);landT=setTimeout(landDone,reduced()?2500:3600)}
-function landDone(){clearTimeout(landT);if(CO.land!==1)return;CO.land=2;saveCO();$("#coach").hidden=true;document.body.classList.remove("coaching");if(mode==="sky"&&!sel)setMode("swipe")}
+function endOutro(){const k=ACTS[outro].topic;outro=null;fromCard=null;setOt(4);setMode("swipe");
+const cl=sky.querySelector('.cloud[data-k="'+k+'"]');setTimeout(()=>{if(cl){cl.classList.remove("pulse");cl.offsetWidth;cl.classList.add("pulse")}coach()},reduced()?0:850)}
 /* Skip intro: straight to the clouds, no hints and no animation */
 $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();document.body.classList.remove("lean","guide","coaching");layout(false);setMode("sky")};
 /* undo: go back one card */
@@ -498,12 +497,13 @@ let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
 function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
-if(mode==="sky"&&!sel&&CO.land===1){t=$("#home");txt="Tap here anytime to see your whole worldview";sub="";kind="spot"}
+if(mode==="swipe"&&CO.ot===4&&!lean()){const k=mine();t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap the cloud to see your whole worldview";kind="strip"}
+else if(mode==="sky"&&!sel&&CO.ot===5){t=$("#pull");txt="Tap here to keep swiping";kind="veil"}
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
-document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil");sm.classList.toggle("clear",t===$("#home")); /* the whole worldview stays visible under the title hint */
+document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||(kind==="veil"&&CO.ot!==5));sm.classList.toggle("clear",kind==="veil"&&CO.ot===5); /* the whole worldview stays visible */
 if(!t){el.hidden=true;return}
 const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||(kind==="spot"&&cy>innerHeight*.55);
 el.querySelector(".ct").textContent=txt;el.querySelector(".cs").textContent=sub;el.classList.toggle("down",down);el.hidden=false;
@@ -512,7 +512,7 @@ sm.classList.toggle("down",kind==="veil");
 if(kind==="strip"){sc.setProperty("--sx",innerWidth/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",Math.min(innerWidth*.75,520)+"px");sc.setProperty("--ry","125px");sc.setProperty("--sa","92%")}
 if(kind==="spot"){const rr=Math.max(r.width,r.height)*1.25+30;sc.setProperty("--sx",r.left+r.width/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",rr+"px");sc.setProperty("--ry",rr+"px");sc.setProperty("--sa","90%")}
 el.style.left=cx+"px";{const dx=Math.max(-el.offsetWidth/2+16,Math.min(el.offsetWidth/2-16,r.left+r.width/2-cx)),sv=el.querySelector("svg");if(sv)sv.style.transform="translateX("+dx+"px)"+(down?" scaleY(-1)":"")}if(down){el.style.top="";el.style.bottom=(innerHeight-r.top+6)+"px"}else{el.style.bottom="";el.style.top=(r.bottom+6)+"px"}}
-$("#scrim").onclick=()=>{if(CO.land===1){landDone();return}if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
+$("#scrim").onclick=()=>{if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
 const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
@@ -650,7 +650,7 @@ const back=to||(m==="sky"&&mode==="swipe"?returnTo:null); /* the cloud remembers
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null}
 if(m==="sky"){returnTo=null;for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
 if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList.remove("guide");if(!SP.end){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}}
-if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
+if(m==="sky"&&CO.ot===4)setOt(5);if(m==="swipe"&&CO.ot===5)setOt(6);if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
 $("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");if(m==="sky"&&back){select(back.sel,true);nav=back.nav;renderInner(false);pullLabel()} /* straight to the remembered view, no overview in between */
 layout(true);refresh();coachSoon();topbar();homeCloud()}
 /* while swiping inside a topic, its cloud in the strip is gently marked */
@@ -714,7 +714,7 @@ sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
 function select(k,quiet){const prev=sel;sel=k;if(outro&&k!==ACTS[outro].topic)outro=null;if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
 const go=step=>{const rk={topic:0,values:1,act:1,card:2,sec:3};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);
-renderInner(true)},back=()=>{if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
+renderInner(true)},back=()=>{const c=nav[nav.length-1];if(outro&&c.t==="act"&&c.k===outro){endOutro();return}if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
 function graphHTML(act,focus){
 const s=actState(act),rows=[...s.pros.map(x=>({x,st:"pro"})),...s.cons.map(x=>({x,st:"con"}))],np=s.pros.length,nc=s.cons.length;
@@ -753,12 +753,16 @@ let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>
 inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
+if(outro&&cur.t==="sec"&&nav[nav.length-2].k===outro&&/^What others think/.test((SECS[cur.i]||{}).title||""))setOt(3);
+if(outro&&cur.t==="act"&&cur.k===outro&&CO.ot===3)setTimeout(()=>{const c=nav[nav.length-1];if(outro&&mode==="sky"&&c&&c.t==="act"&&c.k===outro)endOutro()},reduced()?0:650);
 inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();else select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
-inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
+inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro){endOutro();return}nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
-inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
+inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o);if(o&&outro&&CO.ot===1){setOt(2);inner.querySelectorAll("[data-ot]").forEach(p=>p.hidden=+p.dataset.ot!==2);
+/* the next hint sits below the open reasons: bring it gently into view, above the Swipe button */
+const h=inner.querySelector('[data-ot="2"]'),r=h&&h.nextElementSibling;if(r)setTimeout(()=>{const y=r.offsetTop+r.offsetHeight-inner.clientHeight+120;if(y>inner.scrollTop)inner.scrollTo({top:y,behavior:reduced()?"auto":"smooth"})},1200)}});
 inner.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>go({t:"sec",i:+b.dataset.sec}));
 inner.querySelectorAll("[data-poll]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
 inner.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
@@ -776,18 +780,19 @@ const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
 const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
-let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut)+(outro===act?'<p class="olead">Explore your reasons and see what others think.</p>':'');
+let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
+const oh=(n,t)=>outro===act?'<p class="olead" data-ot="'+n+'"'+(CO.ot===n?'':' hidden')+'>'+t+'<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M6 1.5C4.3 7 4.3 12 6 18.5"/><path d="M2.6 14.2C4 15.8 5.1 17.1 6 18.5c.9-1.5 1.9-2.8 3.4-4.4"/></svg></p>':'';
 if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */
-h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
+h+=oh(1,"Tap to explore your reasons")+accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>Mismatch.</b> Your reasons point the other way. Rethink your answer or your reasons.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
-h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
+h+=(gut==="yes"||gut==="no"||gut==="skip"?oh(2,"Tap to see what others think")+othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
 return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
