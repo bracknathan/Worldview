@@ -3,7 +3,7 @@
 Rules for the logic, the cards and the game UX. Every change to `data/` or `game/` must follow them.
 
 ## Logic (non-negotiable)
-- Vocabulary only: `Has/2`, `Good/1`, `Bad/1`, `Outweighs/3`, `Right/1`, `Wrong/1`, `Includes/2`. Do not add predicates without asking.
+- Vocabulary only: `Has/2`, `Good/1`, `Bad/1`, `Right/1`, `Wrong/1`, `Includes/2`. Do not add predicates without asking.
 - Every argument must be deductively valid: run `python3 worldview_logic.py check` after every change; it must say ALL OK.
 - Hidden premises become their own cards. Correlation is never treated as causation; evidence goes into `bears_on` or `evidence`, not into deductions.
 - Trivial premises (near-universal agreement, e.g. "Pleasure is good.") get `"trivial": true`: they stay in the logic but are not asked; the game treats them as accepted unless the player says No in the worldview view. Every argument keeps at least one premise that is asked.
@@ -30,5 +30,5 @@ Rules for the logic, the cards and the game UX. Every change to `data/` or `game
 
 ## Game UX
 - Less is more: no logic notation, no graphs, no "not yet" lists in the UI. The argument graph is the backbone, not the showroom.
-- Starts with swiping; clouds grow with every answer; there is one kind of conflict, called "It's a mismatch!": the verdict is answered, every asked reason is judged, and the accepted reasons all point against the verdict. Reasons on both sides are not a mismatch. Players are never asked to weigh two reasons against each other: `Outweighs` stays in the logic but is not asked.
+- Starts with swiping; clouds grow with every answer; there is one kind of conflict, called "It's a mismatch!": the verdict is answered, every asked reason is judged, and the accepted reasons all point against the verdict. Reasons on both sides are not a mismatch. Players are never asked to weigh two reasons against each other, and the logic has no weighing either: an act is right if it has a good feature and no bad one, wrong if it has a bad feature and no good one, and open with reasons on both sides (`data/axioms.json`).
 - Test changes in a headless browser (phone and desktop width) before saying they work.

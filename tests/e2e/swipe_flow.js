@@ -225,6 +225,10 @@ const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons
 const h=lvAct(a);ARGS.filter(x=>x.act===a&&x.premises[0] in A).forEach(x=>{if(!h.includes('data-go="card:'+x.premises[0]+'"'))bad.push(a+"/"+pat+": "+x.premises[0])})}}A=JSON.parse(keep);return bad})()`);
     check(!miss.length, "reasons asked but not listed: " + miss.slice(0, 5).join(" | "));
     log("every asked reason is listed under Your reasons");
+    // every premise of a reason is reachable from the reason's card ("Assumes: ..."), also the trivial ones that are never asked
+    const unreach = await ev(`(()=>{const bad=[];for(const x of ARGS){const h=lvCard(x.premises[0]);x.premises.slice(1).forEach(q=>{if(!h.includes('data-go="card:'+q+'"'))bad.push(x.premises[0]+" → "+q)})}return bad})()`);
+    check(!unreach.length, "premises not reachable from their reason: " + unreach.slice(0, 5).join(" | "));
+    log("every premise is reachable from its reason (Assumes line)");
     // progress dots: in every reasons stack the dot count known at the first card is never exceeded (value cards that only appear after a Yes are counted up front)
     const dotBad = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";const tot=reasonsDone(a)+reasonsLeft(a);let n=0;
 for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;n++;const t=reasonsDone(a)+reasonsLeft(a);if(t>tot||reasonsDone(a)>=t)bad.push(a+"/"+pat+" step "+n+": "+reasonsDone(a)+"/"+t+" of "+tot);A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}

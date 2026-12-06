@@ -2,6 +2,7 @@
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 import worldview_logic as wl
+import z3
 
 cards, args, rules = wl.load()
 bg, _ = wl.background(cards, rules)
@@ -51,6 +52,24 @@ class Logic(unittest.TestCase):
         self.assertEqual(bad, [])
         self.assertEqual(wl.question_kind(cards["having_children_is_right"]), "good")
         self.assertEqual(wl.question_kind(cards["eating_meat_is_right"]), "okay")
+
+    def test_verdict_follows_only_from_one_sided_reasons(self):
+        # same rule as the game's mismatch: reasons on one side only decide the verdict, reasons on both sides leave it open
+        bad = []
+        acts = sorted({a["act"] for a in args})
+        for act in acts[::5]:
+            pro = [a for a in args if a["act"] == act and a["stance"] == "pro"]
+            con = [a for a in args if a["act"] == act and a["stance"] == "con"]
+            if not pro or not con: continue
+            P = [wl.parse(cards[p]["form"]) for a in pro for p in a["premises"]]
+            C = [wl.parse(cards[p]["form"]) for a in con for p in a["premises"]]
+            noC = [z3.Not(wl.parse(cards[a["premises"][0]]["form"])) for a in con]
+            noP = [z3.Not(wl.parse(cards[a["premises"][0]]["form"])) for a in pro]
+            R, W = wl.atom_var("Right", [act]), wl.atom_var("Wrong", [act])
+            if not wl.holds(bg + P + noC, R): bad.append(act + " (pros only, not right)")
+            if not wl.holds(bg + C + noP, W): bad.append(act + " (cons only, not wrong)")
+            if wl.holds(bg + P + C, R) or wl.holds(bg + P + C, W): bad.append(act + " (both sides, but decided)")
+        self.assertEqual(bad, [])
 
 if __name__ == "__main__":
     unittest.main()
