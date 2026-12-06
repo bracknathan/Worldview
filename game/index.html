@@ -179,6 +179,7 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 .gmiss{display:flex;flex-direction:column;gap:8px}.gmiss textarea:focus{outline:none;border-color:#b9aef0}.gmiss textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.7);resize:none;color:var(--ink)}
 .card.gc .gthx{font:400 20px/1.3 'Instrument Serif',serif;color:var(--ink);text-align:center;margin:auto 0}
 .sech.reason.off{opacity:.55}
+.assumes{margin:-8px 0 14px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.assumes button{background:none;border:0;padding:2px 0;font-size:13px;color:var(--mut);opacity:.85;text-align:left;cursor:pointer;min-height:0}
 .gacts button.ghost{border-color:transparent;text-align:center;color:var(--mut)}
 .view{font:400 clamp(28px,6vw,38px)/1.1 'Instrument Serif',serif;margin:2px 0 14px}
 .view .noview{color:rgba(22,22,26,.45)}
@@ -841,6 +842,9 @@ return h}
 function lvCard(id){
 const c=CARDS[id],a=ans(id),used=ARGS.filter(x=>x.premises.includes(id)),T=tensions().filter(t=>t.ids.includes(id));
 let h='<div class="stmt">'+esc(c.text)+'</div>';
+/* premises that are never asked (trivial) stay visible: a faded line under the reason, a tap opens their own card */
+const asm=[...new Set(used.filter(x=>x.premises[0]===id).flatMap(x=>x.premises).filter(p=>p!==id&&CARDS[p]))];
+if(asm.length)h+='<div class="assumes">'+asm.map(p=>'<button data-go="card:'+p+'">Assumes: '+esc(CARDS[p].text.replace(/\.$/,""))+(A[p]==="no"?" (you said no)":"")+' ›</button>').join("")+'</div>';
 if(T.length)h+='<p class="tension" style="margin:-6px 0 14px;font-size:14px">'+esc(T[0].text)+'</p>';
 const rel=[...new Set([...used.map(x=>x.act),...(c.p.act&&ACTS[c.p.act]?[c.p.act]:[])])].slice(0,2);
 const rel2=rel.length?rel:[...new Set(ARGS.filter(x=>x.premises.some(p=>{const q=CARDS[p];return q.p.k==="val"&&c.p.k==="val"&&ancestors(q.p.f).includes(c.p.f)})).map(x=>x.act))].slice(0,2);
