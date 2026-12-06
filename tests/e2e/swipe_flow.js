@@ -148,7 +148,7 @@ async function main() {
     check(await ev(`nav[nav.length-1].t`) === "act", "← on a card must go back to the question");
     log("← goes one level back (card → question)");
     await inner.locator(".bc [data-jump='0']").click(); await settle(); await idle();
-    check(await ev(`nav.length===1&&nav[0].t==="topic"`), "tapping the topic in the path must go to the topic");
+    check(await ev(`nav.length===1&&nav[0].t==="topic"`), "tapping the topic in the path must go to the topic: " + await ev(`JSON.stringify({nav,mode,sel,outro})`));
     check(await crumbs() === tName, `topic path: "${await crumbs()}"`);
     check((await inner.locator("[data-back].hide").count()) === 1, "← must be hidden on the topic level");
     log(`tapping the topic in the path jumps there ("${tName}", no ←)`);
@@ -237,6 +237,12 @@ const mains=new Set(ARGS.filter(x=>x.act===a).map(mainOf));seen.forEach(id=>{if(
 A={};for(let i=0;i<400;i++){const q=queue();if(!q.length)break;if(q[0].trivial||ASSUMED.has(q[0].id))bad.add("in deck: "+q[0].id);A[q[0].id]=i%3?"yes":"no"}A=JSON.parse(keep);return [...bad]})()`);
     check(!asked.length, "reason cards asked wrongly: " + asked.slice(0, 6).join(" | "));
     log("one card per reason (its main premise), no follow-ups, trivial never asked");
+    // the Your reasons summary always matches the rows it lists (convincing ones counted, turned-down ones faded and not counted)
+    const cnt = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const g of ["yes","no","skip"])for(const pat of [0,1,2]){A={};A[a+"_is_right"]=g;let i=0;for(;i<60;i++){const f=flow(a);if(!f.length)break;A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):(i%3?"yes":"no")}
+const d=document.createElement("div");d.innerHTML=lvAct(a);const tz=d.querySelector("[data-acc] .tz");if(!tz)continue;const rows=[...d.querySelectorAll(".reasons .sech.reason:not(.off) .sect")].map(x=>x.textContent),n=t=>{const m=tz.textContent.match(new RegExp("([0-9]+)( reasons?)? "+t));return m?+m[1]:0};
+const f1=rows.filter(r=>/Because|For/.test(r)).length,f2=rows.filter(r=>/Even though|Against/.test(r)).length;if(n("for")+n("against")!==rows.length)bad.push(a+"/"+g+"/"+pat+": "+tz.textContent+" vs "+rows.length+" rows")}}A=JSON.parse(keep);return bad})()`);
+    check(!cnt.length, "Your reasons summary does not match its list: " + cnt.slice(0, 4).join(" | "));
+    log("Your reasons summary matches the listed reasons (all acts, all answers)");
     // progress dots: in every reasons stack the dot count known at the first card is never exceeded (value cards that only appear after a Yes are counted up front)
     const dotBad = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";const tot=reasonsDone(a)+reasonsLeft(a);let n=0;
 for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;n++;const t=reasonsDone(a)+reasonsLeft(a);if(t>tot||reasonsDone(a)>=t)bad.push(a+"/"+pat+" step "+n+": "+reasonsDone(a)+"/"+t+" of "+tot);A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}
@@ -258,6 +264,19 @@ if(pat===0&&n!==tot)bad.push(a+": "+n+" cards but "+tot+" dots")}}A=JSON.parse(k
     log("mismatch: Rethink my answer, I'm missing a reason (comment box), I can live with that");
     check(await ev(`!document.querySelector("#stage a[href^=http], #sky a[href^=http]") && !svSrc({url:"https://x",source:"S",country:"C",year:1}).includes("<a")`), "survey sources must be text, not links");
     log("sources are plain text, no links out of the game");
+    // "Not interested" on the intro question: the intro goes on with another question, no old guided hints anywhere
+    await ev(`(localStorage.clear(),1)`); await page.reload(); await settle(800);
+    const act1 = await ev(`SP.act`);
+    await tapCard();
+    await page.locator('#btns [data-v="pass"]').tap(); await settle(900);
+    const act2 = await ev(`SP.act`);
+    check(act2 !== act1 && await topText() === await ev(`CARDS[SP.act+"_is_right"].text`) && await ev(`!SP.end`), "Not interested must go on with another intro question");
+    await shot("12-not-interested-next");
+    await tapYes(); await tapCard(); await tapCard();
+    for (let i = 0; i < 12 && await ev(`!SP.end||!!outro===false&&mode==="swipe"`); i++) { if (await top().locator(".swy .yes").count()) await tapYes(); else await tapCard(); await settle(200); if (await ev(`!!outro`)) break; }
+    check(await ev(`!!outro&&mode==="sky"`), "after Not interested the intro must end with the question card like always");
+    for (let i = 0; i < 6; i++) { await settle(700); check(await page.locator("#coach").isHidden() && await ev(`document.getElementById("hole").hidden&&!document.body.classList.contains("guide")`), "no old guided hints after Not interested"); }
+    log("Not interested → another intro question, ends on the card, no old hints");
     check(!errors.length, "page errors: " + errors.join(" | "));
     console.log("SWIPE FLOW OK");
   } catch (e) {

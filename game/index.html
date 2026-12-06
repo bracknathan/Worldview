@@ -434,7 +434,7 @@ return [...fl,...rest]}
 const stage=$("#stage");let busy=false;
 function renderDeck(){
 $("#btns").classList.remove("first");
-if(SP.end&&lean())unlean(!CO.cloud); /* intro left early (Not interested, Skip intro): still show the worldview onboarding once */
+if(SP.end&&lean())unlean(); /* intro left early (Skip intro): just show the worldview, no hints */
 if(spotOn()){renderSpot();return}
 if(why&&mode==="swipe"){renderWhy();return}
 $("#dprog").style.flex="";
@@ -472,7 +472,8 @@ let DOTS="";
 const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
 /* steps: 0 intro, 1 verdict, 2 percentage, 3 reasons intro, 4 reasons, 5 done */
 function spotCard(){const v=SP.act+"_is_right";
-if(SP.step===1&&v in A)SP.step=A[v]==="pass"?6:2;
+if(SP.step===1&&v in A){if(A[v]==="pass"){/* Not interested: the intro goes on with another question, same flow to the end */
+const fresh=introPool().filter(a=>!(a+"_is_right" in A));if(fresh.length){SP.act=fresh[Math.floor(Math.random()*fresh.length)];saveSpot();return CARDS[SP.act+"_is_right"]}SP.step=6}else SP.step=2}
 if(SP.step===4&&!spotReasons().length)SP.step=5;
 if(SP.step>=6){SP.end=true;saveSpot();return null}
 saveSpot();
@@ -536,37 +537,14 @@ function topbar(){$("#undo").disabled=!HIST.length}
 /* first-run hints: tap a cloud to explore, then tap Swipe to go back to other topics */
 let CO={};try{CO=JSON.parse(localStorage.getItem("wv_coach")||"{}")}catch(e){}
 const saveCO=()=>{try{localStorage.setItem("wv_coach",JSON.stringify(CO))}catch(e){}};
-function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",kind="";
-if(document.querySelector(".flyq")){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return} /* no hint while the question flies */
-const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
-if(outro){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return}
-else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
-/* in the cloud view: two hints in a row, each just tapped away */
-else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
-else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
-document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil"||(kind==="hole"&&CO.ot===5));sm.classList.toggle("hole",kind==="hole");
-{const ho=$("#hole");if(kind==="hole"&&t){const isC=!!t.strip,r=t.getBoundingClientRect(),pd=isC?16:4,rd=isC?"0px":getComputedStyle(t).borderRadius;
-Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:isC?"999px":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
-if(!t){el.hidden=true;return}
-const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||((kind==="spot"||kind==="hole")&&cy>innerHeight*.55);
-el.querySelector(".ct").textContent=txt;el.querySelector(".cs").textContent=sub;el.classList.toggle("down",down);el.hidden=false;
-const hw=el.offsetWidth/2+8,cx=Math.min(Math.max(r.left+r.width/2,hw),innerWidth-hw),sc=sm.style;
-sm.classList.toggle("down",kind==="veil");
-if(kind==="strip"){sc.setProperty("--sx",innerWidth/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",Math.min(innerWidth*.75,520)+"px");sc.setProperty("--ry","125px");sc.setProperty("--sa","92%")}
-if(kind==="spot"){const rr=Math.max(r.width,r.height)*1.25+30;sc.setProperty("--sx",r.left+r.width/2+"px");sc.setProperty("--sy",cy+"px");sc.setProperty("--rx",rr+"px");sc.setProperty("--ry",rr+"px");sc.setProperty("--sa","90%")}
-el.style.left=cx+"px";{const dx=Math.max(-el.offsetWidth/2+16,Math.min(el.offsetWidth/2-16,r.left+r.width/2-cx)),sv=el.querySelector("svg");if(sv)sv.style.transform="translateX("+dx+"px)"+(down?" scaleY(-1)":"")}if(down){el.style.top="";el.style.bottom=(innerHeight-r.top+6)+"px"}else{el.style.bottom="";el.style.top=(r.bottom+6)+"px"}}
+function coach(){$("#coach").hidden=true;$("#hole").hidden=true;document.body.classList.remove("coaching","guide")} /* the old guided hints are gone: after the intro players explore on their own */
 $("#scrim").onclick=e=>{if(CO.ot===5&&mode==="swipe"){const r=$("#hole").getBoundingClientRect(),inC=!$("#hole").hidden&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;setOt(6);coach();if(inC)setMode("sky");return}if(!CO.skyA)CO.skyA=1;else CO.skyB=1;saveCO();coach()};
 const coachSoon=d=>setTimeout(coach,d||800);
 /* lean start: no worldview on screen until the intro topic is done; then the first cloud fills up */
 const lean=()=>document.body.classList.contains("lean");
 let filling=false;
-function unlean(fanfare){if(!lean()||filling)return;
-if(!fanfare){document.body.classList.remove("lean");layout(true);return}
-const k=SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:null,cl=k&&sky.querySelector('.cloud[data-k="'+k+'"]');
-filling=true;layout(false);
-setTimeout(()=>document.body.classList.remove("lean"),900); /* 1. the clouds fade in, all still empty */
-setTimeout(()=>{filling=false;layout(true);if(cl&&!reduced()){cl.classList.add("reveal");setTimeout(()=>cl.classList.remove("reveal"),3300)}},2100); /* 2. the intro topic's cloud fills */
-setTimeout(()=>{if(!CO.cloud)document.body.classList.add("guide");coach()},3900)} /* 3. the arrow: tap here to explore your worldview */
+function unlean(){if(!lean()||filling)return;
+document.body.classList.remove("lean");layout(true);return}
 /* survey numbers: three categories over 100%, source in one short line */
 const svN=sv=>{const y=Math.round(sv.yes),n=Math.round(sv.no);return{y,n,u:Math.max(0,100-y-n)}};
 const svSrc=sv=>'<span class="src">'+esc(sv.source.split(",")[0])+', '+esc(sv.country)+', '+sv.year+'</span>'; /* source as text only: the URL stays in the data, no link out of the game */
@@ -818,19 +796,15 @@ return h}
 function lvAct(act){
 const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
 const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
-const acc=x=>x.active||(x.hasAns==="yes"&&x.vo.v!==false),P=s.pros.filter(acc),C=s.cons.filter(acc); /* a reason counts once you said yes to it, unless you turned down the value behind it */
+const acc=x=>x.active||(A[mainOf(x.arg)]==="yes"&&x.hasAns==="yes"&&x.vo.v!==false),P=s.pros.filter(acc),C=s.cons.filter(acc); /* a reason counts once you said yes to its card */
+const judged=x=>mainOf(x.arg) in A||x.vo.v===false,off=[...s.pros,...s.cons].filter(x=>!acc(x)&&judged(x)); /* judged but turned down: listed faded, not counted */
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+mainOf(x.arg)+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
-if(!P.length&&!C.length){const seen=[...s.pros.map(x=>["For",x]),...s.cons.map(x=>["Against",x])].filter(([,x])=>x.has.id in A),
-yf=s.pros.filter(x=>x.hasAns==="yes").length,ya=s.cons.filter(x=>x.hasAns==="yes").length;
-/* reasons judged but no full argument yet: still show them, and count the ones you said yes to, so the section never goes missing or stale */
-if(seen.length)h+=accHTML("Your reasons",yf||ya?(view==="wrong"?countText(ya,yf):countText(yf,ya)):"None convinced you yet",'<div class="reasons">'+seen.map(([w,x])=>sent(w,x)).join("")+'</div>')}
-else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
-const off=[...s.pros,...s.cons].filter(x=>!acc(x)&&(x.has.id in A||x.vo.v===false)); /* judged but turned down: listed too, so every reason you were asked shows up */
+if(P.length||C.length||off.length){const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+off.map(x=>sent("Didn’t convince you",x).replace('sech reason"','sech reason off"')).join("")+'</div>';
-/* collapsed like the other sections: one short line, all reasons on tap */
-h+=accHTML("Your reasons",countText(view==="wrong"?C.length:P.length,view==="wrong"?P.length:C.length),body);
+/* the summary counts exactly the reasons listed as convincing */
+h+=accHTML("Your reasons",P.length||C.length?countText(because.length,though.length):"None convinced you yet",body);
 }
 const issues=[];
 if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>It’s a mismatch!</b> Your reasons swipe the other way.</button>');
