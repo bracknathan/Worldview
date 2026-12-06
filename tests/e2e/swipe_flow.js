@@ -1,7 +1,7 @@
 // Plays through the swipe flow on a phone-sized screen and fails on the first step that breaks.
 // Run: node tests/e2e/swipe_flow.js            (needs Playwright with Chromium)
 //      node tests/e2e/swipe_flow.js --shots DIR (also saves screenshots of each step)
-// Covered: intro (main card first, reasons with dots), worldview clouds, breadcrumb and ← / × navigation,
+// Covered: intro (main card first, reasons with dots), the intro question opening in its cloud, breadcrumb and ← / × navigation,
 // the "Swipe reasons" button (must not answer the question underneath), reasons with dots, "Your view".
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -74,48 +74,47 @@ async function main() {
     }
     check(k === n, `answered ${k} reasons, expected ${n}`);
     log(`${n} reasons, dots 1..${n} correct`);
-    check((await topText()) === "Thanks for sharing your worldview.", "intro end card missing");
-    log("intro end card");
-
-    // ---------- worldview ----------
-    await page.locator("#coach:not([hidden])").waitFor({ timeout: 8000 });
-    await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true });
-    await settle(1200);
-    check(await ev(`mode`) === "sky", "tapping the cloud did not open the worldview");
-    for (let i = 0; i < 2 && await page.locator("#scrim.tapaway").count(); i++) { await page.locator("#scrim").click({ force: true }); await settle(300); }
-    log("worldview opens from the cloud");
+    // ---------- after the intro: its question opens in its cloud ----------
+    await page.waitForFunction(() => window.__wv(`mode==="sky"&&!!sel&&nav.length===2`), null, { timeout: 8000 });
+    await settle(900);
+    check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its question should open in its cloud");
+    log("intro question opens in its cloud");
 
     // ---------- breadcrumb and navigation ----------
     const inner = page.locator("#sky .cloud.sel .inner");
     const crumbs = async () => (await inner.locator(".bc").innerText()).replace(/\s+/g, " ").trim();
-    await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true });
-    await settle(1100);
     const tName = await ev(`TOPICS[${JSON.stringify(topic)}]`);
-    check(await crumbs() === tName, `topic path: "${await crumbs()}"`);
-    check(await inner.locator("[data-back]").isHidden() || (await inner.locator("[data-back].hide").count()) === 1, "← must be hidden on the topic level");
-    log(`path on topic: "${tName}"`); await shot("04-path-topic");
-    await inner.locator(`.bub[data-go="act:${act}"]`).click(); await settle();
-    check(await crumbs() === `${tName} › ${title}`, `act path: "${await crumbs()}"`);
-    log(`path on question: "${await crumbs()}"`); await shot("05-path-act");
-    await inner.locator(".sech.reason").first().click().catch(async () => { await inner.locator("[data-acc]").click(); await settle(200); await inner.locator(".sech.reason").first().click(); });
-    await settle();
+    check(await crumbs() === `${tName} › ${title}`, `question path: "${await crumbs()}"`);
+    log(`path on question: "${await crumbs()}"`); await shot("04-path-act");
+    if (await inner.locator(".sech.reason").first().isHidden()) { await inner.locator("[data-acc]").click(); await settle(200); }
+    await inner.locator(".sech.reason").first().click(); await settle();
+    check(await ev(`nav[nav.length-1].t`) === "card", "reason card did not open");
     check(await crumbs() === `${tName} › ${title}`, `card path: "${await crumbs()}"`);
-    log(`path on a reason card: "${await crumbs()}"`); await shot("06-path-card");
+    log(`path on a reason card: "${await crumbs()}"`); await shot("05-path-card");
     await inner.locator("[data-back]").click(); await settle();
     check(await ev(`nav[nav.length-1].t`) === "act", "← on a card must go back to the question");
     log("← goes one level back (card → question)");
     await inner.locator(".bc [data-jump='0']").click(); await settle();
     check(await ev(`nav.length===1&&nav[0].t==="topic"`), "tapping the topic in the path must go to the topic");
-    log("tapping the topic in the path jumps there");
+    check(await crumbs() === tName, `topic path: "${await crumbs()}"`);
+    check((await inner.locator("[data-back].hide").count()) === 1, "← must be hidden on the topic level");
+    log(`tapping the topic in the path jumps there ("${tName}", no ←)`); await shot("06-path-topic");
     await inner.locator(`.bub[data-go="act:${act}"]`).click(); await settle();
     await inner.locator(".x").click(); await settle(900);
-    check(await ev(`sel===null&&mode==="sky"`), "× must close to the cloud overview");
+    check(await ev(`sel===null`), "× must close to the cloud overview");
     log("× closes to the clouds");
+    // the one-time hint on the title is tapped away; then swiping goes on
+    if (await page.locator("#scrim.tapaway").count()) await page.locator("#scrim").click({ force: true });
+    await page.waitForFunction(() => window.__wv(`mode==="swipe"`), null, { timeout: 8000 });
+    await page.locator("#home").click(); await settle(1000);
+    check(await ev(`mode==="sky"&&sel===null`), "the title must open the whole worldview");
+    log("title opens the whole worldview");
 
     // ---------- Swipe reasons → main card first, dots, Your view ----------
     const other = await ev(`(()=>{const a=Object.keys(ACTS).find(a=>a!==SP.act&&!((a+"_is_right") in A)&&inDeck(CARDS[a+"_is_right"]||{})&&flow(a).length>0);return a?{a,t:ACTS[a].topic}:null})()`);
     check(other, "no second question with reasons found");
     await page.locator(`#sky .cloud[data-k="${other.t}"]`).click({ force: true }); await settle(1100);
+    check(await ev(`sel`) === other.t, "cloud did not open");
     await inner.locator(`.bub[data-go="act:${other.a}"]`).click(); await settle();
     check((await page.locator("#pullt").textContent()) === "Swipe reasons", `Swipe button says "${await page.locator("#pullt").textContent()}"`);
     log(`"Swipe reasons" on ${other.a}`);
