@@ -62,7 +62,10 @@ async function main() {
     const introBox = await top().boundingBox();
     await tapYes();
     check(await top().locator(".sbig").count() === 1, "percentage card missing after the main card");
-    check(await top().locator(".ssplit").count() === 0 && await top().locator(".slegend").count() === 1, "intro percentage card: no bar chart, legend stays");
+    check(await top().locator(".ssplit").count() === 0 && /see it like you|voted like you/.test(await top().locator(".sl1").innerText()) && await top().locator(".sl2").count() === 1 && await top().locator(".ssrc").count() === 1, "intro percentage card: your share, the other two, the source; no bar chart");
+    // every intro question, every answer: each of the lines fits on one line
+    const wide = await ev(`(()=>{const keep=JSON.stringify(A),sp=JSON.stringify(SP),bad=[];for(const a of introPool())for(const g of ["yes","no","skip"]){A={};A[a+"_is_right"]=g;SP={act:a,step:2,end:false};renderDeck();document.querySelectorAll("#stage .sbig").forEach(b=>b.textContent=b.dataset.n+"%");document.querySelectorAll("#stage .sl1,#stage .sl2").forEach(l=>{if(l.scrollWidth>l.clientWidth)bad.push(a+"/"+g+": "+l.textContent)})}A=JSON.parse(keep);SP=JSON.parse(sp);renderDeck();return bad})()`);
+    check(!wide.length, "survey lines too wide: " + wide.slice(0, 4).join(" | ")); await settle(900);
     log("percentage card (no bar chart)"); await shot("02b-percentage"); await tapCard();
     check((await topText()) === "Why do you think so?", "'Why do you think so?' card missing");
     await tapCard();
@@ -213,14 +216,14 @@ async function main() {
     log("answered on the card → Swipe reasons starts with the first reason"); await shot("09-answered-then-reasons");
 
     // saying yes to a reason on its card must update "Your reasons" right away (it used to stay at "None convinced you yet")
-    check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>{A[x.premises[0]]="no";delete A[x.premises[1]]});const p=ARGS.find(x=>x.act===a);A[p.premises[0]]="yes";const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&!/None convinced you yet/.test(h)&&/1 reason/.test(h)})()`), "Your reasons does not count a reason you said yes to");
+    check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>{x.premises.forEach(q=>delete A[q]);A[mainOf(x)]="no"});const p=ARGS.find(x=>x.act===a);A[mainOf(p)]="yes";const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&!/None convinced you yet/.test(h)&&/1 reason/.test(h)})()`), "Your reasons does not count a reason you said yes to");
     log("Your reasons counts a reason right after you say yes to it");
     // all reasons answered, some yes: "Your reasons" must count them ("x reasons for, y against"), never "None convinced you yet"
     check(await ev(`(()=>{const keep=JSON.stringify(A);let ok=true;for(const a of introPool()){A={};A[a+"_is_right"]="yes";for(let i=0;i<40;i++){const f=flow(a);if(!f.length)break;A[f[0].id]=i%3===2?"no":"yes"}
 const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons? (for|against)/.test(h))ok=false}A=JSON.parse(keep);return ok})()`), "Your reasons must count the reasons after all were answered");
     log("all reasons answered: Your reasons counts them for every intro question");
     // a question whose reasons were all turned down must still show "Your reasons" (it used to go missing)
-    check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>A[x.premises[0]]="no");const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&/None convinced you yet/.test(h)})()`), "Your reasons missing when no reason was accepted");
+    check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>A[mainOf(x)]="no");const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&/None convinced you yet/.test(h)})()`), "Your reasons missing when no reason was accepted");
     log("Your reasons shows even when no reason was accepted");
     // every reason asked in a stack is listed under Your reasons, also the ones that did not convince you
     const miss = await ev(`(()=>{const keep=JSON.stringify(A),bad=[];for(const a of Object.keys(ACTS)){if(!CARDS[a+"_is_right"])continue;for(const pat of [0,1,2]){A={};A[a+"_is_right"]="yes";for(let i=0;i<60;i++){const f=flow(a);if(!f.length)break;A[f[0].id]=pat===0?"yes":pat===1?(i%2?"no":"yes"):"no"}
