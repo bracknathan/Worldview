@@ -74,17 +74,19 @@ async function main() {
     }
     check(k === n, `answered ${k} reasons, expected ${n}`);
     log(`${n} reasons, dots 1..${n} correct`);
+    const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
     // ---------- after the intro: no thanks card, the question unfolds in place ----------
     await settle(100);
     check(await ev(`[...document.querySelectorAll("#sky .cloud:not(.sel)")].every(c=>getComputedStyle(c).opacity==="0")`), "other clouds must stay hidden while the question unfolds");
     await page.waitForFunction(() => window.__wv(`mode==="sky"&&!!sel&&nav.length===2`), null, { timeout: 8000 });
-    await settle(1300);
+    await settle(1000);
     check(await ev(`sel`) === topic && await ev(`nav[1].k`) === act, "after the intro its question should open");
+    check(await coachText() === null, "the question must stand alone for a moment before the first hint");
+    await shot("04-question-alone"); await settle(1700);
     log("question unfolds in place, no other clouds");
 
     // ---------- learning by doing: dimmed screen, one bright target, one line ----------
     const inner = page.locator("#sky .cloud.sel .inner");
-    const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
     const lit = sel => ev(`(()=>{const h=document.getElementById("hole"),t=${sel};if(h.hidden||!t)return false;const a=h.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<=b.left+1&&a.top<=b.top+1&&a.right>=b.right-1&&a.bottom>=b.bottom-1})()`);
     check(await coachText() === "Tap to explore your reasons", `hint 1: "${await coachText()}"`);
     check(await lit(`document.querySelector("#sky .cloud.sel .sech[data-acc]")`), "hint 1: Your reasons must be the bright spot");
@@ -118,6 +120,7 @@ async function main() {
     check(await page.locator(".flyq").count() === 1, "× must start the flight of the question into its cloud");
     await shot("08b-flying"); await settle(400); await shot("08c-flying"); await settle(1400);
     check(await page.locator(".flyq").count() === 0, "the flying question must be gone after landing");
+    check(await coachText() === null, "the whole worldview must show undimmed for a moment"); await shot("08d-worldview-alone"); await settle(2000);
     check(await ev(`mode==="sky"&&sel===null`), "× must show the whole worldview");
     check(await coachText() === "Tap to keep swiping", `hint 4: "${await coachText()}"`);
     check(await lit(`document.getElementById("pull")`), "hint 4: Swipe button must be the bright spot");
