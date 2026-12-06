@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The page is only published if the logic check and the phone swipe-flow test pass.
+  # The page is only published if the logic check, the unit tests and the phone swipe-flow test pass.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -25,12 +25,14 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python3 worldview_logic.py check | tee /tmp/check.txt && grep -q "ALL OK" /tmp/check.txt
+      - run: python3 -m unittest -v tests/unit/test_logic.py
       - run: python3 game/build_data.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: npm install --no-save --no-package-lock playwright@1
       - run: npx playwright install --with-deps chromium
+      - run: node tests/unit/game_logic.js
       - run: node tests/e2e/swipe_flow.js --shots e2e-shots
       - if: failure()
         uses: actions/upload-artifact@v4

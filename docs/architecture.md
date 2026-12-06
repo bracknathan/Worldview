@@ -30,7 +30,11 @@ Besides `axioms.json`, the checker adds: all named things are distinct, an act h
 Example answer sets for `evaluate`. Each maps card ids to `"yes"`, `"no"` or `"skip"`:
 `answers_example.json`, `answers_left_leaning.json`, `answers_right_leaning.json`, `answers_scope_conflict.json`.
 
-`tests/e2e/swipe_flow.js` plays the game on a phone-sized headless Chromium (Playwright): intro (main card first, reasons with dots), worldview, breadcrumb with ← and ×, the "Swipe reasons" button (must not answer the card underneath), reasons with dots, "Your view". `--shots DIR` saves screenshots. It runs in the Pages workflow before deploy and in `.githooks/pre-push`. The game exposes `window.__wv(expr)` only for this test.
+`tests/e2e/swipe_flow.js` plays the game on a phone-sized headless Chromium (Playwright): intro (main card first, reasons with dots), worldview, breadcrumb with ← and ×, the "Swipe reasons" button (must not answer the card underneath), reasons with dots, "Your view". `--shots DIR` saves screenshots. It runs in the Pages workflow before deploy and in `.githooks/pre-push`. The game exposes `window.__wv(expr)` only for the tests.
+
+Unit tests (also in the Pages workflow and the pre-push hook):
+- `tests/unit/test_logic.py` (z3): game rules consistent, every argument valid, the checker rejects broken arguments (value premise dropped, stance flipped; every 10th argument), every argument asks at least one premise.
+- `tests/unit/game_logic.js` (Playwright, ~10 s): calls the game's own functions in the real page for every act: the "Your reasons" count, "It's a mismatch!" only when the answer contradicts every judged reason, progress dots = cards in a reasons stack, and two UI rules (Yes/No/Undecided and × can be tapped, phone and desktop). No UI layout beyond that, it changes too often.
 
 ## Game (`game/`)
 Plain HTML/JS, no build tool and no dependencies.
