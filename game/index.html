@@ -116,7 +116,7 @@ body.swipe .cloud.home .blob{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px rgba(22,
 .olead{margin:18px 2px 0;font:italic 400 19px/1.3 'Instrument Serif',serif;color:rgba(22,22,26,.62);animation:holein 1.2s ease-out}
 #hole{position:fixed;z-index:7;pointer-events:none;box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 86%,transparent);transition:left .3s,top .3s,width .3s,height .3s;animation:holein .9s ease-out}@keyframes holein{from{opacity:0}}
 #hole.soft{box-shadow:0 0 0 200vmax color-mix(in srgb,var(--bg) 62%,transparent)}#scrim.hole{background:none}
-body.outro #sky .cloud:not(.sel),body.outro #pull{opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.outro #sky .cloud:not(.sel){opacity:0;pointer-events:none}.sech .tz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yn button{min-height:42px;background:rgba(255,255,255,.6);border-color:rgba(22,22,26,.15);color:#16161a}
 .yn button.on{background:#16161a;color:#fff;border-color:#16161a}
 .empty{font-size:14px;color:rgba(22,22,26,.6);background:rgba(255,255,255,.45);border:1px dashed rgba(22,22,26,.25);border-radius:12px;padding:10px 12px}
@@ -437,7 +437,7 @@ const QS=new Set(); /* questions shown in this session: when you come back, reas
 function queue(){
 const pool=DATA.cards.filter(c=>askable(c)&&inDeck(c)),early=Object.keys(A).length<10;
 const score=c=>order[c.id]*interest(c.topic)*afterIntro(c.topic)*(early&&EASY.has(c.topic)?3:1);
-const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fr=flow(fa).filter(c=>pool.includes(c)),fl=[...(fv&&(pool.includes(fv)||(fr.length&&!QS.has(fa)&&inDeck(fv)))?[fv]:[]),...fr], /* the question itself comes before its reasons */seen=new Set([...trade,...fl]);
+const trade=pool.filter(c=>c.type==="tradeoff"),fa=focusAct(),fv=fa&&CARDS[fa+"_is_right"],fr=flow(fa).filter(c=>pool.includes(c)),fl=[...(fv&&(pool.includes(fv)||(fr.length&&!QS.has(fa)&&inDeck(fv)&&!(deckTopic==="act:"+fa&&fv.id in A)))?[fv]:[]),...fr], /* the question itself comes before its reasons, unless you open its reasons after answering it */seen=new Set([...trade,...fl]);
 /* reasons never come alone: an act with open reasons is represented by its question, which comes first (again, if already answered) */
 const isR=c=>c.type!=="should"&&ARGS.some(a=>a.premises.includes(c.id)),back=[];
 for(const c of pool)if(!seen.has(c)&&isR(c))for(const a of ARGS)if(a.premises.includes(c.id)&&a.act!==fa){const v=CARDS[a.act+"_is_right"];
@@ -459,7 +459,6 @@ $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
 if(q[0].type==="tradeoff"){renderMismatch(q[0]);return}
-if(CO.ot===5)coachSoon(500); /* after the 5th swipe: once, the small cloud */
 const show=q.slice(0,2).reverse();
 stage.innerHTML=show.map((c,i)=>{const top=i===show.length-1;return '<div class="card '+(top?"top"+teachCls():"back")+'">'+(top?DOTS+'<div class="stmt">'+esc(c.text)+'</div>'+teachHTML()+SWY:'')+'</div>'}).join(""); /* the card underneath stays blank: the real next card is only known after this answer */
 bindDrag(stage.querySelector(".card.top"),q[0].id)}
@@ -511,15 +510,13 @@ let skipAt=0;["pointerdown","pointerup","click"].forEach(n=>addEventListener(n,e
 if(CO.ot!==4||!document.body.classList.contains("coaching")||h.hidden)return;
 const p=e.changedTouches?e.changedTouches[0]:e,r=h.getBoundingClientRect();
 if(p.clientX<r.left||p.clientX>r.right||p.clientY<r.top||p.clientY>r.bottom){e.stopPropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false}));
-function startOutro(){const act=SP.act,k=ACTS[act].topic,from=(stage.querySelector(".card.top")||stage).getBoundingClientRect();
-snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);outro=act;cam=true;fromCard={k,deck:null};stage.innerHTML="";
-document.body.classList.remove("lean");setMode("sky"); /* 1. the big worldview */
-later(()=>stackFly(k,()=>{ /* 2. the stack flies into its topic */
-later(()=>{select(k);later(()=>{go({t:"act",k:act});later(()=>{cam=false;renderInner(false)},900)},1500)},350)},from),800)} /* 3. into the topic, 4. into the question */
-function endOutro(){const act=outro,k=ACTS[act].topic;outro=null;cam=false;camT.forEach(clearTimeout);camT=[];fromCard=null;setOt(4);landAt=Date.now()+(reduced()?0:4000);
-nav=[{t:"topic",k}];renderInner(true); /* back out: the question folds into its topic ... */
-setTimeout(()=>{select(null);const cl=sky.querySelector('.cloud[data-k="'+k+'"]'); /* ... and the topic into the worldview */
-setTimeout(()=>{if(cl){cl.classList.remove("land");cl.offsetWidth;cl.classList.add("land")}setTimeout(coach,reduced()?0:2000)},reduced()?0:750)},reduced()?0:1300)}
+function startOutro(){const act=SP.act,k=ACTS[act].topic,from=(stage.querySelector(".card.top")||stage).getBoundingClientRect(),cl=sky.querySelector('.cloud[data-k="'+k+'"]');
+snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();CO.cloud=CO.skyA=CO.skyB=1;setOt(1);outro=act;cam=false;skipAt=Date.now();fromCard={k,deck:null};
+document.body.classList.add("outro");document.body.classList.remove("lean");
+if(cl&&from.width)Object.assign(cl.style,{left:from.left+from.width/2+"px",top:from.top+from.height/2+"px",width:from.width+"px",height:from.height+"px"}); /* the question opens right where the cards were */
+setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"act",k:act}]});stage.innerHTML=""}
+/* the intro ends with its question open; leaving it (×, ←, Swipe button, another cloud) just ends it, nothing else follows */
+function endOutro(){outro=null;cam=false;camT.forEach(clearTimeout);camT=[];document.body.classList.remove("outro");setOt(6)}
 /* end of a stack of cards: a small pile flies into its cloud in the strip, which swells a little */
 function stackFly(k,cb,from){const cl=sky.querySelector('.cloud[data-k="'+k+'"]'),src=from||(stage.querySelector(".card.top")||stage).getBoundingClientRect();
 if(reduced()||!cl||!src.width){cb();return}
@@ -545,9 +542,6 @@ function coach(){const el=$("#coach"),sm=$("#scrim");let t=null,txt="",sub="",ki
 if(document.querySelector(".flyq")){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return} /* no hint while the question flies */
 const mine=()=>{const ks=Object.keys(TOPICS).filter(k=>answered(k)).sort((a,b)=>answered(b)-answered(a));return SP.act&&ACTS[SP.act]&&answered(ACTS[SP.act].topic)?ACTS[SP.act].topic:ks[0]||(SP.act&&ACTS[SP.act]?ACTS[SP.act].topic:Object.keys(TOPICS)[0])};
 if(outro){el.hidden=true;document.body.classList.remove("coaching");$("#hole").hidden=true;return}
-else if(mode==="sky"&&!sel&&CO.ot===4&&Date.now()>=landAt){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
-else if(mode==="swipe"&&CO.ot===5&&!lean()&&Object.keys(A).length-(CO.n5||0)>=5&&!busy&&!why&&curId){const cs=[...sky.querySelectorAll(".cloud")].map(c=>c.getBoundingClientRect()).filter(r=>r.width),u={left:Math.min(...cs.map(r=>r.left)),top:Math.min(...cs.map(r=>r.top)),right:Math.max(...cs.map(r=>r.right)),bottom:Math.max(...cs.map(r=>r.bottom))};
-u.width=u.right-u.left;u.height=u.bottom-u.top;t={strip:1,getBoundingClientRect:()=>u};txt="Tap the cloud anytime to see your worldview";kind="hole"} /* the whole small worldview cloud */
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
@@ -702,7 +696,7 @@ const back=to||(m==="sky"&&mode==="swipe"?returnTo:null); /* the cloud remembers
 if(m==="swipe"){returnTo=(topic&&sel)?{sel,nav:nav.slice()}:null;if(sel)select(null,true);deckTopic=topic||null}
 if(m==="sky"){returnTo=null;for(let i=HIST.length-1;i>=0;i--)if(HIST[i].back)HIST.splice(i,1)}
 if(m==="sky"&&document.body.classList.contains("guide")){document.body.classList.remove("guide");if(!SP.end){SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}}
-if(m==="swipe"&&CO.ot===4)setOt(5);if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
+if(m==="sky"&&!CO.cloud){CO.cloud=1;saveCO()}else if(m==="swipe"&&mode==="sky"&&CO.cloud&&!CO.skyB){CO.skyA=CO.skyB=1;saveCO()}
 $("#coach").hidden=true;mode=m;if(m==="swipe")renderDeck();document.body.classList.toggle("swipe",m==="swipe");document.body.classList.toggle("sky",m==="sky");if(m==="sky"&&back){select(back.sel,true);nav=back.nav;renderInner(false);pullLabel()} /* straight to the remembered view, no overview in between */
 layout(true);refresh();coachSoon();topbar();homeCloud()}
 /* while swiping inside a topic, its cloud in the strip is gently marked */
@@ -713,7 +707,7 @@ let fromCard=null;
 const hasCards=k=>{const d=deckTopic;deckTopic=k;const n=queue().length;deckTopic=d;return n>0};
 const curAct=()=>{let c=sel&&nav[nav.length-1];if(c&&c.t==="sec")c=nav[nav.length-2];return c&&c.t==="act"?c.k:null};
 function pullLabel(){const t=$("#pullt");if(!t)return;const ca=curAct();t.textContent=fromCard&&sel===fromCard.k?"Back to swiping":ca&&hasCards("act:"+ca)?"Swipe reasons":sel&&hasCards(sel)?"Swipe this topic":"Swipe new topic";$("#pull").classList.toggle("hot",t.textContent==="Swipe reasons")}
-function pullGo(){if(outro){if(!cam)endOutro();return}if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
+function pullGo(){if(outro)endOutro();if(fromCard&&sel===fromCard.k){const d=fromCard.deck;fromCard=null;setMode("swipe",d);returnTo=null;homeCloud()}else if(curAct()&&hasCards("act:"+curAct()))openDeck("act:"+curAct());else if(sel&&hasCards(sel))openDeck(sel);else{if(sel)select(null,true);setMode("swipe")}}
 function openCard(id){const k=CARDS[id].topic,d=deckTopic;fromCard={k,deck:d};setMode("sky",null,{sel:k,nav:[{t:"topic",k},{t:"card",k:id}]})}
 function goBack(r){returnTo=r;setMode("sky")}
 $("#infoBtn").onclick=()=>{$("#info").hidden=false;$("#info").scrollTop=0};$("#info").onclick=()=>{$("#info").hidden=true};
@@ -764,10 +758,10 @@ if(!animate||reduced())return;
 cl.forEach((c,i)=>{const a=before[i],b=c.getBoundingClientRect();if(!a.width||!b.width)return;
 c.style.transform="translate(calc(-50% + "+((a.left+a.width/2)-(b.left+b.width/2))+"px),calc(-50% + "+((a.top+a.height/2)-(b.top+b.height/2))+"px)) scale("+(a.width/b.width)+","+(a.height/b.height)+")"});
 sky.offsetWidth;cl.forEach(c=>{c.classList.add("anim");c.style.transform=""})}
-function select(k,quiet){const prev=sel;sel=k;if(outro&&k!==ACTS[outro].topic)outro=null;if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
+function select(k,quiet){const prev=sel;sel=k;if(outro&&k!==ACTS[outro].topic)endOutro();if(fromCard&&k!==fromCard.k)fromCard=null;pullLabel();$("#coach").hidden=true;coachSoon(900);nav=k?[{t:"topic",k}]:[];if(k)renderInner(false);if(!quiet)layout(true);
 if(prev&&prev!==k){const o=sky.querySelector('.cloud[data-k="'+prev+'"] .inner');setTimeout(()=>{if(sel!==prev)o.innerHTML=""},400)}}
 const go=step=>{const rk={topic:0,values:1,act:1,card:2,sec:3};while(nav.length&&rk[nav[nav.length-1].t]>=rk[step.t])nav.pop();nav.push(step);
-renderInner(true)},back=()=>{const c=nav[nav.length-1];if(outro&&c.t==="act"&&c.k===outro){endOutro();return} /* Escape */if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
+renderInner(true)},back=()=>{if(outro&&nav[nav.length-1].t==="act")endOutro();if(nav.length>1){nav.pop();renderInner(true)}else select(null)};
 /* ---------- argument graph ---------- */
 function graphHTML(act,focus){
 const s=actState(act),rows=[...s.pros.map(x=>({x,st:"pro"})),...s.cons.map(x=>({x,st:"con"}))],np=s.pros.length,nc=s.cons.length;
@@ -802,15 +796,15 @@ return '<nav class="bc" aria-label="Path">'+parts.join('<i aria-hidden="true">  
 function renderInner(swap){
 fixNav();const inner=sky.querySelector('.cloud[data-k="'+sel+'"] .inner'),cur=nav[nav.length-1];
 SECS=[];let body="";if(cur.t==="topic")body=lvTopic(cur.k);else if(cur.t==="act")body=lvAct(cur.k);else if(cur.t==="sec")body=lvSec(cur.i);else body=lvCard(cur.k);pullLabel();
-let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>1&&!(outro&&cur.t==="act")?'':' class="hide" tabindex="-1"')+'>←</button>'+crumbsHTML()+'<button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
+let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>1?'':' class="hide" tabindex="-1"')+'>←</button>'+crumbsHTML()+'<button class="x" aria-label="Back to all clouds">×</button></div><div class="lvl">';
 inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
 {const lv=cur.t==="topic",cl=inner.parentElement;if(cl.classList.contains("lvtopic")!==lv){cl.classList.toggle("lvtopic",lv);if(swap)layout(true)}} /* topic level is a cloud, deeper levels are cards */
 inner.querySelector(".x").classList.toggle("soft",!!outro&&!cam&&cur.t!=="topic");
-inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();else select(null)};
+inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
-inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&cur.t==="act"&&cur.k===outro)return;nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
+inner.querySelectorAll("[data-jump]").forEach(b=>b.onclick=e=>{e.preventDefault();if(outro&&+b.dataset.jump<1)endOutro();nav=nav.slice(0,+b.dataset.jump+1);renderInner(true)});
 inner.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [t,k]=b.dataset.go.split(":");go({t,k})});
 comments.mount(inner);
 inner.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{const d=b.nextElementSibling,o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o)});
@@ -828,13 +822,14 @@ return h}
 function lvAct(act){
 const s=actState(act),vc=CARDS[act+"_is_right"],gut=A[vc.id];
 const view=gut==="yes"?"right":gut==="no"?"wrong":s.verdict;
-const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
+const acc=x=>x.active||(x.hasAns==="yes"&&x.vo.v!==false),P=s.pros.filter(acc),C=s.cons.filter(acc); /* a reason counts once you said yes to it, unless you turned down the value behind it */
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
-if(!P.length&&!C.length){const seen=[...s.pros.map(x=>["For",x]),...s.cons.map(x=>["Against",x])].filter(([,x])=>x.has.id in A);
-/* reasons judged but none accepted: still show them, so the section never goes missing */
-if(seen.length)h+=accHTML("Your reasons","None convinced you yet",'<div class="reasons">'+seen.map(([w,x])=>sent(w,x)).join("")+'</div>')}
+if(!P.length&&!C.length){const seen=[...s.pros.map(x=>["For",x]),...s.cons.map(x=>["Against",x])].filter(([,x])=>x.has.id in A),
+yf=s.pros.filter(x=>x.hasAns==="yes").length,ya=s.cons.filter(x=>x.hasAns==="yes").length;
+/* reasons judged but no full argument yet: still show them, and count the ones you said yes to, so the section never goes missing or stale */
+if(seen.length)h+=accHTML("Your reasons",yf||ya?(view==="wrong"?countText(ya,yf):countText(yf,ya)):"None convinced you yet",'<div class="reasons">'+seen.map(([w,x])=>sent(w,x)).join("")+'</div>')}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */

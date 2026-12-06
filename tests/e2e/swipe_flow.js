@@ -75,26 +75,20 @@ async function main() {
     check(k === n, `answered ${k} reasons, expected ${n}`);
     log(`${n} reasons, dots 1..${n} correct`);
     const coachText = async () => (await page.locator("#coach").isHidden()) ? null : (await page.locator("#coach .ct").innerText()).trim();
-    // ---------- after the intro: one camera move, no hints ----------
+    // ---------- after the intro: the question opens right away ----------
     const inner = page.locator("#sky .cloud.sel .inner");
     const lit = sel => ev(`(()=>{const h=document.getElementById("hole"),t=${sel};if(h.hidden||!t)return false;const a=h.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<=b.left+1&&a.top<=b.top+1&&a.right>=b.right-1&&a.bottom>=b.bottom-1})()`);
     const state = () => ev(`JSON.stringify({mode,sel,nav,ot:CO.ot,A})`);
     const tapAt = async sel => { const b = await page.locator(sel).first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await settle(500); };
-    await page.waitForFunction(() => document.querySelectorAll(".flystack").length > 0, null, { timeout: 4000 });
-    check(await ev(`mode==="sky"&&sel===null`), "the stack must fly into the big worldview");
-    await settle(350); await shot("04a-stack-into-worldview");
-    log("1. the stack flies into its topic in the big worldview");
-    await page.waitForFunction(() => window.__wv(`mode==="sky"&&sel!==null&&nav.length===1`), null, { timeout: 5000 });
+    await settle(150);
+    check(await ev(`mode==="sky"&&sel===${JSON.stringify(topic)}&&nav.length===2&&nav[1].k===${JSON.stringify(act)}`), "right after the intro stack its question must open");
+    check(await ev(`[...document.querySelectorAll("#sky .cloud:not(.sel)")].every(c=>getComputedStyle(c).opacity==="0")`), "no other clouds while the question opens");
+    check(await page.locator(".flystack").count() === 0, "no fly animation before the question");
     await settle(900);
-    check(await ev(`sel`) === topic && await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`), "the camera must zoom into the topic cloud");
-    check(await inner.locator(`.bub.lit[data-go="act:${act}"]`).count() === 1, "the answered question must glow in its topic");
-    log("2. zoom into the topic cloud, the answered question glows"); await shot("04b-topic");
-    await page.waitForFunction(() => window.__wv(`nav.length===2&&!cam`), null, { timeout: 5000 });
-    await settle(300);
-    check(await ev(`nav[1].k`) === act && !(await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`)), "the camera must end on the question card");
+    check(!(await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`)), "the question must open as a card");
     check(await coachText() === null && await ev(`document.getElementById("hole").hidden`), "no hints, no dimming on the card");
     check(await ev(`document.querySelector("#sky .cloud.sel .x").classList.contains("soft")`), "× must glow softly");
-    log("3. into the question: a card, × glows softly, no hints"); await shot("05-card");
+    log("right after the stack the question opens as a card, × glows softly, no hints"); await shot("05-card");
     // free exploring: everything works, nothing moves on by itself
     await inner.locator("[data-acc]").click(); await settle(400);
     check(await inner.locator(".sech.reason").first().isVisible(), "Your reasons must open");
@@ -103,36 +97,17 @@ async function main() {
     await inner.locator("[data-back]").click(); await settle(3000);
     check(await ev(`!!outro&&nav[nav.length-1].t==="act"`) && await coachText() === null, "nothing may move on by itself");
     log("free exploring, nothing moves on by itself");
-    await inner.locator(".x").click(); await settle(500);
-    check(await ev(`sel`) === topic && await ev(`document.querySelector(".cloud.sel").classList.contains("lvtopic")`), "× must first go back to the topic cloud");
-    await shot("08a-back-to-topic"); await settle(1300);
-    check(await ev(`mode==="sky"&&sel===null`), "× must end in the whole worldview");
-    check(await coachText() === null, "the whole worldview must show undimmed for a moment"); await shot("08b-worldview-alone"); await settle(2000);
-    check(await coachText() === "Tap to keep swiping", `swipe hint: "${await coachText()}"`);
-    check(await lit(`document.getElementById("pull")`), "Swipe button must be the bright spot");
-    log("× → back through the topic to the whole worldview, then Swipe button bright"); await shot("09-hint-swipe");
-    const s3 = await state(); await page.locator(`#sky .cloud[data-k="${topic}"]`).click({ force: true }); await settle(600);
-    check(await state() === s3, "clouds must not react during hint 4");
+    // the intro ends here: × just closes to the clouds, no more hints anywhere
+    await inner.locator(".x").click(); await settle(1300);
+    check(await ev(`mode==="sky"&&sel===null&&!outro`), "× must close to the whole worldview and end the intro");
+    await settle(2500);
+    check(await coachText() === null, "no hint after the intro"); await shot("08-worldview-no-hint");
+    log("× closes to the whole worldview, no hints");
     await page.locator("#pull").tap(); await settle(1300);
-    check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "no swipe question after the hints");
-    check(await coachText() === null, "no hint right after the intro: swiping goes straight on");
-    log(`swiping goes on with "${await topText()}", no hint`);
-    // the small-cloud hint comes once, after the 5th swipe
-    for (let i = 0; i < 16 && (await coachText()) === null; i++) {
-      if (await top().locator(".swy .yes").count()) await tapYes(); else await tapCard();
-      await settle(300);
-    }
-    check(await ev(`Object.keys(A).length-CO.n5`) >= 5, "small-cloud hint came before the 5th swipe");
-    check(await coachText() === "Tap the cloud anytime to see your worldview", `cloud hint: "${await coachText()}"`);
-    check(await lit(`document.querySelector('#sky .cloud[data-k="${topic}"]')`), "cloud hint: the small cloud must be the bright spot");
-    log(`after ${await ev(`Object.keys(A).length-CO.n5`)} swipes: the small cloud bright once`); await shot("10-hint-cloud");
-    await tapAt(`#sky .cloud[data-k="${topic}"]`); await settle(800);
-    check(await coachText() === null, "hint 5 must go away on a tap");
-    check(await ev(`CO.ot`) === 6, "intro hints must be done");
-    check(await ev(`mode==="sky"&&sel===null`), "tapping the small cloud must open the whole worldview");
-    log("tapping the cloud ends the hints and opens the whole worldview"); await shot("11-worldview");
-    await page.locator("#pull").tap(); await settle(1300);
-    check(await ev(`mode==="swipe"`), "Swipe button must go back to swiping");
+    check(await ev(`mode==="swipe"`) && (await topText()).length > 0, "the Swipe button must go on with a question");
+    for (let i = 0; i < 7; i++) { if (await top().locator(".swy .yes").count()) await tapYes(); else await tapCard(); await settle(300);
+      check(await coachText() === null, "no hint while swiping after the intro"); }
+    log("swiping goes on, no hints");
     const ub = await page.locator('#btns [data-v="skip"]').boundingBox(); // where Undecided sits while swiping
 
     // ---------- breadcrumb and navigation ----------
@@ -204,6 +179,27 @@ async function main() {
     check(await ev(`mode`) === "sky", "after 'Your view' the game should return to the question");
     log("returns to the question in the worldview");
 
+    // answered on the card, then "Swipe reasons": the reasons start right away, no repeat of the question, no "Why do you think so?"
+    const third = await ev(`(()=>{const a=Object.keys(ACTS).find(a=>a!==SP.act&&a!==${JSON.stringify(other.a)}&&CARDS[a+"_is_right"]&&flow(a).length>0);return a?{a,t:ACTS[a].topic}:null})()`);
+    check(third, "no third question with reasons found");
+    await page.locator("#home").click(); await settle(900);
+    await page.locator(`#sky .cloud[data-k="${third.t}"]`).click({ force: true }); await settle(1100);
+    await inner.locator(`.bub[data-go="act:${third.a}"]`).click(); await settle();
+    await inner.locator(`.yn [data-set="${third.a}_is_right:yes"]`).click(); await settle();
+    await page.locator("#pull").tap(); await settle(1000);
+    check(await ev(`mode`) === "swipe", "Swipe reasons did not open the deck");
+    const firstText = await topText();
+    check(firstText !== await ev(`CARDS[${JSON.stringify(third.a + "_is_right")}].text`) && firstText !== "Why do you think so?", `after answering on the card the reasons must start right away, got "${firstText}"`);
+    check(await dots() !== null, "the first reason must show its dots");
+    log("answered on the card → Swipe reasons starts with the first reason"); await shot("09-answered-then-reasons");
+
+    // saying yes to a reason on its card must update "Your reasons" right away (it used to stay at "None convinced you yet")
+    check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>{A[x.premises[0]]="no";delete A[x.premises[1]]});const p=ARGS.find(x=>x.act===a);A[p.premises[0]]="yes";const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&!/None convinced you yet/.test(h)&&/1 reason/.test(h)})()`), "Your reasons does not count a reason you said yes to");
+    log("Your reasons counts a reason right after you say yes to it");
+    // all reasons answered, some yes: "Your reasons" must count them ("x reasons for, y against"), never "None convinced you yet"
+    check(await ev(`(()=>{const keep=JSON.stringify(A);let ok=true;for(const a of introPool()){A={};A[a+"_is_right"]="yes";for(let i=0;i<40;i++){const f=flow(a);if(!f.length)break;A[f[0].id]=i%3===2?"no":"yes"}
+const h=lvAct(a);if(!/Your reasons/.test(h)||/None convinced/.test(h)||!/reasons? (for|against)/.test(h))ok=false}A=JSON.parse(keep);return ok})()`), "Your reasons must count the reasons after all were answered");
+    log("all reasons answered: Your reasons counts them for every intro question");
     // a question whose reasons were all turned down must still show "Your reasons" (it used to go missing)
     check(await ev(`(()=>{const a=SP.act,keep=JSON.stringify(A);ARGS.filter(x=>x.act===a).forEach(x=>A[x.premises[0]]="no");const h=lvAct(a);A=JSON.parse(keep);return /Your reasons/.test(h)&&/None convinced you yet/.test(h)})()`), "Your reasons missing when no reason was accepted");
     log("Your reasons shows even when no reason was accepted");
