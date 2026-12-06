@@ -538,17 +538,19 @@ if(c&&c.t==="act"&&c.k===outro&&inn){const others=[...inn.querySelectorAll(".sec
 if(CO.ot===1&&!inn.querySelector(".sech[data-acc]"))setOt(2);if(CO.ot===2&&!others)setOt(3);
 if(CO.ot===1){t=inn.querySelector(".sech[data-acc]");txt="Tap to explore your reasons"}
 else if(CO.ot===2){t=others;txt="Tap to see what others think"}
-else{t=inn.querySelector(".x");txt="Tap to see your whole worldview"}kind="hole"}
-else if(c&&c.t==="sec"&&inn){t=inn.querySelector("[data-back]");txt="Tap to go back";kind="hole"}}
+else{t=inn.querySelector(".x");txt="Tap to see your whole worldview"}kind="hole";
+if(t){const r=t.getBoundingClientRect(),lim=innerHeight-120;if(r.bottom>lim&&inn.scrollTop+inn.clientHeight<inn.scrollHeight-2){el.hidden=true;$("#hole").hidden=true;document.body.classList.remove("coaching");inn.scrollTo({top:inn.scrollTop+r.bottom-lim+20,behavior:reduced()?"auto":"smooth"});return}}}
+else if(c&&c.t==="sec"&&inn){t=inn.querySelector(".x");txt="Tap to see your whole worldview";kind="hole"}}
 else if(mode==="sky"&&!sel&&CO.ot===4){t=$("#pull");txt="Tap to keep swiping";kind="hole"}
-else if(mode==="swipe"&&CO.ot===5&&!lean()){t=sky.querySelector('.cloud[data-k="'+mine()+'"]');txt="Tap the cloud anytime to see your worldview";sub="Tap anywhere to continue";kind="hole"}
+else if(mode==="swipe"&&CO.ot===5&&!lean()){const cs=[...sky.querySelectorAll(".cloud")].map(c=>c.getBoundingClientRect()).filter(r=>r.width),u={left:Math.min(...cs.map(r=>r.left)),top:Math.min(...cs.map(r=>r.top)),right:Math.max(...cs.map(r=>r.right)),bottom:Math.max(...cs.map(r=>r.bottom))};
+u.width=u.right-u.left;u.height=u.bottom-u.top;t={strip:1,getBoundingClientRect:()=>u};txt="Tap the cloud anytime to see your worldview";kind="hole"} /* the whole small worldview cloud */
 else if(!lean()&&!filling&&mode==="swipe"&&!CO.cloud){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap here to open your worldview";sub="";kind="strip"}}
 /* in the cloud view: two hints in a row, each just tapped away */
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyA){const k=mine();if(k){t=sky.querySelector('.cloud[data-k="'+k+'"]');txt="Tap a cloud to explore that topic";sub="Tap anywhere to continue";kind="spot"}}
 else if(mode==="sky"&&!sel&&CO.cloud&&!CO.skyB){t=$("#pull");txt="Tap here to explore a new topic";sub="Tap anywhere to continue";kind="veil"}
 document.body.classList.toggle("coaching",!!t);sm.classList.toggle("tapaway",kind==="spot"||kind==="veil"||(kind==="hole"&&CO.ot===5));sm.classList.toggle("hole",kind==="hole");
-{const ho=$("#hole");if(kind==="hole"&&t){const isC=t.classList.contains("cloud"),r=t.getBoundingClientRect(),pd=isC?14:4,rd=getComputedStyle(t).borderRadius;
-Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:isC?"50%":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
+{const ho=$("#hole");if(kind==="hole"&&t){const isC=!!t.strip,r=t.getBoundingClientRect(),pd=isC?16:4,rd=isC?"0px":getComputedStyle(t).borderRadius;
+Object.assign(ho.style,{left:r.left-pd+"px",top:r.top-pd+"px",width:r.width+2*pd+"px",height:r.height+2*pd+"px",borderRadius:isC?"999px":"calc("+rd+" + "+pd+"px)"});ho.classList.toggle("soft",CO.ot>=4);ho.hidden=false}else ho.hidden=true}
 if(!t){el.hidden=true;return}
 const r=t.getBoundingClientRect(),cy=r.top+r.height/2,down=kind==="veil"||((kind==="spot"||kind==="hole")&&cy>innerHeight*.55);
 el.querySelector(".ct").textContent=txt;el.querySelector(".cs").textContent=sub;el.classList.toggle("down",down);el.hidden=false;
@@ -799,7 +801,7 @@ let h='<div class="crumbs"><button data-back="1" aria-label="Back"'+(nav.length>
 inner.innerHTML=h+body+'</div>';
 if(swap){inner.classList.remove("swap");inner.offsetWidth;inner.classList.add("swap");inner.scrollTop=0}
 setTimeout(()=>drawAG(inner),swap?60:620);
-if(outro&&cur.t==="sec"&&nav[nav.length-2].k===outro&&/^What others think/.test((SECS[cur.i]||{}).title||""))setOt(3);
+if(outro&&cur.t==="sec"&&nav[nav.length-2].k===outro&&/^What others think/.test((SECS[cur.i]||{}).title||"")){setOt(3);outroAt=Date.now()+(reduced()?0:1600);setTimeout(coach,reduced()?0:1650)} /* first a moment to read what others think */
 if(outro){inner.onscroll=coach;setTimeout(coach,swap?380:60)}else inner.onscroll=null;
 inner.querySelector(".x").onclick=e=>{e.stopPropagation();if(outro)endOutro();else select(null)};
 inner.querySelectorAll("[data-back]").forEach(b=>b.onclick=back);
@@ -826,7 +828,9 @@ const P=s.pros.filter(x=>x.active),C=s.cons.filter(x=>x.active);
 const lc=t=>t[0].toLowerCase()+t.slice(1),sent=(w,x)=>'<button class="sech reason" data-go="card:'+x.has.id+'"><span class="sect">'+w.replace(/:$/,"")+'</span><span class="tz">'+esc(x.has.text)+'</span><i>›</i></button>'; /* same rows as the sections */
 /* short title, your full statement, and the answer buttons to change it any time */
 let h='<div class="view">'+esc(vc.text)+'</div>'+ynHTML(vc.id,gut);
-if(!P.length&&!C.length){} /* no reasons yet: no reasons section */
+if(!P.length&&!C.length){const seen=[...s.pros.map(x=>["For",x]),...s.cons.map(x=>["Against",x])].filter(([,x])=>x.has.id in A);
+/* reasons judged but none accepted: still show them, so the section never goes missing */
+if(seen.length)h+=accHTML("Your reasons","None convinced you yet",'<div class="reasons">'+seen.map(([w,x])=>sent(w,x)).join("")+'</div>')}
 else{const because=view==="wrong"?C:P,though=view==="wrong"?P:C;
 const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join("")+C.map(x=>sent("Against:",x)).join(""):because.map(x=>sent("Because",x)).join("")+though.map(x=>sent("Even though",x)).join(""))+'</div>';
 /* collapsed like the other sections: one short line, all reasons on tap */
@@ -854,7 +858,7 @@ const ynHTML=(id,a)=>'<div class="yn">'+[["yes","Yes"],["skip","Undecided"],["no
 let SECS=[];
 function secHTML(title,teaser,body){SECS.push({title,body});return '<div class="sec"><button class="sech" data-sec="'+(SECS.length-1)+'"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button></div>'}
 /* Your reasons opens right below (short list); the other sections open their own view */
-function accHTML(title,teaser,body){return '<div class="sec"><button class="sech" data-acc="1" aria-expanded="false"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="accb" hidden>'+body+'</div></div>'}
+function accHTML(title,teaser,body,open){return '<div class="sec"><button class="sech" data-acc="1" aria-expanded="'+!!open+'"><span class="sect">'+title+'</span><span class="tz">'+teaser+'</span><i>›</i></button><div class="accb"'+(open?'':' hidden')+'>'+body+'</div></div>'}
 function lvSec(i){const par=nav[nav.length-2];SECS=[];par.t==="act"?lvAct(par.k):lvCard(par.k);const x=SECS[i];
 return x?'<div class="view">'+x.title+'</div><div class="subv">'+x.body+'</div>':""}
 function othersSec(sv,gut,cid){const disc='<div class="disc" data-cid="'+esc(cid)+'"></div>';
