@@ -435,7 +435,9 @@ const k=Object.keys(A).filter(k=>CARDS[k]&&CARDS[k].type==="should").pop();retur
 /* right after the intro topic, other topics come first */
 const afterIntro=t=>SP.end&&SP.act&&ACTS[SP.act]&&t===ACTS[SP.act].topic&&Object.keys(A).length-(SP.n0||0)<15?.1:1;
 function flow(act){const out=[];if(!act||A[act+"_is_right"]==="pass"||ARGS.some(a=>a.act===act&&A[a.premises[0]]==="pass"))return out;
-ARGS.filter(a=>a.act===act).sort((x,y)=>order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
+/* claims that may bring a follow-up value card come first: a No to them drops that card mid-stack, so the last card always shows the full dots */
+const follow=a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];if(!askable(has))return 1;const vo=valueOf(has.p.f,val.p.pol);return vo.v===undefined&&vo.via&&askable(CARDS[vo.via])?0:1};
+ARGS.filter(a=>a.act===act).sort((x,y)=>follow(x)-follow(y)||order[x.premises[0]]-order[y.premises[0]]).forEach(a=>{const has=CARDS[a.premises[0]],val=CARDS[a.premises[1]];
 if(askable(has))out.push(has);else if(ans(has.id)==="yes"){const vo=valueOf(has.p.f,val.p.pol);if(vo.v===undefined&&vo.via&&askable(CARDS[vo.via]))out.push(CARDS[vo.via])}});
 return [...new Set(out)]}
 const QS=new Set(); /* questions shown in this session: when you come back, reasons start again with their question */
