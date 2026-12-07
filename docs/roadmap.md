@@ -107,6 +107,8 @@ Open ideas and next steps.
 - [ ] Yes/No may be too strong: label the buttons "Yes / leaning yes" and "No / leaning no" so players with only a slight tendency can answer too
 - [ ] When a player opens a card in the worldview view (not while swiping), show a slider for how strongly they agree or how much it matters to them
   - Open question: one slider from -10 (strong No) to 10 (strong Yes), since Yes and No are encoded in the same card, or two sliders (agreement and importance)?
+  - Applies to every card: questions, reasons, values and facts. The slider asks "How dear is this to me?"
+  - Normative cards (values, verdicts): how strong the agreement is. Empirical cards (facts, claims): how important it is to the player
 
 ## Ontology
 - [ ] Are trade-off and should (verdict) cards really cards? Or are they a different kind of object in the worldview, e.g. the weights and the tilt of a scale per act? Clarify what is a card (something you swipe) and what is structure (what the worldview is made of)
