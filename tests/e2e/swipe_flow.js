@@ -256,15 +256,18 @@ if(pat===0&&n!==tot)bad.push(a+": "+n+" cards but "+tot+" dots")}}A=JSON.parse(k
     await ev(`(()=>{const a=SP.act;ARGS.filter(x=>x.act===a).forEach(x=>{A[x.premises[0]]=x.stance==="pro"?"no":"yes";A[x.premises[1]]=x.stance==="pro"?"no":"yes"});A[a+"_is_right"]="yes";mode="swipe";why=null;const t=tensions().find(t=>t.act===a);if(t)showGotcha(t);return !!t})()`);
     await settle(400);
     const gbtn = await page.locator(".card.gc .gacts button").allInnerTexts();
-    check(JSON.stringify(gbtn) === JSON.stringify(["Rethink my answer", "I’m missing a reason", "I can live with that"]), "mismatch options wrong: " + JSON.stringify(gbtn));
+    check(JSON.stringify(gbtn) === JSON.stringify(["Rethink my answer", "My reason is missing", "I can live with that"]), "mismatch options wrong: " + JSON.stringify(gbtn));
+    check(await ev(`(()=>{const bs=[...document.querySelectorAll(".card.gc .gacts button")].map(b=>getComputedStyle(b));return bs.every(c=>c.textAlign===bs[0].textAlign&&c.backgroundColor===bs[0].backgroundColor&&c.color===bs[0].color)})()`), "mismatch options must look the same");
+    check(await ev(`document.getElementById("stats").textContent===""`), "no mismatch counter at the top");
     await shot("10-mismatch");
     await page.locator(".card.gc [data-view=rethink]").click(); await settle(300);
     check(await page.locator(".card.gc .grethink button").count() === 3, "Rethink my answer must show Yes / Undecided / No");
     await page.locator(".card.gc [data-back]").click(); await settle(300);
     await page.locator(".card.gc [data-view=missing]").click(); await settle(300);
-    check(await page.locator(".card.gc .gmiss textarea").isVisible(), "I'm missing a reason must open a comment box");
+    check(await page.locator(".card.gc .gmiss textarea").isVisible(), "My reason is missing must open a comment box");
     await shot("11-missing-reason");
-    log("mismatch: Rethink my answer, I'm missing a reason (comment box), I can live with that");
+    check(await ev(`actState(SP.act).mismatch&&!/mismatch/i.test(lvTopic(ACTS[SP.act].topic))&&/Your reasons point the other way/.test(lvAct(SP.act))`), "topic level must show only names, the question says 'Your reasons point the other way'");
+    log("mismatch: three equal options (Rethink my answer, My reason is missing, I can live with that), no counter, nothing on the topic level");
     check(await ev(`!document.querySelector("#stage a[href^=http], #sky a[href^=http]") && !svSrc({url:"https://x",source:"S",country:"C",year:1}).includes("<a")`), "survey sources must be text, not links");
     log("sources are plain text, no links out of the game");
     // "Not interested" on the intro question: the intro goes on with another question, no old guided hints anywhere

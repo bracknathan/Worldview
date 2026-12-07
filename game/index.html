@@ -613,7 +613,7 @@ else if(view==="missing")body='<p class="gsub">Which reason for your view is mis
 else if(view==="thanks")body='<p class="gsub gthx">Thanks! Your reason is now part of the discussion.</p><button class="main" data-keep="1">Back to swiping</button>';
 else if(view==="change")body='<p class="gsub">Tap the answer you want to change.</p>'+o.change.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(x.label||(x.v==="yes"?"Now I agree":"I no longer agree"))+'</small>'+esc(txt(x))+'</button>').join("")+'<button class="ghost" data-back="1">Back</button>';
 else if(view==="explore")body=(o.explore.length?'<p class="gsub">Reasons for your view you haven’t accepted yet. Tap one if you agree.</p>'+o.explore.map(x=>'<button data-set="'+x.id+':'+x.v+'"><small>'+(CARDS[x.id].type==="tradeoff"?"Weigh again":"Reason")+'</small>'+esc(txt(x))+'</button>').join(""):'<p class="gsub">We don’t have another reason for this view yet. New cards are on their way.</p>')+'<button class="ghost" data-back="1">Back</button>';
-else body='<button data-view="'+(gut?"rethink":"change")+'">Rethink my answer</button><button data-view="missing">I’m missing a reason</button><button class="main" data-keep="1">I can live with that</button>';
+else body='<button data-view="'+(gut?"rethink":"change")+'">Rethink my answer</button><button data-view="missing">My reason is missing</button><button data-keep="1">I can live with that</button>';
 stage.innerHTML='<div class="card top gc'+(view?"":" pop")+'" role="alertdialog" aria-label="Mismatch"><h2>It’s a mismatch!</h2><p class="gtext">'+esc(t.text)+'</p><div class="gacts">'+body+'</div></div>';
 stage.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showGotcha(t,b.dataset.view));
 stage.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>showGotcha(t));
@@ -715,7 +715,7 @@ const sky=$("#sky");let sel=null,nav=[];
 const answered=k=>DATA.cards.filter(c=>c.topic===k&&(A[c.id]==="yes"||A[c.id]==="no")).length;
 function refresh(){
 const T=tensions(),all=Object.values(A).filter(v=>v==="yes"||v==="no").length;
-$("#stats").textContent=all?(T.length?T.length+" mismatch"+(T.length>1?"es":"")+" to look at":""):"";
+$("#stats").textContent=""; /* no mismatch counter: a mismatch shows once after the swipe, then only on its question */
 if(!sky.children.length){
 sky.innerHTML=Object.keys(TOPICS).map((k,i)=>{const [a,b,c]=PAL[k]||PAL.core;return '<div class="cloud" tabindex="0" role="button" data-k="'+k+'" aria-label="'+esc(TOPICS[k])+'" style="--c1:'+a+';--c2:'+b+';--c3:'+c+'"><div class="drift" style="--d:'+(6+i*.9)+'s;--fx:'+((i%2?1:-1)*7)+'px;--fy:'+(-6-i%3*4)+'px"><div class="blob"></div><div class="cin">'+esc(TOPICS[k])+'</div></div><div class="inner"></div></div>'}).join("");
 sky.querySelectorAll(".cloud").forEach(c=>{const go=e=>{if(e&&e.target&&e.target.closest&&e.target.closest(".inner"))return;if(mode==="swipe"){setMode("sky");return}if(sel!==c.dataset.k)select(c.dataset.k)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}})});
@@ -799,7 +799,7 @@ function lvTopic(k){
 const acts=Object.entries(ACTS).filter(([,a])=>a.topic===k),vals=DATA.cards.filter(c=>c.topic===k&&c.type==="value"),T=tensions().filter(t=>t.topic===k);
 let h='<div class="bubbles">';
 for(const [id,a] of acts){const s=actState(id);const vc=CARDS[id+"_is_right"],gv=A[vc.id]==="yes"?"right":A[vc.id]==="no"?"wrong":s.verdict,sub=gv==="open"?"":(gv==="right"?vc.text:vc.no_text);
-const done=A[vc.id]==="yes"||A[vc.id]==="no"||A[vc.id]==="skip";h+='<button class="bub'+(done?"":" open")+(outro===id?" lit":"")+'" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+(s.mismatch?'<span><span class="tension">mismatch</span></span>':'')+'</button>'}
+const done=A[vc.id]==="yes"||A[vc.id]==="no"||A[vc.id]==="skip";h+='<button class="bub'+(done?"":" open")+(outro===id?" lit":"")+'" data-go="act:'+id+'"><b>'+esc(a.title)+'</b>'+'</button>'}
 h+='</div>';
 return h}
 function lvAct(act){
@@ -816,7 +816,7 @@ const body='<div class="reasons">'+(view==="open"?P.map(x=>sent("For:",x)).join(
 h+=accHTML("Your reasons",P.length||C.length?countText(because.length,though.length):"None convinced you yet",body);
 }
 const issues=[];
-if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>It’s a mismatch!</b> Your reasons swipe the other way.</button>');
+if(s.mismatch)issues.push('<button class="issue" data-go="card:'+vc.id+'"><b>It’s a mismatch!</b> Your reasons point the other way.</button>');
 
 if(issues.length)h+='<div class="rows" style="margin-top:14px">'+issues.join("")+'</div>';
 h+=(gut==="yes"||gut==="no"||gut==="skip"?othersSec((DATA.surveys||{})[act],gut,vc.id)+evSec(vc):"");
