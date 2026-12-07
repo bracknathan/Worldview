@@ -23,6 +23,8 @@
    COLOUR/TYPE: warm paper white or graphite, pastel clouds per topic, ink accents; Instrument Serif + Inter
    LAYOUT: fixed full-screen stage; mini cloud strip on top in swipe mode (hidden until the intro topic is done), full cloud field in worldview mode */
 :root{color-scheme:light dark;--top:56px;--bg:light-dark(#f5f4f1,#0f0f12);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#16161a,#f1f0ec);--mut:light-dark(#76767e,#9a9aa3);--line:light-dark(rgba(22,22,26,.1),rgba(255,255,255,.12));--strip:150px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+/* home-screen app: iOS fades the strip under the status bar, so the title sits clearly below it */
+@media (display-mode:standalone){:root{--sat:calc(env(safe-area-inset-top,0px) + 26px)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
