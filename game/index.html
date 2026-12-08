@@ -455,7 +455,6 @@ function renderDeck(){
 $("#btns").classList.remove("first");
 if(SP.end&&lean())unlean(); /* intro left early (Skip intro): just show the worldview, no hints */
 if(spotOn()){renderSpot();return}
-if(gapNext&&mode==="swipe"){gapNext=false;stage.innerHTML="";setTimeout(renderDeck,450);return} /* a short pause between a question and its reasons */
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
@@ -500,7 +499,7 @@ saveSpot();
 if(SP.step===1)return CARDS[v];
 if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
-function spotNext(dir){if(busy)return;if(SP.step===5){startOutro();return}snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},SP.step===3?730:280)}
+function spotNext(dir){if(busy)return;if(SP.step===5){startOutro();return}snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
 function spotEnd(){snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
 /* after the intro topic, learning by doing, one hint at a time (dimmed screen, only the target bright, one line next to it):
 "Thanks for sharing" unfolds in place into its question; 1 "Your reasons", 2 "What others think", 3 the ×: the question flies into its cloud
@@ -650,8 +649,7 @@ const up=e=>{if(x0===null)return;const tap=Math.hypot(e.clientX-x0,e.clientY-y0)
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 /* after a main question, outside the intro: a short card "Why do you think so?" before its reasons, like in the intro */
 const setWhy=(id,v)=>{const c=CARDS[id];if(c&&c.type==="should")QS.add(c.p.act);if(!c||!SP.end||(deckTopic||"").startsWith("one:"))return;
-if(c.type==="should"){if((v==="yes"||v==="no")&&flow(c.p.act).length)gapNext=true;return}}; /* no extra cards between the question and its reasons: just a short pause, the dots mark the reasons */
-let gapNext=false;
+if(c.type==="should")return}; /* no extra cards and no pause between the question and its reasons: the dots mark the reasons */
 /* the last reason of a question: the whole stack flies into its cloud, no summary card (a mismatch card takes its place) */
 function endsStack(id,v){const c=CARDS[id];if(!c||!SP.end||c.type==="should"||(deckTopic||"").startsWith("one:"))return null;const keep=A[id];A[id]=v;
 const fa=focusAct(),g=fa&&A[fa+"_is_right"],r=fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!flow(fa).length&&!actState(fa).mismatch?fa:null;
