@@ -76,7 +76,8 @@ async function main() {
       // a Yes can add a follow-up value card, so the total may grow, but the current dot always moves on by one
       check(d.cur === k && d.n > k, `reason ${k + 1}: dots show ${d.cur + 1} of ${d.n}, expected ${k + 1}`);
       n = d.n;
-      if (k === 0) await shot("03-reason-dots");
+      if (k === 0) { check(await ev(`document.querySelector("#stage .card.top .spdots").classList.contains("in")`), "intro: the dots must come in on the first reason"); await shot("03-reason-dots"); }
+      if (k === 1) check(!(await ev(`document.querySelector("#stage .card.top .spdots").classList.contains("in")`)), "the dots come in only once per stack");
       await tapYes(); k++;
       if (await top().locator("[data-keep]").count()) await top().locator("[data-keep]").tap(), await settle();
     }
@@ -180,7 +181,8 @@ async function main() {
     log("deck starts with the main card, unanswered, no dots"); await shot("07-swipe-reasons-main");
     await tapYes(); await settle(500);
     check((await topText()) !== "Why do you think so?" && await dots() !== null, "after the main card the reasons follow right away, no extra card");
-    log("no extra card between the main card and its reasons"); await shot("07b-first-reason");
+    check(await ev(`document.querySelector("#stage .card.top .spdots").classList.contains("in")`), "the dots must come in on the first reason (the separator)");
+    log("no extra card between the main card and its reasons; the dots come in on the first reason"); await shot("07b-first-reason");
     // reasons shared with questions answered before already count as done, so the first dot may not be the first
     const k0 = await ev(`reasonsDone(${JSON.stringify(other.a)})`); k = k0;
     let lastDots = null;

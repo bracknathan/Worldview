@@ -228,6 +228,7 @@ body.zoomed #pull{z-index:6}body.swipe #pull{transform:translate(-50%,-30%) scal
 .spdots i.on{background:var(--ink);border-color:var(--ink);opacity:1}
 .spdots i.cur{transform:scale(1.3)}
 .card .spdots{position:absolute;top:13px;left:0;right:0;gap:5px;pointer-events:none}.card .spdots i{width:6px;height:6px;border-width:1.2px}.card.sl .spdots i{border-color:rgba(255,255,255,.7)}.card.sl .spdots i.on{background:#fff;border-color:#fff}
+.spdots.in i{animation:dotin .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*45ms + 120ms)}@keyframes dotin{from{opacity:0;transform:translateY(-5px) scale(.3)}}
 .spdots.many{gap:4px}.spdots.many i{width:6px;height:6px}
 @media(prefers-reduced-motion:reduce){.card.sl .ssplit>*{transition:none}}
 /* first-run guidance: a small card plus the same fine curved arrow as on the swipe card */
@@ -459,7 +460,7 @@ $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
 label=act?ACTS[act].title:c?TOPICS[c.topic]||"":"";
-DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+reasonsLeft(act),reasonsDone(act)):""; /* dots count only the reasons */$("#dprog").innerHTML=""}
+DOTS=act&&c.type!=="should"?dotsHTML(reasonsDone(act)+reasonsLeft(act),reasonsDone(act)):(dotsShown=false,""); /* dots count only the reasons */$("#dprog").innerHTML=""}
 $("#btns").classList.toggle("noans",(q.length?"visible":"hidden")!=="visible");
 if(!q.length&&deckTopic&&returnTo&&mode==="swipe"){const r=returnTo;stage.innerHTML='';setTimeout(()=>{if(mode==="swipe"&&returnTo===r)goBack(r)},350);return}
 if(!q.length){stage.innerHTML='<div class="done"><h2>'+(deckTopic?"No more cards about "+esc(deckName().toLowerCase())+".":"No more cards nearby.")+'</h2><p style="color:var(--mut)">You’ve thought through everything we have for now. New cards are on their way.</p><button class="ink" id="toSky">Explore my worldview</button></div>';$("#toSky").onclick=()=>setMode("sky");return}
@@ -487,7 +488,8 @@ function reasonsLeft(act){return flow(act).length}
 function reasonsDone(act){return new Set(ARGS.filter(a=>a.act===act).map(mainOf).filter(id=>id in A)).size}
 /* progress dots sit at the top of the card */
 let DOTS="";
-const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';
+let dotsShown=false; /* the dots appear with a small entrance on the first reason after a question: that is the separator */
+const dotsHTML=(n,pos)=>{const h='<div class="spdots'+(n>12?" many":"")+(dotsShown?"":" in")+'">'+Array.from({length:n},(_,i)=>'<i style="--i:'+i+'" class="'+(i<pos?"on":i===pos?"on cur":"")+'"></i>').join("")+'</div>';dotsShown=true;return h};
 /* steps: 0 intro, 1 verdict, 2 percentage, 3 reasons intro, 4 reasons, 5 done */
 function spotCard(){const v=SP.act+"_is_right";
 if(SP.step===1&&v in A){if(A[v]==="pass"){/* Not interested: the intro goes on with another question, same flow to the end */
@@ -578,7 +580,7 @@ function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
 if(c.s==="done"){startOutro();return} /* no thanks card: the question unfolds right away */
 const col=(PAL[ACTS[SP.act].topic]||PAL.core)[1],rd=reasonsDone(SP.act),nr=rd+reasonsLeft(SP.act);
-$("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):""; /* dots only on reason cards, counting only the reasons */
+$("#dprog").innerHTML="";DOTS=SP.step===4&&nr?dotsHTML(nr,rd):(dotsShown=false,""); /* dots only on reason cards, counting only the reasons */
 $("#btns").classList.toggle("first",SP.step===0);
 
 if(!c.s){curId=c.id;$("#btns").classList.toggle("noans",("visible")!=="visible");
