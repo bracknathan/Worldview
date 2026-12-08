@@ -455,7 +455,7 @@ function renderDeck(){
 $("#btns").classList.remove("first");
 if(SP.end&&lean())unlean(); /* intro left early (Skip intro): just show the worldview, no hints */
 if(spotOn()){renderSpot();return}
-if(why&&mode==="swipe"){renderWhy();return}
+if(gapNext&&mode==="swipe"){gapNext=false;stage.innerHTML="";setTimeout(renderDeck,450);return} /* a short pause between a question and its reasons */
 $("#dprog").style.flex="";
 const q=queue();curId=q.length?q[0].id:null;
 let label="";{const c=q[0],fa=focusAct(),act=c?(c.type==="should"?c.p.act:fa&&flow(fa).includes(c)?fa:null):null;
@@ -493,13 +493,14 @@ const dotsHTML=(n,pos)=>'<div class="spdots'+(n>12?" many":"")+'">'+Array.from({
 function spotCard(){const v=SP.act+"_is_right";
 if(SP.step===1&&v in A){if(A[v]==="pass"){/* Not interested: the intro goes on with another question, same flow to the end */
 const fresh=introPool().filter(a=>!(a+"_is_right" in A));if(fresh.length){SP.act=fresh[Math.floor(Math.random()*fresh.length)];saveSpot();return CARDS[SP.act+"_is_right"]}SP.step=6}else SP.step=2}
+if(SP.step===3)SP.step=4; /* no "Why do you think so?" card: after a short pause the reasons follow, like outside the intro */
 if(SP.step===4&&!spotReasons().length)SP.step=5;
 if(SP.step>=6){SP.end=true;saveSpot();return null}
 saveSpot();
 if(SP.step===1)return CARDS[v];
 if(SP.step===4)return spotReasons()[0];
 return{s:["intro",0,"pct","reasons",0,"done"][SP.step]}}
-function spotNext(dir){if(busy)return;if(SP.step===5){startOutro();return}snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},280)}
+function spotNext(dir){if(busy)return;if(SP.step===5){startOutro();return}snap();SP.step++;const el=stage.querySelector(".card.top"),d=dir<0?-1:1;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+d*440+"px) rotate("+d*18+"deg)";el.style.opacity=0}busy=true;setTimeout(()=>{busy=false;renderDeck()},SP.step===3?730:280)}
 function spotEnd(){snap();SP.end=true;SP.n0=Object.keys(A).length;saveSpot();renderDeck()}
 /* after the intro topic, learning by doing, one hint at a time (dimmed screen, only the target bright, one line next to it):
 "Thanks for sharing" unfolds in place into its question; 1 "Your reasons", 2 "What others think", 3 the ×: the question flies into its cloud
@@ -549,7 +550,7 @@ $("#skipIntro").onclick=()=>{CO.taught=CO.cloud=CO.skyA=CO.skyB=1;saveCO();SP.en
 /* undo: go back one card */
 const HIST=[];
 function snap(){HIST.push({A:JSON.stringify(A),SP:JSON.stringify(SP)});if(HIST.length>60)HIST.shift();topbar()}
-function undo(){if(busy)return;why=null;const h=HIST.pop();if(!h)return;if(h.back){goBack(h.back);return}A=JSON.parse(h.A);save();SP=JSON.parse(h.SP);saveSpot();
+function undo(){if(busy)return;const h=HIST.pop();if(!h)return;if(h.back){goBack(h.back);return}A=JSON.parse(h.A);save();SP=JSON.parse(h.SP);saveSpot();
 document.body.classList.toggle("lean",!SP.end&&SP.step<5);document.body.classList.remove("guide");seenT.clear();tensions().forEach(t=>seenT.add(tkey(t)));
 $("#coach").hidden=true;refresh();layout(false);renderDeck();topbar()}
 function topbar(){$("#undo").disabled=!HIST.length}
@@ -573,7 +574,6 @@ if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.rou
 const o=svN(sv),like=gut==="no"?o.n:gut==="yes"?o.y:o.u,rest=(gut==="no"?[[o.y,"Yes"],[o.u,"Undecided"]]:gut==="yes"?[[o.n,"No"],[o.u,"Undecided"]]:[[o.y,"Yes"],[o.n,"No"]]).filter(([n])=>n).map(([n,t])=>t+": "+n+"%").join(" · ");
 /* the same three lines for every answer: your share, the other two, the source */
 return '<div class="sl1"><span class="sbig" data-n="'+like+'">0%</span><span class="sl1t">'+(sv.kind==="vote"?"voted like you":"see it like you")+'</span></div><div class="stmt sl2">'+rest+'</div><div class="ssrc">'+svSrc(sv)+'</div>'+hint}
-if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>'+hint;
 return '<div class="stmt">Thanks for sharing your worldview.</div>'+hint}
 function renderSpot(){
 const c=spotCard();if(!c){renderDeck();return}
@@ -649,29 +649,21 @@ el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;if(!gr
 const up=e=>{if(x0===null)return;const tap=Math.hypot(e.clientX-x0,e.clientY-y0)<10;x0=null;if(!grabbed){dx=0;if(tap&&e.type==="pointerup"&&!choose&&SP.end&&!lean()&&CARDS[id]&&!e.target.closest("button,[data-sw]"))openCard(id);return}if(Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";tilt(0);if(onMove)onMove(0);return}answer(id,choose?choose(dx>0):(dx>0?"yes":"no"),dx>0?1:-1)};
 el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 /* after a main question, outside the intro: a short card "Why do you think so?" before its reasons, like in the intro */
-let why=null;
-let whyK="why";
 const setWhy=(id,v)=>{const c=CARDS[id];if(c&&c.type==="should")QS.add(c.p.act);if(!c||!SP.end||(deckTopic||"").startsWith("one:"))return;
-if(c.type==="should"){if((v==="yes"||v==="no")&&flow(c.p.act).length){why=c.p.act;whyK="why"}return}
-/* after the last reason of a question: a short card that mirrors your view (a mismatch card takes its place) */
-const fa=focusAct(),g=fa&&A[fa+"_is_right"];
-if(fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!(()=>{const n=queue()[0];return n&&flow(fa).includes(n)})()&&!actState(fa).mismatch){why=fa;whyK="view"}};
+if(c.type==="should"){if((v==="yes"||v==="no")&&flow(c.p.act).length)gapNext=true;return}}; /* no extra cards between the question and its reasons: just a short pause, the dots mark the reasons */
+let gapNext=false;
+/* the last reason of a question: the whole stack flies into its cloud, no summary card (a mismatch card takes its place) */
+function endsStack(id,v){const c=CARDS[id];if(!c||!SP.end||c.type==="should"||(deckTopic||"").startsWith("one:"))return null;const keep=A[id];A[id]=v;
+const fa=focusAct(),g=fa&&A[fa+"_is_right"],r=fa&&(g==="yes"||g==="no")&&ARGS.some(a=>a.act===fa&&a.premises.includes(id))&&!flow(fa).length&&!actState(fa).mismatch?fa:null;
+if(keep===undefined)delete A[id];else A[id]=keep;return r}
 /* neutral count, no weighting: "3 reasons for, 1 against" */
 function countText(f,a){return f?f+(f===1?" reason":" reasons")+" for"+(a?", "+a+" against":""):a?a+(a===1?" reason":" reasons")+" against":""}
-function viewText(act){const s=actState(act),vc=CARDS[act+"_is_right"],no=A[vc.id]==="no",P=s.pros.filter(x=>x.active).length,C=s.cons.filter(x=>x.active).length;
-return [no?vc.no_text:vc.text,no?countText(C,P):countText(P,C)]}
-function whyNext(d){const el=stage.querySelector(".card.top");if(whyK==="view"&&el&&ACTS[why]&&!reduced()){const k=ACTS[why].topic;why=null;el.style.visibility="hidden";stackFly(k,renderDeck);return} /* end of a reasons stack */why=null;if(el){el.style.transition="transform .3s,opacity .3s";el.style.transform="translateX("+(d<0?-440:440)+"px) rotate("+(d<0?-18:18)+"deg)";el.style.opacity=0}setTimeout(renderDeck,280)}
-function renderWhy(){$("#btns").classList.add("noans");curId=null;
-stage.innerHTML='<div class="card top sl" style="--sc:'+((PAL[ACTS[why].topic]||PAL.core)[1])+'">'+(whyK==="view"?'<span class="kind shead">Your view</span><div class="stmt">'+esc(viewText(why)[0])+'</div><p class="ssub">'+esc(viewText(why)[1])+'</p>':'<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>')+'<div class="shint"><span>Tap to continue</span></div></div>';
-const el=stage.querySelector(".card.top");let x0=null,dx=0;
-el.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}});
-el.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform="translateX("+dx+"px) rotate("+dx/20+"deg)"});
-const up=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>6&&Math.abs(dx)<70){el.style.transition="transform .25s";el.style.transform="";return}whyNext(dx||1)};
-el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
 function answer(id,v,forceDir){
 if(busy)return;snap();busy=true;if(!CO.taught&&(v==='yes'||v==='no')){CO.taught=1;saveCO()}const el=stage.querySelector(".card.top"),dir=(v==="skip"||v==="pass")?0:(forceDir||(v==="yes"?1:-1));
 const cloud=sky.querySelector('.cloud[data-k="'+CARDS[id].topic+'"]');
-if(el&&dir&&cloud&&!reduced()&&!lean()){const r=el.getBoundingClientRect(),t=cloud.getBoundingClientRect(),f=el.cloneNode(true);
+const endAct=endsStack(id,v);
+if(el&&endAct&&!reduced()&&!lean()){const r=el.getBoundingClientRect();el.style.visibility="hidden";stackFly(ACTS[endAct].topic,()=>{delete A[id];A[id]=v;save();setWhy(id,v);busy=false;afterAnswer();refresh();layout(true)},r)}
+else if(el&&dir&&cloud&&!reduced()&&!lean()){const r=el.getBoundingClientRect(),t=cloud.getBoundingClientRect(),f=el.cloneNode(true);
 f.classList.add("fly");Object.assign(f.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",right:"auto",bottom:"auto",transform:"rotate("+dir*6+"deg)"});
 document.body.appendChild(f);el.style.visibility="hidden";f.offsetWidth;
 f.style.transform="translate("+(t.left+t.width/2-r.left-r.width/2)+"px,"+(t.top+t.height/2-r.top-r.height/2)+"px) scale(.05)";f.style.opacity=".15";
@@ -865,7 +857,7 @@ function evSec(c){const ev=(c&&c.evidence)||[];if(!ev.length)return "";
 const sm=(ev[0].summary||"").replace(/\s*\([^)]*\)/g,""),tz=c.teaser||((sm.match(/^.*?[.!?](\s|$)/)||[sm])[0].trim()); /* fallback: first sentence without citations */
 return secHTML(c.type==="claim"?"What scientists say":"What philosophers say",esc(tz),ev.map(e=>'<div class="ev">'+esc(e.summary||"")+'<br><span class="kind">'+esc(e.reference||"")+'</span></div>').join(""))}
 document.addEventListener("keydown",e=>{
-if(mode==="swipe"){if(why){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();whyNext(e.key==="ArrowLeft"?-1:1)}return}if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();spotNext(e.key==="ArrowLeft"?-1:1)}return}
+if(mode==="swipe"){if(spotOn()){const c=spotCard();if(c&&c.s){if(["Enter"," ","ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();spotNext(e.key==="ArrowLeft"?-1:1)}return}
 const m={ArrowLeft:"no",ArrowRight:"yes",ArrowDown:"skip",ArrowUp:"pass"};if(curId&&e.key in m)answer(curId,m[e.key]);return}
 const q=queue();if(!q.length)return;
 

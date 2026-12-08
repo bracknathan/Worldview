@@ -2,7 +2,7 @@
 // Run: node tests/e2e/swipe_flow.js            (needs Playwright with Chromium)
 //      node tests/e2e/swipe_flow.js --shots DIR (also saves screenshots of each step)
 // Covered: intro (main card first, reasons with dots), the intro question opening in its cloud with the learn-by-doing hints (reasons, what others think, the cloud, keep swiping), breadcrumb and ← / × navigation,
-// the "Swipe reasons" button (must not answer the question underneath), reasons with dots, "Your view".
+// the "Swipe reasons" button (must not answer the question underneath), reasons with dots, the stack flying into its cloud.
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 
@@ -67,8 +67,8 @@ async function main() {
     const wide = await ev(`(()=>{const keep=JSON.stringify(A),sp=JSON.stringify(SP),bad=[];for(const a of introPool())for(const g of ["yes","no","skip"]){A={};A[a+"_is_right"]=g;SP={act:a,step:2,end:false};renderDeck();document.querySelectorAll("#stage .sbig").forEach(b=>b.textContent=b.dataset.n+"%");document.querySelectorAll("#stage .sl1,#stage .sl2").forEach(l=>{if(l.scrollWidth>l.clientWidth)bad.push(a+"/"+g+": "+l.textContent)});const t1=document.querySelector("#stage .sl1t"),t2=document.querySelector("#stage .sl2");if(t1&&t2&&getComputedStyle(t1).fontSize!==getComputedStyle(t2).fontSize)bad.push(a+"/"+g+": sizes differ")}A=JSON.parse(keep);SP=JSON.parse(sp);renderDeck();return bad})()`);
     check(!wide.length, "survey lines too wide: " + wide.slice(0, 4).join(" | ")); await settle(900);
     log("percentage card (no bar chart)"); await shot("02b-percentage"); await tapCard();
-    check((await topText()) === "Why do you think so?", "'Why do you think so?' card missing");
-    await tapCard();
+    await settle(500);
+    check((await topText()) !== "Why do you think so?" && await dots() !== null, "after the percentage card the reasons follow right away, no 'Why do you think so?' card");
     let n = 0, k = 0;
     check(await ev(`flow(SP.act).length`) > 0, "intro act has no reasons");
     while (await dots()) {
@@ -178,27 +178,29 @@ async function main() {
     check(await topText() === await ev(`CARDS[${JSON.stringify(q)}].text`), `deck must start with the main card, got "${await topText()}"`);
     check(await dots() === null, "main card must not show reason dots");
     log("deck starts with the main card, unanswered, no dots"); await shot("07-swipe-reasons-main");
-    await tapYes();
-    check((await topText()) === "Why do you think so?", "'Why do you think so?' missing after the main card");
-    await tapCard();
+    await tapYes(); await settle(500);
+    check((await topText()) !== "Why do you think so?" && await dots() !== null, "after the main card the reasons follow right away, no extra card");
+    log("no extra card between the main card and its reasons"); await shot("07b-first-reason");
     // reasons shared with questions answered before already count as done, so the first dot may not be the first
     const k0 = await ev(`reasonsDone(${JSON.stringify(other.a)})`); k = k0;
     let lastDots = null;
     while (await dots()) {
       const d = await dots();
       check(d.cur === k, `reason ${k + 1}: current dot is ${d.cur + 1}`);
-      lastDots = d; await tapYes(); k++;
+      lastDots = d;
+      if (d.cur === d.n - 1) { // the last reason: the whole stack flies into the cloud, no summary card
+        await top().locator(".swy .yes").tap(); await settle(350);
+        check(await page.locator(".flystack").count() > 0, "end of the reasons stack: the cards must fly into the worldview");
+        await shot("08b-stack-end"); await settle(1800); k++; break;
+      }
+      await tapYes(); k++;
       if (await top().locator("[data-keep]").count()) await top().locator("[data-keep]").tap(), await settle();
     }
     check(k > k0 && lastDots && lastDots.n === k, `ended at dot ${k}, dots said ${lastDots && lastDots.n}`);
     log(`${k - k0} reasons with dots (${k} of ${k} done)`);
-    check((await top().locator(".shead").textContent()) === "Your view", "'Your view' card missing after the last reason");
-    log("'Your view' card"); await shot("08-your-view");
-    await top().tap(); await settle(300);
-    check(await page.locator(".flystack").count() > 0, "end of the reasons stack: the cards must fly into the worldview");
-    await shot("08b-stack-end"); await settle(1600);
-    log("end of the reasons stack: the cards fly into the small cloud");
-    check(await ev(`mode`) === "sky", "after 'Your view' the game should return to the question");
+    check(await page.locator("#stage .shead").count() === 0, "no 'Your view' card after the last reason");
+    log("end of the reasons stack: the cards fly into the small cloud, no summary card");
+    check(await ev(`mode`) === "sky", "after the last reason the game should return to the question");
     log("returns to the question in the worldview");
 
     // answered on the card, then "Swipe reasons": the reasons start right away, no repeat of the question, no "Why do you think so?"
