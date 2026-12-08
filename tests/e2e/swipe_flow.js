@@ -67,8 +67,8 @@ async function main() {
     const wide = await ev(`(()=>{const keep=JSON.stringify(A),sp=JSON.stringify(SP),bad=[];for(const a of introPool())for(const g of ["yes","no","skip"]){A={};A[a+"_is_right"]=g;SP={act:a,step:2,end:false};renderDeck();document.querySelectorAll("#stage .sbig").forEach(b=>b.textContent=b.dataset.n+"%");document.querySelectorAll("#stage .sl1,#stage .sl2").forEach(l=>{if(l.scrollWidth>l.clientWidth)bad.push(a+"/"+g+": "+l.textContent)});const t1=document.querySelector("#stage .sl1t"),t2=document.querySelector("#stage .sl2");if(t1&&t2&&getComputedStyle(t1).fontSize!==getComputedStyle(t2).fontSize)bad.push(a+"/"+g+": sizes differ")}A=JSON.parse(keep);SP=JSON.parse(sp);renderDeck();return bad})()`);
     check(!wide.length, "survey lines too wide: " + wide.slice(0, 4).join(" | ")); await settle(900);
     log("percentage card (no bar chart)"); await shot("02b-percentage"); await tapCard();
-    await settle(500);
-    check((await topText()) !== "Why do you think so?" && await dots() !== null, "after the percentage card the reasons follow right away, no 'Why do you think so?' card");
+    check((await topText()) === "Why do you think so?", "intro: 'Why do you think so?' card missing");
+    await shot("02c-why"); await tapCard();
     let n = 0, k = 0;
     check(await ev(`flow(SP.act).length`) > 0, "intro act has no reasons");
     while (await dots()) {

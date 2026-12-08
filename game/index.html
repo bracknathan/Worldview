@@ -494,7 +494,6 @@ const dotsHTML=(n,pos)=>{const h='<div class="spdots'+(n>12?" many":"")+(dotsSho
 function spotCard(){const v=SP.act+"_is_right";
 if(SP.step===1&&v in A){if(A[v]==="pass"){/* Not interested: the intro goes on with another question, same flow to the end */
 const fresh=introPool().filter(a=>!(a+"_is_right" in A));if(fresh.length){SP.act=fresh[Math.floor(Math.random()*fresh.length)];saveSpot();return CARDS[SP.act+"_is_right"]}SP.step=6}else SP.step=2}
-if(SP.step===3)SP.step=4; /* no "Why do you think so?" card: after a short pause the reasons follow, like outside the intro */
 if(SP.step===4&&!spotReasons().length)SP.step=5;
 if(SP.step>=6){SP.end=true;saveSpot();return null}
 saveSpot();
@@ -571,6 +570,7 @@ const svN=sv=>{const y=Math.round(sv.yes),n=Math.round(sv.no);return{y,n,u:Math.
 const svSrc=sv=>'<span class="src">'+esc(sv.source.split(",")[0])+', '+esc(sv.country)+', '+sv.year+'</span>'; /* source as text only: the URL stays in the data, no link out of the game */
 function spotBody(c){const act=SP.act,sv=DATA.surveys[act],gut=A[act+"_is_right"],hint='<div class="shint"><span>Tap to continue</span></div>';
 if(c.s==="intro")return '<div class="stmt">What do you think about '+esc(/^[A-Z]{2}/.test(ACTS[act].title)?ACTS[act].title:ACTS[act].title[0].toLowerCase()+ACTS[act].title.slice(1))+'?</div>'+hint;
+if(c.s==="reasons")return '<div class="stmt">Why do you think so?</div><p class="ssub">Next: the reasons people give.</p>'+hint; /* intro only: introduces the reasons */
 if(c.s==="pct"){const mine=gut==="yes"?sv.yes:gut==="no"?sv.no:null,yes=Math.round(sv.yes),verb=sv.kind==="vote"?"voted":"see it";
 const o=svN(sv),like=gut==="no"?o.n:gut==="yes"?o.y:o.u,rest=(gut==="no"?[[o.y,"Yes"],[o.u,"Undecided"]]:gut==="yes"?[[o.n,"No"],[o.u,"Undecided"]]:[[o.y,"Yes"],[o.n,"No"]]).filter(([n])=>n).map(([n,t])=>t+": "+n+"%").join(" · ");
 /* the same three lines for every answer: your share, the other two, the source */
