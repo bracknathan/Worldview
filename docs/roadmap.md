@@ -2,6 +2,17 @@
 
 Open ideas and next steps.
 
+## Feedback from Elia (2026-12-13)
+Nathan agrees with every point.
+- [ ] Overall goal of the game is not yet clear (Nathan): needs more thought
+- [ ] Short intro or "About this project" page: what you can do and what the goal is
+- [ ] More context per question: what exactly is meant (e.g. "Limit immigration" is unclear) and background facts for those who want to read up
+- [ ] Survey countries are mixed (US for some topics, CH for others) without saying why: explain or harmonise
+- [ ] A summary of your answers so far, a kind of goal. The growing, coloured bubbles are a start, but a better overview is missing
+  - One idea: a smartspider of your answers, like smartvote but for your worldview
+- [ ] Replace Yes/No on pro and con reasons with "Agree / Disagree" or "Convincing / Not convincing"
+- [ ] Open question: should players see the reasons first and then decide on the question? Elia finds that more natural than deciding first
+
 ## Evidence for empirical cards
 - [ ] Back empirical cards with scientific literature
 - [ ] Allow papers that support or contradict a card
